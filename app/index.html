@@ -35,12 +35,6 @@ h1{font-size:25px;line-height:1.5;margin:0 0 6px;color:var(--g)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h1,:root:not([data-theme="light"]) h2{color:var(--gold)}}
 :root[data-theme="dark"] h1,:root[data-theme="dark"] h2{color:var(--gold)}
 h2{font-size:19px;margin:24px 0 10px;color:var(--g)}
-/* ألوان عنوان المقال والعناوين الفرعية في المدونة */
-#v-blog #bat{color:#0F3D2E}
-#v-blog #bab h2{color:#A67C1E;font-weight:800}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #v-blog #bat{color:#D8B45E}:root:not([data-theme="light"]) #v-blog #bab h2{color:#7FD1A8}}
-:root[data-theme="dark"] #v-blog #bat{color:#D8B45E}
-:root[data-theme="dark"] #v-blog #bab h2{color:#7FD1A8}
 p{margin:0 0 10px;color:var(--mut)}
 .quote{background:var(--g);color:#fff;border-radius:16px;padding:18px;border-right:5px solid var(--gold);margin:16px 0}
 .quote p{color:#F3EBD2;margin:0;font-weight:600}
@@ -64,6 +58,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--g);display:flex;border-top:3p
 .tab.on{color:var(--gold);font-weight:800}
 .tab span{display:block;font-size:20px;line-height:1.2}
 .ref{min-height:56px}
+.rv{max-width:360px;margin:0 auto 10px}.rv video{width:100%;aspect-ratio:9/16;max-height:72vh;background:#000;border-radius:12px;display:block}
 </style>
 </head>
 <body>
@@ -203,9 +198,11 @@ nav{position:fixed;inset:auto 0 0;background:var(--g);display:flex;border-top:3p
 <section class="view" id="v-blog">
   <h1>المدونة | Blog</h1>
   <p>مقالات من المدرب زهيد عادل في الوعي والتطوير الذاتي.</p>
+  <div class="row" style="margin-top:0"><button class="btn" id="stA" type="button">المقالات | Articles</button><button class="btn alt" id="stR" type="button">الريلز | Reels</button></div>
   <div id="bc"><input id="bq" type="search" placeholder="ابحث في المقالات | Rechercher" autocomplete="off"><select id="bk2" style="margin-top:8px"><option value="">كل التصنيفات | Toutes</option></select></div>
   <div id="bl" style="margin-top:12px"></div>
   <div class="row" id="bmr" style="display:none"><button class="btn alt" id="bm">عرض المزيد | Voir plus</button></div>
+  <div id="rl" style="display:none"></div>
   <div id="ba" style="display:none">
     <button class="btn alt" id="bb">رجوع | Retour</button>
     <div id="bco" style="margin-top:12px"></div><h1 id="bat" style="margin-top:14px"></h1><p id="bam"></p><div id="bab"></div>
@@ -289,7 +286,7 @@ var $=function(i){return document.getElementById(i)};
 $("plist").innerHTML=P.map(function(x,i){return '<details class="card"><summary>'+x[0]+'</summary><span class="meta">'+x[1]+'</span><p>'+x[2]+'</p><button class="btn" data-p="'+i+'">سجّل في هذا البرنامج</button></details>'}).join("");
 $("p").innerHTML='<option value="">اختر البرنامج</option>'+P.map(function(x){return '<option>'+x[0]+'</option>'}).join("");
 var qi=0;function nq(){$("q").textContent=Q[qi=(qi+1)%Q.length]}qi=new Date().getDate()%Q.length-1;nq();$("nq").onclick=nq;
-function go(v){var ok=["home","programs","about","intro","register","payment","members","blog","privacy","contact"];if(ok.indexOf(v)<0)v="home";
+function go(v){var rr=(v==="reels");if(rr){v="blog";setTimeout(function(){showT("R")},0)}var ok=["home","programs","about","intro","register","payment","members","blog","privacy","contact"];if(ok.indexOf(v)<0)v="home";
 document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("on",e.id==="v-"+v)});
 document.querySelectorAll(".tab").forEach(function(e){e.classList.toggle("on",e.dataset.v===v)});window.scrollTo(0,0)}
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){location.hash=b.dataset.v}});
@@ -362,6 +359,16 @@ function alink(){return SU+"?a="+AR.id+"#blog"}
 $("bsw").onclick=function(){if(AR)window.open("https://wa.me/?text="+encodeURIComponent(AR.title+"\n"+alink()),"_blank")};
 $("bsc").onclick=function(){if(!AR)return;try{navigator.clipboard.writeText(alink())}catch(e){}};
 $("bqa").onclick=function(){if(AR)window.open("https://wa.me/212665112789?text="+encodeURIComponent("السلام عليكم أستاذ زهيد، لدي سؤال بخصوص مقال: "+AR.title+"\n"+alink()),"_blank")};
+/* ---- الريلز ---- */
+var RL={done:false};
+function rvid(p){return SB+"/storage/v1/object/public/reels/"+p}
+function showT(t){var r=t==="R";$("rl").style.display=r?"block":"none";$("bc").style.display=r?"none":"block";$("bl").style.display=r?"none":"block";$("ba").style.display="none";$("bmr").style.display=(!r&&BS.more)?"flex":"none";$("stA").className=r?"btn alt":"btn";$("stR").className=r?"btn":"btn alt";if(r&&!RL.done)loadReels()}
+function rcard(x){var c=el("div",null,"card"),w=el("div",null,"rv"),v=document.createElement("video");v.src=rvid(x.video_path);if(x.thumb_path)v.poster=rvid(x.thumb_path);v.controls=true;v.loop=true;v.preload="none";v.setAttribute("playsinline","");
+v.addEventListener("play",function(){document.querySelectorAll("#rl video").forEach(function(o){if(o!==v)o.pause()})});w.appendChild(v);c.appendChild(w);c.appendChild(el("h3",x.title));if(x.caption)c.appendChild(el("p",x.caption));
+var r=el("div",null,"row");r.style.marginTop="8px";var s=el("button","شارك عبر واتساب","btn");s.onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(x.title+"\n"+SU+"#reels"),"_blank")};r.appendChild(s);
+if(x.source_url&&/^https:\/\//.test(x.source_url)){var a=el("a","الريل الأصلي","btn alt");a.href=x.source_url;a.target="_blank";a.rel="noopener";r.appendChild(a)}c.appendChild(r);return c}
+function loadReels(){var b=$("rl");b.textContent="...";api("/rest/v1/reels?select=id,title,caption,video_path,thumb_path,source_url&is_published=eq.true&order=sort_order.desc,published_at.desc&limit=30").then(function(r){return r.json()}).then(function(L){if(!Array.isArray(L))throw 0;b.innerHTML="";RL.done=true;if(!L.length){b.appendChild(el("p","ستظهر الريلز هنا قريباً | Bientôt disponible"));return}L.forEach(function(x){b.appendChild(rcard(x))})}).catch(function(){b.textContent="تعذر تحميل الريلز | Chargement impossible"})}
+$("stA").onclick=function(){showT("A")};$("stR").onclick=function(){showT("R")};
 loadBlog();
 try{var qa=new URLSearchParams(location.search).get("a");if(qa)openA(qa)}catch(e){}
 /* ---- كلمة السر + أدوات المدرب ---- */
