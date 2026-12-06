@@ -278,7 +278,7 @@ var Q=["ما الفكرة التي تكررها لنفسك كل يوم، ومن 
 var $=function(i){return document.getElementById(i)};
 var B="https://coachzahidadil-mastermind.github.io/mastermind-forms/";
 var S2=["paradigm.html","pro.html#selflove","Soutien.html","zawaj.html","pro.html#parenting","ruqiah.html","Network.html",""];
-var BN=["paradigm","","soutien","zawaj","","ruqiah","network",""];
+var BN=["paradigm","selflove","soutien","zawaj","parenting","ruqiah","network","change"];
 $("plist").innerHTML=P.map(function(x,i){return '<details class="card"><summary>'+x[0]+'</summary>'+(BN[i]?'<img class="pb" loading="lazy" src="banner-'+BN[i]+'.jpg" alt="'+x[0]+'">':'')+'<span class="meta">'+x[1]+'</span><p>'+x[2]+'</p><div class="row"><button class="btn" data-p="'+i+'">سجّل في هذا البرنامج</button>'+(S2[i]?'<a class="btn alt" href="'+B+S2[i]+'" target="_blank" rel="noopener">الاستمارة التفصيلية</a>':'')+'</div></details>'}).join("");
 var POPT='<option value="">اختر البرنامج</option>'+P.map(function(x){return '<option>'+x[0]+'</option>'}).join("");
 var qi=0;function nq(){$("q").textContent=Q[qi=(qi+1)%Q.length]}qi=new Date().getDate()%Q.length-1;nq();$("nq").onclick=nq;
