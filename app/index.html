@@ -243,6 +243,11 @@ body.mm-lock{overflow:hidden}
 /* fix: open section title colour in dark mode */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) details[open].card summary{color:var(--gold)}}
 :root[data-theme="dark"] details[open].card summary{color:var(--gold)}
+
+.sp-hero{background:#0B2A20;color:#EFE8D2;border-radius:18px;padding:18px 16px;text-align:center;margin-bottom:12px}.sp-hero img{height:auto;filter:brightness(0) invert(.95) sepia(.2)}.sp-hero small{display:block;color:#D8B45E;letter-spacing:.15em;margin:4px 0}.sp-hero b{display:block;color:#D8B45E;font-size:30px;letter-spacing:.04em}.sp-hero h1{color:#D8B45E;margin:6px 0 8px;font-size:23px}.sp-hero p{margin:0;line-height:1.9;color:#EFE8D2}
+.sp-pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sp-pm button{padding:11px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.sp-pm button.on{background:var(--gold);color:#1B2A24;font-weight:800;border-color:var(--gold)}
+.sp-tg{display:flex!important;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.sp-tg input{width:22px;height:22px;accent-color:#C9A24B}.sp-list{padding-inline-start:20px;line-height:2}
+.sp-wall{display:flex;flex-wrap:wrap;gap:8px}.sp-wall span.n{border:1.5px solid var(--gold);border-radius:999px;padding:6px 14px}#sbk,#sno{-webkit-user-select:text;user-select:text}
 </style>
 <script>try{var _u=new URLSearchParams(location.search);if(_u.get("intro")==="1"||(!localStorage.getItem("mm_intro")&&!_u.get("a")&&(!location.hash||location.hash==="#home")))document.documentElement.classList.add("fi")}catch(e){}</script>
 </head>
@@ -274,6 +279,7 @@ body.mm-lock{overflow:hidden}
   <div class="mmai-d">01 . 01 . 2027</div>
   <p class="mmai-f">جلسة اكتشاف أولى مجانية</p>
   <a class="btn" target="_blank" rel="noopener" href="https://wa.me/212665112789?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A3%D9%86%20%D8%A3%D8%B9%D9%84%D9%85%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%20MASTERMIND%20AI.">أعلمني عند الانطلاق</a>
+  <a class="btn alt" href="#support" style="margin-top:8px">ادعم الفكرة</a>
 </div>
 
   <div class="card" id="hlc" style="display:none"><p style="margin:0;color:var(--gold);font-weight:800">مقال اليوم</p><div id="hli"></div><h3 id="hlt"></h3><p id="hlx"></p><button class="btn" id="hlb">اقرأ المقال</button></div>
@@ -372,6 +378,39 @@ body.mm-lock{overflow:hidden}
   </div>
   <div class="msg" id="pm" role="status"></div>
 </section>
+
+<section class="view" id="v-support">
+  <div class="sp-hero"><img src="supporters-logo.png" alt="MASTERMIND ACADEMY" width="130" height="95"><small>برنامج داعمي</small><b>MASTERMIND AI</b><h1>ساهم باش الفكرة تخرج للوجود</h1><p>MASTERMIND AI مساعد ذكي بالدارجة كيعاون الناس فرحلة الوعي و التغيير. دعمك كيبني الفكرة، و اسمك كيبقى فيها.</p></div>
+  <div id="sf" class="card">
+    <input id="sh" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden">
+    <label for="sa">المبلغ اللي بغيتي (درهم)</label><input id="sa" inputmode="decimal" dir="ltr" placeholder="اكتب المبلغ هنا"><small class="meta">الحد الأدنى 20 درهم</small>
+    <label for="sn">اسمك كيف بغيتي يبان</label><input id="sn" maxlength="60" placeholder="مثال: يوسف العلوي" autocomplete="name">
+    <label for="sc">واتساب أو إيميل</label><input id="sc" maxlength="120" dir="ltr" placeholder="لإرسال الشهادة" autocomplete="off">
+    <label>طريقة الدفع</label>
+    <div class="sp-pm" id="spm" role="radiogroup"><button type="button" role="radio" data-m="bank" aria-checked="true" class="on">تحويل بنكي</button><button type="button" role="radio" data-m="cashplus" aria-checked="false">CashPlus</button><button type="button" role="radio" data-m="wafacash" aria-checked="false">WafaCash</button><button type="button" role="radio" data-m="moneygram" aria-checked="false">MoneyGram</button><button type="button" role="radio" data-m="westernunion" aria-checked="false">Western Union</button><button type="button" role="radio" data-m="ria" aria-checked="false">Ria</button></div>
+    <label class="sp-tg"><span>اظهر اسمي فلوحة المؤسسين</span><input id="ss" type="checkbox" checked></label>
+    <p class="meta" style="text-align:center;margin:6px 0">أو اختار: داعم مجهول</p>
+    <div class="row" style="margin-top:8px"><button class="btn" id="sg" style="width:100%;font-size:18px;padding:14px">ساهم الآن</button></div>
+  </div>
+  <div id="so" class="card" style="display:none">
+    <h3>شكراً على مساهمتك</h3>
+    <p style="margin:0">رقم المساهمة : <b id="sno"></b></p>
+    <p style="margin:0">المبلغ : <b id="sam"></b></p>
+    <p>الحالة : <b id="sst"></b></p>
+    <p id="srj" style="color:#B3261E"></p>
+    <div id="sbkw" style="display:none"><h3 id="sbkh">معلومات التحويل</h3><p id="sbk" style="white-space:pre-line;color:var(--ink)"></p></div>
+    <div id="sup" style="display:none"><label for="spf">وصل التحويل (صورة أو PDF، حتى 5MB)</label><input id="spf" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><div class="row"><button class="btn" id="spu">ارفع الوصل</button></div></div>
+    <p style="margin-top:12px;font-size:14px">يؤكد المدرب كل تحويل بنفسه. بعد التأكيد يبان اسمك فلوحة المؤسسين و يرسل لك شهادتك.</p>
+    <div class="row" style="margin-top:0"><button class="btn alt" id="spg">تحديث الحالة</button><button class="btn alt" id="spc">مساهمة جديدة</button></div>
+  </div>
+  <div class="msg" id="spm2" role="status"></div>
+  <h2>كل مساهم، بأي مبلغ، كيتاخد:</h2>
+  <ul class="sp-list"><li>شهادة رقمية "داعم مؤسس لـMASTERMIND AI" باسمك</li><li>بلاصة فلوحة المؤسسين (أو داعم مجهول)</li><li>كلمة شكر من الكوتش</li></ul>
+  <h2>لوحة المؤسسين</h2>
+  <div id="swl" class="sp-wall"><span class="meta">...</span></div>
+  <p class="meta" style="margin-top:18px">هذه مساهمة اختيارية لدعم المشروع. لا تُعدّ استثماراً ولا تمنح أرباحاً أو حصصاً، ولا تترتب عنها التزامات مالية على الطرفين.</p>
+</section>
+
 
 <section class="view" id="v-privacy">
   <h1>الخصوصية وشروط الاستخدام</h1>
@@ -481,6 +520,7 @@ body.mm-lock{overflow:hidden}
   <a class="it" href="#intro" data-v="intro" style="--i:5"><span>◈</span>التعريف بالأكاديمية</a>
   <div class="gt">ابدأ رحلتك</div>
   <a class="it" href="#register" data-v="register" style="--i:6"><span>✎</span>التسجيل</a>
+  <a class="it" href="#support" data-v="support" style="--i:7"><span>♡</span>ادعم MASTERMIND AI</a>
   <a class="it" href="#members" data-v="members" style="--i:7"><span>♛</span>فضاء الأعضاء</a>
   <a class="it" href="#home" data-v="soon" data-soon="1" style="--i:8"><span>✧</span>MASTERMIND AI<em id="mmsoon">SOON</em></a>
   <div class="gt">مساعدة</div>
@@ -515,7 +555,7 @@ var BN=["paradigm","selflove","soutien","zawaj","parenting","ruqiah","network","
 $("plist").innerHTML=P.map(function(x,i){return '<details class="card"><summary>'+x[0]+'</summary>'+(BN[i]?'<img class="pb" loading="lazy" src="banner-'+BN[i]+'.jpg" alt="'+x[0]+'">':'')+'<span class="meta">'+x[1]+'</span><p>'+x[2]+'</p><div class="row"><button class="btn" data-p="'+i+'">سجّل في هذا البرنامج</button>'+(S2[i]?'<a class="btn alt" href="'+B+S2[i]+'" target="_blank" rel="noopener">الاستمارة التفصيلية</a>':'')+'</div></details>'}).join("");
 var POPT='<option value="">اختر البرنامج</option>'+P.map(function(x){return '<option>'+x[0]+'</option>'}).join("");
 var qi=0;function nq(){$("q").textContent=Q[qi=(qi+1)%Q.length]}qi=new Date().getDate()%Q.length-1;nq();$("nq").onclick=nq;
-function go(v){if(v==="register")v="payment";var rr=(v==="reels");if(rr){v="blog";setTimeout(function(){showT("R")},0)}var ok=["home","programs","about","intro","register","payment","members","blog","privacy","contact"];if(ok.indexOf(v)<0)v="home";
+function go(v){if(v==="register")v="payment";var rr=(v==="reels");if(rr){v="blog";setTimeout(function(){showT("R")},0)}var ok=["home","programs","about","intro","register","payment","members","blog","privacy","contact","support"];if(ok.indexOf(v)<0)v="home";
 document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("on",e.id==="v-"+v)});
 document.querySelectorAll(".tab").forEach(function(e){e.classList.toggle("on",e.dataset.v===(v==="payment"?"register":v))});window.scrollTo(0,0)}
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){location.hash=b.dataset.v}});
@@ -743,5 +783,37 @@ var T=Date.UTC(2026,11,31,23,0,0),s=document.getElementById("mmsoon"),d=Math.cei
 })();
 </script>
 <script>(function(){var h=document.querySelector("header"),on=0;function f(){var y=window.pageYOffset||0;if(!on&&y>90){on=1;h.classList.add("sm")}else if(on&&y<8){on=0;h.classList.remove("sm")}}window.addEventListener("scroll",f,{passive:true});f()})();</script>
+<script>
+/* ---- ادعم MASTERMIND AI (supporter program) ---- */
+(function(){
+var MN={bank:"تحويل بنكي",cashplus:"CashPlus",wafacash:"WafaCash",moneygram:"MoneyGram",westernunion:"Western Union",ria:"Ria"},SS={awaiting_transfer:"في انتظار التحويل",proof_sent:"وصلنا الوصل، في انتظار تأكيد المدرب",confirmed:"تم تأكيد مساهمتك. شكراً لك",rejected:"مرفوض"};
+var method="bank",$=function(i){return document.getElementById(i)};
+function say(t){$("spm2").textContent=t||""}
+function sref(){try{return JSON.parse(localStorage.getItem("mm_sup1"))}catch(e){return null}}
+function ssv(o){try{if(o)localStorage.setItem("mm_sup1",JSON.stringify(o));else localStorage.removeItem("mm_sup1")}catch(e){}}
+function rp(n,b){return api("/rest/v1/rpc/"+n,{method:"POST",body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+$("spm").onclick=function(e){var b=e.target.closest("button[data-m]");if(!b)return;method=b.dataset.m;[].forEach.call($("spm").children,function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on?"true":"false")})};
+function wall(){rp("founders_wall",{}).then(function(L){var w=$("swl");w.innerHTML="";if(!L.length){w.appendChild(el("span","ستظهر الأسماء هنا بعد تأكيد المدرب","meta"));return}L.forEach(function(x){w.appendChild(el("span",x.name,"n"))})}).catch(function(){$("swl").textContent=""})}
+function show(){var o=sref();$("sf").style.display=o?"none":"block";$("so").style.display=o?"block":"none";if(!o)return;$("sno").textContent=o.no;
+rp("get_supporter_status",{p_ref:o.no,p_token:o.tk}).then(function(a){var s=a[0];if(!s){say("المساهمة غير موجودة");return}
+$("sam").textContent="\u2066"+s.amount+" "+s.currency+"\u2069 · "+MN[s.method];$("sst").textContent=SS[s.status]||s.status;$("srj").textContent=s.status==="rejected"&&s.rejection_reason?"سبب الرفض : "+s.rejection_reason:"";
+$("sup").style.display=(s.status==="awaiting_transfer"||s.status==="rejected")?"block":"none";
+if(s.status!=="confirmed"){rp("get_support_pay_info",{p_ref:o.no,p_token:o.tk}).then(function(b){var x=b[0],l=[];if(x){if(x.method==="bank"){$("sbkh").textContent="معلومات التحويل";[["صاحب الحساب",x.account_holder],["البنك",x.bank_name],["RIB",x.rib],["IBAN",x.iban],["SWIFT",x.swift],["",x.note]].forEach(function(r){if(r[1])l.push((r[0]?r[0]+" : ":"")+r[1])})}
+else{$("sbkh").textContent=MN[x.method];l.push(x.method==="cashplus"||x.method==="wafacash"?"اذهب إلى أي وكالة وأرسل المبلغ باسم المستلم التالي:":"أرسل المبلغ عبر الخدمة المختارة (من وكالة أو التطبيق) باسم المستلم التالي:");[["اسم المستلم",x.recv_name],["هاتف المستلم",x.recv_phone],["المدينة",x.recv_city],["البلد",x.recv_country]].forEach(function(r){if(r[1])l.push(r[0]+" : "+r[1])});l.push("احتفظ برقم العملية (المرجع) الموجود في الوصل، وارفع صورة الوصل بالأسفل.")}}
+$("sbk").textContent=l.length?l.join("\n"):"ستصلك معلومات الدفع من المدرب في واتساب.";$("sbkw").style.display="block"}).catch(function(){})}else $("sbkw").style.display="none"
+}).catch(function(){say("خطأ في الاتصال")})}
+$("sg").onclick=function(){if($("sh").value)return;var a=parseFloat(String($("sa").value).replace(",","."));if(!(a>=20)){say("المبلغ يجب أن يكون 20 درهم أو أكثر.");return}
+var n=$("sn").value.trim(),c=$("sc").value.trim();if(n.length<2||c.length<5){say("أدخل الاسم و واتساب أو إيميل.");return}
+if(Date.now()-(window.SLAST||0)<20000){say("انتظر قليلاً ثم أعد المحاولة");return}window.SLAST=Date.now();say("...");
+rp("create_supporter",{p_name:n,p_contact:c,p_amount:a,p_show:$("ss").checked,p_method:method}).then(function(r){ssv({no:r[0].ref_no,tk:r[0].access_token});say("");show()}).catch(function(){say("تعذر إرسال المساهمة. قد تكون تجاوزت عدد المحاولات، حاول لاحقاً.")})};
+$("spg").onclick=function(){show();wall()};$("spc").onclick=function(){ssv(null);say("");show()};
+$("spu").onclick=function(){var o=sref(),f=$("spf").files[0];if(!o)return;if(!f){say("اختر الملف");return}if(f.size>5*1024*1024){say("الحجم أكبر من 5MB");return}
+if(["image/jpeg","image/png","image/webp","application/pdf"].indexOf(f.type)<0){say("صورة أو PDF فقط");return}
+var path="support/"+o.no+"/"+o.tk+"/"+Date.now()+"."+(f.type==="application/pdf"?"pdf":f.type.split("/")[1]);say("جار الرفع...");
+api("/storage/v1/object/receipts/"+path,{method:"POST",headers:{"Content-Type":f.type},body:f}).then(function(r){if(!r.ok)throw 0;return rp("register_supporter_proof",{p_ref:o.no,p_token:o.tk,p_file_path:path})}).then(function(ok){if(!ok){say("لم يُقبل الوصل");return}say("وصلنا الوصل. غادي يأكد الكوتش التحويل ✓");show()}).catch(function(){say("فشل الرفع")})};
+var done=0;function enter(){if(location.hash.slice(1)!=="support")return;show();wall()}
+window.addEventListener("hashchange",enter);enter();
+})();
+</script>
 </body>
 </html>

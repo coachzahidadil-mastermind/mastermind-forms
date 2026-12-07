@@ -247,6 +247,13 @@ details.card summary{padding:2px 0}
     <div class="card" style="margin-top:14px" id="crmd"><h3>ملفات العملاء والمتابعة (CRM)</h3>
     <p>لوحة اليوم، المواعيد، المهام وملاحظات المدرب. صفحة خاصة بحساب المدرب أو المدير.</p>
     <div class="row"><a class="btn" href="crm.html" style="text-decoration:none;display:inline-block">فتح ملفات العملاء</a></div></div>
+    <details class="card" style="margin-top:14px" id="ssd"><summary>داعمو MASTERMIND AI</summary>
+    <div class="row" style="margin-top:0"><select id="sfl" style="flex:1"><option value="proof_sent">وصل الإثبات</option><option value="awaiting_transfer">ينتظر التحويل</option><option value="confirmed">مؤكدون</option><option value="rejected">مرفوضون</option></select><button class="btn alt" id="ssr" type="button">تحديث</button></div>
+    <div id="ssl" style="margin-top:10px"></div>
+    <h3 style="margin-top:16px">بيانات المستلم (CashPlus، WafaCash، MoneyGram، Western Union، Ria)</h3>
+    <label for="srn">اسم المستلم</label><input id="srn"><label for="srp">هاتف المستلم</label><input id="srp" dir="ltr"><label for="src">المدينة</label><input id="src"><label for="srk">البلد</label><input id="srk">
+    <div class="row"><button class="btn" id="srv" type="button">حفظ بيانات المستلم</button></div>
+    </details>
     <h2>معلومات الحساب البنكي</h2>
     <label for="bh">صاحب الحساب</label><input id="bh"><label for="bn">البنك</label><input id="bn"><label for="br">RIB</label><input id="br" inputmode="numeric"><label for="bi">IBAN</label><input id="bi"><label for="bs">SWIFT</label><input id="bs"><label for="bt">ملاحظة للعميل</label><textarea id="bt"></textarea>
     <div class="row"><button class="btn" id="bsv">حفظ المعلومات</button></div>
@@ -365,6 +372,48 @@ var jb=el("button","رفض","btn alt");jb.onclick=function(){var why=prompt("س�
 c.appendChild(r);if(o.status==="rejected"&&o.rejection_reason)c.appendChild(el("p","السبب: "+o.rejection_reason));box.appendChild(c)})}).catch(function(){cm("تعذر التحميل. أعد الدخول.")})}
 function lb(){ca("/rest/v1/bank_settings?id=eq.1&select=*").then(function(r){return r.json()}).then(function(a){var b=a[0]||{};$("bh").value=b.account_holder||"";$("bn").value=b.bank_name||"";$("br").value=b.rib||"";$("bi").value=b.iban||"";$("bs").value=b.swift||"";$("bt").value=b.note||""})}
 $("bsv").onclick=function(){ca("/rest/v1/bank_settings?id=eq.1",{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({account_holder:$("bh").value.trim()||null,bank_name:$("bn").value.trim()||null,rib:$("br").value.trim()||null,iban:$("bi").value.trim()||null,swift:$("bs").value.trim()||null,note:$("bt").value.trim()||null})}).then(function(r){cm(r.ok?"حُفظت معلومات الحساب ✓":"فشل الحفظ")})};
+</script>
+<script>
+/* ---- داعمو MASTERMIND AI (coach side) ---- */
+(function(){
+var MN={bank:"تحويل بنكي",cashplus:"CashPlus",wafacash:"WafaCash",moneygram:"MoneyGram",westernunion:"Western Union",ria:"Ria"},MO=["يناير","فبراير","مارس","أبريل","ماي","يونيو","يوليوز","غشت","شتنبر","أكتوبر","نونبر","دجنبر"];
+function fd(iso){var a=iso.split("-").map(Number);return a[2]+" "+MO[a[1]-1]+" "+a[0]}
+function img(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src})}
+var F='"Cairo","Noto Sans Arabic","DejaVu Sans",Tahoma,sans-serif';
+function cert(name,no,date){var W=1600,H=1130,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
+return (document.fonts&&document.fonts.load?Promise.all([document.fonts.load("800 40px Cairo"),document.fonts.load("400 30px Cairo")]).catch(function(){}):Promise.resolve()).then(function(){return Promise.all([img("supporters-logo.png"),img("supporters-stamp.png")])}).then(function(m){var logo=m[0],stamp=m[1];
+x.fillStyle="#FAF5E6";x.fillRect(0,0,W,H);var cx=W/2,cy=470;x.save();x.strokeStyle="rgba(201,162,75,0.28)";x.lineWidth=3;
+for(var a=0;a<360;a+=4){var r=a*Math.PI/180,r0=330+((a/4)%3)*40,r1=780+((a/4)%5)*40;x.beginPath();x.moveTo(cx+Math.cos(r)*r0,cy+Math.sin(r)*r0*.9);x.lineTo(cx+Math.cos(r)*r1,cy+Math.sin(r)*r1*.9);x.stroke()}x.restore();
+var g=x.createRadialGradient(cx,cy,60,cx,cy,420);g.addColorStop(0,"rgba(250,245,230,1)");g.addColorStop(1,"rgba(250,245,230,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+x.strokeStyle="#D4A94A";x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);x.lineWidth=1.5;x.strokeStyle="#C9B27A";x.strokeRect(62,62,W-124,H-124);
+x.fillStyle="#9E7A22";[[28,28],[W-28,28],[28,H-28],[W-28,H-28]].forEach(function(p){x.beginPath();x.arc(p[0],p[1],14,0,7);x.fill()});
+x.textAlign="center";x.textBaseline="alphabetic";x.direction="rtl";var lh=250,lw=logo.width/logo.height*lh;x.drawImage(logo,cx-lw/2,95,lw,lh);
+x.fillStyle="#A07A24";x.font="500 38px "+F;x.fillText("شهادة شكر وتقدير",cx,400);x.font="800 104px "+F;x.fillText("داعم مؤسس",cx,510);
+x.fillStyle="#0B2A20";x.direction="ltr";x.font="800 50px "+F;x.fillText("MASTERMIND AI",cx,585);x.direction="rtl";
+x.strokeStyle="#9E7A22";x.lineWidth=2;x.beginPath();x.moveTo(500,615);x.lineTo(1100,615);x.stroke();
+x.fillStyle="#1B2A24";x.font="400 32px "+F;x.fillText("تُمنح هذه الشهادة إلى",cx,675);
+var fs=84;do{x.font="800 "+fs+"px "+F;fs-=4}while(x.measureText(name).width>1000&&fs>32);x.fillStyle="#0B2A20";x.fillText(name,cx,770);
+x.beginPath();x.moveTo(560,800);x.lineTo(1040,800);x.strokeStyle="#9E7A22";x.stroke();
+x.fillStyle="#1B2A24";x.font="400 28px "+F;x.fillText("اعترافاً بمساهمته في بناء MASTERMIND AI، المساعد الذكي بالدارجة",cx,855);x.fillText("لرحلة الوعي وإعادة البناء والتحول. اسمه باقٍ في الفكرة منذ بدايتها.",cx,898);
+x.fillStyle="#0B2A20";x.direction="rtl";x.font="400 30px "+F;x.fillText(date,300,985);
+x.strokeStyle="#9E7A22";x.lineWidth=2;x.beginPath();x.moveTo(180,1000);x.lineTo(420,1000);x.stroke();x.moveTo(1180,1000);x.lineTo(1420,1000);x.stroke();
+x.fillStyle="#8A6D1F";x.font="400 24px "+F;x.fillText("التاريخ",300,1040);x.fillText("الكوتش زهيد عادل",1300,1040);x.fillText("( التوقيع )",1300,960);
+x.direction="ltr";x.font="600 22px "+F;x.fillText(no,cx,1010);x.font="700 22px "+F;x.fillText("LEARN \u2022 TRANSFORM \u2022 ACHIEVE",cx,1045);
+x.globalAlpha=.9;x.drawImage(stamp,985,915,165,165);x.globalAlpha=1;return c})}
+function dl(o){cm("...");cert(o.display_name,o.cert_no,fd(o.issued_on)).then(function(c){c.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=o.cert_no+".png";document.body.appendChild(a);a.click();a.remove();cm("تم تحميل الشهادة ✓")},"image/png")}).catch(function(){cm("تعذر إنشاء الشهادة")})}
+function sl(){cm("...");ca("/rest/v1/supporters?select=*,supporter_proofs(file_path,sent_at)&order=created_at.desc&status=eq."+$("sfl").value).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(L){cm(L.length?"":"لا يوجد داعمون");var box=$("ssl");box.innerHTML="";L.forEach(function(o){var c=el("div",null,"card");c.appendChild(el("h3",o.display_name+" — "+o.ref_no));
+c.appendChild(el("p",o.amount+" "+o.currency+" · "+MN[o.method]+" · "+(o.show_name?"يظهر اسمه":"داعم مجهول")+" · "+new Date(o.created_at).toLocaleDateString("fr-FR")));
+var ct=el("p","التواصل: "+o.contact);c.appendChild(ct);
+var r=el("div",null,"row");var P=o.supporter_proofs||[];
+if(P.length){P.sort(function(a,b){return a.sent_at<b.sent_at?1:-1});var vb=el("button","عرض الوصل","btn alt");vb.onclick=function(){var w=window.open("","_blank");ca("/storage/v1/object/sign/receipts/"+P[0].file_path,{method:"POST",body:JSON.stringify({expiresIn:300})}).then(function(x){return x.json()}).then(function(j){if(!j.signedURL)throw 0;w.location=SB+"/storage/v1"+j.signedURL}).catch(function(){if(w)w.close();cm("تعذر فتح الوصل")})};r.appendChild(vb)}
+if(o.status!=="confirmed"){var cb=el("button","تأكيد التحويل","btn");cb.onclick=function(){if(confirm("هل وصل المبلغ فعلاً؟ سيتم إصدار شهادة برقم وتاريخ اليوم."))ra("coach_support_confirm",{p_id:o.id},T).then(function(){cm("تم التأكيد ✓");sl()}).catch(function(){cm("فشل التأكيد")})};r.appendChild(cb);
+if(o.status!=="rejected"){var jb=el("button","رفض","btn alt");jb.onclick=function(){var why=prompt("سبب الرفض (إلزامي):");if(why&&why.trim())ra("coach_support_reject",{p_id:o.id,p_reason:why.trim()},T).then(function(){cm("تم الرفض");sl()}).catch(function(){cm("فشل الرفض")})};r.appendChild(jb)}}
+else{c.appendChild(el("p","رقم الشهادة: "+o.cert_no+" · "+fd(o.issued_on)));var db=el("button","تحميل الشهادة","btn");db.onclick=function(){dl(o)};r.appendChild(db)}
+c.appendChild(r);if(o.status==="rejected"&&o.rejection_reason)c.appendChild(el("p","السبب: "+o.rejection_reason));box.appendChild(c)})}).catch(function(){cm("تعذر التحميل. أعد الدخول.")})}
+function ls2(){ca("/rest/v1/support_settings?id=eq.1&select=*").then(function(r){return r.json()}).then(function(a){var b=a[0]||{};$("srn").value=b.recv_name||"";$("srp").value=b.recv_phone||"";$("src").value=b.recv_city||"";$("srk").value=b.recv_country||""})}
+$("ssd").addEventListener("toggle",function(){if($("ssd").open&&T){sl();ls2()}});$("ssr").onclick=sl;$("sfl").onchange=sl;
+$("srv").onclick=function(){ca("/rest/v1/support_settings?id=eq.1",{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({recv_name:$("srn").value.trim()||null,recv_phone:$("srp").value.trim()||null,recv_city:$("src").value.trim()||null,recv_country:$("srk").value.trim()||null,updated_at:new Date().toISOString()})}).then(function(r){cm(r.ok?"حُفظت بيانات المستلم ✓":"فشل الحفظ")})};
+})();
 </script>
 <script>
 /* Admin shortcut menu. Opens the matching section and scrolls to it; no admin logic changed. */
