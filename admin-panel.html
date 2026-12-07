@@ -241,6 +241,11 @@ details.card summary{padding:2px 0}
     <label for="klx">أو رابط فيديو (يوتيوب «غير مدرج» أو Vimeo) بدل رفع ملف</label><input id="klx" type="url" placeholder="https://">
     <div class="row"><button class="btn" id="klu">إضافة</button></div><div id="kll" style="margin-top:10px"></div>
     </details>
+    <details class="card" style="margin-top:14px" id="kkd"><summary>قاعدة المعرفة (ما يقوله المساعد الذكي)</summary>
+    <p>كل مدخل مسودة حتى تعتمده. المساعد لا يستعمل إلا المعتمد، وبلا اعتماد لا يختلق جواباً. التعديل على مدخل معتمد يصنع نسخة جديدة مسودة، والاعتماد يوقف النسخة القديمة.</p>
+    <div class="row"><select id="kkf" style="flex:1"><option value="draft">مسودات</option><option value="approved">معتمدة</option><option value="retired">موقوفة</option><option value="">الكل</option></select><button class="btn alt" id="kkr" type="button">تحديث</button></div>
+    <div id="kkl" style="margin-top:10px"></div>
+    </details>
     <h2>معلومات الحساب البنكي</h2>
     <label for="bh">صاحب الحساب</label><input id="bh"><label for="bn">البنك</label><input id="bn"><label for="br">RIB</label><input id="br" inputmode="numeric"><label for="bi">IBAN</label><input id="bi"><label for="bs">SWIFT</label><input id="bs"><label for="bt">ملاحظة للعميل</label><textarea id="bt"></textarea>
     <div class="row"><button class="btn" id="bsv">حفظ المعلومات</button></div>
@@ -342,7 +347,25 @@ $("kmf").onchange=lm;$("kmr").onclick=lm;
 var T=null;function cm(t){$("cm").textContent=t||""}
 function ca(p,o){return api(p,o,T)}
 function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
-$("cg").onclick=function(){cm("...");api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:$("ce").value.trim(),password:$("cp").value})}).then(function(r){return r.json()}).then(function(j){if(!j.access_token){cm("بيانات الدخول غير صحيحة");return}T=j.access_token;$("cp").value="";cm("");$("cl").style.display="none";$("cd").style.display="block";lo();lb();lm();ll();ls();la();rlr()}).catch(function(){cm("خطأ في الاتصال")})};
+
+var KK=[];
+function kkl(){ra("rpc_knowledge_list",{},T).then(function(L){KK=L||[];kkr()}).catch(function(){cm("فشل تحميل قاعدة المعرفة")})}
+function kkr(){var b=$("kkl"),f=$("kkf").value,n=0;b.innerHTML="";KK.filter(function(x){return !f||x.status===f}).forEach(function(x){n++;
+ var c=el("div",null,"card"),st={draft:"مسودة",approved:"معتمد",retired:"موقوف"}[x.status]||x.status;
+ c.appendChild(el("h3",x.title));c.appendChild(el("p",st+" · v"+x.version+" · "+x.language.toUpperCase()+" · "+x.topic));
+ var bd=el("p",x.body);bd.style.whiteSpace="pre-wrap";c.appendChild(bd);
+ var r=el("div",null,"row");
+ if(x.status==="draft"){var a=el("button","اعتماد","btn");a.onclick=function(){kkx("rpc_knowledge_approve",{p_id:x.id},"تم الاعتماد ✓")};r.appendChild(a)}
+ if(x.status==="draft"||x.status==="approved"){var e=el("button","تعديل","btn alt");e.onclick=function(){kke(x,c)};r.appendChild(e);
+  var d=el("button",x.status==="draft"?"رفض":"إيقاف","btn alt");d.onclick=function(){if(confirm(x.status==="draft"?"رفض هذه المسودة؟":"إيقاف هذا المدخل المعتمد؟"))kkx("rpc_knowledge_retire",{p_id:x.id},"تم ✓")};r.appendChild(d)}
+ c.appendChild(r);b.appendChild(c)});if(!n)b.appendChild(el("p","لا يوجد شيء هنا"))}
+function kkx(fn,body,msg){cm("...");ra(fn,body,T).then(function(){cm(msg);kkl()}).catch(function(){cm("فشل: تأكد من الحالة وحاول مرة أخرى")})}
+function kke(x,c){var t=document.createElement("input");t.value=x.title;var a=document.createElement("textarea");a.value=x.body;a.style.minHeight="160px";
+ var r=el("div",null,"row"),s=el("button","حفظ كمسودة","btn"),k=el("button","إلغاء","btn alt");
+ s.onclick=function(){var ti=t.value.trim(),bo=a.value.trim();if(!ti||!bo){cm("العنوان والنص مطلوبان");return}kkx("rpc_knowledge_save_draft",{p_item_key:x.item_key,p_title:ti,p_body:bo,p_language:x.language,p_topic:x.topic},"تم الحفظ كمسودة، تحتاج اعتماداً ✓")};
+ k.onclick=kkr;r.appendChild(s);r.appendChild(k);c.innerHTML="";c.appendChild(t);c.appendChild(a);c.appendChild(r)}
+$("kkr").onclick=kkl;$("kkf").onchange=kkr;
+$("cg").onclick=function(){cm("...");api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:$("ce").value.trim(),password:$("cp").value})}).then(function(r){return r.json()}).then(function(j){if(!j.access_token){cm("بيانات الدخول غير صحيحة");return}T=j.access_token;$("cp").value="";cm("");$("cl").style.display="none";$("cd").style.display="block";lo();lb();lm();ll();ls();la();rlr();kkl()}).catch(function(){cm("خطأ في الاتصال")})};
 $("cx").onclick=function(){T=null;$("cd").style.display="none";$("cl").style.display="block";$("cls").innerHTML=""};
 $("cr").onclick=lo;$("cf").onchange=lo;
 function pt(id,b,msg){ca("/rest/v1/orders?id=eq."+id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;cm(msg||"تم ✓");lo()}).catch(function(){cm("فشل الحفظ")})}
