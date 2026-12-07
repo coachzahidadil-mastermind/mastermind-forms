@@ -1,0 +1,79 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0F3D2E"><title>ملفات العملاء | MASTERMIND ACADEMY</title><style>
+:root{--g:#0F3D2E;--g2:#1d6b4f;--gold:#C9A24B;--bg:#F5EFDF;--card:#FFFBF0;--ink:#1c2a24;--mut:#5d6b64;--line:#e4d9b8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.8}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(160deg,#145139,#082219);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 14px;display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--gold);border-radius:0 0 18px 18px}
+header img{width:44px;height:44px;border-radius:12px;background:#fff;padding:3px}header b{font-size:18px;display:block}header small{color:var(--gold);font-size:11px;letter-spacing:.12em}
+main{max-width:680px;margin:0 auto;padding:16px 16px 40px}h1{font-size:24px;color:var(--g);margin:10px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}input,textarea,select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}textarea{min-height:170px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:11px 20px;background:linear-gradient(135deg,#b88f35,#f1d98a);color:#241a05;cursor:pointer;min-height:44px}.btn.alt{background:#fff;border:1px solid var(--gold);color:var(--g)}.btn.bad{background:#fff;border:1px solid #b3472f;color:#8a2b17}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 6px 18px rgba(15,61,46,.07)}
+.card h3{margin:0 0 4px;color:var(--g);font-size:18px}.meta{color:var(--mut);font-size:14px;margin:0 0 8px}.body{white-space:pre-wrap;margin:8px 0}
+.msg{margin-top:14px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);min-height:20px}.msg.err{border-color:#b3472f;color:#8a2b17}.msg:empty{display:none}
+.tag{display:inline-block;border-radius:999px;padding:0 10px;font-size:13px;border:1px solid var(--gold);color:var(--g)}
+
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs .btn{flex:1;padding:9px}.tabs .on{background:linear-gradient(135deg,#145139,#0F3D2E);color:#fff}
+h2{font-size:18px;color:var(--g);margin:18px 0 4px}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item b{display:block}.item small{color:var(--mut)}.ph{display:inline-block;background:var(--g);color:#fff;border-radius:999px;padding:0 12px;font-size:13px}.ph.sg{background:#b88f35;color:#241a05}
+.mini{font:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:6px 12px;border:1px solid var(--gold);background:#fff;color:var(--g);cursor:pointer;min-height:36px}
+.empty{color:var(--mut);margin:6px 0}.box{background:#fff;border:1px dashed var(--gold);border-radius:14px;padding:12px;margin-top:10px}.box input,.box select,.box textarea{margin:4px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#b3472f;margin-inline-start:6px}.note{background:#fffdf4;border-radius:10px;padding:8px 10px;margin:6px 0;white-space:pre-wrap}.back{background:none;border:0;color:var(--g);font:inherit;font-weight:700;cursor:pointer;padding:6px 0}
+</style></head>
+<body>
+<header><img src="app/icons/icon-192.png" alt=""><div><b>أكاديمية ماستر مايند</b><small>COACH CRM</small></div></header>
+<main>
+<div id="lg"><h1>ملفات العملاء والمتابعة</h1><p>ادخل بحساب المدرب أو المدير. هذه الصفحة خاصة، ولا يراها العميل.</p>
+<label for="em">البريد</label><input id="em" type="email" autocomplete="username" dir="ltr">
+<label for="pw">كلمة السر</label><input id="pw" type="password" autocomplete="current-password" dir="ltr">
+<div class="row"><button class="btn" id="go">دخول</button></div></div>
+<div id="ap" style="display:none">
+<div class="tabs"><button class="btn on" id="t1">لوحة اليوم</button><button class="btn alt" id="t2">العملاء</button><button class="btn alt" id="so">خروج</button></div>
+<div id="v"></div></div>
+<div class="msg" id="m" role="status"></div>
+</main>
+<script>
+var SB="https://eyvihtunrwxtmdhpjvua.supabase.co",KEY="sb_publishable_UwFRZEPxF6tkw3jsDoreqw_7sFf3hHp",T=null,CUR=null;
+var $=function(i){return document.getElementById(i)};
+var PH={DISCOVERY:"الاكتشاف",UNDERSTANDING:"الفهم",REBUILDING:"إعادة البناء",TRANSFORMATION:"التحول",AUTONOMY:"الاستقلالية"};
+var KD={DISCOVERY_CALL:"مكالمة تعارف",SESSION:"جلسة",FOLLOWUP:"متابعة",REVIEW:"مراجعة"};
+var CH={call:"اتصال",whatsapp:"واتساب",in_person:"لقاء",email:"بريد",other:"آخر"};
+var TK={CALL:"اتصال",MESSAGE:"رسالة",REVIEW:"مراجعة",PHASE_REVIEW:"مراجعة المرحلة",CHECK_IN:"تواصل دوري",OTHER:"أخرى"};
+function say(t,e){var m=$("m");m.textContent=t||"";m.className="msg"+(e?" err":"")}
+function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function api(p,o){o=o||{};o.headers=Object.assign({apikey:KEY,"Content-Type":"application/json"},o.headers||{});if(T)o.headers.Authorization="Bearer "+T;return fetch(SB+p,o)}
+function rpc(n,b){return api("/rest/v1/rpc/"+n,{method:"POST",body:JSON.stringify(b||{})}).then(function(r){return r.text().then(function(x){if(!r.ok){var j={};try{j=JSON.parse(x)}catch(e){}var er=new Error(j.message||("http "+r.status));er.status=r.status;throw er}return x?JSON.parse(x):null})})}
+function fail(e){if(e&&e.status===401){say("انتهت الجلسة، ادخل من جديد",1);out();return}if(e&&/not allowed/.test(e.message||"")){say("هذا الحساب لا يملك صلاحية على هذا الملف",1);return}say("تعذّر الاتصال أو الحفظ، حاول مرة أخرى ("+(e&&e.message?e.message.slice(0,60):"?")+")",1)}
+function fd(s){var d=new Date(s);return d.toLocaleString("ar-MA",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Casablanca"})}
+function out(){T=null;CUR=null;$("ap").style.display="none";$("lg").style.display="block";$("v").innerHTML=""}
+$("go").onclick=function(){say("...");fetch(SB+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email:$("em").value.trim(),password:$("pw").value})}).then(function(r){return r.json()}).then(function(j){if(!j.access_token){say("بيانات الدخول غير صحيحة",1);return}T=j.access_token;$("pw").value="";say("");$("lg").style.display="none";$("ap").style.display="block";dash()}).catch(function(){say("خطأ في الاتصال",1)})};
+$("so").onclick=function(){out();say("")};
+function tab(n){$("t1").className="btn "+(n===1?"on":"alt");$("t2").className="btn "+(n===2?"on":"alt")}
+$("t1").onclick=function(){dash()};$("t2").onclick=function(){list()};
+function sec(v,t,n){v.appendChild(el("h2",t+(n?" ("+n+")":"")))}
+function act(fn,b,msg,then){say("...");rpc(fn,b).then(function(){say(msg||"");then()}).catch(fail)}
+function row(l1,l2,btns,go){var r=el("div",null,"item"),t=el("div");var b=el("b",l1);t.appendChild(b);if(l2)t.appendChild(el("small",l2));if(go){t.style.cursor="pointer";t.onclick=go}r.appendChild(t);var w=el("div",null,"row");w.style.marginTop="0";(btns||[]).forEach(function(x){var m=el("button",x[0],"mini");m.onclick=x[1];w.appendChild(m)});r.appendChild(w);return r}
+function dash(){tab(1);CUR=null;var v=$("v");v.innerHTML="";say("...");rpc("rpc_crm_dashboard",{p_silent_days:14}).then(function(d){say("");
+var c=el("div",null,"card");v.appendChild(c);sec(c,"مواعيد اليوم",d.today.length);if(!d.today.length)c.appendChild(el("p","لا مواعيد اليوم","empty"));d.today.forEach(function(a){c.appendChild(row(a.client_code,fd(a.starts_at)+" · "+(KD[a.kind]||a.kind),null,function(){file(a.client_id)}))});
+sec(c,"قادمة خلال 7 أيام",d.upcoming.length);d.upcoming.forEach(function(a){c.appendChild(row(a.client_code,fd(a.starts_at)+" · "+(KD[a.kind]||a.kind),null,function(){file(a.client_id)}))});
+var c2=el("div",null,"card");v.appendChild(c2);sec(c2,"مهام متأخرة",d.overdue_tasks.length);if(!d.overdue_tasks.length)c2.appendChild(el("p","لا شيء متأخر 👌","empty"));
+d.overdue_tasks.forEach(function(t){c2.appendChild(row(t.client_code+" · "+t.title,fd(t.due_at),[["تم",function(){act("rpc_crm_task_decide",{p_id:t.id,p_action:"done"},"تم ✓",dash)}],["غداً",function(){act("rpc_crm_task_decide",{p_id:t.id,p_action:"snooze",p_until:new Date(Date.now()+864e5).toISOString()},"أُجّلت ✓",dash)}]],function(){file(t.client_id)}))});
+var c3=el("div",null,"card");v.appendChild(c3);sec(c3,"اقتراحات المساعد (تحتاج قبولك)",d.suggested_tasks.length);if(!d.suggested_tasks.length)c3.appendChild(el("p","لا اقتراحات","empty"));
+d.suggested_tasks.forEach(function(t){c3.appendChild(row(t.client_code+" · "+t.title,TK[t.kind]||t.kind,[["قبول",function(){act("rpc_crm_task_decide",{p_id:t.id,p_action:"accept"},"قُبلت ✓",dash)}],["تجاهل",function(){act("rpc_crm_task_decide",{p_id:t.id,p_action:"dismiss"},"",dash)}]],function(){file(t.client_id)}))});
+var c4=el("div",null,"card");v.appendChild(c4);sec(c4,"اقتراحات تغيير المرحلة",d.pending_phase_suggestions.length);if(!d.pending_phase_suggestions.length)c4.appendChild(el("p","لا اقتراحات معلقة","empty"));
+d.pending_phase_suggestions.forEach(function(p){c4.appendChild(row(p.client_code,(PH[p.phase]||p.phase)+" ← "+(PH[p.suggested_phase]||p.suggested_phase),[["فتح الملف",function(){file(p.client_id)}]]))})}).catch(fail)}
+function list(){tab(2);CUR=null;var v=$("v");v.innerHTML="";say("...");rpc("rpc_crm_clients").then(function(L){say("");var c=el("div",null,"card");v.appendChild(c);if(!L.length)c.appendChild(el("p","لا يوجد عملاء مسندون إليك","empty"));
+L.forEach(function(x){var r=row(x.client_code,(x.last_contact?"آخر تواصل: "+fd(x.last_contact):"لا تواصل مسجل")+(x.next_appointment?" · موعد: "+fd(x.next_appointment):""),null,function(){file(x.client_id)});var ph=el("span",PH[x.phase]||x.phase,"ph");r.lastChild.appendChild(ph);if(x.pending_suggestion)r.lastChild.appendChild(el("span","اقتراح","ph sg"));c.appendChild(r)})}).catch(fail)}
+function file(id){tab(0);CUR=id;var v=$("v");v.innerHTML="";say("...");rpc("rpc_crm_client_file",{p_client_id:id}).then(function(f){say("");
+var bk=el("button","→ رجوع","back");bk.onclick=list;v.appendChild(bk);
+var c=el("div",null,"card");v.appendChild(c);c.appendChild(el("h3",f.client_code));var p=el("p",null,"meta");p.appendChild(el("span",PH[f.journey.phase]||f.journey.phase,"ph"));c.appendChild(p);
+if(f.journey.suggested_phase){var s=el("div",null,"box");s.appendChild(el("b","المساعد يقترح الانتقال إلى: "+(PH[f.journey.suggested_phase]||f.journey.suggested_phase)));if(f.journey.suggested_reason)s.appendChild(el("p",f.journey.suggested_reason,"meta"));var r=el("div",null,"row");
+var a=el("button","تأكيد الانتقال","btn");a.onclick=function(){act("rpc_journey_confirm",{p_client_id:id,p_phase:f.journey.suggested_phase},"تم تأكيد المرحلة ✓",function(){file(id)})};var d=el("button","تجاهل","btn alt");d.onclick=function(){act("rpc_journey_dismiss",{p_client_id:id},"",function(){file(id)})};r.appendChild(a);r.appendChild(d);s.appendChild(r);c.appendChild(s)}
+var pr=f.profile||{};c.appendChild(el("p","اللغة: "+(pr.preferred_language||"-")+" · وقت التواصل: "+(pr.preferred_contact_time||"-")+" · رقم العضو: "+(pr.app_member_ref||"-"),"meta"));
+var c1=el("div",null,"card");v.appendChild(c1);sec(c1,"المواعيد",f.appointments.length);f.appointments.forEach(function(a){var st={planned:"مخطّط",done:"تم",missed:"فات",cancelled:"أُلغي",rescheduled:"أُعيدت جدولته"}[a.status]||a.status;var b=a.status==="planned"?[["تم",function(){act("rpc_crm_appointment_update",{p_id:a.id,p_status:"done"},"✓",function(){file(id)})}],["فات",function(){act("rpc_crm_appointment_update",{p_id:a.id,p_status:"missed"},"✓",function(){file(id)})}]]:null;c1.appendChild(row((KD[a.kind]||a.kind)+" · "+fd(a.starts_at),st+(a.note?" · "+a.note:""),b))});
+var fa=el("div",null,"box");var k=el("select");Object.keys(KD).forEach(function(x){var o=el("option",KD[x]);o.value=x;k.appendChild(o)});var dt=el("input");dt.type="datetime-local";dt.dir="ltr";var nt=el("input");nt.placeholder="ملاحظة (اختياري)";var ab=el("button","إضافة موعد","btn");ab.onclick=function(){if(!dt.value){say("اختر التاريخ والوقت",1);return}act("rpc_crm_appointment_set",{p_client_id:id,p_starts_at:new Date(dt.value).toISOString(),p_kind:k.value,p_duration_min:60,p_note:nt.value},"أُضيف الموعد ✓",function(){file(id)})};[k,dt,nt,ab].forEach(function(x){fa.appendChild(x)});c1.appendChild(fa);
+var c2=el("div",null,"card");v.appendChild(c2);sec(c2,"المهام",f.tasks.length);f.tasks.forEach(function(t){var b=t.status==="suggested"?[["قبول",function(){act("rpc_crm_task_decide",{p_id:t.id,p_action:"accept"},"✓",function(){file(id)})}],["تجاهل",function(){act("rpc_crm_task_decide",{p_id:t.id,p_action:"dismiss"},"",function(){file(id)})}]]:[["تم",function(){act("rpc_crm_task_decide",{p_id:t.id,p_action:"done"},"✓",function(){file(id)})}]];c2.appendChild(row(t.title,fd(t.due_at)+(t.status==="suggested"?" · اقتراح":""),b))});
+var ft=el("div",null,"box");var ti=el("input");ti.placeholder="مهمة جديدة";var td=el("input");td.type="datetime-local";td.dir="ltr";var tb=el("button","إضافة مهمة","btn");tb.onclick=function(){if(!ti.value.trim()||!td.value){say("العنوان والتاريخ مطلوبان",1);return}act("rpc_crm_task_add",{p_client_id:id,p_due_at:new Date(td.value).toISOString(),p_kind:"OTHER",p_title:ti.value},"أُضيفت المهمة ✓",function(){file(id)})};[ti,td,tb].forEach(function(x){ft.appendChild(x)});c2.appendChild(ft);
+var c3=el("div",null,"card");v.appendChild(c3);sec(c3,"سجل التواصل",f.contacts.length);f.contacts.forEach(function(l){c3.appendChild(row((CH[l.channel]||l.channel)+(l.direction==="inbound"?" ← من العميل":" → إلى العميل"),fd(l.at)+(l.note?" · "+l.note:"")))});
+var fl=el("div",null,"box");var ch=el("select");Object.keys(CH).forEach(function(x){var o=el("option",CH[x]);o.value=x;ch.appendChild(o)});var dr=el("select");[["outbound","أنا تواصلت"],["inbound","العميل تواصل"]].forEach(function(x){var o=el("option",x[1]);o.value=x[0];dr.appendChild(o)});var ln=el("input");ln.placeholder="ملخص قصير";var lb=el("button","تسجيل تواصل","btn");lb.onclick=function(){act("rpc_crm_contact_log",{p_client_id:id,p_channel:ch.value,p_direction:dr.value,p_note:ln.value},"سُجّل ✓",function(){file(id)})};[ch,dr,ln,lb].forEach(function(x){fl.appendChild(x)});c3.appendChild(fl);
+var c4=el("div",null,"card");v.appendChild(c4);sec(c4,"ملاحظات المدرب (خاصة)",f.notes.length);f.notes.forEach(function(n){var d=el("div",null,"note");d.textContent=n.body;d.appendChild(el("small"," "+fd(n.at)));c4.appendChild(d)});
+var fn=el("div",null,"box");var ta=el("textarea");ta.style.minHeight="90px";ta.placeholder="ملاحظة جديدة";var nb=el("button","حفظ الملاحظة","btn");nb.onclick=function(){if(!ta.value.trim()){say("اكتب الملاحظة",1);return}act("rpc_crm_note_add",{p_client_id:id,p_body:ta.value},"حُفظت ✓",function(){file(id)})};fn.appendChild(ta);fn.appendChild(nb);c4.appendChild(fn)}).catch(fail)}
+</script></body></html>
