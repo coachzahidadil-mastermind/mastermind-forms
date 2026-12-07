@@ -792,7 +792,7 @@ function say(t){$("spm2").textContent=t||""}
 function sref(){try{return JSON.parse(localStorage.getItem("mm_sup1"))}catch(e){return null}}
 function ssv(o){try{if(o)localStorage.setItem("mm_sup1",JSON.stringify(o));else localStorage.removeItem("mm_sup1")}catch(e){}}
 function rp(n,b){return api("/rest/v1/rpc/"+n,{method:"POST",body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;return r.json()})}
-$("spm").onclick=function(e){var b=e.target.closest("button[data-m]");if(!b)return;method=b.dataset.m;[].forEach.call($("spm").children,function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on?"true":"false")})};
+$("spm").onclick=function(e){var b=e.target.closest("button[data-m]");if(!b||b.disabled)return;method=b.dataset.m;[].forEach.call($("spm").children,function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on?"true":"false")})};
 function wall(){rp("founders_wall",{}).then(function(L){var w=$("swl");w.innerHTML="";if(!L.length){w.appendChild(el("span","ستظهر الأسماء هنا بعد تأكيد المدرب","meta"));return}L.forEach(function(x){w.appendChild(el("span",x.name,"n"))})}).catch(function(){$("swl").textContent=""})}
 function show(){var o=sref();$("sf").style.display=o?"none":"block";$("so").style.display=o?"block":"none";if(!o)return;$("sno").textContent=o.no;
 rp("get_supporter_status",{p_ref:o.no,p_token:o.tk}).then(function(a){var s=a[0];if(!s){say("المساهمة غير موجودة");return}
@@ -811,7 +811,8 @@ $("spu").onclick=function(){var o=sref(),f=$("spf").files[0];if(!o)return;if(!f)
 if(["image/jpeg","image/png","image/webp","application/pdf"].indexOf(f.type)<0){say("صورة أو PDF فقط");return}
 var path="support/"+o.no+"/"+o.tk+"/"+Date.now()+"."+(f.type==="application/pdf"?"pdf":f.type.split("/")[1]);say("جار الرفع...");
 api("/storage/v1/object/receipts/"+path,{method:"POST",headers:{"Content-Type":f.type},body:f}).then(function(r){if(!r.ok)throw 0;return rp("register_supporter_proof",{p_ref:o.no,p_token:o.tk,p_file_path:path})}).then(function(ok){if(!ok){say("لم يُقبل الوصل");return}say("وصلنا الوصل. غادي يأكد الكوتش التحويل ✓");show()}).catch(function(){say("فشل الرفع")})};
-var done=0;function enter(){if(location.hash.slice(1)!=="support")return;show();wall()}
+function bankgate(){rp("support_bank_open",{}).then(function(o){var bb=document.querySelector('#spm button[data-m="bank"]');if(!bb)return;if(o===true){bb.disabled=false;bb.textContent="تحويل بنكي";return}bb.disabled=true;bb.textContent="تحويل بنكي (قريباً)";bb.style.opacity=".5";if(method==="bank"){var c=document.querySelector('#spm button[data-m="cashplus"]');if(c)c.click()}}).catch(function(){})}
+var done=0;function enter(){if(location.hash.slice(1)!=="support")return;bankgate();show();wall()}
 window.addEventListener("hashchange",enter);enter();
 })();
 </script>

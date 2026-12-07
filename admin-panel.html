@@ -252,7 +252,8 @@ details.card summary{padding:2px 0}
     <div id="ssl" style="margin-top:10px"></div>
     <h3 style="margin-top:16px">بيانات المستلم (CashPlus، WafaCash، MoneyGram، Western Union، Ria)</h3>
     <label for="srn">اسم المستلم</label><input id="srn"><label for="srp">هاتف المستلم</label><input id="srp" dir="ltr"><label for="src">المدينة</label><input id="src"><label for="srk">البلد</label><input id="srk">
-    <label for="srx"><input type="checkbox" id="srx" style="width:auto;margin-inline-end:8px">فتح خطوة الدفع للداعمين (أكمل بيانات البنك و المستلم أولاً)</label>
+    <label for="srx"><input type="checkbox" id="srx" style="width:auto;margin-inline-end:8px">فتح الدفع عبر وكالات التحويل (CashPlus, WafaCash, MoneyGram, Western Union, Ria)</label>
+    <label for="sbx"><input type="checkbox" id="sbx" style="width:auto;margin-inline-end:8px">فتح التحويل البنكي للداعمين (فعّله بعد ما تصحح بيانات البنك)</label>
     <div class="row"><button class="btn" id="srv" type="button">حفظ بيانات المستلم</button></div>
     </details>
     <h2>معلومات الحساب البنكي</h2>
@@ -411,9 +412,9 @@ if(o.status!=="confirmed"){var cb=el("button","تأكيد التحويل","btn")
 if(o.status!=="rejected"){var jb=el("button","رفض","btn alt");jb.onclick=function(){var why=prompt("سبب الرفض (إلزامي):");if(why&&why.trim())ra("coach_support_reject",{p_id:o.id,p_reason:why.trim()},T).then(function(){cm("تم الرفض");sl()}).catch(function(){cm("فشل الرفض")})};r.appendChild(jb)}}
 else{c.appendChild(el("p","رقم الشهادة: "+o.cert_no+" · "+fd(o.issued_on)));var db=el("button","تحميل الشهادة","btn");db.onclick=function(){dl(o)};r.appendChild(db)}
 c.appendChild(r);if(o.status==="rejected"&&o.rejection_reason)c.appendChild(el("p","السبب: "+o.rejection_reason));box.appendChild(c)})}).catch(function(){cm("تعذر التحميل. أعد الدخول.")})}
-function ls2(){ca("/rest/v1/support_settings?id=eq.1&select=*").then(function(r){return r.json()}).then(function(a){var b=a[0]||{};$("srn").value=b.recv_name||"";$("srp").value=b.recv_phone||"";$("src").value=b.recv_city||"";$("srk").value=b.recv_country||"";$("srx").checked=!!b.payments_open})}
+function ls2(){ca("/rest/v1/support_settings?id=eq.1&select=*").then(function(r){return r.json()}).then(function(a){var b=a[0]||{};$("srn").value=b.recv_name||"";$("srp").value=b.recv_phone||"";$("src").value=b.recv_city||"";$("srk").value=b.recv_country||"";$("srx").checked=!!b.payments_open;$("sbx").checked=!!b.bank_open})}
 $("ssd").addEventListener("toggle",function(){if($("ssd").open&&T){sl();ls2()}});$("ssr").onclick=sl;$("sfl").onchange=sl;
-$("srv").onclick=function(){ca("/rest/v1/support_settings?id=eq.1",{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({recv_name:$("srn").value.trim()||null,recv_phone:$("srp").value.trim()||null,recv_city:$("src").value.trim()||null,recv_country:$("srk").value.trim()||null,payments_open:$("srx").checked,updated_at:new Date().toISOString()})}).then(function(r){cm(r.ok?"حُفظت بيانات المستلم ✓":"فشل الحفظ")})};
+$("srv").onclick=function(){ca("/rest/v1/support_settings?id=eq.1",{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({recv_name:$("srn").value.trim()||null,recv_phone:$("srp").value.trim()||null,recv_city:$("src").value.trim()||null,recv_country:$("srk").value.trim()||null,payments_open:$("srx").checked,bank_open:$("sbx").checked,updated_at:new Date().toISOString()})}).then(function(r){cm(r.ok?"حُفظت بيانات المستلم ✓":"فشل الحفظ")})};
 })();
 </script>
 <script>
