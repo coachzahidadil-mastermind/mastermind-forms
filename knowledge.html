@@ -1,0 +1,54 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0F3D2E">
+<title>اعتماد قاعدة المعرفة | MASTERMIND ACADEMY</title>
+<style>
+:root{--g:#0F3D2E;--g2:#1d6b4f;--gold:#C9A24B;--bg:#F5EFDF;--card:#FFFBF0;--ink:#1c2a24;--mut:#5d6b64;--line:#e4d9b8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.8}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(160deg,#145139,#082219);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 14px;display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--gold);border-radius:0 0 18px 18px}
+header img{width:44px;height:44px;border-radius:12px;background:#fff;padding:3px}header b{font-size:18px;display:block}header small{color:var(--gold);font-size:11px;letter-spacing:.12em}
+main{max-width:680px;margin:0 auto;padding:16px 16px 40px}h1{font-size:24px;color:var(--g);margin:10px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}input,textarea,select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}textarea{min-height:170px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:11px 20px;background:linear-gradient(135deg,#b88f35,#f1d98a);color:#241a05;cursor:pointer;min-height:44px}.btn.alt{background:#fff;border:1px solid var(--gold);color:var(--g)}.btn.bad{background:#fff;border:1px solid #b3472f;color:#8a2b17}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 6px 18px rgba(15,61,46,.07)}
+.card h3{margin:0 0 4px;color:var(--g);font-size:18px}.meta{color:var(--mut);font-size:14px;margin:0 0 8px}.body{white-space:pre-wrap;margin:8px 0}
+.msg{margin-top:14px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);min-height:20px}.msg.err{border-color:#b3472f;color:#8a2b17}.msg:empty{display:none}
+.tag{display:inline-block;border-radius:999px;padding:0 10px;font-size:13px;border:1px solid var(--gold);color:var(--g)}
+</style></head><body>
+<header><img src="app/icons/icon-192.png" alt=""><div><b>أكاديمية ماستر مايند</b><small>KNOWLEDGE APPROVAL</small></div></header>
+<main>
+<h1>قاعدة المعرفة</h1>
+<div id="lg"><p>ادخل بحساب المدير لمراجعة ما يقوله المساعد الذكي.</p>
+<label for="em">البريد</label><input id="em" type="email" autocomplete="username" inputmode="email" dir="ltr">
+<label for="pw">كلمة السر</label><input id="pw" type="password" autocomplete="current-password" dir="ltr">
+<div class="row"><button class="btn" id="go">دخول</button></div></div>
+<div id="ap" style="display:none">
+<p>كل مدخل مسودة حتى تعتمده. المساعد لا يستعمل إلا المعتمد، وبلا اعتماد لا يختلق جواباً. التعديل على مدخل معتمد يصنع نسخة جديدة مسودة، والاعتماد يوقف النسخة القديمة.</p>
+<div class="row"><select id="ff" style="flex:1"><option value="draft">مسودات</option><option value="approved">معتمدة</option><option value="retired">موقوفة</option><option value="">الكل</option></select><button class="btn alt" id="rf">تحديث</button><button class="btn alt" id="so">خروج</button></div>
+<div id="ls"></div></div>
+<div class="msg" id="m" role="status"></div>
+</main>
+<script>
+var SB="https://eyvihtunrwxtmdhpjvua.supabase.co",KEY="sb_publishable_UwFRZEPxF6tkw3jsDoreqw_7sFf3hHp",T=null,KK=[];
+var $=function(i){return document.getElementById(i)};
+function say(t,e){var m=$("m");m.textContent=t||"";m.className="msg"+(e?" err":"")}
+function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function api(p,o,t){o=o||{};o.headers=Object.assign({apikey:KEY,"Content-Type":"application/json"},o.headers||{});if(t)o.headers.Authorization="Bearer "+t;return fetch(SB+p,o)}
+function rpc(n,b){return api("/rest/v1/rpc/"+n,{method:"POST",body:JSON.stringify(b||{})},T).then(function(r){return r.text().then(function(x){if(!r.ok){var j={};try{j=JSON.parse(x)}catch(e){}var err=new Error(j.message||("http "+r.status));err.status=r.status;throw err}return x?JSON.parse(x):null})})}
+function fail(e){if(e&&e.status===401){say("انتهت الجلسة، ادخل من جديد",1);out();return}if(e&&/not allowed/.test(e.message||"")){say("هذا الحساب لا يملك صلاحية قاعدة المعرفة",1);return}say("تعذّر الاتصال أو الحفظ، حاول مرة أخرى ("+(e&&e.message?e.message.slice(0,60):"?")+")",1)}
+$("go").onclick=function(){say("...");api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:$("em").value.trim(),password:$("pw").value})}).then(function(r){return r.json()}).then(function(j){if(!j.access_token){say("بيانات الدخول غير صحيحة",1);return}T=j.access_token;$("pw").value="";say("");$("lg").style.display="none";$("ap").style.display="block";load()}).catch(function(){say("خطأ في الاتصال",1)})};
+function out(){T=null;KK=[];$("ap").style.display="none";$("lg").style.display="block";$("ls").innerHTML=""}
+$("so").onclick=function(){out();say("")};
+function load(){rpc("rpc_knowledge_list").then(function(L){KK=Array.isArray(L)?L:[];draw();say("")}).catch(fail)}
+function draw(){var b=$("ls"),f=$("ff").value,n=0;b.innerHTML="";KK.filter(function(x){return !f||x.status===f}).forEach(function(x){n++;
+var c=el("div",null,"card"),st={draft:"مسودة",approved:"معتمد",retired:"موقوف"}[x.status]||x.status;
+c.appendChild(el("h3",x.title));c.appendChild(el("p",st+" · v"+x.version+" · "+String(x.language).toUpperCase()+" · "+x.topic,"meta"));c.appendChild(el("div",x.body,"body"));
+var r=el("div",null,"row");
+if(x.status==="draft"){var a=el("button","اعتماد","btn");a.onclick=function(){act("rpc_knowledge_approve",{p_id:x.id},"تم الاعتماد ✓")};r.appendChild(a)}
+if(x.status==="draft"||x.status==="approved"){var e=el("button","تعديل","btn alt");e.onclick=function(){edit(x,c)};r.appendChild(e);
+var d=el("button",x.status==="draft"?"رفض":"إيقاف","btn bad");d.onclick=function(){if(confirm(x.status==="draft"?"رفض هذه المسودة؟":"إيقاف هذا المدخل المعتمد؟"))act("rpc_knowledge_retire",{p_id:x.id},"تم ✓")};r.appendChild(d)}
+c.appendChild(r);b.appendChild(c)});if(!n)b.appendChild(el("p","لا يوجد شيء هنا","meta"))}
+function act(fn,b,msg){say("...");rpc(fn,b).then(function(){say(msg);load()}).catch(fail)}
+function edit(x,c){var t=document.createElement("input");t.value=x.title;var a=document.createElement("textarea");a.value=x.body;var r=el("div",null,"row"),s=el("button","حفظ كمسودة","btn"),k=el("button","إلغاء","btn alt");
+s.onclick=function(){var ti=t.value.trim(),bo=a.value.trim();if(!ti||!bo){say("العنوان والنص مطلوبان",1);return}act("rpc_knowledge_save_draft",{p_item_key:x.item_key,p_title:ti,p_body:bo,p_language:x.language,p_topic:x.topic},"تم الحفظ كمسودة، تحتاج اعتماداً ✓")};
+k.onclick=draw;r.appendChild(s);r.appendChild(k);c.innerHTML="";c.appendChild(t);c.appendChild(a);c.appendChild(r)}
+$("rf").onclick=load;$("ff").onchange=draw;
+</script></body></html>
