@@ -204,6 +204,15 @@ body::before{display:none}
 .mm-burger i:nth-child(2){width:15px;margin-right:auto}
 @media (hover:hover){.mm-burger:hover{background:#C9A24B33}.mm-burger:hover i:nth-child(2){width:22px}}
 header{padding-left:72px}
+/* sticky header (additive) */
+header{position:sticky;top:0;z-index:30;padding-top:calc(26px + env(safe-area-inset-top,0px));transition:padding .25s ease}
+header .logo{transition:width .25s ease,height .25s ease}
+header.sm{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+header.sm .logo{width:44px;height:44px}
+header.sm .brand small{display:none}
+header.sm~.mm-burger,header.sm .mm-burger{top:calc(10px + env(safe-area-inset-top,0px))}
+.mm-burger{transition:top .25s ease,transform .25s var(--mm-ease),background .25s}
+
 #mmm{position:fixed;inset:0;z-index:10000;visibility:hidden;pointer-events:none}
 #mmm.open{visibility:visible;pointer-events:auto}
 #mmm .bd{position:absolute;inset:0;background:rgba(5,20,14,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .35s}
@@ -733,5 +742,6 @@ window.addEventListener("hashchange",mark);
 var T=Date.UTC(2026,11,31,23,0,0),s=document.getElementById("mmsoon"),d=Math.ceil((T-Date.now())/864e5);if(s&&d>0)s.textContent=d+" DAYS";else if(s)s.textContent="LIVE";
 })();
 </script>
+<script>(function(){var h=document.querySelector("header"),on=0;function f(){var y=window.pageYOffset||0;if(!on&&y>90){on=1;h.classList.add("sm")}else if(on&&y<8){on=0;h.classList.remove("sm")}}window.addEventListener("scroll",f,{passive:true});f()})();</script>
 </body>
 </html>
