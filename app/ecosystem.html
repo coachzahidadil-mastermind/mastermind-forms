@@ -24,6 +24,7 @@ h2{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:800;line-height:1.3}
 .orbit .r2{inset:15%}.orbit .r3{inset:30%}
 .core{position:absolute;inset:32%;border-radius:50%;background:var(--dg2);border:2px solid var(--gold);display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.25;box-shadow:0 0 90px rgba(255,214,120,.25);animation:pulse 7s ease-in-out infinite}
 .core small{display:block;color:var(--gold);font-size:.9em}
+.core-logo{width:62%;height:auto;display:block;margin:.25rem auto 0}
 .sat{position:absolute;width:64px;height:64px;margin:-32px;border-radius:50%;background:var(--dg2);border:1.5px solid var(--gold);display:grid;place-items:center;box-shadow:0 0 30px rgba(212,175,85,.18)}
 .sat svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.8}
 @keyframes pulse{50%{box-shadow:0 0 140px rgba(255,214,120,.45)}}
@@ -176,7 +177,7 @@ button.core:hover,button.core:focus-visible{box-shadow:0 0 60px rgba(255,214,120
     <a class="sat" href="#platform" data-k="library" style="left:23%;top:88%"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="4" height="15"/><rect x="10" y="4" width="4" height="16"/><rect x="16" y="7" width="4" height="13"/></svg><span class="lb">المكتبة</span></a>
     <a class="sat" href="#community" data-k="podcast" style="left:7%;top:36%"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span class="lb">البودكاست</span></a>
    </div>
-   <button class="core" id="core" type="button" aria-expanded="false" aria-controls="spin" title="اضغط لاستكشاف المنظومة"><div>مجتمع<small>ماستر مايند</small>أكاديمي</div></button></div>
+   <button class="core" id="core" type="button" aria-expanded="false" aria-controls="spin" title="اضغط لاستكشاف المنظومة"><div>مجتمع<img class="core-logo" src="logo-ivory.png" alt="ماستر مايند أكاديمي"></div></button></div>
   <div class="orbit-panel" id="op" hidden aria-live="polite"><button type="button" class="op-x" id="opx" aria-label="إغلاق">✕</button><b id="opt"></b><p id="opxx"></p></div>
  </div></div></section>
 
