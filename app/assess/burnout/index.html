@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقياس الاحتراق النفسي | MASTERMIND ACADEMY</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--green:#0F3D2E;--green2:#0b2a1f;--gold:#C9A24B;--ivory:#F6F0E0;--ink:#2a2620}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(170deg,#0b2a1f,#123b2c 60%,#0b2a1f);color:var(--ivory);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 60px}
+.wrap{width:100%;max-width:430px}
+.brand{text-align:center;margin-bottom:18px}
+.brand .en{color:var(--gold);letter-spacing:3px;font-size:13px;font-weight:600}
+.brand .ar{color:var(--ivory);opacity:.75;font-size:12px;margin-top:4px}
+h1{font-size:30px;margin:6px 0 4px;text-align:center}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{text-align:center;opacity:.85;font-size:14px;line-height:1.9;margin-bottom:18px}
+.card{background:rgba(246,240,224,.06);border:1.5px solid rgba(201,162,75,.45);border-radius:20px;padding:20px;margin-bottom:14px}
+.facts{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.facts span{border:1px solid rgba(201,162,75,.5);color:var(--gold);border-radius:999px;padding:6px 12px;font-size:12px}
+.btn{display:block;width:100%;background:linear-gradient(160deg,#C9A24B,#a8843a);color:#fff;border:none;border-radius:999px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;margin-top:10px}
+.btn.ghost{background:rgba(201,162,75,.14);color:var(--gold);border:1px solid rgba(201,162,75,.55)}
+.btn:disabled{opacity:.5}
+.disc{font-size:11px;opacity:.65;text-align:center;line-height:1.8;margin-top:16px}
+.prog{display:flex;align-items:center;gap:10px;margin:14px 0 18px}
+.prog .lbl{font-size:12px;color:var(--gold);white-space:nowrap}
+.prog .bar{flex:1;height:6px;background:rgba(246,240,224,.15);border-radius:99px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#C9A24B,#e5c876);border-radius:99px;transition:width .3s}
+.dim{display:inline-block;border:1px solid rgba(201,162,75,.5);color:var(--gold);border-radius:999px;padding:5px 14px;font-size:12px;margin-bottom:12px}
+.qtext{font-size:21px;line-height:1.9;text-align:center;margin:16px 0 22px;min-height:76px}
+.opt{display:block;width:100%;background:rgba(246,240,224,.07);border:1.5px solid rgba(201,162,75,.4);color:var(--ivory);border-radius:16px;padding:14px;font-size:17px;cursor:pointer;margin-bottom:10px;text-align:center;transition:transform .1s}
+.opt:active{transform:scale(.97);background:rgba(201,162,75,.25)}
+.back{background:none;border:none;color:var(--ivory);opacity:.6;font-size:13px;cursor:pointer;margin-top:6px}
+/* report */
+.rep{background:#fdfbf5;color:var(--ink);border-radius:20px;padding:22px 18px;border:1px solid rgba(201,162,75,.5)}
+.rep .rh{text-align:center;color:var(--green);font-size:12px;opacity:.8}
+.rep h2{text-align:center;color:var(--green);font-size:24px;margin:8px 0 4px}
+.rep .dv{text-align:center;color:var(--gold);margin-bottom:14px}
+.score{background:linear-gradient(160deg,#0F3D2E,#0b2a1f);border-radius:16px;text-align:center;padding:18px;margin-bottom:8px}
+.score .n{color:var(--gold);font-size:40px;font-weight:800}
+.score .p{color:var(--ivory);font-size:22px;margin-top:6px}
+.dbars{margin:10px 0 16px}
+.dbar{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.dbar .dn{font-size:11px;width:88px;color:var(--ink);opacity:.8}
+.dbar .tr{flex:1;height:8px;background:rgba(15,61,46,.12);border-radius:99px;overflow:hidden}
+.dbar .tr i{display:block;height:100%;background:linear-gradient(90deg,#0F3D2E,#2c7a5b)}
+.dbar .dv2{font-size:11px;color:var(--green);font-weight:700;width:38px}
+.sec{background:#faf7ee;border:1.5px solid rgba(15,61,46,.35);border-radius:14px;padding:14px;margin-bottom:10px}
+.sec h3{color:var(--gold);font-size:16px;margin-bottom:6px}
+.sec p{font-size:14px;line-height:2;color:#33302a}
+.rep .disc2{font-size:10.5px;color:#777;text-align:center;margin-top:12px;line-height:1.8}
+.mailrow{display:flex;gap:8px;margin-top:10px}
+.mailrow input{flex:1;border:1.5px solid rgba(15,61,46,.4);border-radius:999px;padding:12px 14px;font-size:14px;background:#fff;color:var(--ink)}
+.mailrow button{background:var(--green);color:#fff;border:none;border-radius:999px;padding:12px 16px;font-size:14px;cursor:pointer;white-space:nowrap}
+.mailmsg{font-size:12.5px;margin-top:8px;text-align:center;color:var(--green);min-height:18px}
+.upsell{border-color:rgba(201,162,75,.8);background:rgba(201,162,75,.10);margin-top:14px}
+.upt{color:var(--gold);font-size:16px;font-weight:700;text-align:center;margin-bottom:8px}
+.upp{font-size:13.5px;line-height:1.9;text-align:center;opacity:.92;margin-bottom:10px}
+.upprice{text-align:center;color:var(--gold);font-size:26px;font-weight:800;margin-bottom:4px}
+.upnote{font-size:11px;opacity:.65;text-align:center;margin-top:8px}
+.hidden{display:none}
+.backlink{display:inline-block;color:var(--gold);text-decoration:none;font-size:13px;border:1px solid rgba(201,162,75,.45);border-radius:999px;padding:5px 14px;margin-bottom:14px;opacity:.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="en">MASTERMIND ACADEMY</div><div class="ar">سلسلة مقاييس ماسترمايند · إعداد: زهيد عادل</div></div>
+ <a class="backlink" href="../../index.html#store">‹ رجوع للمتجر</a>
+
+  <div id="v-intro">
+    <h1>مقياس <em>الاحتراق النفسي</em></h1>
+    <p class="sub">أربع وعشرون عبارة ترصد مؤشرات إنهاكك في ستة أبعاد، من الطاقة والمعنى إلى الجسد والنوم، وتقرير شخصي ينبهك قبل أن يكسرك التعب.<br>أجب بصدق تام، فلا إجابة صحيحة وأخرى خاطئة.</p>
+    <div class="facts"><span>24 عبارة</span><span>دقيقتان</span><span>تقريرك فورا</span></div>
+    <button class="btn" id="start">ابدأ المقياس</button>
+    <p class="disc">هذا المقياس أداة تطوير ذاتي للتأمل والوعي، وليس تشخيصا نفسيا ولا بديلا عن الاستشارة المتخصصة عند الحاجة.</p>
+  </div>
+
+  <div id="v-q" class="hidden">
+    <div class="prog"><span class="lbl" id="plbl"></span><div class="bar"><i id="pbar"></i></div></div>
+    <div style="text-align:center"><span class="dim" id="qdim"></span></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="qback">‹ رجوع</button>
+  </div>
+
+  <div id="v-res" class="hidden">
+    <div class="rep" id="rep"></div>
+    <div class="card upsell">
+      <div class="upt">✦ خُلاصتك الكاملة بين يديك</div>
+      <p class="upp">تحليلك الكامل بتنسيق PDF أنيق، جاهز للطباعة والاحتفاظ، مع شهادة رسمية باسمك من MASTERMIND ACADEMY.</p>
+      <div class="upprice">29 درهم</div>
+      <a class="btn" id="order" target="_blank" rel="noopener" href="#">اطلب التحليل PDF + الشهادة</a>
+      <div class="upnote">يصلك التحليل وشهادتك باسمك عبر واتساب.</div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div style="font-size:14px;margin-bottom:4px;text-align:center">تريد نسخة في بريدك؟ <span style="opacity:.7">(اختياري)</span></div>
+      <div class="mailrow"><input type="email" id="mail" placeholder="بريدك الإلكتروني" dir="ltr" style="text-align:left"><button id="send">أرسل</button></div>
+      <div class="mailmsg" id="mailmsg"></div>
+    </div>
+    <button class="btn ghost" id="again">أعد المقياس</button>
+  </div>
+</div>
+
+<script>
+(function(){
+const DATA = {"dims": ["الطاقة والإرهاق", "المعنى والدافع", "المشاعر تجاه الناس", "الانسحاب والعزلة", "الحدود والراحة", "الجسد والنوم"], "options": ["أبدا", "أحيانا", "غالبا", "دائما"], "questions": [{"n": 1, "dim": 0, "rev": false, "t": "أستيقظ مرتاحا مستعدا ليومي."}, {"n": 2, "dim": 0, "rev": true, "t": "أشعر بإرهاق لا يزول مهما نمت."}, {"n": 3, "dim": 0, "rev": false, "t": "أجد طاقة لما يفرحني بعد العمل."}, {"n": 4, "dim": 0, "rev": true, "t": "أنهك قبل منتصف اليوم وأكمل اليوم بلا روح."}, {"n": 5, "dim": 1, "rev": false, "t": "أشعر أن عملي له معنى وأثر."}, {"n": 6, "dim": 1, "rev": true, "t": "أنفذ مهامي آليا وأتساءل: لماذا كل هذا؟"}, {"n": 7, "dim": 1, "rev": false, "t": "ما زال في صدري شغف بما أصنع."}, {"n": 8, "dim": 1, "rev": true, "t": "فقدت الاهتمام بأشياء كانت تفرحني."}, {"n": 9, "dim": 2, "rev": false, "t": "أتعامل مع الناس بصبر ودفء كعادتي."}, {"n": 10, "dim": 2, "rev": true, "t": "صرت عصبيا من أتفه طلبات الناس."}, {"n": 11, "dim": 2, "rev": false, "t": "أهتم بمشاعر من حولي وأتفاعل معها."}, {"n": 12, "dim": 2, "rev": true, "t": "أشعر ببرود ولامبالاة تجاه الجميع."}, {"n": 13, "dim": 3, "rev": false, "t": "أحافظ على تواصلي مع أحبابي وأصدقائي."}, {"n": 14, "dim": 3, "rev": true, "t": "أتجنب اللقاءات وأختلي بنفسي أكثر من المعتاد."}, {"n": 15, "dim": 3, "rev": false, "t": "أشارك من حولي أفراحي وأحزاني."}, {"n": 16, "dim": 3, "rev": true, "t": "أشعر أن لا أحد يفهمني فأنغلق على نفسي."}, {"n": 17, "dim": 4, "rev": false, "t": "آخذ فترات راحة منتظمة دون شعور بالذنب."}, {"n": 18, "dim": 4, "rev": true, "t": "أعمل حتى الإنهاك لأن التوقف يقلقني."}, {"n": 19, "dim": 4, "rev": false, "t": "أقول «لا» لما يفوق طاقتي."}, {"n": 20, "dim": 4, "rev": true, "t": "لا أجد وقتا لنفسي بين الالتزامات أبدا."}, {"n": 21, "dim": 5, "rev": false, "t": "نومي منتظم وأصحو نشيطا."}, {"n": 22, "dim": 5, "rev": true, "t": "نومي متقطع وأفكر في همومي على الوسادة."}, {"n": 23, "dim": 5, "rev": false, "t": "أستمع لإشارات جسدي وأستجيب لها."}, {"n": 24, "dim": 5, "rev": true, "t": "أعراض جسدية بلا سبب تزورني كثيرا مؤخرا."}], "profiles": [{"name": "منطقة الاحتراق", "secs": {"النتيجة": "مجموعك بين 24 و42: طاقتك مستنزفة بعمق، وجسدك ومشاعرك يصرخان طلبا للتوقف. هذه ليست ضعفا ولا فشلا؛ إنها فاتورة طبيعية لعطاء طويل بلا تعبئة. الأولوية الآن ليست الإنجاز، بل التعافي.", "التحليل": "تشير إجاباتك إلى إنهاك مركب: جسد لا يستريح بنومه، ومعنى غاب عن عمله، وصبر نفد على الناس، وانشغال دائم لا يترك لك مساحة. الاحتراق لا يُعالج بنصيحة «كن أقوى»، بل بتخفيف حقيقي للأحمال واستعادة تدريجية للطاقة. وإن رافق ذلك حزن عميق مستمر أو أفكار مظلمة، فاستشارة مختص نفسي واجبة وليست خيارا.", "نقاط القوة": "قدرتك السابقة على العطاء الطويل: فمن لا يحترق هو من لم يشتعل أصلا. صدقك مع نفسك الآن في الاعتراف بالإنهاك. ووعيك الذي دفعك لهذا المقياس، وهو أول خطوات التعافي.", "مجالات التطوير": "التخفيف الفوري: احذف أو أجّل أو فوّض ثلث التزاماتك هذا الأسبوع. النوم أولا: ساعة نوم ثابتة غير قابلة للتفاوض. الحد الأدنى: عرّف الحد الأدنى المقبول في عملك واعمل به مؤقتا. الدعم: أخبر شخصا تثق به بحالك الحقيقي.", "خطتك الأسبوعية": "السبت: نم كما يحتاج جسدك بلا منبه، وألغِ التزاما واحدا. الأحد: اكتب قائمة بكل أحمالك وضع بجانب كل واحد: احذف/أجّل/فوّض. الاثنين: مشي عشرون دقيقة بلا هاتف. الثلاثاء: اتصل بشخص يحبك وحدثه بصدق. الأربعاء: ساعة كاملة لشيء يفرحك فقط. الخميس: راجع نومك وحاول تثبيت موعده. الجمعة: قرر: ما الذي سيتغير جذريا حتى لا تعود لهذه المنطقة؟"}, "lo": 24, "hi": 42}, {"name": "إنذار مرتفع", "secs": {"النتيجة": "مجموعك بين 43 و60: علامات الإنهاك عندك واضحة ومكررة. أنت لم تحترق بعد، لكن طريقك الحالي يقود إلى هناك إن استمر. الخبر الطيب: التدخل الآن أسهل بكثير من التعافي بعد الاحتراق الكامل.", "التحليل": "غالبا ما زلت تنجز وتفي بالتزاماتك، لكن بثمن باهظ: نومك يسرق من قوتك، وصبرك يقصر، ومتعتك بما تحب تخفت. أنت في مرحلة «المحرك الساخن»: يعمل لكن حرارته ترتفع. الخطر هنا أنك ما زلت قادرا، فيظن الجميع (وأنت أولهم) أن كل شيء بخير.", "نقاط القوة": "التزامك الذي يبقيك واقفا رغم التعب. وعيك المبكر بالعلامات. قدرتك على التخطيط التي ستوظفها الآن لصالح نفسك. وقابليتك للتغيير قبل أن يفرضه الانهيار.", "مجالات التطوير": "صيانة وقائية: راحة مجدولة قبل التعب لا بعده. كشف السارقين: حدد أكثر ثلاثة أشياء تستنزفك وعالج واحدا منها. استعادة المتعة: نشاط محبوب واحد في جدولك أسبوعيا. الحدود: تعلم التفاوض على الأحمال بدل ابتلاعها.", "خطتك الأسبوعية": "السبت: حدد أكبر ثلاثة سارقين لطاقتك واكتبهم. الأحد: عالج السارق الأول بخطوة عملية واحدة. الاثنين: ضع موعدا ثابتا لنشاط يفرحك هذا الأسبوع. الثلاثاء: تفاوض على تخفيف حمل واحد. الأربعاء: نم قبل منتصف الليل بساعة من المعتاد. الخميس: راقب صبرك مع الناس: مؤشرك الأصدق. الجمعة: راجع: هل خفت حرارة المحرك؟"}, "lo": 43, "hi": 60}, {"name": "توازن هش", "secs": {"النتيجة": "مجموعك بين 61 و78: توازنك قائم وطاقتك مقبولة، لكنه توازن هش يصمد في الأيام العادية ويهتز في المواسم الضاغطة. مهمتك الآن تحويل الهشاشة إلى مرونة حقيقية.", "التحليل": "أنت تدير طاقتك بوعي لا بأس به، وتعرف أهمية الراحة والحدود. لكن تحت الضغط المتواصل تنزلق تدريجيا: يتأخر نومك، وتقل رياضتك، وتنقطع هواياتك، وتعود عادات الاستنزاف القديمة. المشكلة ليست في معرفتك، بل في أن أنظمتك الوقائية أول ما يسقط عند الانشغال، وهي آخر ما يجب أن يسقط.", "نقاط القوة": "وعي جيد بطاقتك وحدودك. أنظمة صحية موجودة فعلا وإن اهتزت. قدرة على التعافي السريع بعد الضغط. وذكاء عملي في إدارة يومك.", "مجالات التطوير": "تثبيت الثوابت: اجعل نومك ورياضتك ووقت أهلك بنودا غير قابلة للإلغاء في المواسم. خطة المواسم: قبل كل فترة ضغط متوقعة، جهز نسخة مخففة من حياتك. مؤشرات الإنذار الشخصية: اعرف علاماتك المبكرة (صبر، نوم، شهية) وراقبها. التعبئة الاجتماعية: وقت ثابت مع من يشحنونك.", "خطتك الأسبوعية": "السبت: اكتب ثوابتك الثلاثة غير القابلة للتفاوض. الأحد: ضعها في جدولك كمواعيد رسمية. الاثنين: عرّف مؤشرات إنذارك المبكر الثلاثة واكتبها. الثلاثاء: خطط لموسم الضغط القادم: ما النسخة المخففة؟ الأربعاء: اقضِ وقتا مع شخص يشحنك طاقة. الخميس: راقب مؤشراتك وسجلها. الجمعة: راجع: ما الذي حافظت عليه رغم الانشغال؟"}, "lo": 61, "hi": 78}, {"name": "توازن مستقر", "secs": {"النتيجة": "مجموعك بين 79 و96: توازنك مستقر وطاقتك محروسة جيدا. تنجز دون أن تحترق، وتعطي دون أن تفرغ، وهذه مهارة نادرة تستحق الصون.", "التحليل": "أنت تعيش ما يعجز عنه كثيرون: حدود صحية، وراحة بلا ذنب، ومعنى حاضر في عملك، وعلاقات تغذيك. هذا التوازن لم يأتِ مصادفة؛ إنه نتيجة قرارات يومية حكيمة. تحديك الوحيد: التوازن المستقر قد يغري بتحميل زائد «لأنك قادر»، فتنزلق ببطء دون أن تشعر. الصون المستمر أرخص من الاستعادة.", "نقاط القوة": "وعي عالٍ بطاقتك وحدودك. قدرة على الإنجاز المستدام لا المتقطع. علاقات صحية تشحنك. وقدوة حية لمن حولك في العمل المتوازن.", "مجالات التطوير": "الحذر من التحميل الزائد: راجع التزاماتك كل موسم قبل قبول الجديد. نقل الخبرة: علم من حولك نظامك في حماية الطاقة. العمق بدل الاتساع: استثمر فائض طاقتك في أثر أعمق لا مشاريع أكثر. المراجعة الدورية: أعد هذا المقياس كل ثلاثة أشهر كاشفا مبكرا.", "خطتك الأسبوعية": "السبت: راجع التزاماتك: هل أضفت شيئا يهدد توازنك؟ الأحد: شارك نظامك في إدارة الطاقة مع شخص يحتاجه. الاثنين: استثمر فائض طاقتك في أعمق مشاريعك معنى. الثلاثاء: امضِ وقتا مع من يشحنونك. الأربعاء: مارس الامتنان على نعمة التوازن. الخميس: راقب مؤشراتك المبكرة ولو كنت بخير. الجمعة: خطط لموسمك القادم بتوازن مقصود."}, "lo": 79, "hi": 96}], "secList": ["النتيجة", "التحليل", "نقاط القوة", "مجالات التطوير", "خطتك الأسبوعية"]};
+const ANAME = 'مقياس الاحتراق النفسي';const $ = id => document.getElementById(id);
+let answers = new Array(24).fill(null), cur = 0;
+
+function show(v){
+  ['v-intro','v-q','v-res'].forEach(x=>$(x).classList.toggle('hidden', x!==v));
+  window.scrollTo(0,0);
+}
+function renderQ(){
+  const q = DATA.questions[cur];
+  $('plbl').textContent = 'العبارة ' + (cur+1) + ' من 24';
+  $('pbar').style.width = ((cur)/24*100) + '%';
+  $('qdim').textContent = DATA.dims[q.dim];
+  $('qtext').textContent = q.t;
+  $('opts').innerHTML = '';
+  DATA.options.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = o;
+    if(answers[cur]===i) b.style.background = 'rgba(201,162,75,.35)';
+    b.onclick = ()=>{ answers[cur]=i; if(cur<23){cur++; renderQ();} else finish(); };
+    $('opts').appendChild(b);
+  });
+  $('qback').style.visibility = cur>0 ? 'visible':'hidden';
+}
+$('start').onclick = ()=>{ cur=0; answers=new Array(24).fill(null); renderQ(); show('v-q'); };
+$('qback').onclick = ()=>{ if(cur>0){cur--; renderQ();} };
+$('again').onclick = ()=>show('v-intro');
+
+let RESULT = null;
+function finish(){
+  let total = 0; const dimScores = [0,0,0,0,0,0];
+  DATA.questions.forEach((q,i)=>{
+    const v = q.rev ? (4-answers[i]) : (answers[i]+1);
+    total += v; dimScores[q.dim] += v;
+  });
+  const prof = DATA.profiles.find(p=>total>=p.lo && total<=p.hi);
+  RESULT = {total, dimScores, prof, summary: 'النتيجة: ' + total + '/96 — ' + prof.name};
+  renderResult();
+  show('v-res');
+}
+function renderResult(){
+  const {total, dimScores, prof} = RESULT;
+  let h = '<div class="rh">سلسلة مقاييس ماسترمايند ✦ مقياس الاحتراق النفسي</div><h2>تقريرك الشخصي</h2><div class="dv">✦</div>';
+  h += '<div class="score"><div class="n">' + total + ' / 96</div><div class="p">' + prof.name + '</div></div>';
+  h += '<div class="dbars">';
+  DATA.dims.forEach((d,i)=>{
+    const sc = dimScores[i];
+    h += '<div class="dbar"><span class="dn">'+d+'</span><span class="tr"><i style="width:'+(sc/16*100)+'%"></i></span><span class="dv2">'+sc+'/16</span></div>';
+  });
+  h += '</div>';
+  DATA.secList.forEach(s=>{
+    h += '<div class="sec"><h3>'+s+'</h3><p>'+prof.secs[s]+'</p></div>';
+  });
+  h += '<div class="disc2">هذا المقياس أداة تطوير ذاتي للتأمل والوعي، وليس تشخيصا نفسيا ولا بديلا عن الاستشارة المتخصصة عند الحاجة.<br>MASTERMIND ACADEMY · سلسلة مقاييس ماسترمايند · إعداد: زهيد عادل</div>';
+  $('rep').innerHTML = h;
+  const waMsg = 'السلام عليكم، أتممت ' + ANAME + ' التفاعلي في التطبيق (' + RESULT.summary + '). أرغب في طلب: التحليل الكامل PDF + الشهادة باسمي، السعر: 29 درهم. المرجو إرسال طريقة الطلب والدفع.';
+  $('order').href = 'https://wa.me/212665112789?text=' + encodeURIComponent(waMsg);
+}
+
+$('send').onclick = async ()=>{
+  const em = $('mail').value.trim();
+  const msg = $('mailmsg');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ msg.textContent='أدخل بريدا إلكترونيا صحيحا.'; return; }
+  $('send').disabled=true; msg.textContent='...';
+  try{
+    const r = await fetch('/api/leads/collect',{method:'POST',headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({email:em, source:'miqyas-burnout', score:RESULT.total, profile:RESULT.prof.name})});
+    let j=null; try{ j = await r.json(); }catch(e){}
+    if(j&&j.ok) msg.textContent='تم التسجيل! ستصلك نسختك قريبا.';
+    else msg.textContent='خاصية الإرسال بالبريد قيد التفعيل حاليا، حمّل تقريرك الآن.';
+  }catch(e){ msg.textContent='تعذر الاتصال. تحقق من الإنترنت.'; }
+  $('send').disabled=false;
+};
+})();
+</script>
+</body>
+</html>

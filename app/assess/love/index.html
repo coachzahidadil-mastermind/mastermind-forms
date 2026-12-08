@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقياس لغات الحب | MASTERMIND ACADEMY</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--green:#0F3D2E;--green2:#0b2a1f;--gold:#C9A24B;--ivory:#F6F0E0;--ink:#2a2620}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(170deg,#0b2a1f,#123b2c 60%,#0b2a1f);color:var(--ivory);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 60px}
+.wrap{width:100%;max-width:430px}
+.brand{text-align:center;margin-bottom:18px}
+.brand .en{color:var(--gold);letter-spacing:3px;font-size:13px;font-weight:600}
+.brand .ar{color:var(--ivory);opacity:.75;font-size:12px;margin-top:4px}
+h1{font-size:30px;margin:6px 0 4px;text-align:center}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{text-align:center;opacity:.85;font-size:14px;line-height:1.9;margin-bottom:18px}
+.card{background:rgba(246,240,224,.06);border:1.5px solid rgba(201,162,75,.45);border-radius:20px;padding:20px;margin-bottom:14px}
+.facts{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.facts span{border:1px solid rgba(201,162,75,.5);color:var(--gold);border-radius:999px;padding:6px 12px;font-size:12px}
+.btn{display:block;width:100%;background:linear-gradient(160deg,#C9A24B,#a8843a);color:#fff;border:none;border-radius:999px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;margin-top:10px}
+.btn.ghost{background:rgba(201,162,75,.14);color:var(--gold);border:1px solid rgba(201,162,75,.55)}
+.btn:disabled{opacity:.5}
+.disc{font-size:11px;opacity:.65;text-align:center;line-height:1.8;margin-top:16px}
+.prog{display:flex;align-items:center;gap:10px;margin:14px 0 18px}
+.prog .lbl{font-size:12px;color:var(--gold);white-space:nowrap}
+.prog .bar{flex:1;height:6px;background:rgba(246,240,224,.15);border-radius:99px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#C9A24B,#e5c876);border-radius:99px;transition:width .3s}
+.dim{display:inline-block;border:1px solid rgba(201,162,75,.5);color:var(--gold);border-radius:999px;padding:5px 14px;font-size:12px;margin-bottom:12px}
+.qtext{font-size:21px;line-height:1.9;text-align:center;margin:16px 0 22px;min-height:76px}
+.opt{display:block;width:100%;background:rgba(246,240,224,.07);border:1.5px solid rgba(201,162,75,.4);color:var(--ivory);border-radius:16px;padding:14px;font-size:17px;cursor:pointer;margin-bottom:10px;text-align:center;transition:transform .1s}
+.opt:active{transform:scale(.97);background:rgba(201,162,75,.25)}
+.back{background:none;border:none;color:var(--ivory);opacity:.6;font-size:13px;cursor:pointer;margin-top:6px}
+/* report */
+.rep{background:#fdfbf5;color:var(--ink);border-radius:20px;padding:22px 18px;border:1px solid rgba(201,162,75,.5)}
+.rep .rh{text-align:center;color:var(--green);font-size:12px;opacity:.8}
+.rep h2{text-align:center;color:var(--green);font-size:24px;margin:8px 0 4px}
+.rep .dv{text-align:center;color:var(--gold);margin-bottom:14px}
+.score{background:linear-gradient(160deg,#0F3D2E,#0b2a1f);border-radius:16px;text-align:center;padding:18px;margin-bottom:8px}
+.score .n{color:var(--gold);font-size:40px;font-weight:800}
+.score .p{color:var(--ivory);font-size:22px;margin-top:6px}
+.dbars{margin:10px 0 16px}
+.dbar{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.dbar .dn{font-size:11px;width:88px;color:var(--ink);opacity:.8}
+.dbar .tr{flex:1;height:8px;background:rgba(15,61,46,.12);border-radius:99px;overflow:hidden}
+.dbar .tr i{display:block;height:100%;background:linear-gradient(90deg,#0F3D2E,#2c7a5b)}
+.dbar .dv2{font-size:11px;color:var(--green);font-weight:700;width:38px}
+.sec{background:#faf7ee;border:1.5px solid rgba(15,61,46,.35);border-radius:14px;padding:14px;margin-bottom:10px}
+.sec h3{color:var(--gold);font-size:16px;margin-bottom:6px}
+.sec p{font-size:14px;line-height:2;color:#33302a}
+.rep .disc2{font-size:10.5px;color:#777;text-align:center;margin-top:12px;line-height:1.8}
+.mailrow{display:flex;gap:8px;margin-top:10px}
+.mailrow input{flex:1;border:1.5px solid rgba(15,61,46,.4);border-radius:999px;padding:12px 14px;font-size:14px;background:#fff;color:var(--ink)}
+.mailrow button{background:var(--green);color:#fff;border:none;border-radius:999px;padding:12px 16px;font-size:14px;cursor:pointer;white-space:nowrap}
+.mailmsg{font-size:12.5px;margin-top:8px;text-align:center;color:var(--green);min-height:18px}
+.upsell{border-color:rgba(201,162,75,.8);background:rgba(201,162,75,.10);margin-top:14px}
+.upt{color:var(--gold);font-size:16px;font-weight:700;text-align:center;margin-bottom:8px}
+.upp{font-size:13.5px;line-height:1.9;text-align:center;opacity:.92;margin-bottom:10px}
+.upprice{text-align:center;color:var(--gold);font-size:26px;font-weight:800;margin-bottom:4px}
+.upnote{font-size:11px;opacity:.65;text-align:center;margin-top:8px}
+.hidden{display:none}
+.backlink{display:inline-block;color:var(--gold);text-decoration:none;font-size:13px;border:1px solid rgba(201,162,75,.45);border-radius:999px;padding:5px 14px;margin-bottom:14px;opacity:.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="en">MASTERMIND ACADEMY</div><div class="ar">سلسلة مقاييس ماسترمايند · إعداد: زهيد عادل</div></div>
+ <a class="backlink" href="../../index.html#store">‹ رجوع للمتجر</a>
+
+  <div id="v-intro">
+    <h1>مقياس <em>لغات الحب</em></h1>
+    <p class="sub">عشرون عبارة تكشف لغتك الأساسية في الحب بين خمس لغات، من كلمات التقدير إلى التواصل الجسدي، وتقرير يشرح كيف تعبّر عن حبك وكيف تستقبله.<br>أجب بصدق تام، فلا إجابة صحيحة وأخرى خاطئة.</p>
+    <div class="facts"><span>24 عبارة</span><span>دقيقتان</span><span>تقريرك فورا</span></div>
+    <button class="btn" id="start">ابدأ المقياس</button>
+    <p class="disc">هذا المقياس أداة تأمل لفهم نفسك وشريكك، وليس حكما على علاقتك ولا بديلا عن الحوار الصادق بينكما.</p>
+  </div>
+
+  <div id="v-q" class="hidden">
+    <div class="prog"><span class="lbl" id="plbl"></span><div class="bar"><i id="pbar"></i></div></div>
+    <div style="text-align:center"><span class="dim" id="qdim"></span></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="qback">‹ رجوع</button>
+  </div>
+
+  <div id="v-res" class="hidden">
+    <div class="rep" id="rep"></div>
+    <div class="card upsell">
+      <div class="upt">✦ خُلاصتك الكاملة بين يديك</div>
+      <p class="upp">تحليلك الكامل بتنسيق PDF أنيق، جاهز للطباعة والاحتفاظ، مع شهادة رسمية باسمك من MASTERMIND ACADEMY.</p>
+      <div class="upprice">29 درهم</div>
+      <a class="btn" id="order" target="_blank" rel="noopener" href="#">اطلب التحليل PDF + الشهادة</a>
+      <div class="upnote">يصلك التحليل وشهادتك باسمك عبر واتساب.</div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div style="font-size:14px;margin-bottom:4px;text-align:center">تريد نسخة في بريدك؟ <span style="opacity:.7">(اختياري)</span></div>
+      <div class="mailrow"><input type="email" id="mail" placeholder="بريدك الإلكتروني" dir="ltr" style="text-align:left"><button id="send">أرسل</button></div>
+      <div class="mailmsg" id="mailmsg"></div>
+    </div>
+    <button class="btn ghost" id="again">أعد المقياس</button>
+  </div>
+</div>
+
+<script>
+(function(){
+const DATA = {"dims": ["كلمات التقدير", "وقت الجودة", "الهدايا", "أعمال الخدمة", "التواصل الجسدي"], "options": ["أبدا", "أحيانا", "غالبا", "دائما"], "questions": [{"n": 1, "dim": 0, "rev": false, "t": "تسعدني كلمة تقدير صادقة أكثر من أي هدية."}, {"n": 2, "dim": 0, "rev": false, "t": "أعبر عن حبي بالكلام: أمدح وأشجع وأطمئن."}, {"n": 3, "dim": 0, "rev": false, "t": "يجرحني التجاهل الكلامي أكثر من أي شيء."}, {"n": 4, "dim": 0, "rev": false, "t": "أحتفظ برسائل المقربين الجميلة وأعيد قراءتها."}, {"n": 5, "dim": 1, "rev": false, "t": "أسعد لحظاتي جلسة هادئة مع من أحب بلا هواتف."}, {"n": 6, "dim": 1, "rev": false, "t": "أشعر بالإهمال حين ينشغل عني من أحب وهو معي."}, {"n": 7, "dim": 1, "rev": false, "t": "أخصص وقتا ثابتا لأحبابي مهما ضغط العمل."}, {"n": 8, "dim": 1, "rev": false, "t": "الحوار العميق الطويل أغلى عندي من أي مفاجأة."}, {"n": 9, "dim": 2, "rev": false, "t": "تفرحني الهدية الصغيرة المدروسة فرحا كبيرا."}, {"n": 10, "dim": 2, "rev": false, "t": "أعبر عن حبي بهدايا تلمس حاجة أو ذكرى."}, {"n": 11, "dim": 2, "rev": false, "t": "أحتفظ بالهدايا الرمزية لسنوات مهما بسُطت."}, {"n": 12, "dim": 2, "rev": false, "t": "يؤلمني نسيان المناسبات التي تهمني."}, {"n": 13, "dim": 3, "rev": false, "t": "أشعر بالحب حين يخفف عني من أحب أعبائي."}, {"n": 14, "dim": 3, "rev": false, "t": "أعبر عن حبي بالفعل: أساعد وأنجز وأرتب."}, {"n": 15, "dim": 3, "rev": false, "t": "الوعود بلا أفعال لا تعني لي شيئا."}, {"n": 16, "dim": 3, "rev": false, "t": "ألاحظ ما يحتاجه من أحب وأبادر إليه دون طلب."}, {"n": 17, "dim": 4, "rev": false, "t": "تطمئنني اللمسة الحانية أكثر من ألف كلمة."}, {"n": 18, "dim": 4, "rev": false, "t": "أعبر عن حبي بالقرب: يد على كتف، عناق، سلام حار."}, {"n": 19, "dim": 4, "rev": false, "t": "أفتقد الأحضان في علاقاتي فتبرد عندي."}, {"n": 20, "dim": 4, "rev": false, "t": "الجلوس قريبا ممن أحب يريحني حتى بلا كلام."}], "profiles": [{"name": "كلمات التقدير", "secs": {"معنى لغتك": "لغتك الأساسية هي كلمات التقدير: أنت تُحب بالكلمة وتُحَب بها. المدح الصادق يسكن قلبك طويلا، والتشجيع وقودك، والتجاهل الكلامي أقسى عليك من الصمت.", "كيف تعبر عن حبك": "تمدح بسخاء، وتشجع بصدق، وترسل الرسائل الطيبة في وقتها. كلماتك هدايا مغلفة بالحنان، ومن حولك يحفظون عباراتك لأنها تصل.", "كيف تستقبل الحب": "كلمة «أنا فخور بك» تساوي عندك كنزا. لا تنتظر قصائد؛ عبارة صادقة في وقتها تكفيك. ويجرحك النقد الجارح أو التقليل من جهدك جرحا عميقا، لأن الكلمة عندك ليست هواء.", "نصائح لشريكك": "قلها ولا تفترض أنها مفهومة. عبارة تقدير يومية صغيرة أبلغ من خطبة مناسباتية. واحذر السخرية من جهده؛ ما يبدو لك مزاحا يُسمعه هو حكما.", "نموك في لغتك": "تعلم ألا تشرب حبك من الكلام وحده، فبعض الناس يحبون بصمت بلغات أخرى. ودرب نفسك على قبول المدح بامتنان بدل صده. وازن كلماتك بالفعل، فالكلمة أقوى حين يشهد لها العمل."}}, {"name": "وقت الجودة", "secs": {"معنى لغتك": "لغتك الأساسية هي وقت الجودة: أنت تُحب بالحضور وتُحَب به. جلسة صادقة بلا هواتف تملأ خزانك أياما، والحضور الجسدي بقلب غائب يشعرك بالوحدة حتى في الزحام.", "كيف تعبر عن حبك": "تمنح وقتك، وهو أغلى ما تملك. تخصص لأحبابك مواعيد لا تتزحزح، وتصغي بكليتك، وتصنع ذكريات مشتركة بدل الهدايا الجاهزة.", "كيف تستقبل الحب": "حين يطفئ من تحب هاتفه ليجلس معك، تسمع أعلى إعلان حب ممكن. ويؤلمك الإلغاء المتكرر والانشغال الدائم، لأن الوقت عندك هو الحب نفسه بلا ترجمة.", "نصائح لشريكك": "الكم قبل الكيف: خصص وقتا ثابتا لا يُمس. حين تجلس معه، كن هناك فعلا: العين قبل الأذن. والمشوار القصير معا قد يغني عن هدية فاخرة.", "نموك في لغتك": "افهم أن انشغال من تحب ليس دائما إهمالا؛ لغته قد تكون غير لغتك. وتعلم أن تقول حاجتك بصراحة بدل انتظار من يخمنها. ولا تنسَ وقت جودة مع نفسك، فمن أعطى من فراغه أعطى شظايا."}}, {"name": "الهدايا", "secs": {"معنى لغتك": "لغتك الأساسية هي الهدايا: أنت تُحب بالرمز وتُحَب به. الهدية المدروسة مهما صغُرت تسكن قلبك، لأنك تقرأ فيها الجملة الكاملة: «فكرت فيك».", "كيف تعبر عن حبك": "تلتقط الهدايا بعين خبير: شيء يحتاجه، شيء ذكّرك به، شيء يليق بذوقه. تغلف بعناية وتقدم في وقتها، والابتسامة التي ترسمها هديتك عندك أثمن من ثمنها.", "كيف تستقبل الحب": "وردة بلا مناسبة تسعدك أكثر من باقة مناسبات مجامَلة. ويحزنك نسيان من تحب لمناسباتك، لأن الهدية عندك دليل حضور في القلب، لا التزام اجتماعي.", "نصائح لشريكك": "القيمة في الفكرة لا الثمن: شيء صغير يخصّه يغني عن مكلف عام. سجّل مناسباته وتنبّه لإشاراته؛ هو يخبرك دائما بما يحب إن أحسنت الاستماع.", "نموك في لغتك": "لا تقس الحب بميزان الهدايا، فبعض القلوب تعطي بلغات أخرى أثقل. ودرب نفسك على إظهار الفرح بالهدية مهما كانت، فالرد البارد يكسر يد المعطي. وتذكر أن حضورك أحيانا هو الهدية."}}, {"name": "أعمال الخدمة", "secs": {"معنى لغتك": "لغتك الأساسية هي أعمال الخدمة: أنت تُحب بالفعل وتُحَب به. حين يخفف عنك من تحب عبئا دون أن تطلب، تسمع أصدق قصيدة حب، والوعود الجميلة بلا أفعال لا تحرك فيك شيئا.", "كيف تعبر عن حبك": "تخدم بصمت: تنجز، ترتب، تصلح، تخفف. لغتك عملية حتى لُقّبت بالجدية، ومن يفهمها يعرف أن كل مهمة أنجزتها كانت رسالة حب.", "كيف تستقبل الحب": "المبادرة العملية تملأ خزانك: كوب شاي في وقت التعب، مهمة تُنجز عنك، عبء يُرفع عن كتفك. ويؤلمك أن تطلب فلا يُستجاب، لأن عدم الفعل عندك رسالة أيضا.", "نصائح لشريكك": "لا تنتظر الطلب: لاحظ ما يتعبه وابدأ به. فعل صغير منتظم أبلغ من عمل كبير سنوي. وكلمة شكر على خدمتك تضاعف وقوده، فهو يخدم ليُرى لا ليُستغل.", "نموك في لغتك": "احذر أن تتحول خدمتك إلى شكوى صامتة؛ اطلب حاجتك بلسان صريح. وتعلم استقبال الخدمة بامتنان بدل «كان يمكنني وحدي». ولا تنسَ أن بعض القلوب تحتاج الكلمة واللمسة لا الأعمال وحدها."}}, {"name": "التواصل الجسدي", "secs": {"معنى لغتك": "لغتك الأساسية هي التواصل الجسدي: أنت تُحب باللمسة الحانية وتُحَب بها. يد على كتف في وقتها تطمئنك أكثر من خطبة عصماء، وبعدُ الأحباء جسديا يبرّد قلبك مهما سخنت الكلمات.", "كيف تعبر عن حبك": "سلامك حار، وعناقك صادق، وقربك لغة. تلمس الكتف وأنت تتكلم، وتجلس قريبا ممن تحب، وتعرف أن اللمسة أحيانا أبلغ تعبير عن المواساة.", "كيف تستقبل الحب": "اللمسة الحانية في لحظة التعب تعيد شحنك كاملا. ويؤلمك الفتور الجسدي في علاقاتك، فتشعر بالوحدة وأنت بين أهلك، لأن القرب عندك هو اللغة التي لا تكذب.", "نصائح لشريكك": "لا تبخل باللمسة اليومية البسيطة: سلام طويل، يد تُمسك، جلوس قريب. هذه التفاصيل عنده هي الحب نفسه، وغيابها يُسمعه صمتا قاسيا وإن لم تقصد.", "نموك في لغتك": "افهم أن برود من تحب لمسيا ليس رفضا لك؛ لغته مختلفة فقط. وعبّر عن حاجتك بالكلام بدل الانسحاب الجريح. وتذكر أن اللمسة لغة تحتاج أذنا: راقب راحة الآخر وحدوده دائما."}}], "secList": ["معنى لغتك", "كيف تعبر عن حبك", "كيف تستقبل الحب", "نصائح لشريكك", "نموك في لغتك"]};
+const ANAME = 'مقياس لغات الحب';const $ = id => document.getElementById(id);
+let answers = new Array(20).fill(null), cur = 0;
+
+function show(v){
+  ['v-intro','v-q','v-res'].forEach(x=>$(x).classList.toggle('hidden', x!==v));
+  window.scrollTo(0,0);
+}
+function renderQ(){
+  const q = DATA.questions[cur];
+  $('plbl').textContent = 'العبارة ' + (cur+1) + ' من 20';
+  $('pbar').style.width = ((cur)/20*100) + '%';
+  $('qdim').textContent = DATA.dims[q.dim];
+  $('qtext').textContent = q.t;
+  $('opts').innerHTML = '';
+  DATA.options.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = o;
+    if(answers[cur]===i) b.style.background = 'rgba(201,162,75,.35)';
+    b.onclick = ()=>{ answers[cur]=i; if(cur<19){cur++; renderQ();} else finish(); };
+    $('opts').appendChild(b);
+  });
+  $('qback').style.visibility = cur>0 ? 'visible':'hidden';
+}
+$('start').onclick = ()=>{ cur=0; answers=new Array(20).fill(null); renderQ(); show('v-q'); };
+$('qback').onclick = ()=>{ if(cur>0){cur--; renderQ();} };
+$('again').onclick = ()=>show('v-intro');
+
+let RESULT = null;
+function finish(){
+  const dimScores = [0,0,0,0,0];
+  DATA.questions.forEach((q,i)=>{ dimScores[q.dim] += answers[i]+1; });
+  let best = 0, second = -1;
+  dimScores.forEach((s,i)=>{ if(s > dimScores[best]) best = i; });
+  dimScores.forEach((s,i)=>{ if(i !== best && (second < 0 || s > dimScores[second])) second = i; });
+  const prof = DATA.profiles[best];
+  RESULT = {dimScores, prof, secondary: DATA.dims[second], summary: 'لغتي الأساسية: ' + prof.name + '، والثانوية: ' + DATA.dims[second]};
+  renderResult();
+  show('v-res');
+}
+function renderResult(){
+  const {dimScores, prof, secondary} = RESULT;
+  let h = '<div class="rh">سلسلة مقاييس ماسترمايند ✦ مقياس لغات الحب</div><h2>تقريرك الشخصي</h2><div class="dv">✦</div>';
+  h += '<div class="score"><div class="n" style="font-size:30px;line-height:1.6">' + prof.name + '</div><div class="p">لغتك الأساسية في الحب · الثانوية: ' + secondary + '</div></div>';
+  h += '<div class="dbars">';
+  DATA.dims.forEach((d,i)=>{
+    const sc = dimScores[i];
+    h += '<div class="dbar"><span class="dn">'+d+'</span><span class="tr"><i style="width:'+(sc/16*100)+'%"></i></span><span class="dv2">'+sc+'/16</span></div>';
+  });
+  h += '</div>';
+  DATA.secList.forEach(s=>{
+    h += '<div class="sec"><h3>'+s+'</h3><p>'+prof.secs[s]+'</p></div>';
+  });
+  h += '<div class="disc2">هذا المقياس أداة تأمل لفهم نفسك وشريكك، وليس حكما على علاقتك ولا بديلا عن الحوار الصادق بينكما.<br>MASTERMIND ACADEMY · سلسلة مقاييس ماسترمايند · إعداد: زهيد عادل</div>';
+  $('rep').innerHTML = h;
+  const waMsg = 'السلام عليكم، أتممت ' + ANAME + ' التفاعلي في التطبيق (' + RESULT.summary + '). أرغب في طلب: التحليل الكامل PDF + الشهادة باسمي، السعر: 29 درهم. المرجو إرسال طريقة الطلب والدفع.';
+  $('order').href = 'https://wa.me/212665112789?text=' + encodeURIComponent(waMsg);
+}
+
+$('send').onclick = async ()=>{
+  const em = $('mail').value.trim();
+  const msg = $('mailmsg');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ msg.textContent='أدخل بريدا إلكترونيا صحيحا.'; return; }
+  $('send').disabled=true; msg.textContent='...';
+  try{
+    const r = await fetch('/api/leads/collect',{method:'POST',headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({email:em, source:'miqyas-love', score:RESULT.total, profile:RESULT.prof.name})});
+    let j=null; try{ j = await r.json(); }catch(e){}
+    if(j&&j.ok) msg.textContent='تم التسجيل! ستصلك نسختك قريبا.';
+    else msg.textContent='خاصية الإرسال بالبريد قيد التفعيل حاليا، حمّل تقريرك الآن.';
+  }catch(e){ msg.textContent='تعذر الاتصال. تحقق من الإنترنت.'; }
+  $('send').disabled=false;
+};
+})();
+</script>
+</body>
+</html>
