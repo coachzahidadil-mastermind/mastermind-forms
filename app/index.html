@@ -494,7 +494,7 @@ body.mm-lock{overflow:hidden}
     <label for="sn">اسمك كيف بغيتي يبان</label><input id="sn" maxlength="60" placeholder="مثال: يوسف العلوي" autocomplete="name">
     <label for="sc">واتساب أو إيميل</label><input id="sc" maxlength="120" dir="ltr" placeholder="لإرسال الشهادة" autocomplete="off">
     <label>طريقة الدفع</label>
-    <div class="sp-pm" id="spm" role="radiogroup"><button type="button" role="radio" data-m="bank" aria-checked="true" class="on">تحويل بنكي</button><button type="button" role="radio" data-m="cashplus" aria-checked="false">CashPlus</button><button type="button" role="radio" data-m="wafacash" aria-checked="false">WafaCash</button><button type="button" role="radio" data-m="moneygram" aria-checked="false">MoneyGram</button><button type="button" role="radio" data-m="westernunion" aria-checked="false">Western Union</button><button type="button" role="radio" data-m="ria" aria-checked="false">Ria</button></div>
+    <div class="sp-pm" id="spm" role="radiogroup"><button type="button" role="radio" data-m="bank" aria-checked="true" class="on">تحويل مالي</button><button type="button" role="radio" data-m="cashplus" aria-checked="false">CashPlus</button><button type="button" role="radio" data-m="wafacash" aria-checked="false">WafaCash</button><button type="button" role="radio" data-m="moneygram" aria-checked="false">MoneyGram</button><button type="button" role="radio" data-m="westernunion" aria-checked="false">Western Union</button><button type="button" role="radio" data-m="ria" aria-checked="false">Ria</button></div>
     <label class="sp-tg"><span>اظهر اسمي فلوحة المؤسسين</span><input id="ss" type="checkbox" checked></label>
     <p class="meta" style="text-align:center;margin:6px 0">أو اختار: داعم مجهول</p>
     <div class="row" style="margin-top:8px"><button class="btn" id="sg" style="width:100%;font-size:18px;padding:14px">ساهم الآن</button></div>
@@ -512,7 +512,7 @@ body.mm-lock{overflow:hidden}
   </div>
   <div class="msg" id="spm2" role="status"></div>
   <h2>كل مساهم، بأي مبلغ، كيتاخد:</h2>
-  <ul class="sp-list"><li>شهادة رقمية "داعم مؤسس لـMASTERMIND AI" باسمك</li><li>بلاصة فلوحة المؤسسين (أو داعم مجهول)</li><li>كلمة شكر من الكوتش</li></ul>
+  <ul class="sp-list"><li>شهادة رقمية "داعم مؤسس لـMASTERMIND AI" باسمك</li><li>سلسلة «وراء الفكرة»: فيديو أسبوعي خاص بالداعمين</li><li>بلاصة فلوحة المؤسسين (أو داعم مجهول)</li><li>كلمة شكر من الكوتش</li></ul>
   <h2>لوحة المؤسسين</h2>
   <div id="swl" class="sp-wall"><span class="meta">...</span></div>
   <p class="meta" style="margin-top:18px">هذه مساهمة اختيارية لدعم المشروع. لا تُعدّ استثماراً ولا تمنح أرباحاً أو حصصاً، ولا تترتب عنها التزامات مالية على الطرفين.</p>
@@ -526,14 +526,18 @@ body.mm-lock{overflow:hidden}
   <p>أكاديمية ماستر مايند، بإشراف المدرب زهيد عادل (المغرب). للتواصل بخصوص بياناتك: coachzahidadil@gmail.com أو 0665112789.</p>
   <h2>المعطيات التي نجمعها</h2>
   <p>الاسم ورقم الهاتف والبريد الإلكتروني، والبرنامج الذي تطلبه، ورقم الطلب والمبلغ المتفق عليه، وصورة أو ملف إثبات التحويل المالي، وبيانات حساب العضو (الحالة ورمز الإحالة والنقاط). كلمات السر لا نحتفظ بها نصاً، بل تُخزَّن مشفّرة لدى مزود المصادقة.</p>
+  <p>صورة وصل التحويل قد تتضمن معلومات بنكية. يمكنك إخفاء ما لا يلزم منها (مثل رقم بطاقتك الوطنية) قبل الرفع، على أن يبقى المبلغ والتاريخ واسم المحوِّل ظاهرين.</p>
+  <h2>ملاحظة حول الحقول الحرة</h2>
+  <p>في خانة "ما الذي تريد تغييره في حياتك؟" وفي أي رسالة أخرى، لا تكتب معلومات حساسة مثل تفاصيل صحية أو دينية أو رقم بطاقتك الوطنية. اكتب فقط ما يلزم لنفهم طلبك.</p>
   <h2>لماذا نستعملها</h2>
   <p>لمعالجة طلبك والتواصل معك، والتحقق من الدفع، وإدارة العضوية والمكتبة ونقاط الإحالة. لا نبيع بياناتك ولا نشاركها لأغراض إعلانية.</p>
   <h2>الجهات التي تعالج البيانات</h2>
   <p>مزود البنية Supabase (قاعدة البيانات والتخزين والمصادقة)، وGitHub Pages لاستضافة واجهة التطبيق، وواتساب عندما تراسلنا أو نراسلك عبره.</p>
+  <p>تُخزَّن البيانات (قاعدة البيانات وإثباتات الدفع) لدى مزوّد Supabase على خوادم موجودة في ألمانيا (فرانكفورت، الاتحاد الأوروبي)، أي خارج المغرب. المستلم الوحيد لهذه البيانات هو المدرب زهيد عادل، ولا يطّلع عليها غيره سوى مزودي الخدمة المذكورين أعلاه بقدر ما تتطلبه الاستضافة التقنية.</p>
   <h2>الحفظ والحماية</h2>
   <p>إثباتات الدفع في مخزن خاص لا يطّلع عليه إلا المدرب. لا يرى العضو بيانات غيره. نحتفظ بالبيانات 24 شهراً بعد آخر نشاط، ويمكنك طلب حذفها قبل ذلك، مع مراعاة الالتزامات المحاسبية.</p>
   <h2>حقوقك</h2>
-  <p>يحق لك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها أو الاعتراض على معالجتها، وفق القانون المغربي 09-08. راسلنا على البريد أعلاه.</p>
+  <p>يحق لك الولوج إلى بياناتك وتصحيحها وطلب حذفها، كما يمكنك لأسباب مشروعة أن تعترض على معالجتها، وذلك وفق القانون المغربي 09-08. لممارسة هذه الحقوق راسل المدرب زهيد عادل على coachzahidadil@gmail.com أو 0665112789.</p>
   <h2>شروط الاستخدام</h2>
   <p>تبدأ الخدمات بعد التواصل مع المدرب والاتفاق على البرنامج والثمن. لا يُفعَّل أي برنامج بمجرد رفع الوصل، بل بعد التحقق من وصول المبلغ. الدفع حالياً بالتحويل المالي، وسيُضاف الدفع بالبطاقة لاحقاً.<br>يمكنك إلغاء أي جلسة بإشعار 24 ساعة على الأقل قبل موعدها. ويُسترجع كامل المبلغ إذا طلبت ذلك قبل بدء الجلسة الأولى.<br>مواد المكتبة للاستعمال الشخصي للعضو، ولا يجوز نشرها أو إعادة بيعها.<br>محتوى الأكاديمية للتوعية والتطوير الذاتي، ولا يغني عن الاستشارة الطبية أو النفسية أو القانونية المختصة.<br>يحق للأكاديمية إيقاف أي حساب يسيء الاستعمال. وتُنشر أي تعديلات على هذه الصفحة.</p>
 </section>
@@ -1050,7 +1054,7 @@ var T=Date.UTC(2026,11,31,23,0,0),s=document.getElementById("mmsoon"),d=Math.cei
 <script>
 /* ---- ادعم MASTERMIND AI (supporter program) ---- */
 (function(){
-var MN={bank:"تحويل بنكي",cashplus:"CashPlus",wafacash:"WafaCash",moneygram:"MoneyGram",westernunion:"Western Union",ria:"Ria"},SS={awaiting_transfer:"في انتظار التحويل",proof_sent:"وصلنا الوصل، في انتظار تأكيد المدرب",confirmed:"تم تأكيد مساهمتك. شكراً لك",rejected:"مرفوض"};
+var MN={bank:"تحويل مالي",cashplus:"CashPlus",wafacash:"WafaCash",moneygram:"MoneyGram",westernunion:"Western Union",ria:"Ria"},SS={awaiting_transfer:"في انتظار التحويل",proof_sent:"وصلنا الوصل، في انتظار تأكيد المدرب",confirmed:"تم تأكيد مساهمتك. شكراً لك",rejected:"مرفوض"};
 var method="bank",$=function(i){return document.getElementById(i)};
 function say(t){$("spm2").textContent=t||""}
 function sref(){try{return JSON.parse(localStorage.getItem("mm_sup1"))}catch(e){return null}}
@@ -1075,7 +1079,7 @@ $("spu").onclick=function(){var o=sref(),f=$("spf").files[0];if(!o)return;if(!f)
 if(["image/jpeg","image/png","image/webp","application/pdf"].indexOf(f.type)<0){say("صورة أو PDF فقط");return}
 var path="support/"+o.no+"/"+o.tk+"/"+Date.now()+"."+(f.type==="application/pdf"?"pdf":f.type.split("/")[1]);say("جار الرفع...");
 api("/storage/v1/object/receipts/"+path,{method:"POST",headers:{"Content-Type":f.type},body:f}).then(function(r){if(!r.ok)throw 0;return rp("register_supporter_proof",{p_ref:o.no,p_token:o.tk,p_file_path:path})}).then(function(ok){if(!ok){say("لم يُقبل الوصل");return}say("وصلنا الوصل. غادي يأكد الكوتش التحويل ✓");show()}).catch(function(){say("فشل الرفع")})};
-function bankgate(){rp("support_bank_open",{}).then(function(o){var bb=document.querySelector('#spm button[data-m="bank"]');if(!bb)return;if(o===true){bb.disabled=false;bb.textContent="تحويل بنكي";return}bb.disabled=true;bb.textContent="تحويل بنكي (قريباً)";bb.style.opacity=".5";if(method==="bank"){var c=document.querySelector('#spm button[data-m="cashplus"]');if(c)c.click()}}).catch(function(){})}
+function bankgate(){rp("support_bank_open",{}).then(function(o){var bb=document.querySelector('#spm button[data-m="bank"]');if(!bb)return;if(o===true){bb.disabled=false;bb.textContent="تحويل مالي";return}bb.disabled=true;bb.textContent="تحويل مالي (قريباً)";bb.style.opacity=".5";if(method==="bank"){var c=document.querySelector('#spm button[data-m="cashplus"]');if(c)c.click()}}).catch(function(){})}
 var done=0;function enter(){if(location.hash.slice(1)!=="support")return;bankgate();show();wall()}
 window.addEventListener("hashchange",enter);enter();
 })();
