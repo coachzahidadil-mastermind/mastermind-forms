@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقياس الثقة بالنفس | MASTERMIND ACADEMY</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--green:#0F3D2E;--green2:#0b2a1f;--gold:#C9A24B;--ivory:#F6F0E0;--ink:#2a2620}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(170deg,#0b2a1f,#123b2c 60%,#0b2a1f);color:var(--ivory);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 60px}
+.wrap{width:100%;max-width:430px}
+.brand{text-align:center;margin-bottom:18px}
+.brand .en{color:var(--gold);letter-spacing:3px;font-size:13px;font-weight:600}
+.brand .ar{color:var(--ivory);opacity:.75;font-size:12px;margin-top:4px}
+h1{font-size:30px;margin:6px 0 4px;text-align:center}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{text-align:center;opacity:.85;font-size:14px;line-height:1.9;margin-bottom:18px}
+.card{background:rgba(246,240,224,.06);border:1.5px solid rgba(201,162,75,.45);border-radius:20px;padding:20px;margin-bottom:14px}
+.facts{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.facts span{border:1px solid rgba(201,162,75,.5);color:var(--gold);border-radius:999px;padding:6px 12px;font-size:12px}
+.btn{display:block;width:100%;background:linear-gradient(160deg,#C9A24B,#a8843a);color:#fff;border:none;border-radius:999px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;margin-top:10px}
+.btn.ghost{background:rgba(201,162,75,.14);color:var(--gold);border:1px solid rgba(201,162,75,.55)}
+.btn:disabled{opacity:.5}
+.disc{font-size:11px;opacity:.65;text-align:center;line-height:1.8;margin-top:16px}
+.prog{display:flex;align-items:center;gap:10px;margin:14px 0 18px}
+.prog .lbl{font-size:12px;color:var(--gold);white-space:nowrap}
+.prog .bar{flex:1;height:6px;background:rgba(246,240,224,.15);border-radius:99px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#C9A24B,#e5c876);border-radius:99px;transition:width .3s}
+.dim{display:inline-block;border:1px solid rgba(201,162,75,.5);color:var(--gold);border-radius:999px;padding:5px 14px;font-size:12px;margin-bottom:12px}
+.qtext{font-size:21px;line-height:1.9;text-align:center;margin:16px 0 22px;min-height:76px}
+.opt{display:block;width:100%;background:rgba(246,240,224,.07);border:1.5px solid rgba(201,162,75,.4);color:var(--ivory);border-radius:16px;padding:14px;font-size:17px;cursor:pointer;margin-bottom:10px;text-align:center;transition:transform .1s}
+.opt:active{transform:scale(.97);background:rgba(201,162,75,.25)}
+.back{background:none;border:none;color:var(--ivory);opacity:.6;font-size:13px;cursor:pointer;margin-top:6px}
+/* report */
+.rep{background:#fdfbf5;color:var(--ink);border-radius:20px;padding:22px 18px;border:1px solid rgba(201,162,75,.5)}
+.rep .rh{text-align:center;color:var(--green);font-size:12px;opacity:.8}
+.rep h2{text-align:center;color:var(--green);font-size:24px;margin:8px 0 4px}
+.rep .dv{text-align:center;color:var(--gold);margin-bottom:14px}
+.score{background:linear-gradient(160deg,#0F3D2E,#0b2a1f);border-radius:16px;text-align:center;padding:18px;margin-bottom:8px}
+.score .n{color:var(--gold);font-size:40px;font-weight:800}
+.score .p{color:var(--ivory);font-size:22px;margin-top:6px}
+.dbars{margin:10px 0 16px}
+.dbar{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.dbar .dn{font-size:11px;width:88px;color:var(--ink);opacity:.8}
+.dbar .tr{flex:1;height:8px;background:rgba(15,61,46,.12);border-radius:99px;overflow:hidden}
+.dbar .tr i{display:block;height:100%;background:linear-gradient(90deg,#0F3D2E,#2c7a5b)}
+.dbar .dv2{font-size:11px;color:var(--green);font-weight:700;width:38px}
+.sec{background:#faf7ee;border:1.5px solid rgba(15,61,46,.35);border-radius:14px;padding:14px;margin-bottom:10px}
+.sec h3{color:var(--gold);font-size:16px;margin-bottom:6px}
+.sec p{font-size:14px;line-height:2;color:#33302a}
+.rep .disc2{font-size:10.5px;color:#777;text-align:center;margin-top:12px;line-height:1.8}
+.mailrow{display:flex;gap:8px;margin-top:10px}
+.mailrow input{flex:1;border:1.5px solid rgba(15,61,46,.4);border-radius:999px;padding:12px 14px;font-size:14px;background:#fff;color:var(--ink)}
+.mailrow button{background:var(--green);color:#fff;border:none;border-radius:999px;padding:12px 16px;font-size:14px;cursor:pointer;white-space:nowrap}
+.mailmsg{font-size:12.5px;margin-top:8px;text-align:center;color:var(--green);min-height:18px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="en">MASTERMIND ACADEMY</div><div class="ar">سلسلة مقاييس ماسترمايند · إعداد: زهيد عادل</div></div>
+
+  <div id="v-intro">
+    <h1>مقياس <em>الثقة بالنفس</em></h1>
+    <p class="sub">أربع وعشرون عبارة تقيس ثقتك في ستة أبعاد، من صورتك الذاتية إلى حضورك الاجتماعي، وتقرير شخصي يرسم طريقك من بذرة الثقة إلى ثقة راسخة.<br>أجب بصدق تام، فلا إجابة صحيحة وأخرى خاطئة.</p>
+    <div class="facts"><span>24 عبارة</span><span>دقيقتان</span><span>تقريرك فورا</span></div>
+    <button class="btn" id="start">ابدأ المقياس</button>
+    <p class="disc">هذا المقياس أداة وعي ذاتي للتطوير الشخصي، ولا يغني عن استشارة مختص نفسي عند الحاجة.</p>
+  </div>
+
+  <div id="v-q" class="hidden">
+    <div class="prog"><span class="lbl" id="plbl"></span><div class="bar"><i id="pbar"></i></div></div>
+    <div style="text-align:center"><span class="dim" id="qdim"></span></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="qback">‹ رجوع</button>
+  </div>
+
+  <div id="v-res" class="hidden">
+    <div class="rep" id="rep"></div>
+    <button class="btn" id="dl">حمّل تقريرك PDF</button>
+    <div class="card" style="margin-top:14px">
+      <div style="font-size:14px;margin-bottom:4px;text-align:center">تريد نسخة في بريدك؟ <span style="opacity:.7">(اختياري)</span></div>
+      <div class="mailrow"><input type="email" id="mail" placeholder="بريدك الإلكتروني" dir="ltr" style="text-align:left"><button id="send">أرسل</button></div>
+      <div class="mailmsg" id="mailmsg"></div>
+    </div>
+    <button class="btn ghost" id="again">أعد المقياس</button>
+  </div>
+</div>
+
+<script>
+(function(){
+const DATA = {"dims": ["الصورة الذاتية", "التحدث والتعبير", "القرارات والحدود", "مواجهة المواقف", "تقبل النقد", "الثقة الاجتماعية"], "options": ["أبدا", "أحيانا", "غالبا", "دائما"], "questions": [{"n": 1, "dim": 0, "rev": false, "t": "أشعر بالرضا عن نفسي كما أنا."}, {"n": 2, "dim": 0, "rev": true, "t": "أركز على عيوبي أكثر من مزاياي."}, {"n": 3, "dim": 0, "rev": false, "t": "أفتخر بإنجازاتي مهما صغرت."}, {"n": 4, "dim": 0, "rev": true, "t": "أقارن نفسي بالآخرين فأشعر بالنقص."}, {"n": 5, "dim": 1, "rev": false, "t": "أعبر عن رأيي بثقة في المجالس."}, {"n": 6, "dim": 1, "rev": true, "t": "يتلعثم لساني عندما يكون الانتباه عليّ."}, {"n": 7, "dim": 1, "rev": false, "t": "أستطيع قول «لا» عندما لا يناسبني الأمر."}, {"n": 8, "dim": 1, "rev": true, "t": "أصمت عن حقي خوفا من ردود الناس."}, {"n": 9, "dim": 2, "rev": false, "t": "أتخذ قراراتي بنفسي وأتحمل نتائجها."}, {"n": 10, "dim": 2, "rev": true, "t": "أحتاج موافقة الآخرين قبل معظم قراراتي."}, {"n": 11, "dim": 2, "rev": false, "t": "أحترم حدودي ولا أسمح بتجاوزها."}, {"n": 12, "dim": 2, "rev": true, "t": "أتراجع عن رأيي بمجرد معارضة أحدهم."}, {"n": 13, "dim": 3, "rev": false, "t": "أواجه المواقف الصعبة بدل تجنبها."}, {"n": 14, "dim": 3, "rev": true, "t": "يمنعني الخوف من الفشل عن المحاولة."}, {"n": 15, "dim": 3, "rev": false, "t": "أتعامل مع المفاجآت بهدوء وثبات."}, {"n": 16, "dim": 3, "rev": true, "t": "أشعر بالتوتر الشديد في المواقف الجديدة."}, {"n": 17, "dim": 4, "rev": false, "t": "أستفيد من النقد دون أن يكسرني."}, {"n": 18, "dim": 4, "rev": true, "t": "يؤثر فيّ النقد السلبي لأيام."}, {"n": 19, "dim": 4, "rev": false, "t": "أفرق بين نقدي كشخص ونقد عملي."}, {"n": 20, "dim": 4, "rev": true, "t": "أتجنب المدح خوفا من ألا أستحقه."}, {"n": 21, "dim": 5, "rev": false, "t": "أبدأ الحديث مع من لا أعرفهم بارتياح."}, {"n": 22, "dim": 5, "rev": true, "t": "أشعر أن الناس يراقبون أخطائي دائما."}, {"n": 23, "dim": 5, "rev": false, "t": "أحضر المناسبات الاجتماعية بثقة."}, {"n": 24, "dim": 5, "rev": true, "t": "أتجنب الظهور خوفا من التقييم."}], "profiles": [{"name": "بذرة الثقة", "lo": 24, "hi": 42, "secs": {"النتيجة": "مجموعك بين 24 و42: ثقتك بنفسك ما زالت بذرة في بدايتها. هذا ليس حكما عليك، بل نقطة بداية صادقة، وكل أشجار الثقة العالية بدأت بذرة صغيرة.", "التحليل": "قد تجد صوتك الداخلي الناقد أعلى من صوتك المشجع، وتتأثر كثيرا بآراء الناس وتقييمهم. غالبا ما تؤجل قراراتك خوفا من الخطأ، وتنسى إنجازاتك أمام أخطائك. هذه أنماط مكتسبة، وما اكتُسب يمكن أن يتغير بالتدريب.", "نقاط القوة": "صدقك مع نفسك: إجاباتك الصادقة أول خطوات التغيير. وعيك بما تحتاج تطويره. تواضعك الذي يجعلك قابلا للتعلم. وحساسيتك المرهفة التي إن فهمتها صارت ذكاء عاطفيا.", "مجالات التطوير": "الحديث الذاتي الإيجابي: راقب حوارك الداخلي وبدّل النقد بالتشجيع. القرارات الصغيرة: تدرب على حسم الأمور اليومية بنفسك. الاحتفاء بالإنجاز: دوّن نجاحاتك مهما صغرت. الحدود: تعلم قول «لا» بلطف وثبات.", "خطتك الأسبوعية": "السبت: اكتب ثلاث صفات تحبها في نفسك واقرأها بصوت عال. الأحد: اتخذ ثلاثة قرارات صغيرة بنفسك دون استشارة. الاثنين: قل «لا» لشيء واحد لا يناسبك. الثلاثاء: تحدث بجملة واحدة في مجلس أو مجموعة. الأربعاء: اكتب إنجازاتك في هذا الأسبوع. الخميس: امشِ مرفوع الرأس بخطى ثابتة عشر دقائق. الجمعة: راجع أسبوعك واكتب ما تعلمته عن نفسك."}}, {"name": "ثقة ناشئة", "lo": 43, "hi": 60, "secs": {"النتيجة": "مجموعك بين 43 و60: ثقتك ناشئة واعدة. لديك أساس طيب من تقدير الذات، وهو يحتاج التثبيت بالممارسة حتى يصير عادة لا تتزعزع.", "التحليل": "أنت تعرف قيمتك في معظم الأوقات، لكن ثقتك تتأرجح: قوية في المواقف المألوفة، وتهتز أمام الجديد أو النقد. قد تستشير كثيرا قبل القرار، وتراجع نفسك بعد الكلام. هذا طبيعي في مرحلة النشوء، والتدريب المنتظم يحوله إلى ثبات.", "نقاط القوة": "وعي ذاتي متوازن: تعرف مزاياك وتعرف ما ينقصك. قدرة على التعبير حين تكون مرتاحا. قبول التعلم من التجارب. وعلاقات إيجابية تدعم نموك.", "مجالات التطوير": "تثبيت الثقة في المواقف الجديدة: تدرب على الخروج من منطقة الراحة تدريجيا. الاستقلال في القرار: قلل الاستشارات في الأمور الصغيرة. تقبل النقد: افصل بين نقد العمل ونقد الشخص. الحضور الاجتماعي: مارس بدء الحوار مع أناس جدد.", "خطتك الأسبوعية": "السبت: جرب شيئا جديدا صغيرا خارج مألوفك. الأحد: اتخذ قرارا متوسطا بنفسك ونفذه. الاثنين: شارك رأيك في نقاش ولو مخالفا. الثلاثاء: ابدأ حديثا مع شخص لا تعرفه جيدا. الأربعاء: اطلب تغذية راجعة من شخص تثق به وتقبلها بصدر رحب. الخميس: أنجز مهمة مؤجلة واحتفل بها. الجمعة: اكتب موقفا اهتزت فيه ثقتك وما ستفعله غدا."}}, {"name": "ثقة متنامية", "lo": 61, "hi": 78, "secs": {"النتيجة": "مجموعك بين 61 و78: ثقتك متنامية وقوية. أنت تعرف قيمتك وتعبر عنها، وخطواتك ثابتة في معظم المجالات، مع مساحات للصقل ترفعك إلى الرسوخ.", "التحليل": "تمتلك صوتا داخليا مشجعا يغلب ناقدك في أغلب الأيام، وتواجه المواقف بشجاعة ملحوظة. قد تبقى مواقف محددة تستنزف ثقتك: نقد من شخص مهم، أو مجال جديد تماما، أو مقارنة مع نموذج ناجح. وعيك بهذه البقع هو مفتاح صقلها.", "نقاط القوة": "ثبات في التعبير والقرار. شجاعة في المواجهة والمحاولة. توازن صحي بين الثقة والتواضع. وقدرة على تحويل التجارب إلى دروس.", "مجالات التطوير": "الثقة تحت الضغط: تدرب على الثبات في المواقف الكبيرة. التحرر من المقارنة: قِس تقدمك بنفسك لا بالآخرين. القيادة: خذ أدوارا أكبر توسع ثقتك. المشاركة: انقل تجربتك لمن يحتاجها.", "خطتك الأسبوعية": "السبت: حدد موقفا كبيرا تواجهه هذا الأسبوع وخطط له. الأحد: تولَّ قيادة مهمة أو نشاط في عملك أو بيتك. الاثنين: شارك خبرتك مع شخص يحتاجها. الثلاثاء: راقب مقارناتك واستبدلها بقياس تقدمك الذاتي. الأربعاء: تحدث في موقف يتطلب حضورا واثقا. الخميس: اكتب ثلاثة مواقف ثبتَّ فيها هذا الأسبوع. الجمعة: خطط لتحد أكبر للأسبوع القادم."}}, {"name": "ثقة راسخة", "lo": 79, "hi": 96, "secs": {"النتيجة": "مجموعك بين 79 و96: ثقتك راسخة ومستقرة. أنت تعيش تقديرك لذاتك عادة يومية، وحضورك يلهم من حولك.", "التحليل": "نادرا ما يهزك نقد أو موقف، لأن ثقتك مبنية على معرفة عميقة بنفسك لا على مدح الناس. توازن بين الاعتزاز والتواضع، وتواجه الجديد بفضول لا بخوف. تذكّر أن الثقة الراسخة تسقي نفسها بالتعلم المستمر، وتزداد جمالا كلما نفعت غيرك.", "نقاط القوة": "استقرار داخلي عالٍ. حضور ملهم في المجالس. قرارات حاسمة ومسؤولة. وقدرة نادرة على تمكين الآخرين وبث الثقة فيهم.", "مجالات التطوير": "النمو المستمر: الثقة الراسخة تحتاج تحديات جديدة حتى لا تتحول إلى جمود. التواضع المتيقظ: راقب ألا تتحول الثقة إلى غرور. الإرث: وثّق تجربتك وانقلها. التوازن: امنح نفسك راحة دون شعور بالذنب.", "خطتك الأسبوعية": "السبت: خصص وقتا لتعلم شيء جديد تماما. الأحد: اكتب درسا من تجربتك وشاركه. الاثنين: ادعم شخصا تلمع ثقته من جديد. الثلاثاء: تحدَّ نفسك في مجال خارج إتقانك. الأربعاء: مارس الامتنان على نعمة الثقة. الخميس: راجع توازنك بين العطاء والراحة. الجمعة: خطط لإرث تتركه في مجالك."}}]};
+const $ = id => document.getElementById(id);
+let answers = new Array(24).fill(null), cur = 0;
+
+function show(v){
+  ['v-intro','v-q','v-res'].forEach(x=>$(x).classList.toggle('hidden', x!==v));
+  window.scrollTo(0,0);
+}
+function renderQ(){
+  const q = DATA.questions[cur];
+  $('plbl').textContent = 'العبارة ' + (cur+1) + ' من 24';
+  $('pbar').style.width = ((cur)/24*100) + '%';
+  $('qdim').textContent = DATA.dims[q.dim];
+  $('qtext').textContent = q.t;
+  $('opts').innerHTML = '';
+  DATA.options.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = o;
+    if(answers[cur]===i) b.style.background = 'rgba(201,162,75,.35)';
+    b.onclick = ()=>{ answers[cur]=i; if(cur<23){cur++; renderQ();} else finish(); };
+    $('opts').appendChild(b);
+  });
+  $('qback').style.visibility = cur>0 ? 'visible':'hidden';
+}
+$('start').onclick = ()=>{ cur=0; answers=new Array(24).fill(null); renderQ(); show('v-q'); };
+$('qback').onclick = ()=>{ if(cur>0){cur--; renderQ();} };
+$('again').onclick = ()=>show('v-intro');
+
+let RESULT = null;
+function finish(){
+  let total = 0; const dimScores = [0,0,0,0,0,0];
+  DATA.questions.forEach((q,i)=>{
+    const v = q.rev ? (4-answers[i]) : (answers[i]+1);
+    total += v; dimScores[q.dim] += v;
+  });
+  const prof = DATA.profiles.find(p=>total>=p.lo && total<=p.hi);
+  RESULT = {total, dimScores, prof};
+  renderResult();
+  show('v-res');
+}
+function renderResult(){
+  const {total, dimScores, prof} = RESULT;
+  let h = '<div class="rh">مقياس نفسي ✦ مقياس الثقة بالنفس</div><h2>تقريرك الشخصي</h2><div class="dv">✦</div>';
+  h += '<div class="score"><div class="n">' + total + ' / 96</div><div class="p">' + prof.name + '</div></div>';
+  h += '<div class="dbars">';
+  DATA.dims.forEach((d,i)=>{
+    const sc = dimScores[i];
+    h += '<div class="dbar"><span class="dn">'+d+'</span><span class="tr"><i style="width:'+(sc/16*100)+'%"></i></span><span class="dv2">'+sc+'/16</span></div>';
+  });
+  h += '</div>';
+  ['النتيجة','التحليل','نقاط القوة','مجالات التطوير','خطتك الأسبوعية'].forEach(s=>{
+    h += '<div class="sec"><h3>'+s+'</h3><p>'+prof.secs[s]+'</p></div>';
+  });
+  h += '<div class="disc2">هذا المقياس أداة وعي ذاتي للتطوير الشخصي، ولا يغني عن استشارة مختص نفسي عند الحاجة.<br>MASTERMIND ACADEMY · سلسلة مقاييس ماسترمايند · إعداد: زهيد عادل</div>';
+  $('rep').innerHTML = h;
+}
+
+/* ---------- PDF (canvas pages -> minimal PDF with JPEG streams) ---------- */
+function wrap(ctx, text, maxW){
+  const lines=[]; let line='';
+  for(const w of text.split(/\s+/)){
+    const t = line ? line+' '+w : w;
+    if(line && ctx.measureText(t).width > maxW){ lines.push(line); line=w; } else line=t;
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
+function makePages(){
+  const W=1240,H=1754,M=90;
+  const pages=[]; let ctx,y;
+  function newPage(){
+    const c=document.createElement('canvas'); c.width=W; c.height=H;
+    ctx=c.getContext('2d');
+    ctx.fillStyle='#fdfbf5'; ctx.fillRect(0,0,W,H);
+    ctx.direction='rtl'; ctx.textAlign='center';
+    ctx.fillStyle='#0F3D2E'; ctx.font='26px Tahoma'; ctx.globalAlpha=.75;
+    ctx.fillText('مقياس نفسي ✦ مقياس الثقة بالنفس', W/2, 80);
+    ctx.globalAlpha=1;
+    ctx.fillStyle='#C9A24B'; ctx.font='22px Tahoma';
+    ctx.fillText('— '+(pages.length+1)+' —', W/2, H-60);
+    y=140; pages.push(c);
+  }
+  function need(h){ if(y+h > H-110) newPage(); }
+  function sectionTitle(t){
+    need(120);
+    ctx.textAlign='right'; ctx.fillStyle='#C9A24B'; ctx.font='bold 34px Tahoma';
+    ctx.fillText(t, W-M, y+40); y+=64;
+  }
+  function para(t, lh){
+    lh = lh||46;
+    ctx.font='28px Tahoma'; ctx.fillStyle='#33302a'; ctx.textAlign='right';
+    const lines = wrap(ctx, t, W-2*M);
+    lines.forEach((l,i)=>{ need(lh); ctx.fillText(l, W-M, y+30); y+=lh; });
+    y+=10;
+  }
+  function secBox(title, body){
+    // measure
+    ctx.font='28px Tahoma';
+    const lines = wrap(ctx, body, W-2*M-56);
+    const bh = 70 + lines.length*46 + 24;
+    need(bh+20);
+    rrect(ctx, M, y, W-2*M, bh, 22);
+    ctx.fillStyle='#faf7ee'; ctx.fill();
+    ctx.strokeStyle='rgba(15,61,46,.4)'; ctx.lineWidth=2.5; ctx.stroke();
+    const sy=y; y+=30;
+    ctx.textAlign='right'; ctx.fillStyle='#C9A24B'; ctx.font='bold 32px Tahoma';
+    ctx.fillText(title, W-M-28, y+24); y+=56;
+    ctx.fillStyle='#33302a'; ctx.font='28px Tahoma';
+    lines.forEach(l=>{ ctx.fillText(l, W-M-28, y+20); y+=46; });
+    y = sy + bh + 18;
+  }
+  const {total, dimScores, prof} = RESULT;
+  newPage();
+  ctx.fillStyle='#0F3D2E'; ctx.font='bold 52px Tahoma'; ctx.textAlign='center';
+  ctx.fillText('تقريرك الشخصي', W/2, y+40); y+=92;
+  ctx.strokeStyle='#C9A24B'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(W/2-140,y); ctx.lineTo(W/2-30,y); ctx.moveTo(W/2+30,y); ctx.lineTo(W/2+140,y); ctx.stroke();
+  ctx.fillStyle='#C9A24B'; ctx.font='30px Tahoma'; ctx.fillText('✦', W/2, y+10); y+=44;
+  // score box
+  rrect(ctx, M, y, W-2*M, 210, 26);
+  const g = ctx.createLinearGradient(0,y,0,y+210); g.addColorStop(0,'#0F3D2E'); g.addColorStop(1,'#0b2a1f');
+  ctx.fillStyle=g; ctx.fill();
+  ctx.fillStyle='#C9A24B'; ctx.font='bold 84px Tahoma';
+  ctx.fillText(total + ' / 96', W/2, y+100);
+  ctx.fillStyle='#F6F0E0'; ctx.font='44px Tahoma';
+  ctx.fillText(prof.name, W/2, y+168);
+  y+=250;
+  // dimension bars
+  DATA.dims.forEach((d,i)=>{
+    const sc=dimScores[i]; need(54);
+    ctx.textAlign='right'; ctx.fillStyle='#33302a'; ctx.font='26px Tahoma';
+    ctx.fillText(d, W-M, y+24);
+    const bw = W-2*M-370;
+    rrect(ctx, M+110, y+4, bw, 26, 13); ctx.fillStyle='rgba(15,61,46,.12)'; ctx.fill();
+    rrect(ctx, M+110+bw*(1-sc/16), y+4, bw*sc/16, 26, 13); ctx.fillStyle='#1d5c44'; ctx.fill();
+    ctx.textAlign='left'; ctx.fillStyle='#0F3D2E'; ctx.font='bold 24px Tahoma';
+    ctx.fillText(sc+'/16', M+40, y+26);
+    y+=52;
+  });
+  y+=14;
+  ['النتيجة','التحليل','نقاط القوة','مجالات التطوير','خطتك الأسبوعية'].forEach(s=>secBox(s, prof.secs[s]));
+  need(120);
+  ctx.textAlign='center'; ctx.fillStyle='#777'; ctx.font='22px Tahoma';
+  ctx.fillText('هذا المقياس أداة وعي ذاتي للتطوير الشخصي، ولا يغني عن استشارة مختص نفسي عند الحاجة.', W/2, y+30); y+=40;
+  ctx.fillStyle='#C9A24B'; ctx.font='bold 24px Tahoma';
+  ctx.fillText('MASTERMIND ACADEMY · سلسلة مقاييس ماسترمايند · إعداد: زهيد عادل', W/2, y+30);
+  return pages;
+}
+
+function buildPDF(pages){
+  const enc = new TextEncoder();
+  const chunks=[]; let pos=0; const offsets={};
+  function push(b){ chunks.push(b); pos+=b.length; }
+  function pushStr(s){ push(enc.encode(s)); }
+  const N=pages.length;
+  const imgs = pages.map(c=>{
+    const du=c.toDataURL('image/jpeg',.85);
+    const bin=atob(du.split(',')[1]);
+    const arr=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+    return arr;
+  });
+  const PW=595, PH=842;
+  pushStr('%PDF-1.4\n');
+  function obj(n, body){ offsets[n]=pos; pushStr(n+' 0 obj\n'); body(); pushStr('\nendobj\n'); }
+  obj(1, ()=>pushStr('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, ()=>{ let k=''; for(let i=0;i<N;i++) k+=(3+i*3)+' 0 R '; pushStr('<< /Type /Pages /Kids ['+k+'] /Count '+N+' >>'); });
+  for(let i=0;i<N;i++){
+    const p=3+i*3, im=4+i*3, co=5+i*3;
+    obj(p, ()=>pushStr('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /Im '+im+' 0 R >> >> /Contents '+co+' 0 R >>'));
+    obj(im, ()=>{
+      pushStr('<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+imgs[i].length+' >>\nstream\n');
+      push(imgs[i]);
+      pushStr('\nendstream');
+    });
+    const cs='q\n'+PW+' 0 0 '+PH+' 0 0 cm\n/Im Do\nQ';
+    obj(co, ()=>pushStr('<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream'));
+  }
+  const xrefPos=pos;
+  const total=2+N*3;
+  let x='xref\n0 '+(total+1)+'\n0000000000 65535 f \n';
+  for(let n=1;n<=total;n++) x+=String(offsets[n]).padStart(10,'0')+' 00000 n \n';
+  pushStr(x);
+  pushStr('trailer\n<< /Size '+(total+1)+' /Root 1 0 R >>\nstartxref\n'+xrefPos+'\n%%EOF');
+  return new Blob(chunks, {type:'application/pdf'});
+}
+
+$('dl').onclick = ()=>{
+  const pages = makePages();
+  const blob = buildPDF(pages);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'تقرير-مقياس-الثقة-بالنفس.pdf';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+};
+
+$('send').onclick = async ()=>{
+  const em = $('mail').value.trim();
+  const msg = $('mailmsg');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ msg.textContent='أدخل بريدا إلكترونيا صحيحا.'; return; }
+  $('send').disabled=true; msg.textContent='...';
+  try{
+    const r = await fetch('/api/leads/collect',{method:'POST',headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({email:em, source:'miqyas-thiqqa', score:RESULT.total, profile:RESULT.prof.name})});
+    let j=null; try{ j = await r.json(); }catch(e){}
+    if(j&&j.ok) msg.textContent='تم التسجيل! ستصلك نسختك قريبا.';
+    else msg.textContent='خاصية الإرسال بالبريد قيد التفعيل حاليا، حمّل تقريرك الآن.';
+  }catch(e){ msg.textContent='تعذر الاتصال. تحقق من الإنترنت.'; }
+  $('send').disabled=false;
+};
+})();
+</script>
+</body>
+</html>
