@@ -82,6 +82,9 @@ a.stop:hover i,a.stop:focus-visible i,a.stop.on i{box-shadow:0 0 0 7px rgba(212,
 .sp p{margin:0;font-size:1.08rem;line-height:1.8}
 .sp .spx{position:absolute;top:8px;left:12px;background:none;border:none;color:var(--gold);font-size:1.05rem;cursor:pointer;font-family:inherit}
 @keyframes opf{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+body{-webkit-tap-highlight-color:transparent}
+.rings .ring:focus{outline:none}
+.rings .ring:focus-visible{outline:2px solid var(--gold-d);outline-offset:3px}
 .rings{position:relative;width:min(92vw,540px);aspect-ratio:1;margin:3.2rem auto 1rem}
 .rings .here{position:absolute;bottom:-8px;right:0;z-index:6}
 .rings .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;aspect-ratio:1;padding:0;cursor:pointer;font:inherit;color:inherit;background:none;border:2px solid var(--gold)}
@@ -289,8 +292,7 @@ button.core:hover,button.core:focus-visible{box-shadow:0 0 60px rgba(255,214,120
  mark();
  document.getElementById('spx').addEventListener('click',hide);
  rings.forEach(function(r,i){r.addEventListener('click',function(){
-  if(i===state&&state<3){state++;rings[state].classList.add('on');show(rings[state].dataset.k);mark();
-   setTimeout(function(){sp.scrollIntoView({behavior:'smooth',block:'nearest'})},450)}
+  if(state<3&&(i===0||i===state)){state++;rings[state].classList.add('on');show(rings[state].dataset.k);mark()}
   else{show(r.dataset.k)}})});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
 })();
