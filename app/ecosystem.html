@@ -74,6 +74,14 @@ h2{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:800;line-height:1.3}
 .stop.now i{background:var(--ink)}
 .stop b{font-size:1.3rem;display:block}.stop span{color:var(--gold-d)}
 .here{position:absolute;background:var(--gold);color:var(--dg);font-weight:700;border-radius:99px;padding:.4rem 1.2rem;font-size:.95rem}
+a.stop{text-decoration:none;color:inherit;cursor:pointer}
+a.stop i{transition:box-shadow .35s ease,transform .35s ease}
+a.stop:hover i,a.stop:focus-visible i,a.stop.on i{box-shadow:0 0 0 7px rgba(212,175,85,.28);transform:scale(1.08)}
+.sp{max-width:560px;margin:1.4rem auto 0;background:#0f3d2e;border:1.5px solid var(--gold);border-radius:18px;padding:1.3rem 1.6rem;color:#f6f0e0;text-align:center;position:relative;box-shadow:0 18px 50px rgba(8,30,22,.35);animation:opf .6s cubic-bezier(.22,1,.36,1)}
+.sp b{color:var(--gold);display:block;font-size:1.25rem;margin-bottom:.35rem}
+.sp p{margin:0;font-size:1.08rem;line-height:1.8}
+.sp .spx{position:absolute;top:8px;left:12px;background:none;border:none;color:var(--gold);font-size:1.05rem;cursor:pointer;font-family:inherit}
+@keyframes opf{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 .belong{background:var(--dg2);color:var(--iv);border-radius:26px;padding:34px;text-align:center;margin-top:1rem}
 .belong h4{color:var(--gold);font-size:1.6rem}.belong p{font-size:1.2rem;margin-top:.4rem}
 footer{background:var(--dg);color:#96803c;text-align:center;padding:28px;font-family:'DejaVu Sans',sans-serif;font-size:.8rem;letter-spacing:.2em}
@@ -185,14 +193,15 @@ button.core:hover,button.core:focus-visible{box-shadow:0 0 60px rgba(255,214,120
 
 <section class="light" id="supporter"><div class="rays"></div><div class="wrap">
  <div class="eyebrow gold">SUPPORTERS</div>
- <h2>رحلة الداعم</h2><p class="lead" style="max-width:none">رؤية طويلة المدى، وأنت جزء من القصة منذ البداية.</p>
+ <h2>رحلة الداعم</h2><p class="lead" style="max-width:none">أنت لا تدعم مشروعاً فقط، بل تكون جزءاً من القصة منذ فصلها الأول.</p>
  <div class="path"><svg viewBox="0 0 1000 260" preserveAspectRatio="none"><path d="M930 200 C 800 200, 760 140, 640 140 S 420 90, 330 90 S 150 50, 70 50" fill="none" stroke="#d4af55" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
-  <div class="stop now" style="right:7%;top:77%"><i></i><b>اليوم</b><span>الفصل الأول يبدأ</span></div>
-  <div class="stop" style="right:36%;top:54%"><i></i><b>الطريق</b><span>يتسع</span></div>
-  <div class="stop" style="right:67%;top:35%"><i></i><b>المنظومة</b><span>تتشكل</span></div>
-  <div class="stop" style="right:93%;top:19%"><i></i><b>بعدها</b><span>أفق أبعد</span></div>
+  <a class="stop now" data-k="day" href="#sp" style="right:7%;top:77%"><i></i><b>اليوم</b><span>الفصل الأول يبدأ</span></a>
+  <a class="stop" data-k="y1" href="#sp" style="right:36%;top:54%"><i></i><b>السنة الأولى</b><span>نؤسس الأساس</span></a>
+  <a class="stop" data-k="y3" href="#sp" style="right:67%;top:35%"><i></i><b>السنة الثالثة</b><span>المنظومة تكتمل</span></a>
+  <a class="stop" data-k="after" href="#sp" style="right:93%;top:19%"><i></i><b>بعدها</b><span>المدرسة والمؤسسة</span></a>
   <div class="here" style="right:2%;top:42%">الداعمون هنا</div></div>
- <div class="belong"><h4>مكانك في المجتمع</h4><p>جزء من القصة منذ البداية</p></div></div></section>
+ <div class="sp" id="sp" hidden><button class="spx" id="spx" aria-label="إغلاق">✕</button><b id="spt"></b><p id="spxx"></p></div>
+ <div class="belong"><h4>مكانك في المجتمع</h4><p>اسمك ضمن من شاركوا في بناء الأساس، وانتماء دائم إلى مجتمع ماستر مايند أكاديمي</p></div></div></section>
 <section class="dark" id="legacy" style="text-align:center;padding:120px 6vw"><div class="rays"></div><div class="wrap">
  <div class="eyebrow">LEGACY</div>
  <h2 style="margin-top:1rem">نبني اليوم ما يبقى أثره بعدنا</h2>
@@ -233,6 +242,25 @@ button.core:hover,button.core:focus-visible{box-shadow:0 0 60px rgba(255,214,120
   document.getElementById('opt').textContent=t[0];
   document.getElementById('opxx').textContent=t[1];
   op.hidden=false})});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
+})();
+(function(){
+ var sp=document.getElementById('sp');if(!sp)return;
+ var stops=[].slice.call(document.querySelectorAll('a.stop'));
+ var T={day:['اليوم','كل قصة كبيرة تبدأ بخطوة. اليوم يُفتح الفصل الأول، والداعمون الأوائل هم من يكتبونه بأسمائهم؛ ما يُزرع الآن يبقى أثره في كل ما يأتي بعده.'],
+  y1:['السنة الأولى','في السنة الأولى يترسّخ الأساس: مجتمع يكبر وطريق يتّضح. من يقف هنا يكون من بُناة القاعدة التي يقوم عليها كل ما بعدها.'],
+  y3:['السنة الثالثة','مع السنة الثالثة تكتمل المنظومة وتتصل حلقاتها بعضها ببعض؛ الرؤية التي بدأت حلماً تصير بيتاً قائماً يستقبل أهله.'],
+  after:['بعدها','الأفق أبعد: مدرسة تُخرّج الأجيال ومؤسسة تبقى بعدنا؛ صدقة جارية يمتد خيرها إلى من لم يولدوا بعد.']};
+ function hide(){sp.hidden=true;stops.forEach(function(x){x.classList.remove('on')})}
+ document.getElementById('spx').addEventListener('click',hide);
+ stops.forEach(function(st){st.addEventListener('click',function(e){
+  e.preventDefault();
+  var t=T[st.dataset.k];if(!t)return;
+  stops.forEach(function(x){x.classList.remove('on')});st.classList.add('on');
+  document.getElementById('spt').textContent=t[0];
+  document.getElementById('spxx').textContent=t[1];
+  sp.hidden=false;
+  sp.scrollIntoView({behavior:'smooth',block:'nearest'})})});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
 })();
 </script>
