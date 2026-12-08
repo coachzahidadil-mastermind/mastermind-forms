@@ -88,22 +88,24 @@ body{-webkit-tap-highlight-color:transparent}
 .rings .ring:focus-visible{outline:2px solid var(--gold-d);outline-offset:3px}
 .rings{position:relative;width:min(92vw,540px);aspect-ratio:1;margin:3.2rem auto 1rem}
 .rings .here{position:absolute;bottom:-8px;right:0;z-index:6}
-.rings .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;aspect-ratio:1;padding:0;cursor:pointer;font:inherit;color:inherit;background:none;border:2px solid var(--gold)}
-.rings .r0{width:27%;background:var(--dg2);display:grid;place-items:center;text-align:center;box-shadow:0 0 60px rgba(212,175,85,.25)}
+.rings .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;aspect-ratio:1;padding:0;cursor:pointer;font:inherit;color:inherit;background:none;border:none}
+.rings .ring::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);-webkit-mask:conic-gradient(from -34deg at 50% 50%,transparent 0 68deg,#000 68deg);mask:conic-gradient(from -34deg at 50% 50%,transparent 0 68deg,#000 68deg)}
+.rings .r0::before{-webkit-mask:none;mask:none}
+.rings .r0{width:27%;border:2px solid var(--gold);background:var(--dg2);display:grid;place-items:center;text-align:center;box-shadow:0 0 60px rgba(212,175,85,.25)}
 .rings .r0 .rc b{display:block;color:#f6f0e0;font-size:1.15rem}
 .rings .r0 .rc span{color:var(--gold);font-size:.78rem}
-.rings .r1{width:51%}.rings .r2{width:75%}.rings .r3{width:98%}
-.rings .r1,.rings .r2,.rings .r3{transition:transform .95s cubic-bezier(.22,1,.36,1),opacity .95s ease,box-shadow .4s ease}
-.rings.js .r1:not(.on),.rings.js .r2:not(.on),.rings.js .r3:not(.on){transform:translate(-50%,-50%) scale(.05);opacity:0;pointer-events:none}
-.rings .rl{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--iv);padding:.12rem .8rem;border-radius:14px;text-align:center;white-space:nowrap;line-height:1.4;box-shadow:0 0 0 5px var(--iv)}
-.rings .rl b{display:block;font-size:1.02rem}
-.rings .rl span{color:var(--gold-d);font-size:.76rem}
-.rings .r3 .rl{top:-4px;transform:translate(-50%,-100%)}
+.rings .r1{width:44%}.rings .r2{width:62%}.rings .r3{width:80%}.rings .r4{width:98%}
+.rings .r1,.rings .r2,.rings .r3,.rings .r4{transition:transform .95s cubic-bezier(.22,1,.36,1),opacity .95s ease,box-shadow .4s ease}
+.rings.js .r1:not(.on),.rings.js .r2:not(.on),.rings.js .r3:not(.on),.rings.js .r4:not(.on){transform:translate(-50%,-50%) scale(.05);opacity:0;pointer-events:none}
+.rings .rl{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--iv);padding:.12rem .8rem;border-radius:14px;text-align:center;white-space:nowrap;line-height:1.4;box-shadow:0 0 0 6px var(--iv)}
+.rings .rl b{display:inline;font-size:1.02rem}
+.rings .rl span{display:block;color:var(--gold-d);font-size:.76rem}
+.rings .r4 .rl{top:-4px;transform:translate(-50%,-100%)}
 .rings .rc em{display:block;font-style:normal;font-family:'DejaVu Sans',sans-serif;letter-spacing:.18em;direction:ltr;font-size:.68rem;color:var(--gold)}
-.rings .rl em{display:block;font-style:normal;font-family:'DejaVu Sans',sans-serif;letter-spacing:.18em;direction:ltr;font-size:.66rem;color:var(--gold-d)}
-.rings .ring.act{border-width:3px;animation:ringpulse 2.4s ease-in-out infinite}
+.rings .rl em{display:inline-block;margin-inline-end:.4em;font-style:normal;font-family:'DejaVu Sans',sans-serif;letter-spacing:.18em;direction:ltr;font-size:.66rem;color:var(--gold-d)}
+.rings .ring.act::before{border-width:3px;animation:ringpulse 2.4s ease-in-out infinite}
 @keyframes ringpulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,85,.4)}50%{box-shadow:0 0 0 15px rgba(212,175,85,0)}}
-@media(max-width:600px){.rings .rl b{font-size:.82rem}.rings .rl span{font-size:.66rem}.rings .r0 .rc{display:block;width:100%;box-sizing:border-box;padding:0 8%;line-height:1.35}.rings .r0 .rc b{font-size:.88rem}.rings .r0 .rc span{font-size:.52rem}.rings .here{font-size:.8rem;padding:.25rem .9rem}}
+@media(max-width:600px){.rings .rl b{font-size:.82rem}.rings .rl span{display:none}.rings .rl span{font-size:.66rem}.rings .r0 .rc{display:block;width:100%;box-sizing:border-box;padding:0 8%;line-height:1.35}.rings .r0 .rc b{font-size:.88rem}.rings .r0 .rc span{font-size:.52rem}.rings .here{font-size:.8rem;padding:.25rem .9rem}}
 .belong{background:var(--dg2);color:var(--iv);border-radius:26px;padding:34px;text-align:center;margin-top:1rem}
 .belong h4{color:var(--gold);font-size:1.6rem}.belong p{font-size:1.2rem;margin-top:.4rem}
 footer{background:var(--dg);color:#96803c;text-align:center;padding:28px;font-family:'DejaVu Sans',sans-serif;font-size:.8rem;letter-spacing:.2em}
@@ -218,16 +220,18 @@ button.core:hover,button.core:focus-visible{box-shadow:0 0 60px rgba(255,214,120
  <h2>رحلة الداعم</h2><p class="lead" style="max-width:none">أنت لا تدعم مشروعاً فقط، بل تكون جزءاً من القصة منذ فصلها الأول.</p>
  <div class="rings" id="rings">
   <div class="here">الداعمون هنا</div>
-  <button class="ring r3" data-k="after" aria-label="بعدها"><span class="rl"><b>بعدها</b><span>المدرسة والمؤسسة</span></span></button>
-  <button class="ring r2" data-k="y3" aria-label="السنة الثالثة"><span class="rl"><em>2029</em><b>السنة الثالثة</b><span>المنظومة تكتمل</span></span></button>
-  <button class="ring r1" data-k="y1" aria-label="السنة الأولى"><span class="rl"><em>2027</em><b>السنة الأولى</b><span>نؤسس الأساس</span></span></button>
-  <button class="ring r0" data-k="day" aria-label="اليوم"><span class="rc"><em>2026</em><b>اليوم</b><span>الفصل الأول يبدأ</span></span></button>
+  <button class="ring r4" data-k="after" aria-label="بعدها"><span class="rl"><b>بعدها</b><span>المدرسة والمؤسسة</span></span></button>
+  <button class="ring r3" data-k="y4" aria-label="الأثر"><span class="rl"><em>2030</em><b>الأثر</b><span>أثر يبقى لأجيال</span></span></button>
+  <button class="ring r2" data-k="y3" aria-label="المنظومة كاملة"><span class="rl"><em>2029</em><b>المنظومة كاملة</b><span>المنظومة تكتمل</span></span></button>
+  <button class="ring r1" data-k="y2" aria-label="البناء"><span class="rl"><em>2028</em><b>البناء</b><span>مجتمع يكبر وطريق يتّضح</span></span></button>
+  <button class="ring r0" data-k="day" aria-label="اليوم"><span class="rc"><em>2027</em><b>اليوم</b><span>نؤسس الأساس</span></span></button>
  </div>
  <div class="sp" id="sp" hidden><button class="spx" id="spx" aria-label="إغلاق">✕</button><b id="spt"></b><p id="spxx"></p></div>
  <noscript><div class="sp" style="text-align:right">
-  <p><b>اليوم:</b> كل قصة كبيرة تبدأ بخطوة. اليوم يُفتح الفصل الأول، والداعمون الأوائل هم من يكتبونه بأسمائهم؛ ما يُزرع الآن يبقى أثره في كل ما يأتي بعده.</p>
-  <p><b>السنة الأولى:</b> في السنة الأولى يترسّخ الأساس: مجتمع يكبر وطريق يتّضح. من يقف هنا يكون من بُناة القاعدة التي يقوم عليها كل ما بعدها.</p>
-  <p><b>السنة الثالثة:</b> مع السنة الثالثة تكتمل المنظومة وتتصل حلقاتها بعضها ببعض؛ الرؤية التي بدأت حلماً تصير بيتاً قائماً يستقبل أهله.</p>
+  <p><b>اليوم:</b> سنة جديدة تبدأ. اليوم يُرسى الأساس، والداعمون الأوائل يكتبونه بأسمائهم؛ ما يُزرع الآن يبقى أثره في كل ما يأتي بعده.</p>
+  <p><b>البناء:</b> يعلو البناء على أساس راسخ: مجتمع يكبر وطريق يتّضح. من يقف هنا يكون من بُناة القاعدة التي يقوم عليها كل ما بعدها.</p>
+  <p><b>المنظومة كاملة:</b> تكتمل المنظومة وتتصل حلقاتها بعضها ببعض؛ الرؤية التي بدأت حلماً تصير بيتاً قائماً يستقبل أهله.</p>
+  <p><b>الأثر:</b> بعد اكتمال المنظومة يمتد الأثر: بيت قائم يستقبل أهله، وخيره يصل إلى أجيال تتوالى.</p>
   <p><b>بعدها:</b> الأفق أبعد: مدرسة تُخرّج الأجيال ومؤسسة تبقى بعدنا؛ صدقة جارية يمتد خيرها إلى من لم يولدوا بعد.</p>
  </div></noscript>
  <div class="belong"><h4>مكانك في المجتمع</h4><p>اسمك ضمن من شاركوا في بناء الأساس، وانتماء دائم إلى مجتمع ماستر مايند أكاديمي</p></div></div></section>
@@ -277,14 +281,15 @@ button.core:hover,button.core:focus-visible{box-shadow:0 0 60px rgba(255,214,120
  var R=document.getElementById('rings');if(!R)return;
  var sp=document.getElementById('sp');
  var rings=[].slice.call(R.querySelectorAll('.ring')).reverse();
- /* rings is now [r0(day), r1(y1), r2(y3), r3(after)] */
- var T={day:['اليوم','كل قصة كبيرة تبدأ بخطوة. اليوم يُفتح الفصل الأول، والداعمون الأوائل هم من يكتبونه بأسمائهم؛ ما يُزرع الآن يبقى أثره في كل ما يأتي بعده.'],
-  y1:['السنة الأولى','في السنة الأولى يترسّخ الأساس: مجتمع يكبر وطريق يتّضح. من يقف هنا يكون من بُناة القاعدة التي يقوم عليها كل ما بعدها.'],
-  y3:['السنة الثالثة','مع السنة الثالثة تكتمل المنظومة وتتصل حلقاتها بعضها ببعض؛ الرؤية التي بدأت حلماً تصير بيتاً قائماً يستقبل أهله.'],
+ /* rings is now [r0(day), r1(y2), r2(y3), r3(y4), r4(after)] */
+ var T={day:['اليوم','سنة جديدة تبدأ. اليوم يُرسى الأساس، والداعمون الأوائل يكتبونه بأسمائهم؛ ما يُزرع الآن يبقى أثره في كل ما يأتي بعده.'],
+  y2:['البناء','يعلو البناء على أساس راسخ: مجتمع يكبر وطريق يتّضح. من يقف هنا يكون من بُناة القاعدة التي يقوم عليها كل ما بعدها.'],
+  y3:['المنظومة كاملة','تكتمل المنظومة وتتصل حلقاتها بعضها ببعض؛ الرؤية التي بدأت حلماً تصير بيتاً قائماً يستقبل أهله.'],
+  y4:['الأثر','بعد اكتمال المنظومة يمتد الأثر: بيت قائم يستقبل أهله، وخيره يصل إلى أجيال تتوالى.'],
   after:['بعدها','الأفق أبعد: مدرسة تُخرّج الأجيال ومؤسسة تبقى بعدنا؛ صدقة جارية يمتد خيرها إلى من لم يولدوا بعد.']};
  R.classList.add('js');
  var state=0;
- function mark(){rings.forEach(function(r,i){r.classList.toggle('act',i===state&&state<3)})}
+ function mark(){rings.forEach(function(r,i){r.classList.toggle('act',i===state&&state<4)})}
  function show(k){var t=T[k];if(!t)return;
   document.getElementById('spt').textContent=t[0];
   document.getElementById('spxx').textContent=t[1];
@@ -293,7 +298,7 @@ button.core:hover,button.core:focus-visible{box-shadow:0 0 60px rgba(255,214,120
  mark();
  document.getElementById('spx').addEventListener('click',hide);
  rings.forEach(function(r,i){r.addEventListener('click',function(){
-  if(state<3&&(i===0||i===state)){state++;rings[state].classList.add('on');show(rings[state].dataset.k);mark()}
+  if(state<4&&(i===0||i===state)){state++;rings[state].classList.add('on');show(rings[state].dataset.k);mark()}
   else{show(r.dataset.k)}})});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
 })();
