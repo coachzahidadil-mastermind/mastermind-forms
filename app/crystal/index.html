@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سول البلورة | MASTERMIND ACADEMY</title>
+<style>
+:root{--night:#050b16;--night2:#0d1f3c;--gold:#C9A24B;--gold2:#e8c97e;--ivory:#F6F0E0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% 22%,#12294d 0%,#0a1730 45%,#050b16 100%);color:var(--ivory);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:26px 16px 60px;overflow-x:hidden}
+.star{position:fixed;border-radius:50%;background:#fff;opacity:.5;pointer-events:none;animation:tw 3s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.7}}
+.wrap{width:100%;max-width:430px;position:relative;z-index:2}
+.brand{text-align:center;margin-bottom:14px}
+.brand .en{color:var(--gold);letter-spacing:3px;font-size:13px;font-weight:600}
+.brand .ar{color:var(--ivory);opacity:.7;font-size:12px;margin-top:4px}
+.backlink{display:inline-block;color:var(--gold);text-decoration:none;font-size:13px;border:1px solid rgba(201,162,75,.45);border-radius:999px;padding:5px 14px;margin-bottom:14px;opacity:.9}
+h1{font-size:34px;margin:4px 0 2px;text-align:center;text-shadow:0 0 24px rgba(201,162,75,.35)}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{text-align:center;opacity:.85;font-size:14px;line-height:2;margin-bottom:16px}
+.cb-scene{display:flex;flex-direction:column;align-items:center;margin:8px 0 18px}
+.cb-ball{position:relative;width:230px;height:230px;border-radius:50%;
+ background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.30),rgba(170,205,255,.10) 38%,rgba(30,55,105,.30) 70%,rgba(8,16,35,.55));
+ border:1.5px solid rgba(201,162,75,.55);
+ box-shadow:0 0 70px rgba(201,162,75,.28),0 0 130px rgba(90,130,220,.18),inset 0 -18px 46px rgba(201,162,75,.14),inset 0 14px 34px rgba(255,255,255,.07);
+ overflow:hidden}
+.cb-ball.locked{filter:saturate(.4) brightness(.65)}
+.cb-mist{position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(201,162,75,.20),transparent 30%,rgba(140,170,255,.16) 55%,transparent 70%,rgba(201,162,75,.12),transparent);filter:blur(14px);animation:spin 9s linear infinite}
+.cb-scene.thinking .cb-mist{animation-duration:1.6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cb-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 1.4s}
+.cb-num.on{opacity:1}
+.cb-num .n{font-size:74px;font-weight:800;color:var(--gold2);text-shadow:0 0 30px rgba(232,201,126,.85),0 0 70px rgba(201,162,75,.5);line-height:1}
+.cb-num .lbl{font-size:12px;color:var(--ivory);opacity:.85;margin-top:6px}
+.cb-lockicon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52px;color:var(--gold);opacity:.9}
+.cb-stand{width:150px;height:14px;background:linear-gradient(180deg,#e8c97e,#8a6d2f);border-radius:50%;margin-top:-8px;box-shadow:0 4px 18px rgba(0,0,0,.6)}
+.cb-stand2{width:190px;height:10px;background:linear-gradient(180deg,#a8843a,#5e4a1e);border-radius:50%;margin-top:-4px}
+.cb-cap{min-height:52px;text-align:center;font-size:15px;color:var(--gold2);opacity:0;transition:opacity .8s;line-height:1.9;margin-top:14px}
+.cb-cap.on{opacity:1}
+.card{background:rgba(246,240,224,.05);border:1.5px solid rgba(201,162,75,.4);border-radius:18px;padding:18px;margin-bottom:14px}
+.lbl-gold{display:inline-block;font-size:12px;color:#0a1730;background:linear-gradient(160deg,#e8c97e,#C9A24B);border-radius:999px;padding:3px 14px;font-weight:700;margin-bottom:8px}
+.btn{display:block;width:100%;background:linear-gradient(160deg,#C9A24B,#a8843a);color:#fff;border:none;border-radius:999px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;text-align:center;box-shadow:0 6px 20px rgba(201,162,75,.3);text-decoration:none}
+.btn.ghost{background:transparent;border:1.5px solid rgba(201,162,75,.6);color:var(--gold);box-shadow:none}
+.btn+.btn{margin-top:10px}
+input[type=date],input[type=text],input[type=email]{width:100%;background:rgba(246,240,224,.07);border:1.5px solid rgba(201,162,75,.55);color:var(--ivory);border-radius:14px;padding:13px;font-size:16px;font-family:inherit;text-align:center;color-scheme:dark;margin-bottom:12px}
+input[type=text]{letter-spacing:2px;text-transform:uppercase;direction:ltr}
+.reveal-name{text-align:center;font-size:22px;color:var(--gold2);margin:2px 0 10px;text-shadow:0 0 18px rgba(201,162,75,.4)}
+.whisper{text-align:center;font-size:15.5px;line-height:2.1;color:var(--ivory);opacity:.94;margin-bottom:16px}
+.sec{display:none;animation:fadein 1s}
+.sec.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sec h3{color:var(--gold);font-size:16px;margin-bottom:8px}
+.sec p{font-size:15px;line-height:2.05;opacity:.95}
+.msg-card{border-color:var(--gold);background:linear-gradient(170deg,rgba(201,162,75,.14),rgba(201,162,75,.05))}
+.discl{text-align:center;font-size:12px;opacity:.65;line-height:1.9;margin:18px 0 8px}
+.master-tag{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:2px 12px;font-size:11px;margin-bottom:6px}
+.err{color:#e8a0a0;font-size:13px;text-align:center;min-height:20px;margin-bottom:8px}
+.okmsg{color:#9fd8b4;font-size:13px;text-align:center;min-height:20px;margin-top:8px}
+.code-lab{font-size:13px;opacity:.85;text-align:center;margin:14px 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="brand"><div class="en">MASTERMIND ACADEMY</div><div class="ar">سلسلة مقاييس ماسترمايند · إعداد: زهيد عادل</div></div>
+ <a class="backlink" href="../index.html#store">‹ رجوع للمتجر</a>
+
+ <!-- LOCK -->
+ <div id="s-lock" style="display:none">
+  <h1>سول <em>البلورة</em></h1>
+  <p class="sub">البلورة تنتظر من يفتح سرّها...</p>
+  <div class="cb-scene">
+   <div class="cb-ball locked"><div class="cb-mist"></div><div class="cb-lockicon">✦</div></div>
+   <div class="cb-stand"></div><div class="cb-stand2"></div>
+  </div>
+  <div class="card">
+   <span class="lbl-gold">تجربة مدفوعة · 59 درهم</span>
+   <p style="font-size:14px;line-height:2;opacity:.9">تجربة رمزية تفاعلية: البلورة تقرأ صدى ميلادك، تكشف رقم مسار حياتك، وتفتح تقريرك الشخصي قسما قسما... مع تقرير PDF تحمله فورا.</p>
+  </div>
+  <a class="btn" href="https://wa.me/212665112789?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%3A%20%D8%B3%D9%88%D9%84%20%D8%A7%D9%84%D8%A8%D9%84%D9%88%D8%B1%D8%A9%20%E2%80%94%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%85%D8%B3%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9%D8%8C%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%2059%20%D8%AF%D8%B1%D9%87%D9%85.%20%D8%A7%D9%84%D9%85%D8%B1%D8%AC%D9%88%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D9%88%D8%A7%D9%84%D8%AF%D9%81%D8%B9." target="_blank" rel="noopener">اطلب عبر واتساب · 59 درهم</a>
+  <div class="code-lab">عندك رمز الوصول؟ أدخله هنا:</div>
+  <input type="text" id="code" placeholder="MA-BALOURA-00000" autocomplete="off">
+  <button class="btn ghost" id="unlock">افتح التجربة</button>
+  <div class="err" id="lockerr"></div>
+ </div>
+
+ <!-- INTRO -->
+ <div id="s-intro" style="display:none">
+  <h1>سول <em>البلورة</em></h1>
+  <p class="sub">أدخل تاريخ ميلادك... واسأل.<br>البلورة تجيب بصوتها القديم، وتكشف لك مسارك قسما قسما.</p>
+  <div class="cb-scene">
+   <div class="cb-ball"><div class="cb-mist"></div></div>
+   <div class="cb-stand"></div><div class="cb-stand2"></div>
+  </div>
+  <div class="card">
+   <span class="lbl-gold">همسة قبل السؤال</span>
+   <p style="font-size:14px;line-height:2;opacity:.9">البلورة لا تسأل عن اسمك ولا عن سرّك... تاريخ ميلادك وحده مفتاح الرؤيا.</p>
+  </div>
+  <input type="date" id="bd" max="2025-12-31" min="1920-01-01">
+  <div class="err" id="bderr"></div>
+  <button class="btn" id="ask">اسأل البلورة</button>
+  <p class="discl">تجربة رمزية للتأمل والتوجيه... والقرار لك وحدك.</p>
+ </div>
+
+ <!-- CONSULTING / REVEAL -->
+ <div id="s-reveal" style="display:none">
+  <div class="cb-scene thinking" id="ball-think">
+   <div class="cb-ball"><div class="cb-mist"></div><div class="cb-num" id="cbnum"><div class="n" id="cbn"></div><div class="lbl">رقم مسار حياتك</div></div></div>
+   <div class="cb-stand"></div><div class="cb-stand2"></div>
+   <div class="cb-cap" id="cap"></div>
+  </div>
+  <div id="reveal-box" style="display:none">
+   <div class="reveal-name" id="rname"></div>
+   <div style="text-align:center" id="rmaster"></div>
+   <p class="whisper" id="rwhisper"></p>
+   <button class="btn" id="open-report">افتح ما رأته البلورة</button>
+  </div>
+ </div>
+
+ <!-- REPORT -->
+ <div id="s-report" style="display:none">
+  <h1 style="font-size:26px">ما رأته <em>البلورة</em></h1>
+  <p class="sub" id="rep-sub"></p>
+  <div id="secs"></div>
+  <button class="btn ghost" id="more">أكمل القراءة ▾</button>
+  <div id="done" style="display:none">
+   <button class="btn" id="pdf">حمّل تقريرك PDF</button>
+   <div class="card" style="margin-top:14px">
+    <span class="lbl-gold">تريد نسخة في بريدك؟ (اختياري)</span>
+    <input type="email" id="mail" placeholder="بريدك الإلكتروني" style="direction:ltr">
+    <button class="btn ghost" id="send">أرسل لي نسخة</button>
+    <div class="okmsg" id="mailmsg"></div>
+   </div>
+   <p class="discl" id="discl"></p>
+   <button class="btn ghost" id="again">استشر البلورة من جديد</button>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+const DATA={"paths": [{"n": 1, "name": "القائد", "master": false, "whisper": "واحد... أول الأرقام وأبوها. من يحمله يولد والطريق تنتظر من يفتتحها.", "personality": "أرى فيك نارا لا تهدأ... روحا تكره الانتظار وتعشق البدايات. أنت ابن المبادرة: حين يتردد الناس، تخطو أنت. استقلالك شرفك، وكلمة «مستحيل» تستفزك كما يستفز الحصانَ صوتُ السوط.", "strengths": "وهبك رقمك شجاعة الفاتح، وعزيمة لا تلين، وقدرة نادرة على إشعال الحماس فيمن حولك. حين تتكلم يا هذا، ينتصت الناس... وحين تمشي، يتبعون.", "challenges": "لكن اسمع: النار التي لا تُضبط تحرق صاحبها. عنادك قد يعميك عن نصح من يحبك، وسرعتك قد تدوس قلوبا طيبة في الطريق. درسك المكتوب: القائد الحق يقود نفسه قبل الناس.", "career": "نجمك يضيء فوق دروب الريادة: مشاريعك الخاصة، القيادة، الإدارة، وكل ميدان يكافئ الجرأة والمبادرة. الوظيفة التي تحبسك قفص... والطريق أمامك مفتوح.", "relations": "تحب بقوة النار نفسها: صادقا، غيورا، حاميا. لكن قلبك يحتاج من يرفق بكبريائك ولا يكسره. اختر من يمشي بجانبك، لا خلفك ولا أمامك.", "message": "يا فاتح الطرق، القيادة رحلة لا عرش. أصغِ قبل أن تأمر، وارفق قبل أن تقتحم، وستجد الناس يتبعونك حبا لا خوفا. طريقك مضيء... ما دامت نارك دفئا لا حريقا."}, {"n": 2, "name": "صانع السلام", "master": false, "whisper": "اثنان... رقم القلب والرفيق. من يحمله يولد وبيده غصن السلام.", "personality": "أرى فيك ماء ساكنا يعكس الوجوه... روحا تسمع ما لا يُقال، وتشعر بما يخفيه الناس. أنت ابن الوفاق: جسر بين المتخاصمين، وبلسم للقلوب المتعبة. لطفك ليس ضعفا يا هذا، إنه قوتك الخفية.", "strengths": "وهبك رقمك حدسا يقرأ القلوب، وصبرا لا ينفد، وقدرة نادرة على جمع المتفرق. الناس تأتمنك على أسرارها، لأنك تحفظ وتصفح وتفهم.", "challenges": "لكن اسمع: من يُرضي الجميع يضيع نفسه. قد تسكت وفي صدرك كلمة، وقد تعطي حتى يفرغ كأسك. درسك المكتوب: «لا» كلمة كاملة يا صانع السلام، وقولها أحيانا أصدق أنواع الرحمة.", "career": "نجمك يضيء فوق دروب القرب: الوساطة، الاستشارة، التعليم، الرعاية، وكل عمل يحتاج قلبا يفهم ويدا تعاون. خلف الكواليس، أنت القلب الذي يحرك المسرح.", "relations": "تحب بوفاء الماء للنهر: ثابتا، عميقا، مخلصا. تسعد بسعادة من تحب، وتتألم لألمه. احذر فقط أن تذوب في الآخر حتى تفقد ملامحك... فالحب لقاء اثنين، لا ذوبان واحد.", "message": "يا حامل غصن السلام، سلامك مع نفسك أولا. احفظ قلبك كما تحفظ قلوب الناس، وقل كلمتك حين يحين وقتها. طريقك مضيء... ما دام عطاؤك من فائض القلب لا من آخره."}, {"n": 3, "name": "الروح المبدعة", "master": false, "whisper": "ثلاثة... رقم الفرح والكلمة. من يحمله يولد وفي جيبه ألوان لا يراها غيره.", "personality": "أرى فيك طيرا يغني على كل غصن... روحا تحول الكلام إلى عيد واللحظة إلى ذكرى. أنت ابن التعبير: ضحكتك تعدي، وكلمتك ترسم. العالم عندك لوحة يا هذا، وأنت الرسام.", "strengths": "وهبك رقمك خيالا لا ينضب، ولسانا يأسر، وروحا تخفف عن كل من حولها. حيث تحلّ، يحلّ الفرح... وهذه هبة لا تُشترى.", "challenges": "لكن اسمع: الطير الذي يطير بين ألف غصن لا يبني عشا. تشتتك قد يقتل مواهبك، وحساسيتك الخفية تتألم من كلمة عابرة. درسك المكتوب: اختر لوحة واحدة وأتممها... فالإبداع صبر متنكر في ثياب اللعب.", "career": "نجمك يضيء فوق دروب الكلمة والصورة: الكتابة، الإعلام، التصميم، التسويق، الفن، وكل عمل يبيع الفرح والمعنى. المكاتب الرمادية تقتلك يا هذا... اذهب حيث الألوان.", "relations": "تحب كما تغني: بحرارة وبهجة. تُسعد من تحب بالمفاجآت الصغيرة، لكنك تحتاج من يقدّر طفلك الداخلي ولا يطفئه. ومع من يحبك حقا، تتعلم أن الحزن أيضا يُروى ولا يُخفى خلف الضحك.", "message": "يا رسام الفرح، موهبتك أمانة. رتّب ألوانك، أتمم لوحاتك، ولا تخف من الصمت بين الأغنيات... ففيه تولد أجمل الألحان. طريقك مضيء... ما دام قلبك يغني."}, {"n": 4, "name": "البنّاء", "master": false, "whisper": "أربعة... رقم الحجر والأساس. من يحمله يولد وفي يده ميزان البنائين.", "personality": "أرى فيك جبلا لا تهزه الريح... روحا تؤمن بأن الحلم بلا أساس سراب. أنت ابن البناء: كلمة عندك عهد، وخطوة عندك مدروسة. الناس تراك بطيئا أحيانا، وأنت تبني ما يبقى بعدهم.", "strengths": "وهبك رقمك صبر البنائين، ودقة الصائغ، وأمانة لا تهتز. حين يضيع الناس في الكلام، أنت تنجز... وحين تنهار البيوت، بيتك يصمد.", "challenges": "لكن اسمع: من لا يحرك حجرا خشية الخطأ، لا يبني قصرا. صلابتك قد تتحول جمودا، وحذرك قد يحبسك عن الفرص. درسك المكتوب: الأساس يُبنى ليُرفع عليه البناء، لا ليبقى أساسا وحده.", "career": "نجمك يضيء فوق دروب الإتقان: الإدارة، الهندسة، المالية، التنظيم، وكل عمل تُقاس قيمته بما يبقى. أنت الرجل الذي تُسلَّم له المفاتيح يا هذا.", "relations": "تحب كما تبني: بصدق وثبات. كلمتك عهد، وحضورك أمان. من يحبك ينام مطمئنا... لكنه يحتاج أحيانا كلمة حلوة لا سقفا متينا فقط. قلها، ولا تخجل.", "message": "يا باني الأساسات، الجبال تُحركها الإيمان لا العضلات وحدها. أفسح في بيتك نافذة للمغامرة، وفي قلبك مكانا للعفوية. طريقك مضيء... ما دمت تبني على صخر."}, {"n": 5, "name": "روح الحرية", "master": false, "whisper": "خمسة... رقم الريح والطريق. من يحمله يولد وفي قلبه خريطة لا تنتهي.", "personality": "أرى فيك قافلة لا تستقر... روحا تشم رائحة البعيد من خلف الأفق. أنت ابن الحرية: الروتين قيدك، والجديد غذاؤك. تحيا بخمس حواس مفتوحة يا هذا، والدنيا عندك كتاب يُقرأ بالسير.", "strengths": "وهبك رقمك مرونة الماء، وجرأة المغامر، وقدرة نادرة على التكيف مع كل طقس. حيث يتجمد الناس خوفا من التغيير، ترقص أنت مع الريح.", "challenges": "لكن اسمع: من يتذوق كل شيء لا يشبع من شيء. سرعتك قد تترك خلفك وعودا معلقة وقلوبا منتظرة. درسك المكتوب: الحرية الحقة أن تختار بقاءك كما تختار رحيلك... فبعض الكنوز لا يظهر إلا لمن حفر طويلا في مكان واحد.", "career": "نجمك يضيء فوق دروب الحركة: السفر، التجارة، الإعلام، المبيعات، وكل عمل يجدد هواءه كل صباح. المكتب المغلق سجنك يا هذا... اذهب حيث الطرق تتفرع.", "relations": "تحب بحماس المغامر: مشتعلا، سخيا، مدهشا. لكن من يحبك يحتاج أن يعرف أنك حين تمكث، تمكث بكل قلبك. اختر رفيقا يجري معك... ويعلم أن التوقف عندك ليس نفاد شغف.", "message": "يا ابن الريح، الأفق يدعوك دائما، لكن تذكر: أجمل الأسفار من له بيت يعود إليه. ازرع بستانا صغيرا بين رحلاتك، وسقيه وردا. طريقك مضيء... ما دامت بوصلتك قلبك."}, {"n": 6, "name": "الحامي الراعي", "master": false, "whisper": "ستة... رقم البيت والقلب الكبير. من يحمله يولد وعلى كتفيه مسؤولية من يحب.", "personality": "أرى فيك نار مدفأة لا تنطفئ... روحا تفرح حين يأمن من حولها. أنت ابن الرعاية: تسأل عن الجميع قبل نفسك، وتحمل همّ أسرتك كما يحمل السقف البيت. كرمك عادة يا هذا، وحمايتك طبيعة.", "strengths": "وهبك رقمك قلبا يتسع للجميع، وحسّ مسؤولية نادر، وقدرة على جعل أي مكان بيتا. الناس تلجأ إليك في عواصفها... لأنك الميناء.", "challenges": "لكن اسمع: من يرعى الجميع، من يرعاه؟ قد تحمل فوق طاقتك، وقد يتحول حبك تدخلا في حيوات لا تملكها. درسك المكتوب: امنح من فائضك، لا من قوتك... وتعلم أن تستقبل العون كما تمنحه.", "career": "نجمك يضيء فوق دروب العطاء: التعليم، التوجيه، الصحة، العمل الاجتماعي، الضيافة، وكل مهنة تلمس الناس. أنت خُلقت لتصلح يا هذا... فاختر ميدانا يليق بقلبك.", "relations": "تحب كما ينبغي أن يُحب الناس: بسخاء ووفاء. بيتك مملكتك، ومن تحبهم عائلتك ولو لم يكونوا من دمك. احذر فقط أن تطلب الكمال منهم... فالحب قبول، لا مشروع إصلاح.", "message": "يا حامل القلوب، البيت الجميل يحتاج جدرانه قوية، وأنت جدرانه. قوّ نفسك كما تقويهم، وارتَح كما تريحهم. طريقك مضيء... ما دامت مدفأتك مشتعلة."}, {"n": 7, "name": "الباحث عن الحقيقة", "master": false, "whisper": "سبعة... رقم السماء السابعة والبحر السابع. من يحمله يولد وفيه سؤال قديم، ويمشي والحقيقة تسبقه بخطوة.", "personality": "أرى فيك عقلا لا يرضى بالظاهر... عيناك تسألان «لماذا» قبل أن ينطق لسانك، وقلبك يبحث عن المعنى خلف كل وجه وكل حدث. أنت ابن العمق يا هذا: تفرح بالمعرفة كما يفرح الصائد بصيده، وتجد في وحدتك مملكتك لا سجنك. الناس من بعيد يرونك هادئا، وأنت في داخلك عاصفة من الأسئلة الجميلة.", "strengths": "وهبك رقمك عقلا نافذا يخترق الضباب، وحكمة صامتة يلجأ إليها القريب قبل البعيد. عندك صدق نادر مع نفسك، ونزاهة في التفكير لا يشتريها مال. وحدسك يا صاحبي... حدسك طير لا يخطئ المسير، متى أصغيتَ إليه وجدتَ الطريق.", "challenges": "لكن اسمع مني يا طالب الحقيقة: عقلك قد يحبسك في برج عالٍ، فترى الناس ولا تلمسهم، وتفهم كل شيء إلا متى ترتاح. قد يظنك البعض متكبرا، وأنت خجول القلب. درسك المكتوب في نجمتك: المعرفة التي تبقى في الصدر نصفها ظلمة... شارك نورك، يكتمل.", "career": "أرى نجمك يضيء فوق دروب المعرفة: البحث والتحليل، الكتابة والتأليف، الاستشارة والتوجيه، وكل عمل يكافئ العمق لا العجلة. أنت لا تُصنع للضجيج يا هذا، بل للأثر الهادئ الذي يبقى بعد رحيل صاحبه.", "relations": "قلبك لا يفتح أبوابه للعابرين... تختار قلة قريبة بعمق البحر، وتعطيها كنزك كاملا. تحب بصمت صادق، وتحضر بلا ضجيج. ومن يفوز بقلبك يا باحث الحقيقة، هو من يحترم عزلتك الجميلة، ويقرأ الحب في عينيك قبل أن تنطق.", "message": "يا باحث الحقيقة، اسمع خاتمة الرؤيا: عقلك نور، فلا تحبسه في الأسئلة وحدها. انزل من برجك أحيانا، فالدنيا تُعاش ولا تُحلَّل فقط. شارك حكمتك، اقترب ممن يستحق، وثق أن قلبك آمن مع من اختارك قلبك. طريقك مضيء... ما دام عقلك وقلبك يمشيان معا."}, {"n": 8, "name": "سيد الإنجاز", "master": false, "whisper": "ثمانية... رقم الجبل والقمم. من يحمله يولد وفي عينيه قمة يراها قبل أن يبلغها.", "personality": "أرى فيك همة الصقور... روحا تفكر كبيرا وتعمل أكبر. أنت ابن الإنجاز: تُحسن تحويل الحلم إلى رقم والرقم إلى واقع. القوة عندك أمانة يا هذا، والنجاح عندك طريق لا صدفة.", "strengths": "وهبك رقمك عزيمة تفتح الأبواب الموصدة، وذكاء عمليا نادرا، وقدرة على القيادة والتنظيم لا ينازعك فيها كثيرون. حين تعد، يُنجَز الوعد... وهذه سمعة أهل العزم.", "challenges": "لكن اسمع: الجبل العالي تشتد عليه العواصف. طموحك قد يسرق نومك وقلبك، وسيطرتك قد تُبعد عنك أحبابك. درسك المكتوب: المال والسلطة خادمان صالحان وسيدان قاسيان... اجعلهما في يدك، لا في قلبك.", "career": "نجمك يضيء فوق دروب القمم: الأعمال، الاستثمار، الإدارة العليا، وكل ميدان تُقاس فيه النتائج. أنت وُلدت لتبني صرحا يا هذا... فابنه عدلا.", "relations": "تحب بسخاء نادر: حاميا، معطاء، فخورا بمن يحب. لكن قلبك يحتاج من يذكّرك أنك إنسان قبل أن تكون منجزا. انزع درع القائد في بيتك... فالحب لا يُدار، يُعاش.", "message": "يا سيد القمم، اصعد... لكن لا تصعد وحيدا. خذ معك من أحببتهم في الطريق، فالقمة الباردة لا تدفئ. طريقك مضيء... ما دام نجاحك خيرا يعمّ ولا يخصّك وحدك."}, {"n": 9, "name": "الإنساني الكبير القلب", "master": false, "whisper": "تسعة... آخر الأرقام وأوسعها. من يحمله يولد وقلبه وطن لكل الناس.", "personality": "أرى فيك بحرا لا ساحل له... روحا تحزن لحزن الغريب وتفرح لفرحه. أنت ابن الإنسانية: عقلك حكيم كأنه عاش ألف عام، وقلبك طفل يؤمن بالخير. فيك حكمة الشيوخ وصدق الصبيان يا هذا... وهذا مزيج الحكماء والشعراء.", "strengths": "وهبك رقمك سعة أفق نادرة، وتسامحا يدهش، وقدرة على فهم الجميع والإحساس بهم. حيث يرى الناس الفروق، ترى أنت الإنسان... وهذه أعلى درجات البصر.", "challenges": "لكن اسمع: من يحمل همّ العالم ينسى همّ نفسه. عطاؤك قد يستنزفك، ومثاليتك قد تخذلك حين لا يكون الناس بمستوى قلبك. درسك المكتوب: لن تُصلح العالم كله يا هذا... ابدأ بدائرتك، ودع الباقي لله والوقت.", "career": "نجمك يضيء فوق دروب الخير والمعنى: التوجيه، العمل الإنساني، التعليم، الكتابة، الفن الهادف، وكل عمل يترك العالم أجمل مما وجده. المال وحده لن يشبعك... أنت تجوع للأثر.", "relations": "تحب بعمق البحر: بلا حساب، بلا شرط. من يحبك يملك كنزا... لكن عليه أن يفهم أن قلبك لا يُحجز لفرد واحد، ففيه مقاعد لكل المحتاجين. اختر من يوسّع قلبك معك، لا من يضيّقه.", "message": "يا ابن البحر، قلبك هدية للعالم، لكن العالم لا يملكك. احفظ لنفسك من رحمتك نصيبا، ولوالديك وأهلك النصيب الأكبر. طريقك مضيء... ما دام خيرك يبدأ من بيتك ويعمّ."}, {"n": 11, "name": "الرائي", "master": true, "whisper": "أحد عشر... رقم رئيسي لا يُختزل. من يحمله يولد وهواء أعلى يتنفس.", "personality": "أرى فيك مصباحا يشتعل وحده في الليل... روحا ترى ما وراء الستائر. أنت ابن الإلهام: حدسك برق، وحساسيتك هواء رقيق يشعر بكل اهتزاز. تعيش بين عالمين يا هذا: عالم يراه الناس، وعالم تراه أنت.", "strengths": "وهبك رقمك بصيرة نادرة، وقدرة على إلهام الآخرين بمجرد حضورك، وحدسا نافذا كالبرق. الناس لا تفهم كيف عرفت... وأنت لا تدري كيف لا يعرفون.", "challenges": "لكن اسمع: المصباح الشديد الضوء يحترق بسرعة. حساسيتك قد ترهق أعصابك، وأحلامك الكبيرة قد تشلّ خطواتك الصغيرة. درسك المكتوب: الرؤيا بلا خطوة ظلّ... انزل إلهامك إلى الأرض، حرفا حرفا ويوما يوما.", "career": "نجمك يضيء فوق دروب الإلهام: التوجيه الروحي والنفسي، الفن، الكتابة، الإرشاد، وكل عمل يرفع الناس. أنت نور يمشي بين الناس يا هذا... فاختر دربا يليق.", "relations": "تحب بعمق الرائي: روح لروح، لا جسد لجسد. تحتاج شريكا يفهم صمتك ولا يخاف عمقك. ومع من يحبك حقا، تتعلم أن تُروى ظمأك أنت أيضا... فالرائي يحتاج من يراه.", "message": "يا حامل المصباح، نورك أمانة وأعصابك زجاجه. احمِ زجاجك: نم، وامشِ على الأرض، واضحك من القلب. طريقك مضيء... ما دمت تنير للناس ولا تحترق."}, {"n": 22, "name": "البنّاء الكبير", "master": true, "whisper": "اثنان وعشرون... رقم المعماريين العظام. من يحمله يولد والحلم في يده والأرض تحت قدميه.", "personality": "أرى فيك جسرا بين السماء والأرض... روحا تحلم أحلام العمالقة وتعمل بأيدي الصناع. أنت ابن البناء الكبير: رؤيا واسعة، وخطوات ثابتة. غيرك يحلم أو يعمل... أنت تجمع بينهما يا هذا، وهذه ندرة.", "strengths": "وهبك رقمك قدرة نادرة على تحويل الرؤى إلى مؤسسات، وطموحا منضبطا، وعملية لا يعميها الوهم. حين تبني، يبقى البناء... وحين تخطط، يتحقق المخطط.", "challenges": "لكن اسمع: من يحمل خرائط المدن ينسى بيته أحيانا. ثقل الرؤية قد يضغط أعصابك، وكماليتك قد تؤخر الإنجاز. درسك المكتوب: الجسر يُبنى قوسا قوسا... لا تنتظر اكتمال الخريطة لتضع أول حجر.", "career": "نجمك يضيء فوق دروب البناء الكبير: المشاريع الكبرى، المؤسسات، القيادة الاستراتيجية، وكل عمل يخدم جموعا ويبقى أجيالا. أنت معماري الزمان يا هذا.", "relations": "تحب كما تبني: بصدق وطول نفس. من يحبك يحصل على شريك عمر بمعنى الكلمة. لكن خرائطك لا تترك فراغا للعفوية... اترك في جدولك ساعة بلا عنوان، وامنحها لمن تحب.", "message": "يا بنّاء الجسور، حلمك كبير ويداك قادرتان، لكن تذكر: البناء الذي لا يفرح به أهله قبر جميل لا بيت. ابنِ للناس ومع الناس. طريقك مضيء... ما دامت أحجارك موضوعة بالمحبة."}, {"n": 33, "name": "المعلم الرحيم", "master": true, "whisper": "ثلاثة وثلاثون... أندر الأرقام وأعظمها حملا. من يحمله يولد وقلبه مدرسة ويداه دواء.", "personality": "أرى فيك شجرة وارفة يستظل بها العابرون... روحا خُلقت لتخفف وتعلّم. أنت ابن الرحمة العظمى: حبك عمل لا كلام، وعطاؤك نهج لا نوبة. فيك ندرة يا هذا: قلب يحب بلا حدود، وحكمة تعلّم بلا تكبر.", "strengths": "وهبك رقمك قدرة نادرة على الشفاء بالكلمة والحضور، وصبرا يليق بالمعلمين، وحبا يغير حيوات من حولك. حيث تحلّ، تُصلَح القلوب... وهذه عطايا القلوب الكبيرة.", "challenges": "لكن اسمع: الشجرة التي تطعم الجميع قد تجف جذورها. قد تذوب في خدمة الآخرين حتى تنسى اسمك، وقد تحمل جروح الناس فوق جروحك. درسك المكتوب: الرحمة تبدأ بصاحبها... من لم يرحم نفسه، عطاؤه هروب لا هبة.", "career": "نجمك يضيء فوق دروب التعليم والإصلاح: الإرشاد، التربية، الرعاية، العمل الخيري، وكل مهنة ترفع إنسانا. أنت معلم الزمان يا هذا... فاختر تلاميذك.", "relations": "تحب حبا خالصا: بلا حساب. بيتك مدرسة حب، ومن حولك أبناؤك ولو كانوا أكبر منك. احذر فقط أن يستغل الطفيليون نهرك... فالحكمة أن تعطي من يستحق، لا من يطلب.", "message": "يا شجرة العابرين، ظلالك نعمة، فاحفظ جذورك. اشرب قبل أن تسقي، واسترح قبل أن تُتعب، وتعلّم أن تستقبل كما تعلّم أن تعطي. طريقك مضيء... ما دامت رحمتك تبدأ من مرآتك."}], "disclaimer": "«سول البلورة» تجربة رمزية للتأمل والتوجيه الذاتي، مستوحاة من تقاليد قراءة الأرقام القديمة. ليست تنبؤا بالغيب ولا حكما على المستقبل، والقرار والتقدير دائما لك وحدك."};
+const HASH='1e813236ce6e19bb487b92382aeeee80adefb24250781b993c71fc4b4d412a9d';
+const LSK='mm_baloura_full';
+const $=id=>document.getElementById(id);
+for(let i=0;i<42;i++){const s=document.createElement('div');s.className='star';const z=Math.random();s.style.width=s.style.height=(z<.7?1:2)+'px';s.style.left=(Math.random()*100)+'vw';s.style.top=(Math.random()*100)+'vh';s.style.animationDelay=(Math.random()*3)+'s';document.body.appendChild(s);}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.trim().toUpperCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function show(id){['s-lock','s-intro','s-reveal','s-report'].forEach(v=>$(v).style.display=v===id?'block':'none');window.scrollTo(0,0);}
+if(localStorage.getItem(LSK)==='1') show('s-intro'); else show('s-lock');
+$('unlock').onclick=async()=>{
+ const h=await sha($('code').value);
+ if(h===HASH){ localStorage.setItem(LSK,'1'); $('lockerr').textContent=''; show('s-intro'); }
+ else $('lockerr').textContent='الرمز غير صحيح. تأكد من كتابته كما وصلك.';
+};
+let PATH=null;
+function lifePath(d){
+ let sum=(d.getDate()+''+(d.getMonth()+1)+''+d.getFullYear()).split('').reduce((a,c)=>a+ +c,0);
+ while(sum>9){ if(sum===11||sum===22||sum===33) return sum; sum=(''+sum).split('').reduce((a,c)=>a+ +c,0); }
+ return sum;
+}
+const CAPS=['تستيقظ البلورة من نومها القديم...','أرقامك تدور في الضباب... وتقترب...','اسمع... البلورة تهمس...'];
+function capSeq(i){
+ if(i>=CAPS.length){ revealNum(); return; }
+ const c=$('cap'); c.textContent=CAPS[i]; c.classList.add('on');
+ setTimeout(()=>{ c.classList.remove('on'); setTimeout(()=>capSeq(i+1),500); },1700);
+}
+function revealNum(){
+ $('ball-think').classList.remove('thinking');
+ $('cbn').textContent=PATH.n;
+ $('cbnum').classList.add('on');
+ $('cap').textContent='';
+ setTimeout(()=>{
+  $('rname').textContent='المسار '+PATH.n+' — '+PATH.name;
+  $('rmaster').innerHTML=PATH.master?'<span class="master-tag">رقم رئيسي ✦ نادر</span>':'';
+  $('rwhisper').textContent=PATH.whisper;
+  $('reveal-box').style.display='block';
+ },1300);
+}
+$('ask').onclick=()=>{
+ const v=$('bd').value;
+ if(!v){ $('bderr').textContent='أدخل تاريخ ميلادك أولا.'; return; }
+ const d=new Date(v+'T12:00:00');
+ if(isNaN(d)||d>new Date()){ $('bderr').textContent='تاريخ غير صحيح.'; return; }
+ $('bderr').textContent='';
+ PATH=DATA.paths.find(p=>p.n===lifePath(d));
+ show('s-reveal');
+ setTimeout(()=>capSeq(0),600);
+};
+const SECS=[['ملامح شخصيتك — كما رأتها البلورة','personality'],['نقاط قوتك — ما وهبك المسار','strengths'],['تحدياتك ودروسك — ما تخفيه الأرقام','challenges'],['مسارك المهني — أين يضيء نجمك','career'],['علاقاتك — ما همس به القدر','relations']];
+let shown=0;
+$('open-report').onclick=()=>{
+ show('s-report');
+ $('rep-sub').textContent='المسار '+PATH.n+' — '+PATH.name;
+ const box=$('secs'); box.innerHTML='';
+ SECS.forEach(s=>{ const d=document.createElement('div'); d.className='card sec'; d.innerHTML='<h3>'+s[0]+'</h3><p>'+PATH[s[1]]+'</p>'; box.appendChild(d); });
+ const m=document.createElement('div'); m.className='card sec msg-card'; m.innerHTML='<h3>رسالة البلورة إليك</h3><p>'+PATH.message+'</p>'; box.appendChild(m);
+ shown=0; $('done').style.display='none'; $('more').style.display='block';
+ showNext();
+};
+function showNext(){
+ const secs=document.querySelectorAll('#secs .sec');
+ if(shown<secs.length){ secs[shown].classList.add('on'); shown++;
+  setTimeout(()=>secs[shown-1].scrollIntoView({behavior:'smooth',block:'start'}),60); }
+ if(shown>=secs.length){ $('more').style.display='none';
+  $('discl').textContent=DATA.disclaimer; $('done').style.display='block';
+  setTimeout(()=>$('done').scrollIntoView({behavior:'smooth'}),200); }
+}
+$('more').onclick=showNext;
+$('again').onclick=()=>{ $('reveal-box').style.display='none'; $('cbnum').classList.remove('on'); show('s-intro'); };
+
+/* ---------- PDF (canvas pages -> minimal PDF with JPEG streams), night+gold ---------- */
+function wrap(ctx,text,maxW){
+ const lines=[]; let line='';
+ for(const w of text.split(/\s+/)){
+  const t=line?line+' '+w:w;
+  if(line&&ctx.measureText(t).width>maxW){ lines.push(line); line=w; } else line=t;
+ }
+ if(line) lines.push(line);
+ return lines;
+}
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function makePages(){
+ const W=1240,H=1754,M=90;
+ const pages=[]; let ctx,y;
+ function newPage(){
+  const c=document.createElement('canvas'); c.width=W; c.height=H;
+  ctx=c.getContext('2d');
+  const bg=ctx.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#0d1f3c'); bg.addColorStop(.5,'#0a1730'); bg.addColorStop(1,'#050b16');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  ctx.direction='rtl'; ctx.textAlign='center';
+  ctx.fillStyle='#C9A24B'; ctx.font='26px Tahoma'; ctx.globalAlpha=.8;
+  ctx.fillText('سول البلورة ✦ MASTERMIND ACADEMY',W/2,80);
+  ctx.globalAlpha=1;
+  ctx.fillStyle='#C9A24B'; ctx.font='22px Tahoma';
+  ctx.fillText('— '+(pages.length+1)+' —',W/2,H-60);
+  y=140; pages.push(c);
+ }
+ function need(h){ if(y+h>H-110) newPage(); }
+ function secBox(title,body,hot){
+  ctx.font='30px Tahoma';
+  const lines=wrap(ctx,body,W-2*M-56);
+  const bh=70+lines.length*48+24;
+  need(bh+20);
+  rrect(ctx,M,y,W-2*M,bh,22);
+  ctx.fillStyle=hot?'rgba(201,162,75,.16)':'rgba(246,240,224,.06)'; ctx.fill();
+  ctx.strokeStyle=hot?'#C9A24B':'rgba(201,162,75,.45)'; ctx.lineWidth=2.5; ctx.stroke();
+  const sy=y; y+=30;
+  ctx.textAlign='right'; ctx.fillStyle='#e8c97e'; ctx.font='bold 32px Tahoma';
+  ctx.fillText(title,W-M-28,y+24); y+=58;
+  ctx.fillStyle='#F6F0E0'; ctx.font='30px Tahoma';
+  lines.forEach(l=>{ ctx.fillText(l,W-M-28,y+20); y+=48; });
+  y=sy+bh+18;
+ }
+ newPage();
+ ctx.fillStyle='#F6F0E0'; ctx.font='bold 52px Tahoma'; ctx.textAlign='center';
+ ctx.fillText('ما رأته البلورة',W/2,y+40); y+=92;
+ ctx.strokeStyle='#C9A24B'; ctx.lineWidth=2;
+ ctx.beginPath(); ctx.moveTo(W/2-140,y); ctx.lineTo(W/2-30,y); ctx.moveTo(W/2+30,y); ctx.lineTo(W/2+140,y); ctx.stroke();
+ ctx.fillStyle='#C9A24B'; ctx.font='30px Tahoma'; ctx.fillText('✦',W/2,y+10); y+=50;
+ rrect(ctx,M,y,W-2*M,240,26);
+ ctx.fillStyle='rgba(201,162,75,.14)'; ctx.fill();
+ ctx.strokeStyle='#C9A24B'; ctx.lineWidth=3; ctx.stroke();
+ ctx.fillStyle='#e8c97e'; ctx.font='bold 96px Tahoma';
+ ctx.fillText(''+PATH.n,W/2,y+118);
+ ctx.fillStyle='#F6F0E0'; ctx.font='40px Tahoma';
+ ctx.fillText('المسار '+PATH.n+' — '+PATH.name+(PATH.master?' ✦ رقم رئيسي':''),W/2,y+196);
+ y+=288;
+ // whisper
+ ctx.font='30px Tahoma'; ctx.fillStyle='#e8c97e'; ctx.textAlign='right';
+ wrap(ctx,PATH.whisper,W-2*M).forEach(l=>{ need(48); ctx.fillText(l,W-M,y+28); y+=48; });
+ y+=26;
+ SECS.forEach(s=>secBox(s[0],PATH[s[1]],false));
+ secBox('رسالة البلورة إليك',PATH.message,true);
+ need(130);
+ ctx.textAlign='center'; ctx.fillStyle='rgba(246,240,224,.6)'; ctx.font='22px Tahoma';
+ wrap(ctx,DATA.disclaimer,W-2*M).forEach(l=>{ ctx.fillText(l,W/2,y+28); y+=34; });
+ y+=16;
+ ctx.fillStyle='#C9A24B'; ctx.font='bold 24px Tahoma';
+ ctx.fillText('MASTERMIND ACADEMY · سلسلة مقاييس ماسترمايند · إعداد: زهيد عادل',W/2,y+28);
+ return pages;
+}
+function buildPDF(pages){
+ const enc=new TextEncoder();
+ const chunks=[]; let pos=0; const offsets={};
+ function push(b){ chunks.push(b); pos+=b.length; }
+ function pushStr(s){ push(enc.encode(s)); }
+ const N=pages.length;
+ const imgs=pages.map(c=>{
+  const du=c.toDataURL('image/jpeg',.9);
+  const bin=atob(du.split(',')[1]);
+  const arr=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return arr;
+ });
+ const kids=pages.map((_,i)=>(i*2+4)+' 0 R').join(' ');
+ const total=4+N*2;
+ pushStr('%PDF-1.4\n');
+ offsets[1]=pos; pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+ offsets[2]=pos; pushStr('2 0 obj\n<< /Type /Pages /Kids ['+kids+'] /Count '+N+' >>\nendobj\n');
+ offsets[3]=pos; pushStr('3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n');
+ pages.forEach((c,i)=>{
+  const pObj=4+i*2, xObj=5+i*2;
+  offsets[pObj]=pos;
+  pushStr(pObj+' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im'+i+' '+xObj+' 0 R >> >> /Contents << /Length 40 >> >>\nstream\nq\n595 0 0 842 0 0 cm\n/Im'+i+' Do\nQ\nendstream\nendobj\n');
+  offsets[xObj]=pos;
+  pushStr(xObj+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+imgs[i].length+' >>\nstream\n');
+  push(imgs[i]);
+  pushStr('\nendstream\nendobj\n');
+ });
+ const xref=pos;
+ pushStr('xref\n0 '+(total+1)+'\n0000000000 65535 f \n');
+ for(let i=1;i<=total;i++) pushStr(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+ pushStr('trailer\n<< /Size '+(total+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+ return new Blob(chunks,{type:'application/pdf'});
+}
+$('pdf').onclick=()=>{
+ const blob=buildPDF(makePages());
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='تقرير-سول-البلورة.pdf';
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+$('send').onclick=async()=>{
+ const em=$('mail').value.trim();
+ const msg=$('mailmsg');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ msg.style.color='#e8a0a0'; msg.textContent='أدخل بريدا إلكترونيا صحيحا.'; return; }
+ $('send').disabled=true; msg.style.color=''; msg.textContent='...';
+ try{
+  const r=await fetch('/api/leads/collect',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({email:em,source:'soul-al-baloura',path:PATH.n,profile:'المسار '+PATH.n+' — '+PATH.name})});
+  let j=null; try{ j=await r.json(); }catch(e){}
+  if(j&&j.ok) msg.textContent='تم التسجيل! ستصلك نسختك قريبا.';
+  else msg.textContent='خاصية الإرسال بالبريد قيد التفعيل حاليا، حمّل تقريرك الآن.';
+ }catch(e){ msg.textContent='خاصية الإرسال بالبريد قيد التفعيل حاليا، حمّل تقريرك الآن.'; }
+ $('send').disabled=false;
+};
+})();
+</script>
+</body>
+</html>
