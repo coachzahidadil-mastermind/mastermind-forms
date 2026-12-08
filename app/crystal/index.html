@@ -290,25 +290,28 @@ function buildPDF(pages){
   for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
   return arr;
  });
- const kids=pages.map((_,i)=>(i*2+4)+' 0 R').join(' ');
- const total=4+N*2;
+ const PW=595,PH=842;
  pushStr('%PDF-1.4\n');
- offsets[1]=pos; pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
- offsets[2]=pos; pushStr('2 0 obj\n<< /Type /Pages /Kids ['+kids+'] /Count '+N+' >>\nendobj\n');
- offsets[3]=pos; pushStr('3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n');
- pages.forEach((c,i)=>{
-  const pObj=4+i*2, xObj=5+i*2;
-  offsets[pObj]=pos;
-  pushStr(pObj+' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im'+i+' '+xObj+' 0 R >> >> /Contents << /Length 40 >> >>\nstream\nq\n595 0 0 842 0 0 cm\n/Im'+i+' Do\nQ\nendstream\nendobj\n');
-  offsets[xObj]=pos;
-  pushStr(xObj+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+imgs[i].length+' >>\nstream\n');
-  push(imgs[i]);
-  pushStr('\nendstream\nendobj\n');
- });
- const xref=pos;
- pushStr('xref\n0 '+(total+1)+'\n0000000000 65535 f \n');
- for(let i=1;i<=total;i++) pushStr(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
- pushStr('trailer\n<< /Size '+(total+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+ function obj(n,body){ offsets[n]=pos; pushStr(n+' 0 obj\n'); body(); pushStr('\nendobj\n'); }
+ obj(1,()=>pushStr('<< /Type /Catalog /Pages 2 0 R >>'));
+ obj(2,()=>{ let k=''; for(let i=0;i<N;i++)k+=(3+i*3)+' 0 R '; pushStr('<< /Type /Pages /Kids ['+k+'] /Count '+N+' >>'); });
+ for(let i=0;i<N;i++){
+  const p=3+i*3,im=4+i*3,co=5+i*3;
+  obj(p,()=>pushStr('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /Im '+im+' 0 R >> >> /Contents '+co+' 0 R >>'));
+  obj(im,()=>{
+   pushStr('<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+imgs[i].length+' >>\nstream\n');
+   push(imgs[i]);
+   pushStr('\nendstream');
+  });
+  const cs='q\n'+PW+' 0 0 '+PH+' 0 0 cm\n/Im Do\nQ';
+  obj(co,()=>pushStr('<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream'));
+ }
+ const xrefPos=pos;
+ const total=2+N*3;
+ let x='xref\n0 '+(total+1)+'\n0000000000 65535 f \n';
+ for(let n=1;n<=total;n++)x+=String(offsets[n]).padStart(10,'0')+' 00000 n \n';
+ pushStr(x);
+ pushStr('trailer\n<< /Size '+(total+1)+' /Root 1 0 R >>\nstartxref\n'+xrefPos+'\n%%EOF');
  return new Blob(chunks,{type:'application/pdf'});
 }
 $('pdf').onclick=()=>{
