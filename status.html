@@ -138,7 +138,7 @@ var TX={
   src_db:'من قاعدة المعطيات', src_orders:'من الطلبات', src_ops:'من سجل النسخ', src_site:'من فحص الموقع', src_file:'من ملف المشروع · 9 دجنبر',
   foot:'هاد الصفحة كتقرا الحقيقة من عند: الخدمات نفسها، قاعدة المعطيات، وسجل النسخ الاحتياطي. كل سطر كيبان فيه وقت آخر تحقق. ما كاين حتى شي أخضر بلا ما يكون متأكد منو.',
   f_opslink:'مصدر الحالة: mastermind-status (تحديث كل ساعة)', f_admin:'رجع للوحة المدرب', f_app:'فتح التطبيق',
-  err_ops:'سجل النسخ ما تجابش', err_db:'قاعدة المعطيات ما تجابتش', stale:'الفحص الآلي واقف من', times14:'مرة ف 14 يوم', needlook:'محتاجين نظرتك', 
+  err_ops:'سجل النسخ ما تجابش', err_db:'قاعدة المعطيات ما تجابتش', stale:'الفحص الآلي واقف من', times14:'مرة ف 14 يوم', needlook:'نقاط خصها نظرتك', needlook1:'نقطة خصها نظرتك', 
   ago_s:'', unit_sep:' '
  },
  fr:{
@@ -174,7 +174,7 @@ var TX={
   src_db:'base de données', src_orders:'commandes', src_ops:'journal des sauvegardes', src_site:'contrôle du site', src_file:'dossier projet · 9 déc.',
   foot:'Cette page lit la réalité aux sources : les services eux-mêmes, la base de données et le journal des sauvegardes. Chaque ligne indique quand elle a été vérifiée. Aucun vert n\'est affiché sans vérification.',
   f_opslink:'Source d\'état : mastermind-status (mise à jour horaire)', f_admin:'Retour au panneau', f_app:'Ouvrir l\'app',
-  err_ops:'journal des sauvegardes indisponible', err_db:'base de données injoignable', stale:'Le contrôle automatique est arrêté depuis', times14:'fois / 14 j', needlook:'à surveiller',
+  err_ops:'journal des sauvegardes indisponible', err_db:'base de données injoignable', stale:'Le contrôle automatique est arrêté depuis', times14:'fois / 14 j', needlook:'à surveiller', needlook1:'à surveiller',
   ago_s:'', unit_sep:' '
  }
 };
@@ -310,7 +310,7 @@ function render(){
   var a=ageH(gen);
   document.getElementById('h-checked').textContent=t('checked')+': '+(gen?clock(gen)+' · '+ago(gen):t('never'));
   var bad=all.filter(function(r){return r.st!=='ok';}).length;
-  document.getElementById('h-count').textContent=bad?(bad+' '+t('needlook')):('· '+all.length+' ✓');
+  document.getElementById('h-count').textContent=bad?(bad+' '+t(bad===1?'needlook1':'needlook')):('· '+all.length+' ✓');
   renderOrders();
   var ol=openItems();
   document.getElementById('open').innerHTML=ol.map(function(i){return '<li><span class="ico">'+i.ico+'</span><div>'+esc(i.txt)+'<span class="src">'+esc(i.src)+'</span></div></li>';}).join('')||'<li class="skel">—</li>';
