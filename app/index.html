@@ -565,7 +565,7 @@ body.mm-lock{overflow:hidden}
     <p id="orj" style="color:#B3261E"></p>
     <div id="bk" style="display:none"><h3>معلومات التحويل</h3><p id="bkt" style="white-space:pre-line;color:var(--ink)"></p></div>
     <div id="up" style="display:none"><label for="pfile">وصل التحويل (صورة أو PDF، حتى 5MB)</label><input id="pfile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><div class="row"><button class="btn" id="pu">رفع الوصل</button></div></div>
-    <p style="margin-top:12px;font-size:14px">لا يُفعَّل البرنامج إلا بعد تحقق المدرب من وصول المبلغ.</p>
+    <p id="pnote" style="margin-top:12px;font-size:14px">لا يُفعَّل البرنامج إلا بعد تحقق المدرب من وصول المبلغ.</p>
     <div class="row" style="margin-top:0"><button class="btn alt" id="pg">تحديث الحالة</button><button class="btn alt" id="pc">طلب جديد</button></div>
   </div>
   <div class="msg" id="pm" role="status"></div>
@@ -981,6 +981,7 @@ rpc("get_order_status",{p_order_no:o.no,p_token:o.tk}).then(function(a){var s=a[
 AMT=s.agreed_amount;$("op").textContent=s.program;step2(s.program);$("os").textContent=ST[s.status];
 $("oa").textContent=s.status==="free_booked"?"مجانية — بلا خلاص":(s.agreed_amount==null?"يُحدَّد بعد مكالمة المدرب":s.agreed_amount+" "+s.currency);
 $("orj").textContent=s.status==="rejected"&&s.rejection_reason?"سبب الرفض : "+s.rejection_reason:"";
+$("pnote").style.display=s.status==="free_booked"?"none":"block";
 $("up").style.display=(s.status!=="free_booked"&&s.agreed_amount!=null&&(s.status==="awaiting_transfer"||s.status==="rejected"))?"block":"none";
 if(s.status!=="free_booked"&&s.agreed_amount!=null&&s.status!=="confirmed"){rpc("get_bank_info",{p_order_no:o.no,p_token:o.tk}).then(function(b){var x=b[0],l=[];if(x){[["صاحب الحساب",x.account_holder],["البنك",x.bank_name],["RIB",x.rib],["IBAN",x.iban],["SWIFT",x.swift],["",x.note]].forEach(function(r){if(r[1])l.push((r[0]?r[0]+" : ":"")+r[1])})}
 $("bkt").textContent=l.length?l.join("\n"):"ستصلك معلومات الحساب من المدرب في واتساب.";$("bk").style.display="block"})}else $("bk").style.display="none"
