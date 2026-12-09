@@ -190,7 +190,7 @@ function finishAxes(){
 }
 function renderAxes(){
   const {code, pct, T} = RESULT;
-  let h = '<div class="rh">سلسلة مقاييس ماسترمايند ✦ ' + ANAME + '</div><h2>تقريرك الشخصي</h2><div class="dv">✦</div>';
+  let h = '<div class="rh">سلسلة مقاييس ماسترمايند ✦ ' + ANAME + '</div><h2>' + (DATA.resultTitle||'تقريرك الشخصي') + '</h2><div class="dv">✦</div>';
   h += '<div class="score"><div class="n">' + code + '</div><div class="p">' + T.name + '</div><div class="s">' + T.essence + '</div></div>';
   h += '<div class="dbars">';
   DATA.axes.forEach((a,i)=>{
