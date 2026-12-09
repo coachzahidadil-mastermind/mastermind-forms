@@ -219,6 +219,10 @@ header.sm~.mm-burger,header.sm .mm-burger{top:calc(10px + env(safe-area-inset-to
 #mmm.open{visibility:visible;pointer-events:auto}
 #mmm .bd{position:absolute;inset:0;background:rgba(5,20,14,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .35s}
 #mmm.open .bd{opacity:1}
+/* scrollbars: invisible everywhere, scrolling still works (Adil, 9 Dec) */
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,#mmm .pn::-webkit-scrollbar{width:0!important;height:0!important;display:none!important;background:transparent}
+#mmm .pn{scrollbar-width:none;-ms-overflow-style:none}
 #mmm .pn{position:absolute;top:0;bottom:0;right:0;width:min(86vw,360px);display:flex;flex-direction:column;overflow-y:auto;background:radial-gradient(360px 220px at 90% -5%,#2C7A5C88,transparent 70%),linear-gradient(170deg,#145139,#0B2A20 60%,#081d15);border-left:1.5px solid var(--gold);border-radius:26px 0 0 26px;box-shadow:-18px 0 50px rgba(0,0,0,.45);transform:translateX(105%);transition:transform .45s var(--mm-ease);padding:calc(20px + env(safe-area-inset-top,0px)) 18px calc(20px + env(safe-area-inset-bottom,0px));color:#F3EBD2}
 #mmm.open .pn{transform:none}
 #mmm .hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
