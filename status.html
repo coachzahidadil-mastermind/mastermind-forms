@@ -25,6 +25,7 @@ h1{font-size:21px;margin:1px 0 0;font-weight:900;letter-spacing:-.01em}
 main{max-width:720px;margin:0 auto;padding:12px 12px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:0 0 11px;box-shadow:0 1px 0 rgba(15,61,46,.05)}
 .card h2{font-size:13px;margin:0 0 8px;color:var(--g2);letter-spacing:.02em;font-weight:700}
+.card h2 .h2t{font-weight:400;color:var(--mut);font-size:11.5px}
 .verdict{display:flex;gap:12px;align-items:center;border-radius:18px;padding:15px 15px;margin:0 0 11px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden}
 .verdict::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:6px}
 .verdict.s-ok::before{background:var(--ok)}.verdict.s-warn::before{background:var(--warn)}.verdict.s-fail::before{background:var(--fail)}.verdict.s-unk::before{background:var(--unk)}
@@ -132,12 +133,12 @@ var TX={
   open_bank:'صفحة معلومات الحساب البنكي خاوية: الكليان غادي يلقى غير «ستصلك معلومات الحساب من المدرب في واتساب».',
   open_orders:'{n} أوردر كيتسنا التأكيد ديالك فلوحة التحكم.',
   open_cover:'قاعدة التطبيق الحي مازال ما داخلةش فالنسخة اليومية الأوتوماتيكية (كتدار بملف مشفّر كل صباح حتال تتزاد كلمة السر).',
-  open_domain:'الدومين .com مازال ما مشراش ولا ما مربوطش، الموقع باقي على pages.dev.',
+  open_domain:'الدومين الرسمي مازال ما مشراش ولا ما مربوطش، الموقع باقي على العنوان المؤقت pages.dev.',
   open_cndp:'التصريح CNDP (F214): الملف واجب، وكنتسناو جواب CNDP على سؤال N°RC والتوقيع.',
   src_db:'من قاعدة المعطيات', src_orders:'من الطلبات', src_ops:'من سجل النسخ', src_site:'من فحص الموقع', src_file:'من ملف المشروع · 9 دجنبر',
   foot:'هاد الصفحة كتقرا الحقيقة من عند: الخدمات نفسها، قاعدة المعطيات، وسجل النسخ الاحتياطي. كل سطر كيبان فيه وقت آخر تحقق. ما كاين حتى شي أخضر بلا ما يكون متأكد منو.',
   f_opslink:'مصدر الحالة: mastermind-status (تحديث كل ساعة)', f_admin:'رجع للوحة المدرب', f_app:'فتح التطبيق',
-  err_ops:'سجل النسخ ما تجابش', err_db:'قاعدة المعطيات ما تجابتش', stale:'الفحص الآلي واقف من', times14:'مرة ف 14 يوم', 
+  err_ops:'سجل النسخ ما تجابش', err_db:'قاعدة المعطيات ما تجابتش', stale:'الفحص الآلي واقف من', times14:'مرة ف 14 يوم', needlook:'محتاجين نظرتك', 
   ago_s:'', unit_sep:' '
  },
  fr:{
@@ -173,7 +174,7 @@ var TX={
   src_db:'base de données', src_orders:'commandes', src_ops:'journal des sauvegardes', src_site:'contrôle du site', src_file:'dossier projet · 9 déc.',
   foot:'Cette page lit la réalité aux sources : les services eux-mêmes, la base de données et le journal des sauvegardes. Chaque ligne indique quand elle a été vérifiée. Aucun vert n\'est affiché sans vérification.',
   f_opslink:'Source d\'état : mastermind-status (mise à jour horaire)', f_admin:'Retour au panneau', f_app:'Ouvrir l\'app',
-  err_ops:'journal des sauvegardes indisponible', err_db:'base de données injoignable', stale:'Le contrôle automatique est arrêté depuis', times14:'fois / 14 j',
+  err_ops:'journal des sauvegardes indisponible', err_db:'base de données injoignable', stale:'Le contrôle automatique est arrêté depuis', times14:'fois / 14 j', needlook:'à surveiller',
   ago_s:'', unit_sep:' '
  }
 };
@@ -205,7 +206,7 @@ function infraRows(){
     var k=p[0], ck=c[k];
     if(!ck){ out.push({name:t(p[1]),st:'unk',detail:'—'}); return; }
     var ok=ck.code===200;
-    out.push({name:t(p[1]),st:ok?'ok':'fail',detail:(ck.code?t('d_http')+' '+ck.code:t('d_unreach'))+(ck.ms?' · '+ck.ms+' '+t('d_ms'):'')+' · '+clock(S.ops.generated_at)});
+    out.push({name:t(p[1]),st:ok?'ok':'fail',detail:(ck.code?t('d_http')+' '+ck.code:t('d_unreach'))+(ck.ms?' · '+ck.ms+' '+t('d_ms'):'')});
   });
   if(S.live){ out.push({name:t('k_live'),st:S.live.ok?'ok':'fail',detail:(S.live.ok?(t('d_http')+' 200'):(S.live.err||t('d_unreach')))+(S.live.ms?' · '+S.live.ms+' '+t('d_ms'):'')+' · '+clock(new Date().toISOString())}); }
   return out;
@@ -291,8 +292,9 @@ function render(){
   document.getElementById('h-title').textContent=t('title');
   document.getElementById('lang').textContent=t('lang');
   document.getElementById('refresh').textContent=t('refresh');
-  document.getElementById('s-infra').textContent=t('s_infra');
-  document.getElementById('s-ops').textContent=t('s_ops');
+  var genTxt=(S.ops&&S.ops.generated_at)?(' <span class="h2t">'+clock(S.ops.generated_at)+'</span>'):'';
+  document.getElementById('s-infra').innerHTML=esc(t('s_infra'))+genTxt;
+  document.getElementById('s-ops').innerHTML=esc(t('s_ops'))+genTxt;
   document.getElementById('s-orders').textContent=t('s_orders');
   document.getElementById('s-open').textContent=t('s_open');
   var inf=infraRows(), ops=opsRows();
@@ -308,7 +310,7 @@ function render(){
   var a=ageH(gen);
   document.getElementById('h-checked').textContent=t('checked')+': '+(gen?clock(gen)+' · '+ago(gen):t('never'));
   var bad=all.filter(function(r){return r.st!=='ok';}).length;
-  document.getElementById('h-count').textContent=bad?('· '+bad+'/'+all.length):('· '+all.length+'/'+all.length+' ✓');
+  document.getElementById('h-count').textContent=bad?(bad+' '+t('needlook')):('· '+all.length+' ✓');
   renderOrders();
   var ol=openItems();
   document.getElementById('open').innerHTML=ol.map(function(i){return '<li><span class="ico">'+i.ico+'</span><div>'+esc(i.txt)+'<span class="src">'+esc(i.src)+'</span></div></li>';}).join('')||'<li class="skel">—</li>';
