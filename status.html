@@ -137,7 +137,7 @@ var TX={
   src_db:'من قاعدة المعطيات', src_orders:'من الطلبات', src_ops:'من سجل النسخ', src_site:'من فحص الموقع', src_file:'من ملف المشروع · 9 دجنبر',
   foot:'هاد الصفحة كتقرا الحقيقة من عند: الخدمات نفسها، قاعدة المعطيات، وسجل النسخ الاحتياطي. كل سطر كيبان فيه وقت آخر تحقق. ما كاين حتى شي أخضر بلا ما يكون متأكد منو.',
   f_opslink:'مصدر الحالة: mastermind-status (تحديث كل ساعة)', f_admin:'رجع للوحة المدرب', f_app:'فتح التطبيق',
-  err_ops:'سجل النسخ ما تجابش', err_db:'قاعدة المعطيات ما تجابتش', stale:'الفحص الآلي واقف من', 
+  err_ops:'سجل النسخ ما تجابش', err_db:'قاعدة المعطيات ما تجابتش', stale:'الفحص الآلي واقف من', times14:'مرة ف 14 يوم', 
   ago_s:'', unit_sep:' '
  },
  fr:{
@@ -173,7 +173,7 @@ var TX={
   src_db:'base de données', src_orders:'commandes', src_ops:'journal des sauvegardes', src_site:'contrôle du site', src_file:'dossier projet · 9 déc.',
   foot:'Cette page lit la réalité aux sources : les services eux-mêmes, la base de données et le journal des sauvegardes. Chaque ligne indique quand elle a été vérifiée. Aucun vert n\'est affiché sans vérification.',
   f_opslink:'Source d\'état : mastermind-status (mise à jour horaire)', f_admin:'Retour au panneau', f_app:'Ouvrir l\'app',
-  err_ops:'journal des sauvegardes indisponible', err_db:'base de données injoignable', stale:'Le contrôle automatique est arrêté depuis',
+  err_ops:'journal des sauvegardes indisponible', err_db:'base de données injoignable', stale:'Le contrôle automatique est arrêté depuis', times14:'fois / 14 j',
   ago_s:'', unit_sep:' '
  }
 };
@@ -189,7 +189,8 @@ function ago(iso){
   var h=Math.round(m/60); if(h<48) return t('ago')+' '+h+' '+t('hr');
   return t('ago')+' '+Math.round(h/24)+' '+t('day');
 }
-function clock(iso){ if(!iso) return ''; var d=new Date(iso); if(isNaN(d.getTime())) return ''; try{return d.toLocaleString(LANG==='fr'?'fr-FR':'ar-MA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}catch(e){return d.toISOString().slice(0,16).replace('T',' ');} }
+function p2(n){return (n<10?'0':'')+n;}
+function clock(iso){ if(!iso) return ''; var d=new Date(iso); if(isNaN(d.getTime())) return ''; return p2(d.getDate())+'/'+p2(d.getMonth()+1)+' '+p2(d.getHours())+':'+p2(d.getMinutes()); }
 function ageH(iso){ if(!iso) return null; var d=new Date(iso); if(isNaN(d.getTime())) return null; return (Date.now()-d.getTime())/H; }
 
 var S={ops:null,opsAt:null,opsErr:null,live:null,coach:null,coachErr:null,token:null,busy:false};
@@ -217,8 +218,11 @@ function opsRows(){
   if(o.readable===false){ out.push({name:t('s_ops'),st:'unk',detail:t('d_ops_unread')+' ('+t('d_http')+' 401/403)'}); return out; }
   function runRow(label,run,warnH,failH,okDetail){
     if(!run||!run.finished_at){ out.push({name:t(label),st:'unk',detail:t('d_never')}); return; }
-    var a=ageH(run.finished_at); var st=(run.conclusion!=='success')?'fail':(a>failH?'fail':(a>warnH?'warn':'ok'));
-    out.push({name:t(label),st:st,detail:(run.conclusion==='success'?'✓ ':'✗ ')+clock(run.finished_at)+' · '+ago(run.finished_at)+(okDetail?' · '+okDetail:'')});
+    var c=run.conclusion||'unknown';
+    var a=ageH(run.finished_at);
+    var st=(c==='failure'||c==='cancelled'||c==='timed_out')?'fail':(c!=='success'?'unk':(a>failH?'fail':(a>warnH?'warn':'ok')));
+    var mark=(c==='success')?'✓ ':(st==='unk'?'· ':'✗ ');
+    out.push({name:t(label),st:st,detail:mark+clock(run.finished_at)+' · '+ago(run.finished_at)+(okDetail?' · '+okDetail:'')});
   }
   runRow('k_monitor',o.monitor,2.5,6);
   var b=o.backup||{};
@@ -228,7 +232,7 @@ function opsRows(){
   else { out.push({name:t('k_restore'),st:rs.conclusion==='success'?'ok':'fail',detail:(rs.conclusion==='success'?t('d_restore_ok'):t('d_restore_bad'))+' · '+clock(rs.finished_at)}); }
   runRow('k_keepalive',o.keepalive,30,48);
   var ex=o.live_app_export||{};
-  if(ex.last&&ex.last.at){ var a2=ageH(ex.last.at); out.push({name:t('k_export'),st:a2>60?'fail':(a2>36?'warn':'ok'),detail:clock(ex.last.at)+' · '+ago(ex.last.at)+' · '+ex.count_14d+' × 14'+t('day')}); }
+  if(ex.last&&ex.last.at){ var a2=ageH(ex.last.at); out.push({name:t('k_export'),st:a2>60?'fail':(a2>36?'warn':'ok'),detail:clock(ex.last.at)+' · '+ago(ex.last.at)+' · '+ex.count_14d+' '+t('times14')}); }
   else { out.push({name:t('k_export'),st:'unk',detail:t('d_never')}); }
   out.push({name:t('k_cover'),st:o.covers_app_db?'ok':'warn',detail:o.covers_app_db?t('d_cover_on'):t('d_cover_off')});
   return out;
