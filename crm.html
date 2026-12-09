@@ -102,6 +102,7 @@ var BD={up:"↑ ارتفع",down:"↓ انخفض",steady:"= ثابت",unclear:"�
 function prepCard(c,id){c.appendChild(el("h3","التحضير للجلسة"));c.appendChild(el("p","ورقة تحضير تُكتب عند طلبك فقط. كلها اقتراحات والقرار لك. لا يراها العميل ولا تُرسل له. لا مجموع ولا معدل.","meta"));prepBody(c,id)}
 function prepBody(c,id){
 var body=el("div"),r0=el("div",null,"row"),btn=el("button","جهّز لي ورقة التحضير","btn");r0.appendChild(btn);c.appendChild(r0);c.appendChild(body);
+var sc=el("div",null,"box");c.appendChild(sc);scriptCard(sc,id);
 function draw(R){body.innerHTML="";if(!R||!R.brief){body.appendChild(el("p","لم تُنشأ ورقة تحضير لهذا العميل بعد.","empty"));return}var B=R.brief;body.appendChild(el("small","آخر ورقة: "+fd(B.at)+" · المرحلة وقتها: "+(PH[B.phase]||B.phase)+(R.count>1?" · عدد الأوراق: "+R.count:""),"meta"));
 var h=el("div",null,"box");h.appendChild(el("b","ما تغيّر"));h.appendChild(el("p",B.headline));B.changes.forEach(function(x){var d=el("div",null,"as"),hd=el("div",null,"hd");hd.appendChild(el("b",IND[x.indicator]||x.indicator));hd.appendChild(el("span",BD[x.direction]||x.direction,"chip"+(x.direction==="unclear"?" na":"")));d.appendChild(hd);d.appendChild(el("p",x.note,"meta"));if(x.quote)d.appendChild(el("div","«"+x.quote+"»","qt"));h.appendChild(d)});body.appendChild(h);
 var q=el("div",null,"box");q.appendChild(el("b","أسئلة مقترحة للجلسة"));B.focus_questions.forEach(function(t,i){q.appendChild(el("p",(i+1)+". "+t))});body.appendChild(q);
@@ -109,6 +110,49 @@ if(B.watch_points.length){var w=el("div",null,"box");w.appendChild(el("b","نق�
 if(R.suggestions.length){var g=el("div",null,"box");g.appendChild(el("b","اقتراحات (مسودات)"));R.suggestions.forEach(function(s){var ph=s.kind==="PHASE_IDEA",l2=(ph?"فكرة انتقال إلى «"+(PH[s.suggested_phase]||s.suggested_phase)+"». تُسجَّل كاطّلاع فقط، والتغيير الفعلي يكون من قرارك في أعلى الملف. ":"مهمة مقترحة، لا تُنشأ إلا بقبولك. ")+s.rationale;
 var st={accepted:ph?"اطّلعت ✓":"قُبلت ✓",rejected:"تجاهلتها"}[s.status];var bt=s.status==="suggested"?[[ph?"اطّلعت":"قبول",function(){act("rpc_suggestion_decide",{p_id:s.id,p_decision:"accept"},ph?"سُجّل اطّلاعك ✓":"أُضيفت إلى مهامك ✓",function(){file(id)})}],["تجاهل",function(){act("rpc_suggestion_decide",{p_id:s.id,p_decision:"reject"},"",function(){file(id)})}]]:null;g.appendChild(row(s.title+(st?" · "+st:""),l2,bt))});body.appendChild(g)}}
 function load(){rpc("rpc_brief_latest",{p_client_id:id}).then(draw).catch(function(e){body.innerHTML="";body.appendChild(el("p",e&&/not allowed/.test(e.message||"")?"لا تملك صلاحية على هذه الورقة":"تعذّر تحميل ورقة التحضير","empty"))})}load();
+function scriptCard(c,id){
+c.appendChild(el("b","سكريبت الجلسة الكامل (70 دقيقة)"));
+c.appendChild(el("p","اختر نوع الجلسة ثم اطلب السكريبت. يُكتب من ملف المستفيد وجلساته وتقييماته ومعرفتك، ويبقى مسودة تعدّلها وتوقّعها قبل أي استعمال. لا يُرسل للعميل.","meta"));
+var ms=el("select"),gb=el("button","حضّر سكريبت 70 دقيقة","btn"),outd=el("div");
+var rw=el("div",null,"row");rw.appendChild(ms);c.appendChild(rw);
+var rw2=el("div",null,"row");rw2.appendChild(gb);c.appendChild(rw2);c.appendChild(outd);
+rpc("rpc_coach_modalities",{}).then(function(L){(L||[]).forEach(function(m){var o=el("option",m.label);o.value=m.code;if(m.hint)o.title=m.hint;ms.appendChild(o)})}).catch(function(){});
+function modLabel(k){for(var i=0;i<ms.options.length;i++){if(ms.options[i].value===k)return ms.options[i].textContent}return k}
+function draw(R){outd.innerHTML="";if(!R||!R.prep){outd.appendChild(el("p","لا سكريبت محفوظ لهذا العميل بعد.","empty"));return}
+var P=R.prep,C=P.content;outd.appendChild(el("small","آخر سكريبت: "+fd(P.at)+" · النوع: "+modLabel(P.modality)+" · المدة: "+P.duration+" دقيقة","meta"));
+var h=el("div",null,"box");h.appendChild(el("b",C.headline));if(C.objective)h.appendChild(el("p","الهدف: "+C.objective,"meta"));if(C.client_state)h.appendChild(el("p","قراءة الحالة: "+C.client_state,"meta"));outd.appendChild(h);
+(C.segments||[]).forEach(function(s){var d=el("div",null,"as");var hd=el("div",null,"hd");hd.appendChild(el("b",s.from_min+"–"+s.to_min+" د · "+s.title));d.appendChild(hd);if(s.goal)d.appendChild(el("small",s.goal,"meta"));d.appendChild(el("div",s.script,"body"));if(s.notes)d.appendChild(el("small","للمدرب: "+s.notes,"meta"));outd.appendChild(d)});
+function lst(t,arr){if(!arr||!arr.length)return;var b=el("div",null,"box");b.appendChild(el("b",t));arr.forEach(function(x){b.appendChild(el("p","• "+x))});outd.appendChild(b)}
+lst("ما تحتاجه",C.materials);lst("نقاط انتباه",C.watch_points);lst("مهمة بين الجلسات",C.homework);if(C.closing_note){var cn=el("div",null,"box");cn.appendChild(el("b","جملة الإغلاق"));cn.appendChild(el("p",C.closing_note));outd.appendChild(cn)}}
+function loadP(){rpc("rpc_prep_latest",{p_client_id:id}).then(draw).catch(function(e){outd.innerHTML="";outd.appendChild(el("p",e&&/not allowed/.test(e.message||"")?"لا تملك صلاحية على هذه الورقة":"تعذّر تحميل السكريبت","empty"))})}
+gb.onclick=function(){if(!ms.value){say("لا يوجد نوع جلسة متاح",1);return}gb.disabled=true;say("... يُكتب السكريبت الكامل، قد يأخذ نصف دقيقة");
+api("/functions/v1/coach-prep",{method:"POST",body:JSON.stringify({client_id:id,modality_code:ms.value,duration_min:70})}).then(function(r){return r.json()}).then(function(j){gb.disabled=false;if(j&&j.prep_id){say("السكريبت جاهز ✓ مسودة تعدّلها قبل الاستعمال");loadP()}else{say("تعذّر إنشاء السكريبت ("+((j&&(j.error||j.detail))||"?")+")",1)}}).catch(function(){gb.disabled=false;say("خطأ في الاتصال",1)})};
+loadP();
+}
+function waComposer(w,id,f){
+w.appendChild(el("b","تحديد الموعد عبر واتساب"));
+w.appendChild(el("p","جهّز الرسالة، عدّلها، ثم افتح واتساب وأرسلها بنفسك. لا يُرسل شيء تلقائياً.","meta"));
+var next=(f.appointments||[]).filter(function(a){return a.status==="planned"})[0];
+function p2(n){return String(n).padStart(2,"0")}
+function loc(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"T"+p2(d.getHours())+":"+p2(d.getMinutes())}
+function fmt(v){try{return new Date(v).toLocaleString("ar-MA",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Casablanca"})}catch(e){return v}}
+var ins=[0,1,2].map(function(i){var x=el("input");x.type="datetime-local";x.dir="ltr";var d=next?new Date(next.starts_at):new Date(Date.now()+864e5);d.setDate(d.getDate()+7*i);x.value=loc(d);return x});
+var ta=el("textarea");ta.style.minHeight="170px";ta.style.display="none";
+var phone=null,nm=null;
+function build(){var sl=ins.filter(function(x){return x.value}).map(function(x){return fmt(x.value)});
+ta.value="السلام عليكم"+(nm?" "+nm:"")+"،\nمعك زاهد عادل من أكاديمية ماستر مايند.\nبخصوص جلستنا القادمة، هذه ثلاثة مواعيد، اختر ما يناسبك:\n"+sl.map(function(s,i){return (i+1)+") "+s}).join("\n")+"\nأجبني برقم الموعد، أو اقترح وقتاً آخر يناسبك.\nفي انتظارك."}
+ins.forEach(function(x){x.onchange=function(){build();if(phone)go.href=waLink()};w.appendChild(x)});
+var bb=el("button","جهّز الرسالة","btn alt");
+bb.onclick=function(){say("...");rpc("rpc_crm_contact_details",{p_client_id:id}).then(function(d){say("");nm=(d&&d.full_name)?String(d.full_name).split(" ")[0]:null;phone=(d&&d.phone)?d.phone:null;build();ta.style.display="block";if(phone){go.style.display="inline-block";go.href=waLink();cp.style.display="inline-block"}else{w.appendChild(el("p","لا يوجد رقم هاتف مسجل لهذا العميل. أضفه من بيانات الاتصال أولاً.","empty"))}}).catch(function(){say("تعذّر جلب بيانات الاتصال",1)})};
+w.appendChild(bb);w.appendChild(ta);
+function waLink(){return "https://wa.me/"+String(phone).replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(ta.value)}
+var go=el("a","افتح واتساب وأرسل","btn");go.style.display="none";go.style.marginTop="10px";go.target="_blank";go.rel="noopener";
+ta.oninput=function(){if(phone)go.href=waLink()};
+w.appendChild(go);
+var cp=el("button","نسخ النص","btn alt");cp.style.display="none";cp.style.marginTop="10px";cp.style.marginRight="8px";
+cp.onclick=function(){ta.select();try{document.execCommand("copy");say("نُسخ النص ✓")}catch(e){say("انسخه يدوياً",1)}};w.appendChild(cp);
+}
+
 btn.onclick=function(){btn.disabled=true;say("جارٍ التحضير، قد يستغرق دقيقة...");api("/functions/v1/coach-brief",{method:"POST",body:JSON.stringify({client_id:id})}).then(function(r){return r.text().then(function(t){return{ok:r.ok,t:t}})}).then(function(x){btn.disabled=false;if(x.ok){say("الورقة جاهزة ✓");load();return}
 say(/no_assessment/.test(x.t)?"لا يوجد تقييم بعد لهذا العميل":/run_in_progress/.test(x.t)?"طلب سابق ما زال قيد التنفيذ، انتظر دقيقة":/rate_limited|53400/.test(x.t)?"بلغت الحد اليومي لهذا العميل (6 أوراق)":/not allowed/.test(x.t)?"لا تملك صلاحية على هذا الملف":"تعذّر إعداد الورقة الآن، حاول لاحقاً",1)}).catch(function(){btn.disabled=false;say("خطأ في الاتصال",1)})}}
 function file(id){tab(0);CUR=id;var v=$("v");v.innerHTML="";say("...");rpc("rpc_crm_client_file",{p_client_id:id}).then(function(f){say("");
@@ -119,7 +163,7 @@ var a=el("button","تأكيد الانتقال","btn");a.onclick=function(){act(
 var pr=f.profile||{};c.appendChild(el("p","اللغة: "+(pr.preferred_language||"-")+" · وقت التواصل: "+(pr.preferred_contact_time||"-")+" · رقم العضو: "+(pr.app_member_ref||"-"),"meta"));
 var cb=el("div",null,"box");var cbtn=el("button","إظهار الاسم وبيانات الاتصال","btn alt");cbtn.onclick=function(){say("...");rpc("rpc_crm_contact_details",{p_client_id:id}).then(function(d){say("");cb.innerHTML="";if(d===null){cb.appendChild(el("p","لا تملك صلاحية على هذه البيانات","empty"));return}if(!d.found){cb.appendChild(el("p","لا توجد بيانات اتصال مسجلة لهذا العميل بعد","empty"));return}cb.appendChild(el("b",d.full_name||"-"));if(d.phone){var a=el("a",d.phone);a.href="tel:"+d.phone.replace(/[^+0-9]/g,"");a.dir="ltr";a.style.display="block";cb.appendChild(a)}if(d.email){var m=el("a",d.email);m.href="mailto:"+d.email;m.dir="ltr";m.style.display="block";cb.appendChild(m)}cb.appendChild(el("small","كل اطلاع على هذه البيانات يُسجَّل في سجل الوصول","meta"))}).catch(fail)};cb.appendChild(cbtn);c.appendChild(cb);
 var cp=el("div",null,"card");v.appendChild(cp);prepCard(cp,id);var ca=el("div",null,"card");v.appendChild(ca);assessCard(ca,id);var c1=el("div",null,"card");v.appendChild(c1);sec(c1,"المواعيد",f.appointments.length);f.appointments.forEach(function(a){var st={planned:"مخطّط",done:"تم",missed:"فات",cancelled:"أُلغي",rescheduled:"أُعيدت جدولته"}[a.status]||a.status;var b=a.status==="planned"?[["تم",function(){act("rpc_crm_appointment_update",{p_id:a.id,p_status:"done"},"✓",function(){file(id)})}],["فات",function(){act("rpc_crm_appointment_update",{p_id:a.id,p_status:"missed"},"✓",function(){file(id)})}]]:null;c1.appendChild(row((KD[a.kind]||a.kind)+" · "+fd(a.starts_at),st+(a.note?" · "+a.note:""),b))});
-var fa=el("div",null,"box");var k=el("select");Object.keys(KD).forEach(function(x){var o=el("option",KD[x]);o.value=x;k.appendChild(o)});var dt=el("input");dt.type="datetime-local";dt.dir="ltr";var nt=el("input");nt.placeholder="ملاحظة (اختياري)";var ab=el("button","إضافة موعد","btn");ab.onclick=function(){if(!dt.value){say("اختر التاريخ والوقت",1);return}act("rpc_crm_appointment_set",{p_client_id:id,p_starts_at:new Date(dt.value).toISOString(),p_kind:k.value,p_duration_min:60,p_note:nt.value},"أُضيف الموعد ✓",function(){file(id)})};[k,dt,nt,ab].forEach(function(x){fa.appendChild(x)});c1.appendChild(fa);
+var fa=el("div",null,"box");var k=el("select");Object.keys(KD).forEach(function(x){var o=el("option",KD[x]);o.value=x;k.appendChild(o)});var dt=el("input");dt.type="datetime-local";dt.dir="ltr";var nt=el("input");nt.placeholder="ملاحظة (اختياري)";var ab=el("button","إضافة موعد","btn");ab.onclick=function(){if(!dt.value){say("اختر التاريخ والوقت",1);return}act("rpc_crm_appointment_set",{p_client_id:id,p_starts_at:new Date(dt.value).toISOString(),p_kind:k.value,p_duration_min:60,p_note:nt.value},"أُضيف الموعد ✓",function(){file(id)})};[k,dt,nt,ab].forEach(function(x){fa.appendChild(x)});c1.appendChild(fa);var wa=el("div",null,"box");c1.appendChild(wa);waComposer(wa,id,f);
 var c2=el("div",null,"card");v.appendChild(c2);sec(c2,"المهام",f.tasks.length);f.tasks.forEach(function(t){var b=t.status==="suggested"?[["قبول",function(){act("rpc_crm_task_decide",{p_id:t.id,p_action:"accept"},"✓",function(){file(id)})}],["تجاهل",function(){act("rpc_crm_task_decide",{p_id:t.id,p_action:"dismiss"},"",function(){file(id)})}]]:[["تم",function(){act("rpc_crm_task_decide",{p_id:t.id,p_action:"done"},"✓",function(){file(id)})}]];c2.appendChild(row(t.title,fd(t.due_at)+(t.status==="suggested"?" · اقتراح":""),b))});
 var ft=el("div",null,"box");var ti=el("input");ti.placeholder="مهمة جديدة";var td=el("input");td.type="datetime-local";td.dir="ltr";var tb=el("button","إضافة مهمة","btn");tb.onclick=function(){if(!ti.value.trim()||!td.value){say("العنوان والتاريخ مطلوبان",1);return}act("rpc_crm_task_add",{p_client_id:id,p_due_at:new Date(td.value).toISOString(),p_kind:"OTHER",p_title:ti.value},"أُضيفت المهمة ✓",function(){file(id)})};[ti,td,tb].forEach(function(x){ft.appendChild(x)});c2.appendChild(ft);
 var c3=el("div",null,"card");v.appendChild(c3);sec(c3,"سجل التواصل",f.contacts.length);f.contacts.forEach(function(l){c3.appendChild(row((CH[l.channel]||l.channel)+(l.direction==="inbound"?" ← من العميل":" → إلى العميل"),fd(l.at)+(l.note?" · "+l.note:"")))});
