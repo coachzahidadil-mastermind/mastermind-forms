@@ -100,6 +100,7 @@ var CFG={
   key:'sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ',
   ops:'https://raw.githubusercontent.com/coachzahidadil-mastermind/mastermind-status/main/ops.json',
   app:'https://coachzahidadil-mastermind.github.io/mastermind-forms/app/',
+  opsOverride:(function(){try{var v=new URLSearchParams(location.search).get('ops');return (v&&/^https:\/\//.test(v))?v:null;}catch(e){return null;}})(),
   admin:'admin-panel.html'
 };
 var LANG=(localStorage.getItem('mm_status_lang')||'ar');
@@ -320,7 +321,8 @@ function render(){
 async function fetchOps(){
   S.opsErr=null;
   try{
-    var r=await fetch(CFG.ops+'?t='+Date.now(),{cache:'no-store'});
+    var src=CFG.opsOverride||CFG.ops;
+    var r=await fetch(src+(src.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'});
     if(!r.ok) throw new Error('HTTP '+r.status);
     S.ops=await r.json();
   }catch(e){ S.ops=null; S.opsErr=(e&&e.message)?e.message:'network'; }
