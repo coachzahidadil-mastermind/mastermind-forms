@@ -107,7 +107,7 @@ var ms=el("select"),gb=el("button","حضّر سكريبت 70 دقيقة","btn"),
 var rw=el("div",null,"row");rw.appendChild(ms);c.appendChild(rw);
 var rw2=el("div",null,"row");rw2.appendChild(gb);c.appendChild(rw2);c.appendChild(outd);
 rpc("rpc_coach_modalities",{}).then(function(L){(L||[]).forEach(function(m){var o=el("option",m.label);o.value=m.code;if(m.hint)o.title=m.hint;ms.appendChild(o)})}).catch(function(){});
-function modLabel(k){for(var i=0;i<ms.options.length;i++){if(ms.options[i].value===k)return ms.options[i].textContent}return k}
+function modLabel(k){for(var i=0;i<ms.options.length;i++){if(ms.options[i].value===k)return ms.options[i].textContent}var F={TIMELINE:"الخط الزمني",SUGGESTION:"التنويم بالإيحاء",AWARENESS_SHOCK:"صدمة الوعي",SPIRITUAL:"التربية الروحية",FINANCIAL:"الذكاء المالي"};return F[k]||k}
 function draw(R){outd.innerHTML="";if(!R||!R.prep){outd.appendChild(el("p","لا سكريبت محفوظ لهذا العميل بعد.","empty"));return}
 var P=R.prep,C=P.content;outd.appendChild(el("small","آخر سكريبت: "+fd(P.at)+" · النوع: "+modLabel(P.modality)+" · المدة: "+P.duration+" دقيقة","meta"));
 var h=el("div",null,"box");h.appendChild(el("b",C.headline));if(C.objective)h.appendChild(el("p","الهدف: "+C.objective,"meta"));if(C.client_state)h.appendChild(el("p","قراءة الحالة: "+C.client_state,"meta"));outd.appendChild(h);
