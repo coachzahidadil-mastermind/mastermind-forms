@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بطاقات فتح الوعي | MASTERMIND ACADEMY</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preload" href="../fonts/kufam-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0F3D2E;--g2:#155843;--gd:#C9A24B;--iv:#F6F0E0;--card:#0d2019;--fr1:#10241c;--fr2:#0a1a14;--mut:#9db8a8;--nt:#7d9a8b;--acc:#155843;--gold:var(--gd);--line:rgba(201,162,75,.38);--line2:rgba(201,162,75,.18)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#0e2a20 0%,#060f0c 55%);color:var(--iv);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:0 0 40px;padding-top:env(safe-area-inset-top,0px)}
+.wrap{max-width:520px;margin:0 auto;padding:22px 16px 0}
+.hd{text-align:center;margin-bottom:18px}
+.hd .logo{width:104px;height:auto;display:block;margin:0 auto 10px;filter:drop-shadow(0 0 16px rgba(201,162,75,.28))}
+.brand{font-size:11px;letter-spacing:3px;color:var(--gd);font-weight:700}
+.series{font-size:12px;color:var(--mut);margin-top:4px}
+h1{font-size:23px;font-weight:800;margin:8px 0 6px;color:var(--iv)}
+h1 em{font-style:normal;color:var(--gd);text-shadow:0 0 18px rgba(201,162,75,.25)}
+.lede{font-size:13px;color:var(--mut);margin:0 auto;max-width:340px;line-height:1.9}
+/* picker */
+.tiles{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.tile{display:flex;gap:14px;align-items:center;width:100%;text-align:right;font-family:inherit;cursor:pointer;color:var(--iv);
+ background:linear-gradient(165deg,var(--fr1),var(--fr2));border:1.5px solid var(--line);border-radius:18px;padding:15px 14px;transition:transform .15s,border-color .2s}
+.tile:active{transform:scale(.98)}
+.tile:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.tile .nb{flex:none;width:50px;height:50px;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:var(--gd);background:rgba(201,162,75,.08)}
+.tile .tt{display:block;font-size:17.5px;font-weight:800;line-height:1.5}
+.tile .tm{display:block;font-size:12.5px;color:var(--mut);margin-top:4px;line-height:1.75}
+.tile .tc{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 11px;margin-top:8px;background:rgba(201,162,75,.13);color:var(--gd);border:1px solid rgba(201,162,75,.45)}
+/* deck view */
+.backbar{margin-bottom:12px}
+.backbar button{background:none;border:1px solid var(--line2);color:var(--mut);border-radius:999px;padding:7px 16px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.backbar button:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.mode{display:block;width:max-content;margin:0 auto 14px;font-size:11px;font-weight:800;border-radius:999px;padding:4px 14px;background:rgba(201,162,75,.13);color:var(--gd);border:1px solid rgba(201,162,75,.45)}
+.stage{position:relative;width:min(320px,88vw);height:min(452px,124vw);perspective:1200px;margin:0 auto 16px}
+.ghost{position:absolute;inset:0;border-radius:22px;background:linear-gradient(160deg,#0d3328,#082018);border:1px solid rgba(21,88,67,.55)}
+.ghost.g1{transform:rotate(-4deg) translate(-8px,6px)}
+.ghost.g2{transform:rotate(3deg) translate(9px,3px)}
+.flipcard{position:absolute;inset:0;cursor:pointer;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.25,1.1);-webkit-tap-highlight-color:transparent}
+.flipcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 22px;text-align:center}
+.face.q{background:linear-gradient(165deg,var(--fr1) 0%,var(--card) 55%,var(--fr2) 100%);border:2px solid var(--acc);box-shadow:0 14px 40px rgba(0,0,0,.65),inset 0 0 40px rgba(21,88,67,.12)}
+.face.q:before{content:"";position:absolute;inset:9px;border:1px solid rgba(21,88,67,.55);border-radius:15px;pointer-events:none}
+.face.r{background:linear-gradient(155deg,#155843 0%,#0F3D2E 60%,#08251c 100%);border:2px solid var(--gd);box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 60px rgba(0,0,0,.35);transform:rotateY(180deg);overflow-y:auto;justify-content:flex-start;padding:24px 22px;-webkit-overflow-scrolling:touch}
+.rin{margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center}
+.face.r:before{content:"";position:absolute;inset:10px;border:1px solid rgba(201,162,75,.45);border-radius:16px;pointer-events:none}
+.fsec{font-size:12px;color:#7fd6a0;font-weight:700}
+.fnum{font-size:15px;color:var(--gd);font-weight:800;margin-top:8px}
+.fq{font-size:clamp(17px,4.6vw,19px);line-height:1.85;font-weight:700;margin-top:16px;color:var(--iv)}
+.fstar{color:#3f8f6b;font-size:20px;margin-top:16px}
+.ftap{position:absolute;bottom:20px;font-size:11.5px;color:#dcefe4;opacity:.8}
+.b-lab{font-size:11px;letter-spacing:2.5px;color:var(--gd);font-weight:800}
+.b-ref{font-size:clamp(14px,4.05vw,15.5px);line-height:1.95;color:#F3EBD2;margin-top:10px;font-weight:600}
+.b-div{width:46px;height:1px;background:rgba(201,162,75,.6);margin:16px auto}
+.b-lab2{font-size:11px;letter-spacing:2.5px;color:var(--gd);font-weight:800}
+.b-deep{font-size:clamp(15px,4.4vw,17px);line-height:1.85;color:#fff;font-weight:700;margin-top:10px}
+.b-tap{font-size:11px;color:#dcefe4;opacity:.75;margin-top:18px;padding-bottom:8px}
+/* controls */
+.controls{display:flex;flex-direction:column;align-items:center;gap:10px}
+.draw{background:linear-gradient(160deg,var(--acc),#082a20);color:#fff;border:1px solid var(--gd);border-radius:999px;padding:13px 44px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 20px rgba(21,88,67,.5)}
+.draw:active{transform:scale(.96)}
+.draw:focus-visible{outline:3px solid var(--gd);outline-offset:3px}
+.count{font-size:12px;color:var(--mut)}
+.note{margin-top:16px;font-size:11px;color:var(--nt);text-align:center;line-height:1.85}
+.disc{max-width:420px;margin:26px auto 0;font-size:11px;color:var(--nt);text-align:center;line-height:1.9;padding:0 6px}
+.disc b{color:var(--mut);font-weight:700}
+@media (prefers-reduced-motion:reduce){.flipcard{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <img class="logo" src="../logo-ivory.png" alt="MASTERMIND ACADEMY">
+    <div class="series">سلسلة بطاقات ماسترمايند · إعداد: زهيد عادل</div>
+    <h1 id="ttl">بطاقات <em>فتح الوعي</em></h1>
+    <p class="lede" id="lede">أربعة مواضيع، ثمان وأربعون بطاقة. كل بطاقة سؤال لا يطلب جوابا سريعا، بل يفتح بابا.</p>
+  </header>
+
+  <section id="picker">
+    <div class="tiles" id="tiles"></div>
+    <div class="note">اختر الموضوع الذي يخصك اليوم. المس البطاقة لتقرأ السؤال، والمسها مرة أخرى ليظهر التأمل وسؤال أعمق.</div>
+  </section>
+
+  <section id="deck" hidden>
+    <div class="backbar"><button id="backbtn" type="button">‹ كل المواضيع</button></div>
+    <span class="mode" id="mode"></span>
+    <div class="stage">
+      <div class="ghost g1"></div><div class="ghost g2"></div>
+      <div class="flipcard" id="card">
+        <div class="face q">
+          <div class="fsec" id="fsec"></div>
+          <div class="fnum" id="fnum"></div>
+          <div class="fq" id="fq"></div>
+          <div class="fstar">✦</div>
+          <div class="ftap">المس البطاقة للتأمل</div>
+        </div>
+        <div class="face r">
+         <div class="rin">
+          <div class="b-lab">تأمّل</div>
+          <div class="b-ref" id="bref"></div>
+          <div class="b-div"></div>
+          <div class="b-lab2">سؤال أعمق</div>
+          <div class="b-deep" id="bdeep"></div>
+          <div class="b-tap">المس البطاقة للعودة إلى السؤال</div>
+         </div>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="draw" id="draw" type="button">اسحب بطاقة</button>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="note" id="dnote"></div>
+  </section>
+
+  <footer class="disc"><b>هذه البطاقات أسئلة للتأمل، وليست تشخيصا ولا علاجا ولا فتوى.</b><br>لا تُغني عن استشارة مختص في الحالات التي تحتاج ذلك.</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var TOPICS = [
+{id:"zawaj", name:"الزواج", glyph:"٠١", tag:"سؤالان في بيت واحد: من أنا فيه، ومن أنت؟",
+ tiles:"علاقة قائمة تحتاج أن تُرى من جديد: الكلام الذي لم يُقَل، والتوقّع الذي لم يُنطَق، والدفء الذي تعوّدنا عليه.",
+ cards:[
+  {q:"ما الشيء الذي توقفت عن قوله لشريكك لأنك افترضت أنه يعرفه؟",
+   r:"كثير مما يبرد بين اثنين ليس خصاما، بل كلاما تُرك مكانه للافتراض. ما نظنّه معلوما لا يصل إلا إذا قيل.",
+   d:"لو قلت اليوم جملة واحدة كنت تؤجلها، ما الذي تخشى أن يحدث بعدها؟"},
+  {q:"متى كانت آخر مرة أنصت فيها لشريكك دون أن تحضّر جوابا؟",
+   r:"الإنصات الحقيقي ليس انتظار دورك في الكلام، بل أن تسمح لكلامه بأن يغيّر شيئا فيك قبل أن ترد.",
+   d:"ما الذي يمنعك من الإنصات: ضيق الوقت، أم الخوف مما قد تسمعه؟"},
+  {q:"في آخر خلاف بينكما، ما الذي كنت تدافع عنه فعلا: الفكرة، أم مكانتك؟",
+   r:"معظم الخلافات لا تدور حول الموضوع الظاهر، بل حول سؤال خفي: هل أنا مهم لك؟",
+   d:"ما الذي أردت أن يشعر به شريكك بعد ذلك الخلاف، وهل وصله؟"},
+  {q:"ما التوقّع الذي تحمله عن شريكك ولم تخبره به صراحة؟",
+   r:"التوقعات غير المعلنة تصبح ديونا لا يعرف بها أحد. ولا يمكن أن يُسدَّد دَين لم يُقَل.",
+   d:"أي توقّع تراه بديهيا، وهو في الحقيقة يحتاج أن تُنطقه؟"},
+  {q:"كيف تصف علاقتكما الآن دون أن تستعمل كلمة جيدة أو كلمة سيئة؟",
+   r:"الكلمات العامة تخفي التفاصيل التي نحتاجها لنفهم. الوصف الدقيق أول خطوة نحو أي تغيير.",
+   d:"ما التفصيل الصغير الذي لو تغيّر، لشعرت أن العلاقة تغيّرت معه؟"},
+  {q:"ما الذي أعجبك في شريكك أول مرة، وهل ما زلت تراه؟",
+   r:"نحن لا نفقد ما أحببناه، غالبا فقط نتوقف عن النظر إليه. الانتباه يعيد الأشياء إلى حجمها.",
+   d:"ما الصفة التي أحببتها فيه وتوقفت عن ملاحظتها في زحمة اليوم؟"},
+  {q:"عندما تُجرح من شريكك، هل تخبره بالجرح أم بالغضب؟",
+   r:"الغضب غالبا حارس يقف أمام الجرح. من يسمع الغضب يردّ عليه، ومن يسمع الجرح يستطيع أن يقترب.",
+   d:"ما الجملة التي تقول الجرح دون أن تهاجم؟"},
+  {q:"ما المساحة التي تحتاجها لنفسك، وهل يعرفها شريكك؟",
+   r:"القرب لا يعني الذوبان. العلاقة التي تحترم مساحة كل واحد تصبح أهدأ وأصدق.",
+   d:"كيف تطلب هذه المساحة بوضوح بدل أن تنسحب بصمت؟"},
+  {q:"ما القرار الذي اتخذته في علاقتك خوفا من ردة الفعل، لا اقتناعا؟",
+   r:"القرارات المبنية على الخوف تحمي اللحظة وتُتعب السنوات. والاعتراف بها بداية لتصحيحها.",
+   d:"لو أخذت هذا القرار اليوم بهدوء، ماذا كنت ستختار؟"},
+  {q:"كيف تعرف أن شريكك سعيد، دون أن تسأله؟",
+   r:"نحن نقرأ من نحب بسهولة، لكن القراءة ليست بديلا عن السؤال. أحيانا نظن أننا نعرف، ونحن فقط نتوقع.",
+   d:"ما السؤال البسيط الذي لم تسأله له منذ زمن؟"},
+  {q:"ما الذكرى التي تجمعكما وتعودان إليها عندما تشتد الأمور؟",
+   r:"الذكريات المشتركة ليست حنينا فقط، بل دليلا على أنكما استطعتما من قبل. والدليل يقوّي في اللحظة الصعبة.",
+   d:"كيف تصبح هذه الذكرى شيئا تفعلانه، لا شيئا تتذكرانه فقط؟"},
+  {q:"لو وصفت ما تحتاجه من شريكك في جملة واحدة، ماذا تقول؟",
+   r:"الحاجة الواضحة أسهل في الإجابة من الشكوى المتكررة. من يعرف ما تريده يستطيع أن يعطيه.",
+   d:"هل قلت هذه الجملة له من قبل، أم قلتها لنفسك فقط؟"}
+ ]},
+{id:"talaq", name:"الطلاق", glyph:"٠٢", tag:"مرحلة صعبة تُسأل فيها عن نفسك، لا عن الحكم.",
+ tiles:"لا تدفعك هذه البطاقات إلى قرار في أي اتجاه. أسئلتها عن الألم والخوف والحكاية التي تحكيها عن نفسك الآن.",
+ cards:[
+  {q:"ما الذي تخاف أن تخسره إذا تغيّر وضعك، وما الذي تخاف أن تخسره إذا بقي كما هو؟",
+   r:"الخوف لا يأتي من جهة واحدة. أن ترى الخسارتين معا يخفف وطأة السؤال ويجعله أوضح.",
+   d:"أي الخسارتين تخشاها أكثر، ولماذا؟"},
+  {q:"ما الحكاية التي تحكيها عن نفسك في هذه المرحلة، وهل هي الحكاية الوحيدة الممكنة؟",
+   r:"الرواية التي نكررها تصبح هويتنا، لكنها ليست كل ما حدث، بل النسخة التي اعتدناها.",
+   d:"ما التفصيل الذي تحذفه من الحكاية لأنه لا يناسب الصورة؟"},
+  {q:"ما القرار الذي تتخذه الآن، وما القرار الذي يحتاج وقتا أكثر؟",
+   r:"الفرق بين القرار العاجل والقرار المهم يوفّر طاقة كثيرة. ليس كل ما يؤلم يحتاج حلا اليوم.",
+   d:"ما الشيء الذي تستطيع تأجيله دون أن تخسر شيئا؟"},
+  {q:"من يستطيع أن يقول لك الحقيقة عنك دون أن يجاملك؟",
+   r:"في الأوقات الصعبة نحيط أنفسنا بمن يوافقنا أو بمن يحكم علينا. والحاجة الحقيقية هي من يرى بوضوح ويبقى قريبا.",
+   d:"متى كانت آخر مرة سألته رأيا لم يعجبك؟"},
+  {q:"ما الذي ما زلت تحمله من العلاقة وأنت تعرف أنه ليس لك؟",
+   r:"بعض الحمل ثقيل لأنه يخص غيرنا. تمييز ما هو لك عما ليس لك يخفف الحمل دون أن ينكر الألم.",
+   d:"لو وضعت ما ليس لك جانبا، ماذا يبقى في يدك؟"},
+  {q:"كيف تتحدث عن الطرف الآخر أمام أطفالك أو أمام الناس؟",
+   r:"الكلام الذي نقوله عن الآخرين يرسم صورة في ذهن من يسمعنا، وأحيانا يرسم صورة عنا نحن.",
+   d:"ما الصورة التي تريد أن تبقى في ذهن من يسمعك؟"},
+  {q:"ما الذي تحتاجه الآن: أن يُسمع صوتك، أم أن يُحلّ الأمر؟",
+   r:"الاثنان حقيقتان مختلفتان. من يطلب حلا وهو يحتاج أذنا تسمعه لا يجد أحدهما ولا الآخر.",
+   d:"من يستطيع أن يسمعك اليوم دون أن يقدّم لك نصيحة؟"},
+  {q:"ما الجزء من الألم الذي أصبح عادة، وما الجزء الذي ما زال جرحا مفتوحا؟",
+   r:"الألم المزمن يصبح خلفية نعتادها. والتمييز بين ما تعوّدت عليه وما يؤلمك الآن يعيدك إلى ما يمكن التعامل معه.",
+   d:"ما الذي تغيّر فيك منذ بداية هذه المرحلة؟"},
+  {q:"لو لم يكن هناك حكم من أحد، لا من الناس ولا من نفسك، ما الذي كنت تحتاجه فعلا؟",
+   r:"كثير من الضغط الذي نحمله يأتي من سؤال: ماذا سيقولون؟ وفصل هذا السؤال يفتح مساحة لصوتك.",
+   d:"ما الحكم الذي تخافه أكثر من غيره، ومن صاحبه؟"},
+  {q:"ما الشيء الذي تعلمته عن نفسك في هذه التجربة ولم تكن تعرفه قبلها؟",
+   r:"في الأزمات نكتشف حدودا لم نكن نعرفها: بعضها نقاط ضعف، وبعضها قوة لم تُختبر بعد.",
+   d:"أي اكتشاف منها تريد أن تحمله معك إلى ما بعد هذه المرحلة؟"},
+  {q:"ما الذي تفعله اليوم ليومك، لا من أجل أحد ولا من أجل نتيجة؟",
+   r:"الأيام الصعبة تحتاج شيئا صغيرا يخصك وحدك، لا شيئا ينتظر نتيجة كبيرة.",
+   d:"ما الشيء الصغير الذي تستطيع فعله اليوم ويخصك أنت؟"},
+  {q:"كيف تصف نفسك دون أن تصف ما حدث لك؟",
+   r:"ما حدث لك تجربة مررت بها، وليس تعريفا لك. والفصل بينهما يحمي صورتك عن نفسك.",
+   d:"ما الصفة التي تعرفها فيك وتريد أن تتذكرها هذه الأيام؟"}
+ ]},
+{id:"usra", name:"المشاكل الأسرية", glyph:"٠٣", tag:"بيت فيه أدوار قديمة وحدود لم تُقَل.",
+ tiles:"الخلاف الأسري نادرا ما يكون عن الموضوع الظاهر. أسئلة عن الأدوار، والحدود، والأنماط التي تتكرر.",
+ cards:[
+  {q:"في خلافك الأسري، ما الموضوع المعلن وما الموضوع الحقيقي؟",
+   r:"غالبا نتخاصم على التفاصيل لأن الموضوع الحقيقي أكبر من أن يُقال: التقدير، أو العدل، أو الانتماء.",
+   d:"لو نطقت بالموضوع الحقيقي، كيف تقوله بجملة لا تجرح؟"},
+  {q:"ما الدور الذي أخذته على نفسك في العائلة، وهل اختاره لك أحد؟",
+   r:"الأدوار في العائلة تُلبَس أحيانا دون سؤال: الوسيط، أو القوي، أو الصامت. وتسميتها أول خطوة لمراجعتها.",
+   d:"لو تركت هذا الدور، ما الذي تخشى أن يحدث؟"},
+  {q:"من في العائلة تحمل عنه أكثر مما تحمله عن نفسك؟",
+   r:"الحمل الزائد غالبا لا يُلاحَظ لأنه يبدأ بحسن نية. لكن ما يُحمَل عن الآخرين يعود إليهم في صورة تعب أو عتب.",
+   d:"ما الذي تستطيع أن تعيده لصاحبه، بلطف ودون قطع؟"},
+  {q:"ما الحد الذي لم تستطع قوله، فقلته بغضب أو بصمت؟",
+   r:"الحدود لا تُقال إلا في وقتها. وما لا نقوله بوضوح يعود إلينا في شكل انفجار أو انسحاب.",
+   d:"كيف تقول حدا واحدا بوضوح هذا الأسبوع؟"},
+  {q:"ما الحكاية العائلية التي تكررت في جيلين، وهل تراها تتكرر فيك؟",
+   r:"بعض الأنماط تنتقل لا بالوراثة بل بالعادة. ورؤيتها لا تعني الحكم على أحد، بل تعني إمكانية اختيار مختلف.",
+   d:"ما التصرف الواحد الذي تكسر به هذا النمط هذه المرة؟"},
+  {q:"ما الذي يجعلك تشعر أنك مسموع في عائلتك، وما الذي يجعلك تشعر أنك غير مرئي؟",
+   r:"الإحساس بالانتماء لا يبنيه الحب وحده، بل التفاصيل: من يسأل، ومن يتذكر، ومن يفسح لك المجلس.",
+   d:"مع من في العائلة تستطيع أن تبدأ بهذا السؤال؟"},
+  {q:"ما الذي تحمله من ماضٍ عائلي لا يخصك، وما زلت تدفع ثمنه؟",
+   r:"الأبناء يدفعون أحيانا أثمان قرارات لم يشاركوا فيها. وتمييز هذا الثمن لا ينفي الولاء ولا يلغي الاحترام.",
+   d:"ما الذي تريد أن يتوقف عندك، بدل أن ينتقل إلى من بعدك؟"},
+  {q:"ما الغضب الذي تعرف سببه، وما الغضب الذي لا تعرف له وجها؟",
+   r:"بعض الغضب قديم لا يعرف صاحبه الحاضر. ومن يعرف الفرق يتوقف عن معاقبة من أمامه على ذنب غيره.",
+   d:"على من ينزل غضبك عادة، وهل هو صاحبه فعلا؟"},
+  {q:"ما الشيء الذي تحتاجه من عائلتك ولم تطلبه لأنك تظن أن الطلب عبء؟",
+   r:"من يظن أن طلبه ثقيل يبقى ينتظر مبادرة لا تأتي. والطلب الواضح أرفق من العتب الطويل.",
+   d:"ما أصغر طلب تستطيع قوله اليوم دون أن تشرح كثيرا؟"},
+  {q:"كيف تصف عائلتك أمام الغرباء، وماذا يقول هذا الوصف عنك؟",
+   r:"الوصف الذي نقدّمه للآخرين يعكس مكاننا في الحكاية: ضحية، أو شاهد، أو مشارك في محاولة الفهم.",
+   d:"ما الذي تود أن يقوله وصفك بعد سنة من الآن؟"},
+  {q:"ما اللحظة التي شعرت فيها أنك تنتمي فعلا، وما الذي صنعها؟",
+   r:"الانتماء ليس شعورا دائما، بل لحظات. ومعرفة ما صنعها يساعد على إعادتها.",
+   d:"كيف تصنع لحظة كهذه لشخص آخر في عائلتك؟"},
+  {q:"ما الشيء الذي تستطيع أن تغيّره في نفسك، وتتوقف عن انتظار تغييره في الآخرين؟",
+   r:"انتظار تغيّر الآخر يعلّق راحتك بيد ليست بيدك. والتغيير الذي تبدأه أنت لا ينتظر إذنا من أحد.",
+   d:"ما أول تصرف صغير يخصك، ولا يحتاج موافقة أحد؟"}
+ ]},
+{id:"tarbiya", name:"تربية الأطفال", glyph:"٠٤", tag:"ما يتعلمه الطفل منك، لا ما تقوله له.",
+ tiles:"التربية تُرى في اللحظات الصغيرة: الغضب، والإنصات، والاعتذار، والوقت الذي يخصه وحده.",
+ cards:[
+  {q:"ماذا يتعلم طفلك منك حين تغضب؟",
+   r:"الأطفال يتعلمون من الطريقة أكثر من الكلام. وما يحدث وقت الغضب يبقى في الذاكرة أطول من أي نصيحة.",
+   d:"ما الشيء الذي تريد أن يتعلمه منك في تلك اللحظة تحديدا؟"},
+  {q:"ما السلوك الذي يزعجك في طفلك، وهل ترى فيه شيئا من نفسك؟",
+   r:"كثير من الانزعاج في التربية مرآة. ورؤية ذلك لا تبرر السلوك، لكنها تفتح بابا لفهمه.",
+   d:"متى تصرفتَ أنت بطريقة تشبه ما يزعجك فيه؟"},
+  {q:"هل تسمع طفلك، أم تسمع ما تريد أن يقوله؟",
+   r:"الإنصات يعني أن تسمح للجواب بأن يخالف توقعك. ومن يُقاطَع يتعلم أن الصمت أسهل من الكلام.",
+   d:"متى كانت آخر مرة غيّر كلامه رأيك في شيء؟"},
+  {q:"ما القاعدة في بيتك التي لا تعرف أنت سببها؟",
+   r:"بعض القواعد نُقلت إلينا دون سؤال. ومراجعتها ليست تمردا على الماضي، بل اختيار واعٍ لما نبقيه.",
+   d:"أي قاعدة تحتفظ بها لأنها تناسب بيتك اليوم فعلا؟"},
+  {q:"كيف يعرف طفلك أنك راضٍ عنه، غير الكلام؟",
+   r:"الرضا يُنقل بالنظرة والوقت والتفاصيل أكثر مما يُنقل بالجمل. والطفل يقرأ ما لا نقوله.",
+   d:"ما التصرف الصغير الذي يشعره بأنك تراه؟"},
+  {q:"ما الذي تخاف أن يخسره طفلك إن أخطأت في تربيته؟",
+   r:"الخوف من الخطأ قد يصنع تربية متوترة. والاعتراف بالخوف أول خطوة لأن تكون حاضرا دون أن يتحكم فيك.",
+   d:"ما الذي تخشاه أكثر: أن يخسر شيئا، أم أن تخسر أنت مكانك عنده؟"},
+  {q:"متى كانت آخر مرة اعتذرت لطفلك؟",
+   r:"الاعتذار للأبناء لا يضعف السلطة، بل يعلّم شيئا لا يُعلَّم بالكلام: أن الخطأ يمكن أن يُصلَح.",
+   d:"ما الموقف الذي يستحق اعتذارا ولم تقدّمه؟"},
+  {q:"ما الوقت الذي يعرف فيه طفلك أنه لك وحدك، بلا هاتف ولا انشغال؟",
+   r:"الحضور لا يُقاس بالمدة بل بغياب الانشغال. وعشر دقائق كاملة قد تبقى أكثر من ساعة نصف حاضرة.",
+   d:"كيف تصنع هذا الوقت في هذا الأسبوع؟"},
+  {q:"ما الذي تحميه أكثر: هدوء البيت، أم شعور طفلك بأنه مسموع؟",
+   r:"الهدوء الذي يُشترى بكتمان المشاعر لا يدوم. والبيت الذي يُسمح فيه بالكلام يحتاج وقتا أطول ليستقر.",
+   d:"ما الذي يستطيع طفلك قوله في بيتك دون أن يخاف؟"},
+  {q:"ما الرسالة التي يسمعها طفلك عندما تمدحه: أنه ذكي، أم أنه مجتهد؟",
+   r:"المديح يرسم طريقا. فمن يمدح الجهد يترك للطفل مجالا للنمو، ومن يمدح الصفة يجعله يخاف من فقدانها.",
+   d:"كيف تمدح طفلك دون أن تحبس قدرته في صفة واحدة؟"},
+  {q:"ما الذي تريد أن يتذكره طفلك عنك بعد عشرين سنة؟",
+   r:"التربية تُقاس أحيانا بما يبقى في الذاكرة، لا بما نجحنا فيه يوما بيوم.",
+   d:"ما التصرف الذي يبني هذه الذكرى من الآن؟"},
+  {q:"ما الشيء الذي تفعله أنت لنفسك كي تستطيع أن تكون أبا أو أما كما تريد؟",
+   r:"التربية تحتاج طاقة، والطاقة تحتاج عناية. ومن لا يعتني بنفسه يعطي من رصيد فارغ.",
+   d:"ما الشيء الصغير الذي يحتاجه مزاجك هذا الأسبوع؟"}
+ ]}
+];
+
+var AR="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/[0-9]/g,function(c){return AR[+c];});}
+var g=function(id){return document.getElementById(id);};
+var card=g("card"), pool=[], cur=null, T=null, sec=-1;
+
+function buildTiles(){
+  var t=g("tiles"); t.innerHTML="";
+  TOPICS.forEach(function(tp,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="tile";
+    b.innerHTML='<span class="nb">'+tp.glyph+'</span><span><span class="tt">'+tp.name+'</span><span class="tm">'+tp.tiles+'</span><span class="tc">'+ar(tp.cards.length)+' بطاقة</span></span>';
+    b.onclick=function(){open(i);};
+    t.appendChild(b);
+  });
+}
+function open(i){
+  T=TOPICS[i]; pool=T.cards.map(function(c,j){return j;});
+  shuffle(); cur=null;
+  g("ttl").innerHTML=T.name+' <em>· فتح الوعي</em>';
+  g("lede").textContent=T.tag;
+  g("mode").textContent=T.name+" · "+ar(T.cards.length)+" بطاقة";
+  g("fsec").textContent=T.name;
+  g("fnum").textContent=""; g("fq").textContent=""; g("bref").textContent=""; g("bdeep").textContent="";
+  card.classList.remove("flip");
+  g("picker").hidden=true; g("deck").hidden=false;
+  count(); window.scrollTo(0,0);
+}
+function close(){
+  g("deck").hidden=true; g("picker").hidden=false;
+  g("ttl").innerHTML="بطاقات <em>فتح الوعي</em>";
+  g("lede").textContent="أربعة مواضيع، ثمان وأربعون بطاقة. كل بطاقة سؤال لا يطلب جوابا سريعا، بل يفتح بابا.";
+  buildTiles(); window.scrollTo(0,0);
+}
+function shuffle(){for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=pool[i];pool[i]=pool[j];pool[j]=x;}}
+function count(){
+  if(!cur){g("count").textContent=ar(T.cards.length)+" بطاقة في هذا الموضوع";return;}
+  g("count").textContent = pool.length ? ("باقي "+ar(pool.length)+" من "+ar(T.cards.length))
+    : ("أتممت "+ar(T.cards.length)+" بطاقة · اسحب للبدء من جديد");
+}
+function pick(){
+  if(!pool.length){pool=T.cards.map(function(c,j){return j;});shuffle();}
+  cur=pool.pop();
+  var c=T.cards[cur];
+  g("fq").textContent=c.q; g("bref").textContent=c.r; g("bdeep").textContent=c.d;
+  g("fnum").textContent="بطاقة "+ar(cur+1)+" من "+ar(T.cards.length);
+  count();
+}
+function draw(){
+  if(card.classList.contains("flip")&&cur){
+    card.classList.remove("flip");
+    setTimeout(function(){pick();card.classList.add("flip");},380);
+  }else{pick();card.classList.add("flip");}
+}
+card.addEventListener("click",function(){
+  if(!cur){pick();return;}
+  card.classList.toggle("flip");
+});
+g("draw").addEventListener("click",draw);
+g("backbtn").addEventListener("click",close);
+buildTiles();
+})();
+</script>
+</body>
+</html>
