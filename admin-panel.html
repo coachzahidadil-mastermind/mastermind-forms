@@ -177,6 +177,7 @@ details.card summary{padding:2px 0}
   <div class="gt">المتابعة اليومية</div>
   <a class="it" data-act="cls" style="--i:0"><span>☰</span>الطلبات</a>
   <a class="it" data-act="ملخص" style="--i:1"><span>◔</span>الملخص والنسخة الاحتياطية</a>
+  <a class="it" href="status.html" id="mmstatus" style="--i:9"><span>◉</span>حالة المشروع</a>
   <a class="it" data-act="الأعضاء" style="--i:2"><span>♛</span>الأعضاء ونقاط الإحالة</a>
   <div class="gt">المحتوى</div>
   <a class="it" data-act="المقالات" style="--i:3"><span>✦</span>المقالات (المدونة)</a>
@@ -435,6 +436,10 @@ m.addEventListener("click",function(e){var a=e.target.closest("a.it");if(!a)retu
  else{var ds=document.querySelectorAll("#cd details");for(var i=0;i<ds.length;i++){if(ds[i].querySelector("summary").textContent.indexOf(k)>-1){ds[i].open=true;t=ds[i];break}}}
  if(t)setTimeout(function(){t.scrollIntoView({behavior:"smooth",block:"start"})},380)});
 })();
+</script>
+<script>
+/* Project status page: carries the coach session token across so it opens without a second sign-in. */
+(function(){var a=document.getElementById("mmstatus");if(!a)return;a.addEventListener("click",function(){try{if(window.T)sessionStorage.setItem("mm_tok",window.T);}catch(e){}});})();
 </script>
 </body>
 </html>
