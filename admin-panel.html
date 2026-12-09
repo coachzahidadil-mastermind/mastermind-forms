@@ -199,7 +199,7 @@ details.card summary{padding:2px 0}
     <div class="row"><button class="btn" id="cg">دخول</button><button class="btn alt" id="cfp">نسيت كلمة السر</button></div>
   </div>
   <div id="cd" style="display:none">
-    <div class="row" style="margin-top:0"><select id="cf" style="flex:1"><option value="awaiting_transfer">في انتظار التحويل</option><option value="proof_sent">تم إرسال إثبات الدفع</option><option value="under_review">قيد التحقق</option><option value="confirmed">تم تأكيد الدفع</option><option value="rejected">مرفوض</option></select><button class="btn alt" id="cr">تحديث</button><button class="btn alt" id="cx">خروج</button></div>
+    <div class="row" style="margin-top:0"><select id="cf" style="flex:1"><option value="awaiting_transfer">في انتظار التحويل</option><option value="proof_sent">تم إرسال إثبات الدفع</option><option value="under_review">قيد التحقق</option><option value="confirmed">تم تأكيد الدفع</option><option value="rejected">مرفوض</option><option value="free_booked">جلسة اكتشاف مجانية (بلا خلاص)</option></select><button class="btn alt" id="cr">تحديث</button><button class="btn alt" id="cx">خروج</button></div>
     <div id="cls" style="margin-top:12px"></div>
     <details class="card" style="margin-top:14px"><summary>ملخص ونسخة احتياطية</summary>
     <div class="row"><button class="btn alt" id="ksm">تحديث الملخص</button><button class="btn" id="kbk">تنزيل نسخة احتياطية (JSON)</button></div>
@@ -267,7 +267,7 @@ details.card summary{padding:2px 0}
 <script>
 var $=function(i){return document.getElementById(i)};
 var SB="https://eerwbqkdhujuehwrbbbg.supabase.co",KEY="sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ";
-var ST={awaiting_transfer:"في انتظار التحويل",proof_sent:"تم إرسال إثبات الدفع",under_review:"قيد التحقق",confirmed:"تم تأكيد الدفع",rejected:"مرفوض"};
+var ST={awaiting_transfer:"في انتظار التحويل",proof_sent:"تم إرسال إثبات الدفع",under_review:"قيد التحقق",confirmed:"تم تأكيد الدفع",rejected:"مرفوض",free_booked:"جلسة اكتشاف مجانية — بلا خلاص"};
 function api(p,o,t){o=o||{};o.headers=Object.assign({apikey:KEY,"Content-Type":"application/json"},o.headers||{});if(t)o.headers.Authorization="Bearer "+t;return fetch(SB+p,o)}
 function cov(p){return SB+"/storage/v1/object/public/blog/"+p}
 function cimg(p,alt){var i=document.createElement("img");i.src=cov(p);i.alt=alt||"";i.loading="lazy";i.style.cssText="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px";return i}
@@ -309,7 +309,7 @@ var body=el("div");arender(body,bd);c.appendChild(body);var x=el("button","إغ�
 function recov(email,cb){if(!email){cb("أدخل بريدك أولاً");return}api("/auth/v1/recover?redirect_to="+encodeURIComponent(SU),{method:"POST",body:JSON.stringify({email:email})}).then(function(){cb("إن كان البريد مسجلاً ستصلك رسالة لإعادة تعيين كلمة السر.")}).catch(function(){cb("تعذر الإرسال")})}
 function intl(p){var d=String(p).replace(/\D/g,"");if(d.indexOf("00")===0)d=d.slice(2);else if(d.charAt(0)==="0")d="212"+d.slice(1);return d}
 function wmsg(o){var h="السلام عليكم "+o.client_name+"، معك المدرب زهيد عادل من أكاديمية ماستر مايند.\nطلبك رقم "+o.order_no+": ";
-if(o.status==="awaiting_transfer")return h+(o.agreed_amount!=null?"تم تحديد مبلغ برنامجك: "+o.agreed_amount+" "+o.currency+". ستجد معلومات التحويل في التطبيق (صفحة الدفع البنكي) برقم طلبك، وبعد التحويل ارفع صورة الوصل هناك.":"أرجو أن تخبرني بوقت مناسب لمكالمة نحدد فيها البرنامج والثمن.");
+if(o.status==="free_booked")return h+"تم تسجيل طلبك لجلسة الاكتشاف المجانية، ما كاين حتى خلاص ولا معلومات تحويل. غادي نتواصل معاك لتحديد الموعد."; if(o.status==="awaiting_transfer")return h+(o.agreed_amount!=null?"تم تحديد مبلغ برنامجك: "+o.agreed_amount+" "+o.currency+". ستجد معلومات التحويل في التطبيق (صفحة الدفع البنكي) برقم طلبك، وبعد التحويل ارفع صورة الوصل هناك.":"أرجو أن تخبرني بوقت مناسب لمكالمة نحدد فيها البرنامج والثمن.");
 if(o.status==="proof_sent"||o.status==="under_review")return h+"استلمنا إثبات الدفع وهو قيد التحقق.";
 if(o.status==="confirmed")return h+"تم تأكيد الدفع. مرحباً بك في الأكاديمية.";
 return h+"تعذر قبول إثبات الدفع"+(o.rejection_reason?" بسبب: "+o.rejection_reason:"")+". يمكنك رفع وصل جديد من التطبيق."}

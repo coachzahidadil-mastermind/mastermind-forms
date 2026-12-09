@@ -966,7 +966,7 @@ var B="https://coachzahidadil-mastermind.github.io/mastermind-forms/";
 var F=[["التعريف بالأكاديمية","التعريف العام بالأكاديمية ومنهجيتها وخدماتها وفلسفتها.","#intro"],["عن المدرب","التعريف بالمدرب زهيد عادل ومنهجيته ومجالات عمله.","#about"]];
 $("forms").innerHTML=F.map(function(x){return '<div class="card"><h3>'+x[0]+'</h3><p>'+x[1]+'</p><a class="btn" href="'+x[2]+'">اقرأ التعريف</a></div>'}).join("");
 var SB="https://eerwbqkdhujuehwrbbbg.supabase.co",KEY="sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ";
-var ST={awaiting_transfer:"في انتظار التحويل",proof_sent:"تم إرسال إثبات الدفع",under_review:"قيد التحقق",confirmed:"تم تأكيد الدفع",rejected:"مرفوض"};
+var ST={awaiting_transfer:"في انتظار التحويل",proof_sent:"تم إرسال إثبات الدفع",under_review:"قيد التحقق",confirmed:"تم تأكيد الدفع",rejected:"مرفوض",free_booked:"تم تسجيل الجلسة — مجانية، بلا خلاص"};
 function api(p,o,t){o=o||{};o.headers=Object.assign({apikey:KEY,"Content-Type":"application/json"},o.headers||{});if(t)o.headers.Authorization="Bearer "+t;return fetch(SB+p,o)}
 function rpc(n,b){return api("/rest/v1/rpc/"+n,{method:"POST",body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function wa(t){window.open("https://wa.me/212665112789?text="+encodeURIComponent(t),"_blank")}
@@ -979,10 +979,10 @@ var AMT=null;
 function ref(){var o=ord();$("pf").style.display=o?"none":"block";$("po").style.display=o?"block":"none";if(!o)return;$("on").textContent=o.no;
 rpc("get_order_status",{p_order_no:o.no,p_token:o.tk}).then(function(a){var s=a[0];if(!s){say("الطلب غير موجود");return}
 AMT=s.agreed_amount;$("op").textContent=s.program;step2(s.program);$("os").textContent=ST[s.status];
-$("oa").textContent=s.agreed_amount==null?"يُحدَّد بعد مكالمة المدرب":s.agreed_amount+" "+s.currency;
+$("oa").textContent=s.status==="free_booked"?"مجانية — بلا خلاص":(s.agreed_amount==null?"يُحدَّد بعد مكالمة المدرب":s.agreed_amount+" "+s.currency);
 $("orj").textContent=s.status==="rejected"&&s.rejection_reason?"سبب الرفض : "+s.rejection_reason:"";
-$("up").style.display=(s.agreed_amount!=null&&(s.status==="awaiting_transfer"||s.status==="rejected"))?"block":"none";
-if(s.agreed_amount!=null&&s.status!=="confirmed"){rpc("get_bank_info",{p_order_no:o.no,p_token:o.tk}).then(function(b){var x=b[0],l=[];if(x){[["صاحب الحساب",x.account_holder],["البنك",x.bank_name],["RIB",x.rib],["IBAN",x.iban],["SWIFT",x.swift],["",x.note]].forEach(function(r){if(r[1])l.push((r[0]?r[0]+" : ":"")+r[1])})}
+$("up").style.display=(s.status!=="free_booked"&&s.agreed_amount!=null&&(s.status==="awaiting_transfer"||s.status==="rejected"))?"block":"none";
+if(s.status!=="free_booked"&&s.agreed_amount!=null&&s.status!=="confirmed"){rpc("get_bank_info",{p_order_no:o.no,p_token:o.tk}).then(function(b){var x=b[0],l=[];if(x){[["صاحب الحساب",x.account_holder],["البنك",x.bank_name],["RIB",x.rib],["IBAN",x.iban],["SWIFT",x.swift],["",x.note]].forEach(function(r){if(r[1])l.push((r[0]?r[0]+" : ":"")+r[1])})}
 $("bkt").textContent=l.length?l.join("\n"):"ستصلك معلومات الحساب من المدرب في واتساب.";$("bk").style.display="block"})}else $("bk").style.display="none"
 }).catch(function(){say("خطأ في الاتصال")})}
 $("pr").onclick=function(){if($("hp").value)return;if(!$("pck").checked){say("يجب الموافقة على الخصوصية وشروط الاستخدام");return}if(Date.now()-(window.LAST||0)<20000){say("انتظر قليلاً ثم أعد المحاولة");return}window.LAST=Date.now();if(!$("pp").value||!$("pn").value.trim()||!$("pt").value.trim()){say("اختر البرنامج وأدخل الاسم والهاتف.");return}say("...");
