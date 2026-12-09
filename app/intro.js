@@ -97,6 +97,28 @@
 
   var wrap = null, marked = false;
 
+  var AUD = null;
+  function audio() {
+    if (AUD === null) {
+      try {
+        AUD = new Audio('intro.mp3');
+        AUD.preload = 'auto';
+        AUD.setAttribute('playsinline', '');
+        window.__mmiAudio = AUD;
+      } catch (e) { AUD = false; }
+    }
+    return AUD || null;
+  }
+  function startAudio() {
+    var a = audio(); if (!a) return;
+    if (!a.paused) return;
+    try { var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+  }
+  function stopAudio() {
+    var a = audio(); if (!a) return;
+    try { a.pause(); a.currentTime = 0; } catch (e) {}
+  }
+
   function mark() {
     if (marked) return;
     marked = true;
@@ -105,6 +127,7 @@
 
   function close(after) {
     mark();
+    stopAudio();
     if (!wrap) { if (after) after(); return; }
     var w = wrap;
     w.classList.add('out');
@@ -208,6 +231,15 @@
     wrap.appendChild(hint);
     document.documentElement.style.overflow = 'hidden';
     document.body.appendChild(wrap);
+
+    function kick(e) {
+      if (e && e.target && e.target.closest && e.target.closest('.skip')) return;
+      startAudio();
+    }
+    wrap.addEventListener('pointerdown', kick, { passive: true });
+    wrap.addEventListener('touchstart', kick, { passive: true });
+    wrap.addEventListener('click', kick);
+    startAudio();
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && wrap) close();
