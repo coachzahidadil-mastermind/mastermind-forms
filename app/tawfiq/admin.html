@@ -75,8 +75,8 @@ var DEMO=(new URLSearchParams(location.search)).get("preview")==="tq-8f3a2c9e";
 var MO={settings:{open:false,version:"v1-2026-12-09",min_age:21,updated_at:"2026-12-09T13:52:00Z"},
  counts:{profiles:3,pending:1,matches:2,released:1,demo:1},
  profiles:[
-  {id:"p1",code:"MM-7K2F",status:"active",demo:false,first_name:"سلمى",age:33,city:"الدار البيضاء",education:"إجازة في الاقتصاد",work:"موظفة بنك",values_text:"الصدق، الانتظام",looking_for:"شريك هادئ يحب الحوار",deal_breakers:"التدخين",marital_status:"عزباء",phone:"06XXXXXXXX",consent_at:"2026-12-09T10:12:00Z",consent_version:"v1-2026-12-09",withdrawn:false,created_at:"2026-12-09T10:12:00Z"},
-  {id:"p2",code:"MM-3Q8D",status:"pending",demo:true,first_name:"ياسين",age:36,city:"الرباط",education:"ماستر",work:"مهندس",values_text:"الهدوء والالتزام",looking_for:"شريكة تحب الحوار",deal_breakers:"لا شيء محدد",marital_status:"مطلق",phone:"06XXXXXXXX",consent_at:"2026-12-09T11:40:00Z",consent_version:"v1-2026-12-09",withdrawn:false,created_at:"2026-12-09T11:40:00Z"},
+  {id:"p1",code:"MM-7K2F",status:"active",demo:false,first_name:"سلمى",age:33,city:"الدار البيضاء",education:"إجازة في الاقتصاد",work:"موظفة بنك",values_text:"الصدق، الانتظام",looking_for:"شريك هادئ يحب الحوار",deal_breakers:"التدخين",marital_status:"عزباء",religion:"مسلمة",phone:"06XXXXXXXX",consent_at:"2026-12-09T10:12:00Z",consent_version:"v1-2026-12-09",withdrawn:false,created_at:"2026-12-09T10:12:00Z"},
+  {id:"p2",code:"MM-3Q8D",status:"pending",demo:true,first_name:"ياسين",age:36,city:"الرباط",education:"ماستر",work:"مهندس",values_text:"الهدوء والالتزام",looking_for:"شريكة تحب الحوار",deal_breakers:"لا شيء محدد",marital_status:"مطلق",religion:"مسلم",phone:"06XXXXXXXX",consent_at:"2026-12-09T11:40:00Z",consent_version:"v1-2026-12-09",withdrawn:false,created_at:"2026-12-09T11:40:00Z"},
   {id:"p3",code:"MM-9H1L",status:"closed",demo:false,first_name:null,age:null,city:null,education:null,work:null,values_text:null,looking_for:null,deal_breakers:null,marital_status:null,phone:"06XXXXXXXX",consent_at:"2026-12-08T09:00:00Z",consent_version:"v1-2026-12-09",withdrawn:true,created_at:"2026-12-08T09:00:00Z"}],
  matches:[{id:"m1",status:"released",coach_note:"تقارب واضح في القيم",created_at:"2026-12-09T12:00:00Z",a:{code:"MM-7K2F",name:"سلمى"},b:{code:"MM-3Q8D",name:"ياسين"},a_approved:true,b_approved:true,a_declined:false,b_declined:false},
           {id:"m2",status:"one_side",coach_note:null,created_at:"2026-12-09T12:30:00Z",a:{code:"MM-7K2F",name:"سلمى"},b:{code:"MM-9H1L",name:"—"},a_approved:true,b_approved:false,a_declined:false,b_declined:false}],
@@ -142,6 +142,7 @@ function draw(){
      +'<div class="kv"><b>المستوى</b><span>'+esc(p.education||"—")+'</span></div>'
      +'<div class="kv"><b>العمل</b><span>'+esc(p.work||"—")+'</span></div>'
      +'<div class="kv"><b>الوضعية</b><span>'+esc(p.marital_status||"—")+'</span></div>'
+     +'<div class="kv"><b>المعيار الديني</b><span>'+esc(p.religion||"لم يحدد")+'</span></div>'
      +'<div class="kv"><b>القيم</b><span>'+esc(p.values_text||"—")+'</span></div>'
      +'<div class="kv"><b>كيقلب على</b><span>'+esc(p.looking_for||"—")+'</span></div>'
      +'<div class="kv"><b>عدم التوافق</b><span>'+esc(p.deal_breakers||"—")+'</span></div>'

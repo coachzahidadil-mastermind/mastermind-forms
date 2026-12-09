@@ -95,7 +95,7 @@ function refresh(){var s=sess();if(!s||!s.rt)return Promise.reject("no session")
 function needAuth(){var s=sess();if(!s||!s.at)return Promise.reject("MM_AUTH");if(s.exp&&Date.now()>s.exp-60000)return refresh();return Promise.resolve(s)}
 
 /* ---------- error text ---------- */
-var E={MM_CLOSED:"الخدمة مقفولة حالياً.",MM_AUTH:"خاصك تكون داخل بحسابك.",MM_CONSENT:"خاصك توافق على نص الموافقة قبل الحفظ.",MM_AGE:"السن المسموح من 21 عاماً فما فوق.",MM_FIELDS:"عمّر الحقول الإلزامية.",MM_WITHDRAWN:"هاد الملف مسحوب. ما يمكنش تعديلو.",MM_NO_PROFILE:"ما عندكش ملف.",MM_NOT_FOUND:"الاقتراح ما بقاش موجود.",MM_COACH:"هاد الجزء خاص بالمدرب.",MM_SAME:"ما يمكنش تقترح شخص لنفسو."};
+var E={MM_CLOSED:"الخدمة مقفولة حالياً.",MM_AUTH:"خاصك تكون داخل بحسابك.",MM_CONSENT:"خاصك توافق على نص الموافقة قبل الحفظ.",MM_AGE:"السن المسموح من 21 عاماً فما فوق.",MM_RELIGION:"اختيار غير مقبول فالمعيار الديني.",MM_FIELDS:"عمّر الحقول الإلزامية.",MM_WITHDRAWN:"هاد الملف مسحوب. ما يمكنش تعديلو.",MM_NO_PROFILE:"ما عندكش ملف.",MM_NOT_FOUND:"الاقتراح ما بقاش موجود.",MM_COACH:"هاد الجزء خاص بالمدرب.",MM_SAME:"ما يمكنش تقترح شخص لنفسو."};
 function errt(x){return E[x]||("وقع خطأ: "+x)}
 
 /* ---------- real backend ---------- */
@@ -113,11 +113,11 @@ var REAL={
 var DEMO=(function(){
   var st={profile:null,matches:[
     {match_id:"d1",status:"proposed",mine:"a",i_approved:false,other_approved:false,i_declined:false,coach_note:"اقتراح المدرب: تقارب واضح في القيم وطريقة الحياة.",
-     card:{code:"MM-7K2F",age:33,city:"الدار البيضاء",education:"إجازة في الاقتصاد",work:"موظفة في القطاع البنكي",values_text:"الصدق، الانتظام، علاقة قريبة مع الأسرة",looking_for:"شريك هادئ يحب الحوار ويحترم الاستقلالية",deal_breakers:"التدخين، الغموض في الكلام",marital_status:"عزباء"},revealed:null},
+     card:{code:"MM-7K2F",age:33,city:"الدار البيضاء",education:"إجازة في الاقتصاد",work:"موظفة في القطاع البنكي",values_text:"الصدق، الانتظام، علاقة قريبة مع الأسرة",looking_for:"شريك هادئ يحب الحوار ويحترم الاستقلالية",deal_breakers:"التدخين، الغموض في الكلام",marital_status:"عزباء",religion:"مسلمة"},revealed:null},
     {match_id:"d2",status:"one_side",mine:"a",i_approved:true,other_approved:false,i_declined:false,coach_note:null,
-     card:{code:"MM-3Q8D",age:36,city:"الرباط",education:"ماستر",work:"مهندس",values_text:"الهدوء، الالتزام، حب التعلم",looking_for:"شريكة مستقرة تحب الحياة البسيطة",deal_breakers:"لا شيء محدد",marital_status:"مطلق"},revealed:null},
+     card:{code:"MM-3Q8D",age:36,city:"الرباط",education:"ماستر",work:"مهندس",values_text:"الهدوء، الالتزام، حب التعلم",looking_for:"شريكة مستقرة تحب الحياة البسيطة",deal_breakers:"لا شيء محدد",marital_status:"مطلق",religion:"مسلم"},revealed:null},
     {match_id:"d3",status:"released",mine:"a",i_approved:true,other_approved:true,i_declined:false,coach_note:"وافق الطرفان على كشف الهوية.",
-     card:{code:"MM-9H1L",age:31,city:"مراكش",education:"إجازة",work:"أستاذة",values_text:"الاحترام، الصبر، الروتين الصحي",looking_for:"شريك متعاون ومتفهم",deal_breakers:"العصبية",marital_status:"عزباء"},
+     card:{code:"MM-9H1L",age:31,city:"مراكش",education:"إجازة",work:"أستاذة",values_text:"الاحترام، الصبر، الروتين الصحي",looking_for:"شريك متعاون ومتفهم",deal_breakers:"العصبية",marital_status:"عزباء",religion:"مسلمة"},
      revealed:{first_name:"سلمى",city:"مراكش",phone:"0600000000"}}
   ]};
   return {
@@ -148,7 +148,7 @@ function soon(){
   +'<div class="step"><div class="nb">٣</div><div><b>كل طرف كيوافق بوحدو</b><span>الهوية كتبقى مخفية. كل واحد كيشوف بطاقة بلا اسم، وكيقول وافق ولا لا على كشف هويتو لهاد الاقتراح فقط.</span></div></div>'
   +'<div class="step"><div class="nb">٤</div><div><b>الموافقة المتبادلة</b><span>إلا وافقوا بجوج، كتنكشف الأسماء ورقم التواصل، وكتكملو بيناتكم. إلا رفض واحد، ما كيتعرف والو.</span></div></div>'
   +'</div>'
-  +'<div class="note">الخدمة مقفولة دابا. التصريح القانوني ما تسالاش، وحتى يتسال ما كنجمعو حتى معطية هنا: هاد الصفحة كتبشر فقط، ما فيها لا استمارة لا إيميل لا تيليفون.</div>'
+  +'<div class="note">الخدمة مقفولة دابا. الترخيص القانوني ما تسالش، وحتى يتعطى ما كنجمعو حتى معطية هنا: هاد الصفحة كتبشر فقط، ما فيها لا استمارة لا إيميل لا تيليفون.</div>'
   +'<div class="note small">هاد الخدمة اقتراح وتوفيق، ماشي استشارة نفسية ولا دينية، وما كتعطي حتى ضمان بالزواج.</div>'
   );
 }
@@ -173,15 +173,17 @@ function formView(p){
   +'<label>المستوى الدراسي</label><input id="ed" value="'+esc(p.education||"")+'">'
   +'<label>العمل / المجال</label><input id="wk" value="'+esc(p.work||"")+'">'
   +'<label>الوضعية</label><select id="ms">'+opt("","— اختر —",p.marital_status)+opt("أعزب","أعزب",p.marital_status)+opt("عزباء","عزباء",p.marital_status)+opt("مطلق","مطلق",p.marital_status)+opt("مطلقة","مطلقة",p.marital_status)+opt("أرمل","أرمل",p.marital_status)+opt("أرملة","أرملة",p.marital_status)+'</select>'
-  +'<label>القيم وطريقة الحياة (بلا تفاصيل دينية أو صحية) *</label><textarea id="vl" placeholder="مثال: الصدق، الانتظام، علاقة قريبة مع الأسرة، حب التعلم">'+esc(p.values_text||"")+'</textarea>'
+  +'<label>المعيار الديني (اختياري — كتختارو أنت، وكيتستعمل غير للمطابقة)</label><select id="rl">'+opt("","— بدون —",p.religion)+opt("مسلم","مسلم",p.religion)+opt("مسيحي","مسيحي",p.religion)+opt("يهودي","يهودي",p.religion)+opt("أخرى","أخرى",p.religion)+opt("لا أرغب في الذكر","لا أرغب في الذكر",p.religion)+'</select>'
+  +'<p class="small">هاد الخيار ماشي إجباري. ما كنطلبوش تفاصيل أكثر من هادشي، وما كيتعرضش لأي طرف قبل ما يوافق المدرب على اقتراح بيناتكم.</p>'
+  +'<label>القيم وطريقة الحياة (بلا تفاصيل صحية) *</label><textarea id="vl" placeholder="مثال: الصدق، الانتظام، علاقة قريبة مع الأسرة، حب التعلم">'+esc(p.values_text||"")+'</textarea>'
   +'<label>اللي كتقلب عليه *</label><textarea id="lf" placeholder="وصف هادئ للشريك اللي كتقلب عليه وطبيعة الحياة اللي بغيتي">'+esc(p.looking_for||"")+'</textarea>'
   +'<label>نقاط عدم التوافق (deal-breakers)</label><textarea id="db" placeholder="حوايج ما يمكنش نكملو بها">'+esc(p.deal_breakers||"")+'</textarea>'
   +'</div>'
-  +'<div class="consent"><input type="checkbox" id="cs"><label for="cs">أوافق صراحةً على إنشاء ملف تعريفي للزواج داخل أكاديمية ماستر مايند، وعلى معالجة المعطيات اللي دخلت (السن، المدينة، المستوى، القيم، اللي كنقلب عليه، نقاط عدم التوافق) لغرض اقتراح توافقات زواج فقط. كنفهم أن هويتي (سميتي ورقم تيليفوني) ما كتنكشفش لأي طرف إلا بعد موافقتي الصريحة على كل اقتراح بوحدو، وأنه يمكن ليا نسحب هاد الموافقة ونحذف ملفي فأي وقت من هاد الصفحة.</label></div>'
-  +'<details><summary>نص الموافقة الكامل والشروط</summary><p>هاد النص كيتسجل مع تاريخ الموافقة. الخدمة اقتراح وتوفيق، ماشي استشارة نفسية ولا دينية، وما كتعطي حتى ضمان بالزواج. المعطيات كتحفظ فقاعدة بيانات الأكاديمية، والمدرب بوحدو كيشوفها. مدة الحفظ: 12 شهر بلا نشاط، من بعد كتحذف. التفاصيل كاملة: <a href="legal.html" style="color:#C9A24B">الإشعار القانوني</a>.</p></details>'
+  +'<div class="consent"><input type="checkbox" id="cs"><label for="cs">أوافق صراحةً على إنشاء ملف تعريفي للزواج داخل أكاديمية ماستر مايند، وعلى معالجة المعطيات اللي دخلت (السن، المدينة، المستوى، القيم، اللي كنقلب عليه، نقاط عدم التوافق)، وعلى المعيار الديني اللي كنختار أنا بنفسي بشكل اختياري، لغرض اقتراح توافقات زواج فقط. كنفهم أن المعيار الديني اختياري، وما كيتعرضش لأي طرف قبل موافقتي على الاقتراح، وأن هويتي (سميتي ورقم تيليفوني) ما كتنكشفش لأي طرف إلا بعد موافقتي الصريحة على كل اقتراح بوحدو، وأنه يمكن ليا نسحب هاد الموافقة ونحذف ملفي فأي وقت من هاد الصفحة.</label></div>'
+  +'<details><summary>نص الموافقة الكامل والشروط</summary><p>هاد النص كيتسجل مع تاريخ الموافقة. الخدمة اقتراح وتوفيق، ماشي استشارة نفسية ولا دينية، وما كتعطي حتى ضمان بالزواج. المعطيات كتحفظ فقاعدة بيانات الأكاديمية، والمدرب بوحدو كيشوفها. المعيار الديني معطى حساس، ولهذا الملف القانوني ديال الخدمة كيمشي لمسار الترخيص عند CNDP (حوالي شهرين)، والخدمة كتبقى مقفولة حتى يتعطى الترخيص. مدة الحفظ: 12 شهر بلا نشاط، من بعد كتحذف. التفاصيل كاملة: <a href="legal.html" style="color:#C9A24B">الإشعار القانوني</a>.</p></details>'
   +'<button class="btn" id="sv">حفظ الملف</button><div class="err" id="e2"></div>');
   $("sv").onclick=function(){
-    var o={first_name:$("fn").value.trim(),age:$("ag").value,city:$("ct").value.trim(),education:$("ed").value.trim(),work:$("wk").value.trim(),marital_status:$("ms").value,values_text:$("vl").value.trim(),looking_for:$("lf").value.trim(),deal_breakers:$("db").value.trim(),consent:$("cs").checked,consent_text_hash:"v1-2026-12-09"};
+    var o={first_name:$("fn").value.trim(),age:$("ag").value,city:$("ct").value.trim(),education:$("ed").value.trim(),work:$("wk").value.trim(),marital_status:$("ms").value,religion:$("rl").value,values_text:$("vl").value.trim(),looking_for:$("lf").value.trim(),deal_breakers:$("db").value.trim(),consent:$("cs").checked,consent_text_hash:"v2-2026-12-09"};
     if(!o.first_name||!o.age||!o.city||!o.looking_for){$("e2").textContent=E.MM_FIELDS;return}
     if(+o.age<(+STATE.min_age||21)){$("e2").textContent=E.MM_AGE;return}
     if(!o.consent){$("e2").textContent=E.MM_CONSENT;return}
@@ -225,6 +227,7 @@ function paintMatches(L){
       +'<div class="kv"><b>المستوى</b><span>'+esc(c.education||"—")+'</span></div>'
       +'<div class="kv"><b>العمل</b><span>'+esc(c.work||"—")+'</span></div>'
       +'<div class="kv"><b>الوضعية</b><span>'+esc(c.marital_status||"—")+'</span></div>'
+      +'<div class="kv"><b>المعيار الديني</b><span>'+esc(c.religion||"لم يحدد")+'</span></div>'
       +'<div class="kv"><b>القيم</b><span>'+esc(c.values_text||"—")+'</span></div>'
       +'<div class="kv"><b>كيقلب على</b><span>'+esc(c.looking_for||"—")+'</span></div>'
       +'<div class="kv"><b>عدم التوافق</b><span>'+esc(c.deal_breakers||"—")+'</span></div>'
