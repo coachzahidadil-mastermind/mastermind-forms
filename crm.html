@@ -126,13 +126,13 @@ w.appendChild(el("p","جهّز الرسالة، عدّلها، ثم افتح و�
 var next=(f.appointments||[]).filter(function(a){return a.status==="planned"})[0];
 function p2(n){return String(n).padStart(2,"0")}
 function loc(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"T"+p2(d.getHours())+":"+p2(d.getMinutes())}
-function fmt(v){try{return new Date(v).toLocaleString("ar-MA",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Casablanca"})}catch(e){return v}}
+function fmt(v){try{var d=new Date(v);return d.toLocaleString("ar-MA",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Africa/Casablanca"}).replace("،"," ·")}catch(e){return v}}
 var ins=[0,1,2].map(function(i){var x=el("input");x.type="datetime-local";x.dir="ltr";var d=next?new Date(next.starts_at):new Date(Date.now()+864e5);d.setDate(d.getDate()+7*i);x.value=loc(d);return x});
 var ta=el("textarea");ta.style.minHeight="170px";ta.style.display="none";
 var phone=null,nm=null;
 function build(){var sl=ins.filter(function(x){return x.value}).map(function(x){return fmt(x.value)});
 ta.value="السلام عليكم"+(nm?" "+nm:"")+"،\nمعك زاهد عادل من أكاديمية ماستر مايند.\nبخصوص جلستنا القادمة، هذه ثلاثة مواعيد، اختر ما يناسبك:\n"+sl.map(function(s,i){return (i+1)+") "+s}).join("\n")+"\nأجبني برقم الموعد، أو اقترح وقتاً آخر يناسبك.\nفي انتظارك."}
-ins.forEach(function(x){x.onchange=function(){build();if(phone)go.href=waLink()};w.appendChild(x)});
+ins.forEach(function(x){var lab=el("small","","meta");lab.style.display="block";lab.style.marginTop="-4px";function upd(){lab.textContent=fmt(x.value);lab.style.color="var(--g)";lab.style.fontWeight="600"};upd();x.onchange=function(){upd();build();if(phone)go.href=waLink()};w.appendChild(x);w.appendChild(lab)});
 var bb=el("button","جهّز الرسالة","btn alt");
 bb.onclick=function(){say("...");rpc("rpc_crm_contact_details",{p_client_id:id}).then(function(d){say("");nm=(d&&d.full_name)?String(d.full_name).split(" ")[0]:null;phone=(d&&d.phone)?d.phone:null;build();ta.style.display="block";if(phone){go.style.display="inline-block";go.href=waLink();cp.style.display="inline-block"}else{w.appendChild(el("p","لا يوجد رقم هاتف مسجل لهذا العميل. أضفه من بيانات الاتصال أولاً.","empty"))}}).catch(function(){say("تعذّر جلب بيانات الاتصال",1)})};
 w.appendChild(bb);w.appendChild(ta);
