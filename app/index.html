@@ -687,6 +687,7 @@ body.mm-lock{overflow:hidden}
   <a class="it" href="#register" data-v="register" style="--i:6"><span>✎</span>التسجيل</a>
   <a class="it" href="#support" data-v="support" style="--i:7"><span>♡</span>ادعم MASTERMIND AI</a>
   <a class="it" href="#members" data-v="members" style="--i:7"><span>♛</span>فضاء الأعضاء</a>
+  <a class="it" href="tawfiq/" style="--i:7"><span>⚜</span>الخاطبة — التوفيق<em id="mmtqb">قريباً</em></a>
   <a class="it" href="#home" data-v="soon" data-soon="1" style="--i:8"><span>✧</span>MASTERMIND AI<em id="mmsoon">SOON</em></a>
   <div class="gt">مساعدة</div>
   <a class="it" href="#contact" data-v="contact" style="--i:9"><span>☏</span>تواصل معنا</a>
@@ -1135,6 +1136,12 @@ function bankgate(){rp("support_bank_open",{}).then(function(o){var bb=document.
 var done=0;function enter(){if(location.hash.slice(1)!=="support")return;bankgate();show();wall()}
 window.addEventListener("hashchange",enter);enter();
 })();
+</script>
+<script>
+/* الخاطبة: «قريباً» كتبقى حتى يتفتح المفتاح من لوحة المدرب. ما كتزيد حتى منطق آخر. */
+(function(){var b=document.getElementById("mmtqb");if(!b)return;
+fetch("https://eerwbqkdhujuehwrbbbg.supabase.co/rest/v1/rpc/mm_state",{method:"POST",headers:{apikey:"sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ","Content-Type":"application/json"},body:"{}"})
+.then(function(r){return r.json()}).then(function(s){if(s&&s.open&&b.parentNode)b.parentNode.removeChild(b)}).catch(function(){})})();
 </script>
 <script src="intro.js" defer></script></body>
 </html>

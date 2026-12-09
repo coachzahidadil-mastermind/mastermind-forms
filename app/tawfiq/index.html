@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الخاطبة | MASTERMIND ACADEMY</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preload" href="../fonts/kufam-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0F3D2E;--g2:#155843;--gd:#C9A24B;--iv:#F6F0E0;--card:#0d2019;--fr1:#10241c;--fr2:#0a1a14;--mut:#9db8a8;--nt:#7d9a8b;--gold:var(--gd);--line:rgba(201,162,75,.38);--line2:rgba(201,162,75,.18);--bad:#e0786f}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#0e2a20 0%,#060f0c 55%);color:var(--iv);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.85;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:0 0 40px;padding-top:env(safe-area-inset-top,0px)}
+input,textarea,select,.pick{-webkit-user-select:text;user-select:text}
+.wrap{max-width:520px;margin:0 auto;padding:22px 16px 0}
+.hd{text-align:center;margin-bottom:16px}
+.hd .logo{width:96px;height:auto;display:block;margin:0 auto 10px;filter:drop-shadow(0 0 16px rgba(201,162,75,.28))}
+.brand{font-size:11px;letter-spacing:3px;color:var(--gd);font-weight:700}
+h1{font-size:24px;font-weight:800;margin:6px 0 4px;color:var(--iv)}
+h1 em{font-style:normal;color:var(--gd);text-shadow:0 0 18px rgba(201,162,75,.25)}
+.lede{font-size:13.5px;color:var(--mut);margin:0 auto;max-width:360px;line-height:1.95}
+h2{font-size:17px;margin:22px 0 10px;color:var(--gd);font-weight:800}
+p{margin:0 0 10px}
+.small{font-size:12px;color:var(--nt);line-height:1.8}
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:4px 14px;background:rgba(201,162,75,.13);color:var(--gd);border:1px solid rgba(201,162,75,.45)}
+.badge.soon{background:rgba(201,162,75,.2)}
+.steps{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.step{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(165deg,var(--fr1),var(--fr2));border:1.5px solid var(--line2);border-radius:16px;padding:13px 14px}
+.step .nb{flex:none;width:34px;height:34px;border-radius:11px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--gd);background:rgba(201,162,75,.08)}
+.step b{display:block;font-size:15px;line-height:1.6}
+.step span{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.8}
+.card{background:linear-gradient(165deg,var(--fr1),var(--fr2));border:1.5px solid var(--line2);border-radius:16px;padding:14px 15px;margin-bottom:11px}
+.card h3{margin:0 0 4px;font-size:16px;font-weight:800}
+.card .meta{font-size:12px;color:var(--nt)}
+.kv{display:flex;gap:8px;font-size:13px;margin-top:6px;line-height:1.8}
+.kv b{color:var(--gd);font-weight:700;flex:none;min-width:78px}
+.kv span{color:var(--iv);opacity:.92}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--gd);margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;font-size:14px;color:var(--iv);background:#0a1712;border:1.5px solid var(--line2);border-radius:12px;padding:10px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gd);box-shadow:0 0 0 3px rgba(201,162,75,.18)}
+textarea{min-height:76px;resize:vertical;line-height:1.7}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:13px 18px;font:inherit;font-weight:800;font-size:15px;background:var(--gd);color:#12211a;cursor:pointer;text-decoration:none;margin-top:14px}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.55}
+.btn.alt{background:transparent;border:1.5px solid var(--line);color:var(--iv);font-weight:700;font-size:14px}
+.btn.danger{background:transparent;border:1.5px solid rgba(224,120,111,.5);color:var(--bad);font-weight:700;font-size:13.5px}
+.btn.mini{display:inline-block;width:auto;margin:8px 6px 0 0;padding:9px 16px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1 1 46%;width:auto}
+.consent{display:flex;gap:10px;align-items:flex-start;background:rgba(201,162,75,.06);border:1px solid var(--line2);border-radius:14px;padding:12px;margin-top:16px}
+.consent input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:#C9A24B}
+.consent label{margin:0;color:var(--iv);font-weight:400;font-size:12.5px;line-height:1.85}
+details summary{cursor:pointer;color:var(--gd);font-size:12.5px;font-weight:700;margin-top:8px}
+details p{font-size:12px;color:var(--mut);margin-top:8px}
+.note{border-right:3px solid var(--gd);background:rgba(201,162,75,.07);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--mut);margin:12px 0}
+.warn{border-right:3px solid var(--bad);background:rgba(224,120,111,.08);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#f0c9c4;margin:12px 0}
+.banner{background:rgba(201,162,75,.14);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12px;color:var(--gd);font-weight:700;margin-bottom:14px;text-align:center}
+.ok{color:#7fd6a0;font-weight:700;font-size:13px}
+.err{color:var(--bad);font-size:12.5px;margin-top:8px;min-height:18px}
+.ft{text-align:center;margin-top:26px;font-size:11.5px;color:var(--nt);line-height:2}
+.ft a{color:var(--gd);text-decoration:none}
+.spin{width:26px;height:26px;border:3px solid rgba(201,162,75,.25);border-top-color:var(--gd);border-radius:50%;margin:40px auto;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <img class="logo" src="../logo-ivory.png" alt="MASTERMIND ACADEMY">
+    <div class="brand">MASTERMIND ACADEMY</div>
+  </header>
+  <main id="app"><div class="spin"></div></main>
+  <p class="ft">أكاديمية ماستر مايند · المدرب زهيد عادل<br><a href="../index.html">العودة إلى التطبيق</a> · <a href="legal.html">الإشعار القانوني للخدمة</a></p>
+</div>
+<script>
+var SB="https://eerwbqkdhujuehwrbbbg.supabase.co",KEY="sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ";
+var PREVIEW="tq-8f3a2c9e";           /* مفتاح المعاينة التوضيحية (بيانات تجريبية فقط، بلا أي اتصال بالخادم) */
+var LS="mm_tq_session";
+var $=function(id){return document.getElementById(id)};
+var el=function(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+
+/* ---------- session ---------- */
+function sess(){try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}}
+function setsess(o){try{o?localStorage.setItem(LS,JSON.stringify(o)):localStorage.removeItem(LS)}catch(e){}}
+function token(){var s=sess();return s&&s.at?s.at:null}
+function api(p,o,t){o=o||{};o.headers=Object.assign({apikey:KEY,"Content-Type":"application/json"},o.headers||{});if(t)o.headers.Authorization="Bearer "+t;return fetch(SB+p,o)}
+function rpc(n,b,t){return api("/rest/v1/rpc/"+n,{method:"POST",body:JSON.stringify(b||{})},t).then(function(r){return r.json().then(function(j){if(!r.ok)throw (j&&j.message)||"HTTP"+r.status;return j})})}
+function login(email,pw){return api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:email,password:pw})}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.access_token)throw (j&&j.error_description)||"login";setsess({at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000});return j})})}
+function refresh(){var s=sess();if(!s||!s.rt)return Promise.reject("no session");
+  return api("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:s.rt})}).then(function(r){return r.json()}).then(function(j){if(!j.access_token)throw "expired";setsess({at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000});return j})}
+function needAuth(){var s=sess();if(!s||!s.at)return Promise.reject("MM_AUTH");if(s.exp&&Date.now()>s.exp-60000)return refresh();return Promise.resolve(s)}
+
+/* ---------- error text ---------- */
+var E={MM_CLOSED:"الخدمة مقفولة حالياً.",MM_AUTH:"خاصك تكون داخل بحسابك.",MM_CONSENT:"خاصك توافق على نص الموافقة قبل الحفظ.",MM_AGE:"السن المسموح من 21 عاماً فما فوق.",MM_FIELDS:"عمّر الحقول الإلزامية.",MM_WITHDRAWN:"هاد الملف مسحوب. ما يمكنش تعديلو.",MM_NO_PROFILE:"ما عندكش ملف.",MM_NOT_FOUND:"الاقتراح ما بقاش موجود.",MM_COACH:"هاد الجزء خاص بالمدرب.",MM_SAME:"ما يمكنش تقترح شخص لنفسو."};
+function errt(x){return E[x]||("وقع خطأ: "+x)}
+
+/* ---------- real backend ---------- */
+var REAL={
+  state:function(){return rpc("mm_state",{},token())},
+  profile:function(){return needAuth().then(function(s){return rpc("mm_my_profile",{},s.at)})},
+  save:function(p){return needAuth().then(function(s){return rpc("mm_save_profile",{p:p},s.at)})},
+  matches:function(){return needAuth().then(function(s){return rpc("mm_my_matches",{},s.at)})},
+  approve:function(id){return needAuth().then(function(s){return rpc("mm_approve_release",{p_match:id},s.at)})},
+  decline:function(id){return needAuth().then(function(s){return rpc("mm_decline_match",{p_match:id},s.at)})},
+  withdraw:function(){return needAuth().then(function(s){return rpc("mm_withdraw_consent",{},s.at)})},
+  del:function(){return needAuth().then(function(s){return rpc("mm_delete_profile",{},s.at)})}
+};
+/* ---------- demo backend (بيانات تجريبية، بلا خادم) ---------- */
+var DEMO=(function(){
+  var st={profile:null,matches:[
+    {match_id:"d1",status:"proposed",mine:"a",i_approved:false,other_approved:false,i_declined:false,coach_note:"اقتراح المدرب: تقارب واضح في القيم وطريقة الحياة.",
+     card:{code:"MM-7K2F",age:33,city:"الدار البيضاء",education:"إجازة في الاقتصاد",work:"موظفة في القطاع البنكي",values_text:"الصدق، الانتظام، علاقة قريبة مع الأسرة",looking_for:"شريك هادئ يحب الحوار ويحترم الاستقلالية",deal_breakers:"التدخين، الغموض في الكلام",marital_status:"عزباء"},revealed:null},
+    {match_id:"d2",status:"one_side",mine:"a",i_approved:true,other_approved:false,i_declined:false,coach_note:null,
+     card:{code:"MM-3Q8D",age:36,city:"الرباط",education:"ماستر",work:"مهندس",values_text:"الهدوء، الالتزام، حب التعلم",looking_for:"شريكة مستقرة تحب الحياة البسيطة",deal_breakers:"لا شيء محدد",marital_status:"مطلق"},revealed:null},
+    {match_id:"d3",status:"released",mine:"a",i_approved:true,other_approved:true,i_declined:false,coach_note:"وافق الطرفان على كشف الهوية.",
+     card:{code:"MM-9H1L",age:31,city:"مراكش",education:"إجازة",work:"أستاذة",values_text:"الاحترام، الصبر، الروتين الصحي",looking_for:"شريك متعاون ومتفهم",deal_breakers:"العصبية",marital_status:"عزباء"},
+     revealed:{first_name:"سلمى",city:"مراكش",phone:"0600000000"}}
+  ]};
+  return {
+    state:function(){return Promise.resolve({open:true,is_coach:false,has_profile:!!st.profile,min_age:21,demo:true})},
+    profile:function(){return Promise.resolve(st.profile||{})},
+    save:function(p){st.profile={id:"demo",code:"MM-DEMO",status:"pending",consent_at:new Date().toISOString(),consent_version:"demo",demo:true,first_name:p.first_name,age:+p.age,city:p.city,education:p.education,work:p.work,values_text:p.values_text,looking_for:p.looking_for,deal_breakers:p.deal_breakers,marital_status:p.marital_status};return Promise.resolve(st.profile)},
+    matches:function(){return Promise.resolve(st.matches)},
+    approve:function(id){st.matches.forEach(function(m){if(m.match_id===id){m.i_approved=true;m.status=m.other_approved?"released":"one_side";if(m.status==="released")m.revealed={first_name:"سلمى",city:"مراكش",phone:"0600000000"}}});return Promise.resolve(st.matches)},
+    decline:function(id){st.matches=st.matches.filter(function(m){return m.match_id!==id});return Promise.resolve(st.matches)},
+    withdraw:function(){st.profile=null;return Promise.resolve({ok:true})},
+    del:function(){st.profile=null;return Promise.resolve({ok:true})}
+  };
+})();
+
+var MODE="real",API=REAL,STATE={},MY={};
+var isDemo=(new URLSearchParams(location.search)).get("preview")===PREVIEW;
+
+/* ---------- views ---------- */
+function render(html){$("app").innerHTML=html}
+function soon(){
+  render(
+   '<h1>الخاطبة <em>— التوفيق الجاد</em></h1>'
+  +'<p class="lede">خدمة توفيق داخل الأكاديمية: ملف تعريفي بموافقتك الصريحة، واقتراحات يدرسها المدرب، والهوية ما كتنكشفش حتى توافق أنت، اقتراح باقتراح.</p>'
+  +'<div style="text-align:center;margin:14px 0 4px"><span class="badge soon">قريباً</span></div>'
+  +'<div class="steps">'
+  +'<div class="step"><div class="nb">١</div><div><b>ملف تعريفي بموافقة صريحة</b><span>السن، المدينة، المستوى الدراسي أو المهني، القيم، اللي كتقلب عليه، ونقاط عدم التوافق. بلا اسم كامل وبلا رقم فالبطاقة.</span></div></div>'
+  +'<div class="step"><div class="nb">٢</div><div><b>المدرب كيدرس ويقترح</b><span>ما كاينش بحث عشوائي ولا قائمة مفتوحة. المدرب كيقرا الملفات وكيقترح التوافقات اللي كتشبه.</span></div></div>'
+  +'<div class="step"><div class="nb">٣</div><div><b>كل طرف كيوافق بوحدو</b><span>الهوية كتبقى مخفية. كل واحد كيشوف بطاقة بلا اسم، وكيقول وافق ولا لا على كشف هويتو لهاد الاقتراح فقط.</span></div></div>'
+  +'<div class="step"><div class="nb">٤</div><div><b>الموافقة المتبادلة</b><span>إلا وافقوا بجوج، كتنكشف الأسماء ورقم التواصل، وكتكملو بيناتكم. إلا رفض واحد، ما كيتعرف والو.</span></div></div>'
+  +'</div>'
+  +'<div class="note">الخدمة مقفولة دابا. التصريح القانوني ما تسالاش، وحتى يتسال ما كنجمعو حتى معطية هنا: هاد الصفحة كتبشر فقط، ما فيها لا استمارة لا إيميل لا تيليفون.</div>'
+  +'<div class="note small">هاد الخدمة اقتراح وتوفيق، ماشي استشارة نفسية ولا دينية، وما كتعطي حتى ضمان بالزواج.</div>'
+  );
+}
+function loginView(msg){
+  render('<h1>الخاطبة</h1><p class="lede">دخل بحسابك فالتطبيق باش توجد ملفك وتشوف الاقتراحات.</p>'
+   +'<div class="card"><label>البريد الإلكتروني</label><input id="em" type="email" inputmode="email" autocomplete="email">'
+   +'<label>كلمة السر</label><input id="pw" type="password" autocomplete="current-password">'
+   +'<button class="btn" id="lg">دخول</button><div class="err" id="e1">'+esc(msg||"")+'</div>'
+   +'<p class="small" style="margin-top:12px">ما عندكش حساب؟ التسجيل كيتم من التطبيق: <a href="../index.html#register" style="color:#C9A24B">صفحة التسجيل</a>. الحساب كيتفتح بعد موافقة المدرب.</p></div>');
+  $("lg").onclick=function(){var e=$("em").value.trim(),p=$("pw").value;if(!e||!p){$("e1").textContent="عمر البريد وكلمة السر";return}
+    $("lg").disabled=true;$("e1").textContent="...";
+    login(e,p).then(function(){return load()}).catch(function(x){$("lg").disabled=false;$("e1").textContent=(x==="login"?"البريد أو كلمة السر ما صحيحين.":"تعذر الدخول: "+x)})};
+}
+function formView(p){
+  p=p||{};
+  var opt=function(v,label,cur){return '<option value="'+v+'"'+(cur===v?' selected':'')+'>'+label+'</option>'};
+  render('<h1>ملفي التعريفي</h1><p class="lede">هاد الملف كتشوفو غير أنت والمدرب. ما كيتشافش لأي طرف آخر قبل ما توافق.</p>'
+  +'<div class="card">'
+  +'<label>الاسم الأول (كيبان غير بعد الموافقة المتبادلة) *</label><input id="fn" value="'+esc(p.first_name||"")+'" autocomplete="given-name">'
+  +'<label>السن *</label><input id="ag" type="number" inputmode="numeric" min="21" max="99" value="'+esc(p.age||"")+'">'
+  +'<label>المدينة *</label><input id="ct" value="'+esc(p.city||"")+'">'
+  +'<label>المستوى الدراسي</label><input id="ed" value="'+esc(p.education||"")+'">'
+  +'<label>العمل / المجال</label><input id="wk" value="'+esc(p.work||"")+'">'
+  +'<label>الوضعية</label><select id="ms">'+opt("","— اختر —",p.marital_status)+opt("أعزب","أعزب",p.marital_status)+opt("عزباء","عزباء",p.marital_status)+opt("مطلق","مطلق",p.marital_status)+opt("مطلقة","مطلقة",p.marital_status)+opt("أرمل","أرمل",p.marital_status)+opt("أرملة","أرملة",p.marital_status)+'</select>'
+  +'<label>القيم وطريقة الحياة (بلا تفاصيل دينية أو صحية) *</label><textarea id="vl" placeholder="مثال: الصدق، الانتظام، علاقة قريبة مع الأسرة، حب التعلم">'+esc(p.values_text||"")+'</textarea>'
+  +'<label>اللي كتقلب عليه *</label><textarea id="lf" placeholder="وصف هادئ للشريك اللي كتقلب عليه وطبيعة الحياة اللي بغيتي">'+esc(p.looking_for||"")+'</textarea>'
+  +'<label>نقاط عدم التوافق (deal-breakers)</label><textarea id="db" placeholder="حوايج ما يمكنش نكملو بها">'+esc(p.deal_breakers||"")+'</textarea>'
+  +'</div>'
+  +'<div class="consent"><input type="checkbox" id="cs"><label for="cs">أوافق صراحةً على إنشاء ملف تعريفي للزواج داخل أكاديمية ماستر مايند، وعلى معالجة المعطيات اللي دخلت (السن، المدينة، المستوى، القيم، اللي كنقلب عليه، نقاط عدم التوافق) لغرض اقتراح توافقات زواج فقط. كنفهم أن هويتي (سميتي ورقم تيليفوني) ما كتنكشفش لأي طرف إلا بعد موافقتي الصريحة على كل اقتراح بوحدو، وأنه يمكن ليا نسحب هاد الموافقة ونحذف ملفي فأي وقت من هاد الصفحة.</label></div>'
+  +'<details><summary>نص الموافقة الكامل والشروط</summary><p>هاد النص كيتسجل مع تاريخ الموافقة. الخدمة اقتراح وتوفيق، ماشي استشارة نفسية ولا دينية، وما كتعطي حتى ضمان بالزواج. المعطيات كتحفظ فقاعدة بيانات الأكاديمية، والمدرب بوحدو كيشوفها. مدة الحفظ: 12 شهر بلا نشاط، من بعد كتحذف. التفاصيل كاملة: <a href="legal.html" style="color:#C9A24B">الإشعار القانوني</a>.</p></details>'
+  +'<button class="btn" id="sv">حفظ الملف</button><div class="err" id="e2"></div>');
+  $("sv").onclick=function(){
+    var o={first_name:$("fn").value.trim(),age:$("ag").value,city:$("ct").value.trim(),education:$("ed").value.trim(),work:$("wk").value.trim(),marital_status:$("ms").value,values_text:$("vl").value.trim(),looking_for:$("lf").value.trim(),deal_breakers:$("db").value.trim(),consent:$("cs").checked,consent_text_hash:"v1-2026-12-09"};
+    if(!o.first_name||!o.age||!o.city||!o.looking_for){$("e2").textContent=E.MM_FIELDS;return}
+    if(+o.age<(+STATE.min_age||21)){$("e2").textContent=E.MM_AGE;return}
+    if(!o.consent){$("e2").textContent=E.MM_CONSENT;return}
+    $("sv").disabled=true;$("e2").textContent="...";
+    API.save(o).then(function(){MY=o;return load()}).catch(function(x){$("sv").disabled=false;$("e2").textContent=errt(x)});
+  };
+}
+function statusPill(s){var m={pending:"في انتظار مراجعة المدرب",active:"ملفك نشط",paused:"موقوف مؤقتاً",closed:"مسحوب"};return '<span class="badge">'+esc(m[s]||s)+'</span>'}
+function dashView(){
+  var h='<h1>الخاطبة</h1>';
+  h+='<div class="card"><h3>ملفك</h3><div class="meta">'+esc(MY.code||"")+' · '+statusPill(MY.status)+'</div>'
+   +'<div class="kv"><b>الموافقة</b><span>'+(MY.consent_at?("مسجلة فـ "+new Date(MY.consent_at).toLocaleDateString("ar-MA")):"—")+'</span></div>'
+   +'<div class="kv"><b>نسخة النص</b><span>'+esc(MY.consent_version||"")+'</span></div>'
+   +'<p class="small" style="margin-top:8px">المدرب كيراجع الملف قبل أي اقتراح. ما كيتشارك حتى شي معطية مع طرف آخر قبل موافقتك.</p>'
+   +'<button class="btn alt mini" id="ed2">تعديل الملف</button></div>';
+  h+='<h2>الاقتراحات</h2><div id="ms"></div>';
+  h+='<h2>التحكم فملفي</h2><div class="card"><p class="small">سحب الموافقة كيوقف كل شيء وكيمسح معطيات الملف. الحذف النهائي كيمسح الملف والاقتراحات المرتبطة به.</p>'
+   +'<button class="btn danger" id="wd">سحب الموافقة وحذف معطيات ملفي</button>'
+   +'<button class="btn danger" id="dl">حذف الملف نهائياً</button><div class="err" id="e3"></div></div>';
+  render(h);
+  $("ed2").onclick=function(){formView(MY)};
+  $("wd").onclick=function(){if(!confirm("سحب الموافقة كيمسح معطيات ملفك وكيسد الاقتراحات. متأكد؟"))return;
+    API.withdraw().then(function(){MY={};return load()}).catch(function(x){$("e3").textContent=errt(x)})};
+  $("dl").onclick=function(){if(!confirm("حذف نهائي: الملف والاقتراحات كتمسح من قاعدة البيانات. متأكد؟"))return;
+    API.del().then(function(){MY={};return load()}).catch(function(x){$("e3").textContent=errt(x)})};
+  API.matches().then(function(L){paintMatches(L)}).catch(function(x){var b=$("ms");if(b)b.innerHTML='<div class="err">'+esc(errt(x))+'</div>'});
+}
+function paintMatches(L){
+  var box=$("ms");if(!box)return;
+  if(!L||!L.length){box.innerHTML='<div class="note">ما كاين حتى اقتراح دابا. المدرب كيراجع الملفات وكيتواصل معاك ملي يكون اقتراح مناسب.</div>';return}
+  box.innerHTML="";
+  L.forEach(function(m){
+    var c=m.card||{};
+    var d=el("div","card");
+    var state=m.status==="released"?'<span class="ok">موافقة متبادلة</span>'
+      :(m.i_approved?'<span class="badge">فانتظار الطرف الآخر</span>'
+      :(m.other_approved?'<span class="badge">الطرف الآخر موافق</span>':'<span class="badge">اقتراح جديد</span>'));
+    d.innerHTML='<h3>بطاقة '+esc(c.code||"")+'</h3><div class="meta">'+state+'</div>'
+      +'<div class="kv"><b>السن</b><span>'+esc(c.age||"—")+'</span></div>'
+      +'<div class="kv"><b>المدينة</b><span>'+esc(c.city||"—")+'</span></div>'
+      +'<div class="kv"><b>المستوى</b><span>'+esc(c.education||"—")+'</span></div>'
+      +'<div class="kv"><b>العمل</b><span>'+esc(c.work||"—")+'</span></div>'
+      +'<div class="kv"><b>الوضعية</b><span>'+esc(c.marital_status||"—")+'</span></div>'
+      +'<div class="kv"><b>القيم</b><span>'+esc(c.values_text||"—")+'</span></div>'
+      +'<div class="kv"><b>كيقلب على</b><span>'+esc(c.looking_for||"—")+'</span></div>'
+      +'<div class="kv"><b>عدم التوافق</b><span>'+esc(c.deal_breakers||"—")+'</span></div>'
+      +(m.coach_note?'<div class="note" style="margin-top:10px">ملاحظة المدرب: '+esc(m.coach_note)+'</div>':"");
+    if(m.revealed){
+      d.innerHTML+='<div class="card" style="background:rgba(201,162,75,.1);border-color:rgba(201,162,75,.55);margin-top:10px">'
+        +'<h3>'+esc(m.revealed.first_name||"")+' · '+esc(m.revealed.city||"")+'</h3>'
+        +'<div class="kv"><b>الهاتف</b><span dir="ltr">'+esc(m.revealed.phone||"—")+'</span></div>'
+        +'<a class="btn mini" href="https://wa.me/'+esc(String(m.revealed.phone||"").replace(/\D/g,""))+'" target="_blank" rel="noopener">تواصل فواتساب</a></div>';
+    }else{
+      var row=el("div","row");
+      var b1=el("button","btn","أوافق على كشف هويتي");
+      var b2=el("button","btn alt","لا يناسبني");
+      if(m.i_approved){b1.disabled=true;b1.textContent="وافقت — فانتظار الطرف الآخر"}
+      b1.onclick=function(){b1.disabled=true;API.approve(m.match_id).then(function(L2){paintMatches(L2)}).catch(function(x){b1.disabled=false;alert(errt(x))})};
+      b2.onclick=function(){if(!confirm("إلا رفضتي، الاقتراح كيتسد وما كيتعرف والو على الطرف الآخر."))return;
+        API.decline(m.match_id).then(function(L2){paintMatches(L2)}).catch(function(x){alert(errt(x))})};
+      row.appendChild(b1);row.appendChild(b2);d.appendChild(row);
+    }
+    box.appendChild(d);
+  });
+}
+/* ---------- boot ---------- */
+function load(){
+  return API.state().then(function(s){
+    STATE=s||{};
+    if(MODE==="demo"){return API.profile().then(function(p){MY=p&&p.id?p:{};MY.id?dashView():formView()})}
+    if(!STATE.open&&!STATE.is_coach){soon();return}
+    var banner=(STATE.is_coach&&!STATE.open)?'<div class="banner">معاينة خاصة — الوحدة مقفولة للعموم. ما كتشوفها غير أنت.</div>':"";
+    if(!token()){loginView();return}
+    return API.profile().then(function(p){
+      MY=(p&&p.id)?p:{};
+      if(!MY.id){render(banner);formView();return}
+      render(banner);dashView();
+    }).catch(function(x){
+      if(x==="MM_AUTH"||x==="expired"){setsess(null);loginView();return}
+      render(banner+'<div class="err">'+esc(errt(x))+'</div>');
+    });
+  }).catch(function(x){render('<div class="err">'+esc(errt(x))+'</div>')});
+}
+if(isDemo){MODE="demo";API=DEMO}
+load().then(function(){
+  if(MODE==="demo"){var b=document.createElement("div");b.className="banner";b.textContent="معاينة توضيحية — بيانات تجريبية فقط، بلا أي اتصال بالخادم.";var m=document.getElementById("app");m.insertBefore(b,m.firstChild)}
+});
+</script>
+</body>
+</html>

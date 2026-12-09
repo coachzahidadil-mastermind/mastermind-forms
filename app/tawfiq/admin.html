@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الخاطبة — لوحة المدرب | MASTERMIND ACADEMY</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="../icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0F3D2E;--gd:#C9A24B;--iv:#F6F0E0;--fr1:#10241c;--fr2:#0a1a14;--mut:#9db8a8;--nt:#7d9a8b;--line:rgba(201,162,75,.38);--line2:rgba(201,162,75,.18);--bad:#e0786f;--ok:#7fd6a0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#0e2a20 0%,#060f0c 55%);color:var(--iv);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.8;padding:0 0 50px;padding-top:env(safe-area-inset-top,0px)}
+.wrap{max-width:640px;margin:0 auto;padding:20px 14px 0}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.hd img{width:44px;height:44px;border-radius:12px;border:1px solid var(--line)}
+.hd b{font-size:15px;display:block;line-height:1.4}
+.hd small{color:var(--gd);font-size:10.5px;letter-spacing:2px}
+h1{font-size:21px;margin:8px 0 6px}
+h2{font-size:15.5px;color:var(--gd);margin:24px 0 10px}
+p{margin:0 0 8px}
+.small{font-size:12px;color:var(--nt)}
+.card{background:linear-gradient(165deg,var(--fr1),var(--fr2));border:1.5px solid var(--line2);border-radius:15px;padding:13px 14px;margin-bottom:10px}
+.card h3{margin:0 0 3px;font-size:15px}
+.kv{display:flex;gap:8px;font-size:12.5px;margin-top:4px;line-height:1.75}
+.kv b{color:var(--gd);flex:none;min-width:76px;font-weight:700}
+.kv span{opacity:.93}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 11px;background:rgba(201,162,75,.13);color:var(--gd);border:1px solid rgba(201,162,75,.45);margin-right:6px}
+.badge.off{background:rgba(224,120,111,.14);color:var(--bad);border-color:rgba(224,120,111,.45)}
+input,select,textarea{width:100%;font:inherit;font-size:13.5px;color:var(--iv);background:#0a1712;border:1.5px solid var(--line2);border-radius:11px;padding:9px 11px;outline:none;margin-top:5px}
+input:focus,select:focus,textarea:focus{border-color:var(--gd)}
+label{display:block;font-size:12px;color:var(--gd);font-weight:700;margin-top:10px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;font-size:13.5px;background:var(--gd);color:#12211a;cursor:pointer;margin:8px 0 0 6px}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.5}
+.btn.alt{background:transparent;border:1.5px solid var(--line);color:var(--iv);font-weight:700}
+.btn.danger{background:transparent;border:1.5px solid rgba(224,120,111,.5);color:var(--bad);font-weight:700}
+.btn.wide{display:block;width:100%;text-align:center;margin-left:0}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(165deg,var(--fr1),var(--fr2));border:1.5px solid var(--line);border-radius:16px;padding:14px 15px;margin-bottom:8px}
+.switch .st{font-size:13px;color:var(--mut);line-height:1.7}
+.switch .st b{display:block;font-size:16px;color:var(--iv);margin-bottom:2px}
+.tgl{flex:none;width:64px;height:34px;border-radius:999px;border:1.5px solid var(--line);background:#0a1712;position:relative;cursor:pointer}
+.tgl i{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;background:var(--nt);transition:.2s}
+.tgl.on{border-color:rgba(127,214,160,.6);background:rgba(127,214,160,.14)}
+.tgl.on i{right:calc(100% - 29px);background:var(--ok)}
+.err{color:var(--bad);font-size:12px;min-height:16px;margin-top:6px}
+.ok{color:var(--ok);font-size:12px;margin-top:6px}
+.ft{text-align:center;font-size:11.5px;color:var(--nt);margin-top:26px;line-height:2}
+.ft a{color:var(--gd);text-decoration:none}
+.spin{width:26px;height:26px;border:3px solid rgba(201,162,75,.25);border-top-color:var(--gd);border-radius:50%;margin:40px auto;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+details summary{cursor:pointer;color:var(--gd);font-size:12.5px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd"><img src="../logo-ivory.png" alt=""><div><b>الخاطبة — لوحة المدرب</b><small>MASTERMIND ACADEMY</small></div></div>
+  <main id="app"><div class="spin"></div></main>
+  <p class="ft"><a href="index.html">صفحة الخدمة</a> · <a href="lock.html">ما المقفول وما الناقص (دقيقتين)</a> · <a href="../index.html">التطبيق</a></p>
+</div>
+<script>
+var SB="https://eerwbqkdhujuehwrbbbg.supabase.co",KEY="sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ",LS="mm_tq_coach";
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var OV={};
+function sess(){try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}}
+function setsess(o){try{o?localStorage.setItem(LS,JSON.stringify(o)):localStorage.removeItem(LS)}catch(e){}}
+function api(p,o,t){o=o||{};o.headers=Object.assign({apikey:KEY,"Content-Type":"application/json"},o.headers||{});if(t)o.headers.Authorization="Bearer "+t;return fetch(SB+p,o)}
+function rpc(n,b,t){return api("/rest/v1/rpc/"+n,{method:"POST",body:JSON.stringify(b||{})},t).then(function(r){return r.json().then(function(j){if(!r.ok)throw (j&&j.message)||("HTTP"+r.status);return j})})}
+function login(e,p){return api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:e,password:p})}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.access_token)throw (j&&j.error_description)||"login";setsess({at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000});return j})})}
+function refresh(){var s=sess();if(!s||!s.rt)return Promise.reject("expired");return api("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:s.rt})}).then(function(r){return r.json()}).then(function(j){if(!j.access_token)throw "expired";setsess({at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000});return j})}
+function needAuth(){var s=sess();if(!s||!s.at)return Promise.reject("MM_AUTH");if(s.exp&&Date.now()>s.exp-60000)return refresh();return Promise.resolve(s)}
+function call(n,b){return needAuth().then(function(s){return rpc(n,b,s.at)})}
+function E(x){var m={MM_COACH:"هاد الحساب ماشي مدرب.",MM_AUTH:"خاصك تدخل بحساب المدرب.",MM_SAME:"ما يمكنش تقترح شخص لنفسو."};if(String(x).indexOf("mm_matches_pair_uq")>=0)return "هاد الاقتراح كاين من قبل.";return m[x]||x}
+function dt(x){return x?new Date(x).toLocaleString("ar-MA",{dateStyle:"short",timeStyle:"short"}):"—"}
+
+function loginView(msg){
+  $("app").innerHTML='<h1>دخول المدرب</h1><p class="small">بريدك وكلمة السر ديال لوحة المدرب.</p>'
+   +'<div class="card"><label>البريد</label><input id="em" type="email" autocomplete="email">'
+   +'<label>كلمة السر</label><input id="pw" type="password" autocomplete="current-password">'
+   +'<button class="btn wide" id="lg">دخول</button><div class="err" id="e1">'+esc(msg||"")+'</div></div>';
+  $("lg").onclick=function(){var e=$("em").value.trim(),p=$("pw").value;if(!e||!p){$("e1").textContent="عمر البريد وكلمة السر";return}
+    $("lg").disabled=true;$("e1").textContent="...";login(e,p).then(load).catch(function(x){$("lg").disabled=false;$("e1").textContent=(x==="login"?"البريد أو كلمة السر ما صحيحين.":E(x))})};
+}
+function draw(){
+  var s=OV.settings||{},c=OV.counts||{},P=OV.profiles||[],M=OV.matches||[];
+  var h='<div class="switch"><div class="st"><b>'+(s.open?"الوحدة مفتوحة":"الوحدة مقفولة")+'</b>'
+   +(s.open?"الزوار كيشوفو الخدمة كاملة، والمصادقة على الأعضاء مفتوحة.":"الزوار كيشوفو غير صفحة «قريباً». ما كاين لا ملف لا مطابقة لا معطيات.")+'</div>'
+   +'<button class="tgl'+(s.open?" on":"")+'" id="tg" aria-pressed="'+(s.open?"true":"false")+'" aria-label="فتح أو قفل الوحدة"><i></i></button></div>'
+   +'<p class="small">آخر تحديث: '+esc(dt(s.updated_at))+' · نسخة الشروط: '+esc(s.version||"")+'</p>'
+   +'<div class="ok" id="swm"></div>';
+  h+='<h2>الأرقام</h2><div class="card"><div class="kv"><b>ملفات</b><span>'+esc(c.profiles||0)+'</span></div>'
+   +'<div class="kv"><b>فانتظار</b><span>'+esc(c.pending||0)+'</span></div>'
+   +'<div class="kv"><b>اقتراحات</b><span>'+esc(c.matches||0)+'</span></div>'
+   +'<div class="kv"><b>موافقة متبادلة</b><span>'+esc(c.released||0)+'</span></div>'
+   +'<div class="kv"><b>تجريبية</b><span>'+esc(c.demo||0)+'</span></div></div>';
+  h+='<h2>اقتراح جديد</h2><div class="card">';
+  if(P.length<2){h+='<p class="small">خاصك على الأقل جوج ملفات باش تقترح.</p>'}
+  else{
+    h+='<label>الطرف الأول</label><select id="pa">'+P.map(function(p){return '<option value="'+p.id+'">'+esc((p.first_name||"?")+" · "+p.code+" · "+(p.age||"?"))+'</option>'}).join("")+'</select>'
+     +'<label>الطرف الثاني</label><select id="pb">'+P.map(function(p,i){return '<option value="'+p.id+'"'+(i===1?" selected":"")+'>'+esc((p.first_name||"?")+" · "+p.code+" · "+(p.age||"?"))+'</option>'}).join("")+'</select>'
+     +'<label>ملاحظة المدرب (كتظهر للطرفين)</label><textarea id="pn" rows="2"></textarea>'
+     +'<button class="btn" id="pp">اقترح التوافق</button><div class="err" id="pe"></div>';
+  }
+  h+='</div>';
+  h+='<h2>الاقتراحات</h2>';
+  if(!M.length)h+='<p class="small">ما كاين حتى اقتراح.</p>';
+  M.forEach(function(m){
+    h+='<div class="card"><h3>'+esc(m.a&&m.a.name||"?")+' ↔ '+esc(m.b&&m.b.name||"?")+'</h3>'
+     +'<div class="small">'+esc(m.a&&m.a.code||"")+' · '+esc(m.b&&m.b.code||"")+' · '+esc(dt(m.created_at))+'</div>'
+     +'<div class="kv"><b>الحالة</b><span>'+esc(m.status)+'</span></div>'
+     +'<div class="kv"><b>الموافقات</b><span>'+(m.a_approved?"أ: نعم":"أ: لا")+' · '+(m.b_approved?"ب: نعم":"ب: لا")+(m.a_declined?" · أ رفض":"")+(m.b_declined?" · ب رفض":"")+'</span></div>'
+     +(m.coach_note?'<div class="kv"><b>ملاحظة</b><span>'+esc(m.coach_note)+'</span></div>':"")
+     +'<button class="btn alt" data-close="'+m.id+'">سد الاقتراح</button></div>';
+  });
+  h+='<h2>الملفات</h2>';
+  if(!P.length)h+='<p class="small">ما كاين حتى ملف.</p>';
+  P.forEach(function(p){
+    h+='<div class="card"><h3>'+esc(p.first_name||"")+' · '+esc(p.age||"")+' · '+esc(p.city||"")+'<span class="badge">'+esc(p.status)+'</span>'+(p.demo?'<span class="badge">تجريبي</span>':"")+(p.withdrawn?'<span class="badge off">مسحوب</span>':"")+'</h3>'
+     +'<div class="small">'+esc(p.code)+' · هاتف: '+esc(p.phone||"—")+' · موافقة: '+esc(dt(p.consent_at))+' ('+esc(p.consent_version||"")+')</div>'
+     +'<div class="kv"><b>المستوى</b><span>'+esc(p.education||"—")+'</span></div>'
+     +'<div class="kv"><b>العمل</b><span>'+esc(p.work||"—")+'</span></div>'
+     +'<div class="kv"><b>الوضعية</b><span>'+esc(p.marital_status||"—")+'</span></div>'
+     +'<div class="kv"><b>القيم</b><span>'+esc(p.values_text||"—")+'</span></div>'
+     +'<div class="kv"><b>كيقلب على</b><span>'+esc(p.looking_for||"—")+'</span></div>'
+     +'<div class="kv"><b>عدم التوافق</b><span>'+esc(p.deal_breakers||"—")+'</span></div>'
+     +'<button class="btn alt" data-st="active" data-id="'+p.id+'">تنشيط</button>'
+     +'<button class="btn alt" data-st="paused" data-id="'+p.id+'">إيقاف مؤقت</button>'
+     +'<button class="btn danger" data-del="'+p.id+'">حذف</button></div>';
+  });
+  h+='<h2>سجل العمليات</h2><div class="card"><details><summary>آخر 40 عملية</summary>'
+   +(OV.audit||[]).map(function(a){return '<div class="small">'+esc(dt(a.at))+' · '+esc(a.action)+'</div>'}).join("")
+   +'</details></div>';
+  h+='<h2>تنظيف</h2><div class="card"><p class="small">حذف كل الملفات التجريبية بضغطة. والحذف الدوري: كل ملف ما تحركش منذ 12 شهر.</p><button class="btn danger" id="purge">حذف الملفات التجريبية</button><button class="btn danger" id="stale">حذف الملفات القديمة (12 شهر)</button><div class="err" id="qe"></div></div>';
+  $("app").innerHTML=h;
+  $("tg").onclick=function(){var open=!(OV.settings||{}).open;
+    if(!confirm(open?"فتح الوحدة للعموم؟ الخدمة كتبان لكل زائر وكتقبل الملفات.":"قفل الوحدة؟ كل شيء كيرجع لصفحة «قريباً»."))return;
+    $("tg").disabled=true;
+    call("mm_coach_set_open",{p_open:open}).then(function(o){OV=o;$("swm").textContent=open?"الوحدة مفتوحة دابا.":"الوحدة مقفولة دابا.";draw()}).catch(function(x){$("tg").disabled=false;alert(E(x))})};
+  if($("pp"))$("pp").onclick=function(){var a=$("pa").value,b=$("pb").value,n=$("pn").value.trim();
+    if(a===b){$("pe").textContent=E("MM_SAME");return}
+    $("pp").disabled=true;$("pe").textContent="...";
+    call("mm_coach_propose",{p_a:a,p_b:b,p_note:n}).then(function(o){OV=o;draw()}).catch(function(x){$("pp").disabled=false;$("pe").textContent=E(x)})};
+  [].forEach.call(document.querySelectorAll("[data-close]"),function(b){b.onclick=function(){
+    if(!confirm("سد هاد الاقتراح؟"))return;call("mm_coach_close_match",{p_id:b.dataset.close}).then(function(o){OV=o;draw()}).catch(function(x){alert(E(x))})}});
+  [].forEach.call(document.querySelectorAll("[data-st]"),function(b){b.onclick=function(){
+    call("mm_coach_set_profile_status",{p_id:b.dataset.id,p_status:b.dataset.st}).then(function(o){OV=o;draw()}).catch(function(x){alert(E(x))})}});
+  [].forEach.call(document.querySelectorAll("[data-del]"),function(b){b.onclick=function(){
+    if(!confirm("حذف الملف نهائياً؟ كيتمسح مع الاقتراحات المرتبطة به."))return;
+    call("mm_coach_delete_profile",{p_id:b.dataset.del}).then(function(o){OV=o;draw()}).catch(function(x){alert(E(x))})}});
+  $("purge").onclick=function(){if(!confirm("حذف كل الملفات التجريبية؟"))return;
+    call("mm_coach_purge_demo",{}).then(function(o){OV=o;draw()}).catch(function(x){$("qe").textContent=E(x)})};
+  $("stale").onclick=function(){if(!confirm("حذف كل ملف ما تحركش منذ 12 شهر؟ كيتمسحو مع الاقتراحات المرتبطة بهم."))return;
+    call("mm_coach_purge_stale",{}).then(function(o){OV=o;draw()}).catch(function(x){$("qe").textContent=E(x)})};
+}
+function load(){
+  return call("mm_coach_overview",{}).then(function(o){OV=o;draw()}).catch(function(x){
+    if(x==="MM_AUTH"||x==="expired"){setsess(null);loginView();return}
+    if(x==="MM_COACH"){setsess(null);loginView("هاد الحساب ماشي مدرب.");return}
+    $("app").innerHTML='<div class="err">'+esc(E(x))+'</div>';
+  });
+}
+load();
+</script>
+</body>
+</html>
