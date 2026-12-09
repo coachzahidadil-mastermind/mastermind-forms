@@ -179,7 +179,8 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline
     // follow-up first: a client past the discovery phase belongs here; the engine refuses politely before any model call
     fn = "client-turn";
     return callFn("start").then(function(r){
-      if (!r.ok && /journey_not_started/.test(JSON.stringify(r.body || {}))){
+      if (!r.ok){
+        // a brand-new client has no journey yet: the follow-up agent cannot start, the discovery agent can
         fn = "discovery-turn";
         return callFn("start");
       }
