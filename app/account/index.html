@@ -131,6 +131,61 @@ function askEmail(){
   BOX.appendChild(p);BOX.appendChild(n);
 }
 
+
+function sessChip(st){if(st==="passed")return el("span","الجلسة: نجح","tag ok");if(st==="requested")return el("span","الجلسة: مطلوبة","tag");if(st==="retry")return el("span","الجلسة: معاود","tag lk");return null}
+function packBlock(o,TK){
+  var w=el("div");w.style.cssText="margin-top:12px;border-top:1px dashed var(--line);padding-top:12px";
+  w.appendChild(el("h3","باقة الفريق"));
+  var pk=o.pack,tot=pk.seats_total,used=pk.seats_used;
+  w.appendChild(el("p","المقاعد المستعملة: "+used+" / "+tot,"num"));
+  var bar=el("div",null,"bar"),ii=el("i");ii.style.width=(tot?Math.round(used*100/tot):0)+"%";bar.appendChild(ii);w.appendChild(bar);
+  if(pk.members.length){
+    var ul=el("ul",null,"items");
+    pk.members.forEach(function(m){
+      var li=el("li");
+      var top=el("div");top.style.cssText="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap";
+      top.appendChild(el("b",m.name||m.email||"—"));
+      var ch=sessChip(m.session);if(ch)top.appendChild(ch);
+      li.appendChild(top);
+      li.appendChild(el("p",(m.email||"")+" · الوحدات: "+m.units_passed+" / "+(o.course?o.course.units_total:9),"num"));
+      var r=el("div",null,"row");r.style.marginTop="4px";
+      var b=el("button","نسخ رابط الدخول","btn alt");
+      b.onclick=function(){b.disabled=true;b.textContent="...";
+        fetch(FN+"?seatlink=1",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:TK,order_no:m.no})})
+        .then(function(r){return r.json()}).then(function(j){b.disabled=false;b.textContent="نسخ رابط الدخول";
+          if(j.link){try{navigator.clipboard.writeText(j.link)}catch(e){}out.textContent="تنسخ الرابط — صيفطو ل"+m.name+" على واتساب."}
+          else out.textContent="تعذر إنشاء الرابط."}).catch(function(){b.disabled=false;b.textContent="نسخ رابط الدخول";out.textContent="تعذر الاتصال."})};
+      r.appendChild(b);li.appendChild(r);ul.appendChild(li);
+    });
+    w.appendChild(ul);
+  }
+  var out=el("p","","num");
+  if(used<tot){
+    w.appendChild(el("p","زيد عضو فالباقة:","num"));
+    var nm=document.createElement("input");nm.placeholder="اسم العضو";
+    nm.style.cssText="width:100%;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;font:inherit;background:#fff;margin-top:6px";
+    var em=document.createElement("input");em.type="email";em.placeholder="بريد العضو";em.style.marginTop="8px";
+    w.appendChild(nm);w.appendChild(em);
+    var add=el("button","أضف العضو","btn");add.style.marginTop="10px";
+    add.onclick=function(){
+      var n=nm.value.trim(),e=em.value.trim();
+      if(n.length<2||!e){out.textContent="دخّل الاسم والبريد.";return}
+      add.disabled=true;add.textContent="...";
+      fetch(FN+"?seat=1",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:TK,name:n,email:e})})
+      .then(function(r){return r.json()}).then(function(j){
+        add.disabled=false;add.textContent="أضف العضو";
+        if(j.error){out.textContent=j.error==="full"?"الباقة عامرة.":j.error==="bad_email"?"البريد ماشي صحيح.":j.error==="not_confirmed"?"الطلب مازال ما تأكدش.":"تعذر. عاود جرّب.";return}
+        if(j.seat&&j.seat.link){try{navigator.clipboard.writeText(j.seat.link)}catch(e){}
+          out.textContent="تزاد "+j.seat.name+" (مقعد "+j.seats_used+" / "+j.seats_total+"). الرابط تنسخ — صيفطو ليه."}
+        setTimeout(function(){location.reload()},1800);
+      }).catch(function(){add.disabled=false;add.textContent="أضف العضو";out.textContent="تعذر الاتصال."});
+    };
+    w.appendChild(add);
+  } else { w.appendChild(el("p","الباقة عامرة: "+tot+" أعضاء.","num")); }
+  w.appendChild(out);
+  return w;
+}
+
 /* ---------- the account ---------- */
 function paint(d){
   var b=d.buyer;
@@ -152,6 +207,8 @@ function paint(d){
     c.appendChild(el("h3",o.program||"طلب"));
     var ok=o.status==="confirmed";
     c.appendChild(el("span",ok?"مؤكد":"فانتظار التأكيد","tag "+(ok?"ok":"lk")));
+    if(o.kind==="seat"&&o.leader)c.appendChild(el("span","مقعد من باقة فريق — "+o.leader,"tag"));
+    if(o.kind==="pack")c.appendChild(el("span","باقة فريق","tag"));
     var meta=[];
     if(o.amount!=null)meta.push(money(o.amount,o.currency));
     if(o.created_at)meta.push(fd(o.created_at));
@@ -171,12 +228,14 @@ function paint(d){
       var row=el("div",null,"row");
       if(ok){var go=el("a",k.units_done_placeholder||(k.lessons_done>0?"كمّل الدورة":"افتح الدورة"),"btn");go.href=k.url;row.appendChild(go)}
       if(o.certificate_url){var ce=el("a","شهادة الإتمام (PDF)","btn alt");ce.href=o.certificate_url;ce.target="_blank";ce.rel="noopener";row.appendChild(ce)}
+      else if(k.final_passed&&k.session&&!k.session.passed){row.appendChild(el("span","نجحت فالاختبار النهائي — الشهادة كتتفتح من بعد الجلسة مع المدرب","tag ok"))}
       else if(k.final_passed&&!k.certificate_ready){row.appendChild(el("span","الاختبار النهائي: نجحت — الشهادة كتتفتح ملي تكمل كل الوحدات","tag ok"))}
       c.appendChild(row);
     }
     var row2=el("div",null,"row");
     if(ok){var lb=el("a","مكتبتي و الملفات","btn alt");lb.href=o.library_url;row2.appendChild(lb)}
     if(row2.childNodes.length)c.appendChild(row2);
+    if(o.pack)c.appendChild(packBlock(o,TK));
     BOX.appendChild(c);
   });
 }

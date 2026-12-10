@@ -239,6 +239,11 @@ details.card summary{padding:2px 0}
     <div class="row"><select id="kmf" style="flex:1"><option value="pending">قيد المراجعة</option><option value="active">مفعّلون</option><option value="suspended">موقوفون</option><option value="">الكل</option></select><button class="btn alt" id="kmr">تحديث</button></div>
     <div id="kml" style="margin-top:10px"></div>
     <label for="ksp">نقاط كل إحالة مفعّلة</label><input id="ksp" type="number" min="0"><div class="row"><button class="btn alt" id="kss">حفظ</button></div>
+    <label for="kcp">ثمن الدورة (درهم)</label><input id="kcp" type="number" min="0">
+    <label for="kca">الثمن بعد الإطلاق (درهم)</label><input id="kca" type="number" min="0">
+    <label for="kpp">ثمن باقة الفريق (درهم)</label><input id="kpp" type="number" min="0">
+    <label for="kps">عدد المقاعد فالباقة</label><input id="kps" type="number" min="1">
+    <div class="row"><button class="btn alt" id="kpsv">حفظ الأثمنة</button></div>
     </details>
     <details class="card"><summary>مكتبة الأعضاء (الكراسة والكتب)</summary>
     <label for="klt">العنوان</label><input id="klt"><label for="kld">الوصف (اختياري)</label><input id="kld">
@@ -345,7 +350,10 @@ if(xu){if(!/^https:\/\//.test(xu)){cm("الرابط يجب أن يبدأ بـ ht
 if(f.size>50*1024*1024){cm("الملف أكبر من 50MB. للفيديوهات الكبيرة استعمل رابط يوتيوب أو Vimeo");return}
 var ext=(f.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"bin",path=Date.now()+"-"+Math.floor(Math.random()*1e6)+"."+ext;cm("جار الرفع...");
 ca("/storage/v1/object/library/"+path,{method:"POST",headers:{"Content-Type":f.type||"application/octet-stream"},body:f}).then(function(r){if(!r.ok)throw 0;return ins(path,null)}).catch(function(){cm("فشل الرفع (PDF أو EPUB أو DOCX أو MP3 أو M4A أو MP4، حتى 50MB)")})};
-function ls(){ca("/rest/v1/app_settings?id=eq.1&select=points_per_referral").then(function(r){return r.json()}).then(function(a){$("ksp").value=a[0]?a[0].points_per_referral:10})}
+function ls(){ca("/rest/v1/app_settings?id=eq.1&select=points_per_referral,course_price,course_price_after,pack_price,pack_seats").then(function(r){return r.json()}).then(function(a){var b=a[0]||{};$("ksp").value=b.points_per_referral!=null?b.points_per_referral:10;$("kcp").value=b.course_price!=null?b.course_price:490;$("kca").value=b.course_price_after!=null?b.course_price_after:690;$("kpp").value=b.pack_price!=null?b.pack_price:1999;$("kps").value=b.pack_seats!=null?b.pack_seats:7})}
+$("kpsv").onclick=function(){var v={course_price:parseInt($("kcp").value,10),course_price_after:parseInt($("kca").value,10),pack_price:parseInt($("kpp").value,10),pack_seats:parseInt($("kps").value,10)};
+if([v.course_price,v.course_price_after,v.pack_price,v.pack_seats].some(function(x){return isNaN(x)||x<0})||v.pack_seats<1){cm("قيم غير صالحة");return}
+ca("/rest/v1/app_settings?id=eq.1",{method:"PATCH",headers:{Prefer:"return:minimal"},body:JSON.stringify(v)}).then(function(r){cm(r.ok?"حُفظت الأثمنة ✓":"فشل")})};
 $("kss").onclick=function(){var v=parseInt($("ksp").value,10);if(isNaN(v)||v<0){cm("قيمة غير صالحة");return}ca("/rest/v1/app_settings?id=eq.1",{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({points_per_referral:v})}).then(function(r){cm(r.ok?"حُفظت ✓":"فشل")})};
 /* ---- الريلز ---- */
 function rlr(){ca("/rest/v1/reels?select=*&order=created_at.desc").then(function(r){return r.json()}).then(function(L){var b=$("rll");b.innerHTML="";if(!Array.isArray(L))return;L.forEach(function(x){var c=el("div",null,"card");c.appendChild(el("h3",x.title||"—"));c.appendChild(el("p",x.is_published?"منشور":"مسودة"));var r=el("div",null,"row");
@@ -369,7 +377,7 @@ $("cx").onclick=function(){T=null;$("cd").style.display="none";$("cl").style.dis
 $("cr").onclick=lo;$("cf").onchange=lo;
 function pt(id,b,msg){ca("/rest/v1/orders?id=eq."+id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;cm(msg||"تم ✓");lo()}).catch(function(){cm("فشل الحفظ")})}
 function lo(){cm("...");var SF=$("cf").value?("&status=eq."+encodeURIComponent($("cf").value)):"";ca("/rest/v1/orders?select=*,payment_proofs(file_path,amount,sent_at),library_grants(item_id,library_items(id,title,kind))&order=created_at.desc"+SF).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(L){cm(L.length?"":"لا توجد طلبات");var box=$("cls");box.innerHTML="";L.forEach(function(o){var c=el("div",null,"card");c.appendChild(el("h3",o.client_name+" — "+o.order_no));
-c.appendChild(el("p",o.program+" · "+new Date(o.created_at).toLocaleDateString("fr-FR")));
+c.appendChild(el("p",o.program+(o.kind==="pack"?" · باقة فريق":(o.kind==="seat"?" · مقعد فباقة":""))+" · "+new Date(o.created_at).toLocaleDateString("fr-FR")));
 var ph=el("a",o.phone,"btn alt");ph.href="tel:"+o.phone.replace(/[^+\d]/g,"");c.appendChild(ph);var wb=el("a","واتساب العميل","btn alt");wb.href="https://wa.me/"+intl(o.phone)+"?text="+encodeURIComponent(wmsg(o));wb.target="_blank";wb.rel="noopener";c.appendChild(wb);
 var am=el("input");am.type="number";am.inputMode="decimal";am.placeholder="المبلغ المتفق عليه (MAD)";am.value=o.agreed_amount==null?"":o.agreed_amount;am.style.marginTop="8px";c.appendChild(am);
 var r=el("div",null,"row");var sb=el("button","حفظ المبلغ","btn alt");sb.onclick=function(){var v=parseFloat(am.value);if(isNaN(v)||v<0){cm("مبلغ غير صالح");return}pt(o.id,{agreed_amount:v},"حُفظ المبلغ ✓")};r.appendChild(sb);
@@ -485,6 +493,33 @@ ca("/rest/v1/course_sessions?order_id=eq."+o.id+"&select=id,requested_at,state,d
   });
   box.appendChild(ses);
 }).catch(function(){box.appendChild(ses)});
+if(o.kind==="pack"){
+  var pk=el("div",null,"card");pk.style.marginTop="10px";pk.appendChild(el("h3","باقة الفريق"));
+  ca("/rest/v1/orders?parent_order_id=eq."+o.id+"&select=id,order_no,client_name,email,seat_index&order=seat_index").then(jn).then(function(S2){
+    var tot=o.seats_total||7;
+    pk.appendChild(el("p","المقاعد: "+S2.length+" / "+tot));
+    if(!S2.length){pk.appendChild(el("p","ما كاين حتى عضو. الزبون كيزيد الأعضاء من حسابو."));box.appendChild(pk);return}
+    var ids=S2.map(function(x){return x.id}).join(",");
+    var f=function(path,sel){return ca(path+"?order_id=in.("+ids+")&select="+sel).then(jn)};
+    Promise.all([f("/rest/v1/course_passes","order_id"),f("/rest/v1/course_finals","order_id,passed"),f("/rest/v1/course_sessions","order_id,state,requested_at")]).then(function(A){
+      var pas=A[0]||[],fin=A[1]||[],ses=A[2]||[];
+      S2.forEach(function(m){
+        var u=pas.filter(function(p){return p.order_id===m.id}).length;
+        var fn=fin.filter(function(x){return x.order_id===m.id&&x.passed}).length;
+        var ss=ses.filter(function(x){return x.order_id===m.id}).sort(function(a,b){return a.requested_at<b.requested_at?1:-1})[0];
+        var li=el("div");li.style.cssText="border-top:1px dashed var(--line);padding:8px 0";
+        var hd=el("div");hd.style.cssText="display:flex;justify-content:space-between;gap:8px;align-items:center";
+        hd.appendChild(el("b",m.client_name||"—"));
+        var stt=ss?(ss.state==="passed"?"الجلسة: نجح":ss.state==="retry"?"الجلسة: معاود":"الجلسة: مطلوبة"):"بلا جلسة";
+        hd.appendChild(el("span",stt,"tag"+(ss&&ss.state==="passed"?" ok":"")));
+        li.appendChild(hd);
+        li.appendChild(el("p",(m.email||"بلا بريد")+" · الوحدات: "+u+" · الاختبار النهائي: "+(fn?"نجح":"ما زال"),"num"));
+        pk.appendChild(li);
+      });
+      box.appendChild(pk);
+    }).catch(function(){box.appendChild(pk)});
+  }).catch(function(){box.appendChild(pk)});
+}
 var d=el("details",null,"card");d.style.marginTop="10px";d.appendChild(el("summary","ربط ملفات بهاد الطلب"));
 var lb=el("div");lb.appendChild(el("p","حل هاد الخانة باش تربط ملفات يدوياً."));d.appendChild(lb);
 d.querySelector("summary").onclick=function(){if(d.dataset.done)return;d.dataset.done="1";
