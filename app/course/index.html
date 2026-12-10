@@ -96,7 +96,7 @@ var ST=null,BOX=document.getElementById("box"),SCREEN=0;
 function qs(extra){return FN+"?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)+(PV?"&pv="+encodeURIComponent(PV):"")+(extra||"")}
 function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
 function esc(s){return String(s||"").replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
-function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")}
+function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,function(m,x){return /^[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(x)?'<a href="https://'+x+'" target="_blank" rel="noopener">'+x+'</a>':'<span>'+x+'</span>'})}
 function fail(title,line){BOX.innerHTML="";var m=el("div",null,"msg");m.appendChild(el("b",title));m.appendChild(el("p",line));BOX.appendChild(m);document.getElementById("sub").textContent=""}
 
 /* ---- content renderer: paragraphs, lists, callouts, tables, bold ---- */
@@ -188,6 +188,14 @@ function paint(){
     BOX.appendChild(c);
   });
   if(d.preview){var pb=el("div",null,"panel");pb.innerHTML='<p class="pnum"><b>معاينة للمدرب.</b> هاد الرابط للقراءة فقط: التقدم ما كيتسجلش، والشهادة ما كتخرجش.</p>';BOX.appendChild(pb)}
+  (d.annexes||[]).forEach(function(a){
+    var ac=el("div",null,"card");
+    ac.appendChild(el("span","مادة مرجعية","tag"));
+    ac.appendChild(el("h3",a.title));
+    ac.appendChild(el("p","تُقرأ قبل أول عرض، وتبقى مرجعاً في التطبيق. ما كاينش عليها اختبار."));
+    var ab=el("button","اقرأ الملحق","btn alt");ab.onclick=function(){location.hash="a="+a.id};ac.appendChild(ab);
+    BOX.appendChild(ac);
+  });
   var fin=d.final||{};
   var unitsAll=(d.units.length&&d.units.every(function(u){return u.passed})&&d.units.length>=(Number(d.units_expected)||0))||!!d.preview;
   if(fin.exists&&unitsAll&&!fin.passed){
@@ -393,11 +401,41 @@ function openFinal(){
   }).catch(function(){fail("تعذر فتح الاختبار","عاود جرّب.")});
 }
 
+/* ---------------- annex: reference reading, paged like a lesson ---------------- */
+function openAnnex(id){
+  BOX.innerHTML='<div class="spin">جار التحميل…</div>';
+  fetch(qs("&annex="+encodeURIComponent(id)),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+    if(!j.ok||!j.annex){fail("تعذر فتح الملحق","عاود جرّب.");return}
+    var a=j.annex;
+    var body=String(a.body||"").replace(/^##\s+/gm,"### ");
+    var sc=screens(body),at=0;
+    function draw(){
+      BOX.innerHTML="";
+      var back=el("button","‹ رجوع للدورة","back");back.onclick=function(){location.hash=""};BOX.appendChild(back);
+      var c=el("div",null,"card");
+      c.appendChild(el("span","مادة مرجعية","tag"));
+      c.appendChild(el("h3",a.title));
+      if(sc.length>1)c.appendChild(el("p",(at+1)+" / "+sc.length,"screens"));
+      if(at===0&&a.note){var nt=el("p",a.note,"screens");nt.style.color="#8A6D22";c.appendChild(nt)}
+      if(sc[at].head)c.appendChild(el("h3",sc[at].head));
+      var bd=el("div");c.appendChild(bd);renderInto(bd,sc[at].body);
+      BOX.appendChild(c);
+      var row=el("div",null,"row");
+      if(at>0){var pv=el("button","‹ السابق","btn alt");pv.onclick=function(){at--;draw()};row.appendChild(pv)}
+      if(at<sc.length-1){var nx=el("button","التالي ›","btn");nx.onclick=function(){at++;draw()};row.appendChild(nx)}
+      if(row.childNodes.length)BOX.appendChild(row);
+      window.scrollTo(0,0);
+    }
+    draw();
+  }).catch(function(){fail("تعذر فتح الملحق","تحقق من الاتصال وعاود جرّب.")});
+}
+
 function route(){
   var h=(location.hash||"").replace(/^#/,"");
   if(h.indexOf("l=")===0)return openLesson(h.slice(2),0);
   if(h.indexOf("q=")===0)return openQuiz(h.slice(2));
   if(h.indexOf("f=")===0)return openFinal();
+  if(h.indexOf("a=")===0)return openAnnex(h.slice(2));
   if(ST)return paint();
 }
 function boot(){

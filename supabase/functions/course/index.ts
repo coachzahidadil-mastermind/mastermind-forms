@@ -96,6 +96,12 @@ Deno.serve(async (req) => {
   // a preview never writes: marking done, unit checks and the final test are closed
   if (preview && req.method === "POST") return json({ error: "preview" }, 403);
 
+  const { data: annexes } = await supa
+    .from("course_annexes")
+    .select("id, idx, title, note")
+    .eq("course_id", course.id)
+    .order("idx");
+
   const { data: units } = await supa
     .from("course_units")
     .select("id, idx, title, summary, is_active")
@@ -250,6 +256,19 @@ Deno.serve(async (req) => {
     return json({ ok: true });
   }
 
+  // ---------- one annex (reference reading, unscored) ----------
+  const annexId = (u.searchParams.get("annex") || "").trim();
+  if (annexId) {
+    const { data: a } = await supa
+      .from("course_annexes")
+      .select("id, idx, title, note, body")
+      .eq("id", annexId)
+      .eq("course_id", course.id)
+      .maybeSingle();
+    if (!a) return json({ error: "not_found" }, 404);
+    return json({ ok: true, annex: a });
+  }
+
   // ---------- one lesson ----------
   if (lessonId) {
     const { data: lesson } = await supa
@@ -302,6 +321,7 @@ Deno.serve(async (req) => {
     order: { no: order.order_no, name: order.client_name },
     course: { title: course.title, subtitle: course.subtitle, program: course.program },
     units_expected: expected,
+    annexes: (annexes || []).map((a: any) => ({ id: a.id, idx: a.idx, title: a.title })),
     certificate_ready: certReady,
     final: {
       exists: finalTotal > 0,
