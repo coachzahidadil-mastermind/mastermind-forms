@@ -212,8 +212,10 @@ function paint(d){
     var meta=[];
     if(o.amount!=null)meta.push(money(o.amount,o.currency));
     if(o.created_at)meta.push(fd(o.created_at));
-    meta.push("رقم الطلب: "+o.no);
-    c.appendChild(el("p",meta.join(" · ")));
+    if(meta.length)c.appendChild(el("p",meta.join(" · ")));
+    var onp=el("p");onp.className="num";onp.style.marginTop="2px";
+    onp.innerHTML='رقم الطلب: <bdi dir="ltr">'+esc(o.no)+'</bdi>';
+    c.appendChild(onp);
     if(o.items.length){
       var ul=el("ul",null,"items");
       o.items.forEach(function(it){ul.appendChild(el("li",it.title))});
