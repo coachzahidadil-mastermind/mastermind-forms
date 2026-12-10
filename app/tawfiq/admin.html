@@ -80,8 +80,25 @@ var MO={settings:{open:false,version:"v1-2026-12-09",min_age:21,updated_at:"2026
   {id:"p3",code:"MM-9H1L",status:"closed",demo:false,first_name:null,age:null,city:null,education:null,work:null,values_text:null,looking_for:null,deal_breakers:null,marital_status:null,phone:"06XXXXXXXX",consent_at:"2026-12-08T09:00:00Z",consent_version:"v1-2026-12-09",withdrawn:true,created_at:"2026-12-08T09:00:00Z"}],
  matches:[{id:"m1",status:"released",coach_note:"تقارب واضح في القيم",created_at:"2026-12-09T12:00:00Z",a:{code:"MM-7K2F",name:"سلمى"},b:{code:"MM-3Q8D",name:"ياسين"},a_approved:true,b_approved:true,a_declined:false,b_declined:false},
           {id:"m2",status:"one_side",coach_note:null,created_at:"2026-12-09T12:30:00Z",a:{code:"MM-7K2F",name:"سلمى"},b:{code:"MM-9H1L",name:"—"},a_approved:true,b_approved:false,a_declined:false,b_declined:false}],
- audit:[{at:"2026-12-09T13:00:00Z",action:"switch_closed"},{at:"2026-12-09T12:30:00Z",action:"propose_match"},{at:"2026-12-09T12:00:00Z",action:"approve_release"},{at:"2026-12-09T11:40:00Z",action:"profile_save"}]};
+ audit:[{at:"2026-12-09T13:00:00Z",action:"switch_closed"},{at:"2026-12-09T12:30:00Z",action:"propose_match"},{at:"2026-12-09T12:00:00Z",action:"approve_release"},{at:"2026-12-09T11:40:00Z",action:"profile_save"}],
+ judgements:[{id:"j1",verdict:"strong",model:"نموذج تجريبي · demo",judged_at:"2026-12-09T12:05:00Z",decision:"pending",decision_note:null,match_id:null,
+   reasons:["الطرفان كتبا نفس القيمة الأولى: الصدق، وبنفس الصياغة تقريباً.","الطرف الأول طلب «شريك هادئ يحب الحوار»، والثاني كتب «شريكة تحب الحوار»: الطلب متطابق.","المدينة مختلفة (الدار البيضاء والرباط)، ولكن بجوج ما كتبوش المدينة كشرط."],
+   tensions:["الطرف الثاني مطلق، والأول ما ذكرش واش هادشي مقبول عندو.","العملان كيتطلبو تنقل، وهادشي ما تقالش صراحة."],
+   questions:["واش الطلاق مقبول عند الطرف الأول؟","شكون مستعد يتنقل، وشحال من مرة فالأسبوع؟"],
+   a:{id:"p1",code:"MM-7K2F",age:33,city:"الدار البيضاء",education:"إجازة في الاقتصاد",work:"موظفة بنك",marital_status:"عزباء",values_text:"الصدق، الانتظام",looking_for:"شريك هادئ يحب الحوار",deal_breakers:"التدخين"},
+   b:{id:"p2",code:"MM-3Q8D",age:36,city:"الرباط",education:"ماستر",work:"مهندس",marital_status:"مطلق",values_text:"الهدوء والالتزام",looking_for:"شريكة تحب الحوار",deal_breakers:"لا شيء محدد"}}]};
 function mockCall(n,b){
+  if(n==="mm_coach_judgements")return JSON.parse(JSON.stringify(MO.judgements||[]));
+  if(n==="mm_coach_judgement_save"){var pa=MO.profiles.filter(function(p){return p.id===b.p_a})[0]||{},pb=MO.profiles.filter(function(p){return p.id===b.p_b})[0]||{};
+    MO.judgements.unshift({id:"j"+Date.now(),verdict:b.p_verdict,model:b.p_model||"حكم يدوي",judged_at:new Date().toISOString(),decision:"pending",decision_note:null,match_id:null,
+      reasons:b.p_reasons||[],tensions:b.p_tensions||[],questions:b.p_questions||[],
+      a:{id:pa.id,code:pa.code,age:pa.age,city:pa.city,education:pa.education,work:pa.work,marital_status:pa.marital_status,values_text:pa.values_text,looking_for:pa.looking_for,deal_breakers:pa.deal_breakers},
+      b:{id:pb.id,code:pb.code,age:pb.age,city:pb.city,education:pb.education,work:pb.work,marital_status:pb.marital_status,values_text:pb.values_text,looking_for:pb.looking_for,deal_breakers:pb.deal_breakers}});
+    return JSON.parse(JSON.stringify(MO.judgements))}
+  if(n==="mm_coach_judgement_decide"){MO.judgements.forEach(function(j){if(j.id===b.p_id){j.decision=b.p_decision;j.decision_note=b.p_note||null;j.decided_at=new Date().toISOString();
+      if(b.p_decision==="proposed"){var pa=MO.profiles.filter(function(p){return p.id===j.a.id})[0],pb=MO.profiles.filter(function(p){return p.id===j.b.id})[0];
+        MO.matches.unshift({id:"m"+Date.now(),status:"proposed",coach_note:b.p_note||null,created_at:new Date().toISOString(),a:pa?{code:pa.code,name:pa.first_name}:{},b:pb?{code:pb.code,name:pb.first_name}:{},a_approved:false,b_approved:false,a_declined:false,b_declined:false})}}});
+    return JSON.parse(JSON.stringify(MO.judgements))}
   if(n==="mm_coach_set_open"){MO.settings.open=!!b.p_open;MO.audit.unshift({at:new Date().toISOString(),action:b.p_open?"switch_open":"switch_closed"})}
   if(n==="mm_coach_close_match"){MO.matches=MO.matches.filter(function(m){return m.id!==b.p_id})}
   if(n==="mm_coach_delete_profile"){MO.profiles=MO.profiles.filter(function(p){return p.id!==b.p_id});MO.counts.profiles=MO.profiles.length}
@@ -92,7 +109,7 @@ function mockCall(n,b){
   return JSON.parse(JSON.stringify(MO));
 }
 function call(n,b){if(DEMO)return Promise.resolve(mockCall(n,b));return needAuth().then(function(s){return rpc(n,b,s.at)})}
-function E(x){var m={MM_COACH:"هاد الحساب ماشي مدرب.",MM_AUTH:"خاصك تدخل بحساب المدرب.",MM_SAME:"ما يمكنش تقترح شخص لنفسو."};if(String(x).indexOf("mm_matches_pair_uq")>=0)return "هاد الاقتراح كاين من قبل.";return m[x]||x}
+function E(x){var m={MM_COACH:"هاد الحساب ماشي مدرب.",MM_AUTH:"خاصك تدخل بحساب المدرب.",MM_SAME:"ما يمكنش تقترح شخص لنفسو.",MM_VERDICT:"الحكم خاصو يكون: قوي، ممكن، ولا ضعيف.",MM_REASONS:"خاصك على الأقل سبب واحد.",MM_PROFILE:"ملف غير موجود ولا الموافقة مسحوبة.",MM_DECISION:"قرار غير معروف.",MM_NOTFOUND:"الحكم ما كاينش.",MM_ALREADY:"هاد الحكم تاخد فيه قرار من قبل."};if(String(x).indexOf("mm_matches_pair_uq")>=0)return "هاد الاقتراح كاين من قبل.";return m[x]||x}
 function dt(x){return x?new Date(x).toLocaleString("ar-MA",{dateStyle:"short",timeStyle:"short"}):"—"}
 
 function loginView(msg){
@@ -103,6 +120,7 @@ function loginView(msg){
   $("lg").onclick=function(){var e=$("em").value.trim(),p=$("pw").value;if(!e||!p){$("e1").textContent="عمر البريد وكلمة السر";return}
     $("lg").disabled=true;$("e1").textContent="...";login(e,p).then(load).catch(function(x){$("lg").disabled=false;$("e1").textContent=(x==="login"?"البريد أو كلمة السر ما صحيحين.":E(x))})};
 }
+var JU=[];
 function draw(){
   var s=OV.settings||{},c=OV.counts||{},P=OV.profiles||[],M=OV.matches||[];
   var h='<div class="switch"><div class="st"><b>'+(s.open?"الوحدة مفتوحة":"الوحدة مقفولة")+'</b>'
@@ -124,6 +142,38 @@ function draw(){
      +'<button class="btn" id="pp">اقترح التوافق</button><div class="err" id="pe"></div>';
   }
   h+='</div>';
+  h+='<h2>أحكام المطابقة</h2>';
+  h+='<div class="card"><details><summary>حكم جديد (بلا نموذج آلي)</summary>';
+  if(P.length<2){h+='<p class="small">خاصك على الأقل جوج ملفات.</p>'}
+  else{
+    h+='<label>الطرف الأول</label><select id="ja">'+P.map(function(p){return '<option value="'+p.id+'">'+esc(p.code+" · "+(p.age||"?"))+'</option>'}).join("")+'</select>'
+     +'<label>الطرف الثاني</label><select id="jb">'+P.map(function(p,i){return '<option value="'+p.id+'"'+(i===1?" selected":"")+'>'+esc(p.code+" · "+(p.age||"?"))+'</option>'}).join("")+'</select>'
+     +'<label>الحكم</label><select id="jv"><option value="strong">توافق قوي</option><option value="possible">ممكن</option><option value="weak">ضعيف</option></select>'
+     +'<label>الأسباب (سطر لكل سبب)</label><textarea id="jr" rows="3"></textarea>'
+     +'<label>نقاط التوتر (سطر لكل واحدة، اختياري)</label><textarea id="jt" rows="2"></textarea>'
+     +'<label>أسئلة قبل الاقتراح (سطر لكل سؤال، اختياري)</label><textarea id="jq" rows="2"></textarea>'
+     +'<button class="btn" id="js">تسجيل الحكم</button><div class="err" id="je"></div>';
+  }
+  h+='</details></div>';
+  if(!JU.length)h+='<p class="small">ما كاين حتى حكم دابا.</p>';
+  JU.forEach(function(j){
+    var vm={strong:"توافق قوي",possible:"ممكن",weak:"ضعيف"},dm={pending:"فانتظار قرارك",proposed:"ولّى اقتراح",held:"مؤجل",rejected:"مرفوض"};
+    h+='<div class="card"><h3>'+esc(j.a.code)+' ↔ '+esc(j.b.code)+'<span class="badge">'+esc(vm[j.verdict]||j.verdict)+'</span><span class="badge">'+esc(dm[j.decision]||j.decision)+'</span></h3>'
+     +'<div class="small">'+esc(dt(j.judged_at))+' · '+esc(j.model||"حكم يدوي")+'</div>'
+     +'<div class="kv"><b>الأسباب</b><span>'+((j.reasons||[]).map(esc).join("<br>")||"—")+'</span></div>'
+     +((j.tensions||[]).length?'<div class="kv"><b>نقاط التوتر</b><span>'+j.tensions.map(esc).join("<br>")+'</span></div>':"")
+     +((j.questions||[]).length?'<div class="kv"><b>أسئلة</b><span>'+j.questions.map(esc).join("<br>")+'</span></div>':"")
+     +'<div class="small">'+esc(j.a.code)+': '+esc(j.a.age||"?")+' سنة · '+esc(j.a.city||"—")+' · '+esc(j.a.work||"—")+' &nbsp;|&nbsp; '+esc(j.b.code)+': '+esc(j.b.age||"?")+' سنة · '+esc(j.b.city||"—")+' · '+esc(j.b.work||"—")+'</div>'
+     +'<a class="btn alt" href="report.html?j='+encodeURIComponent(j.id)+(DEMO?'&preview=tq-8f3a2c9e':'')+'">تقرير PDF</a>';
+    if(j.decision==="pending"){
+      h+='<button class="btn" data-jdec="proposed" data-jid="'+j.id+'">اقترح</button>'
+       +'<button class="btn alt" data-jdec="held" data-jid="'+j.id+'">تأجيل</button>'
+       +'<button class="btn danger" data-jdec="rejected" data-jid="'+j.id+'">رفض</button>';
+    } else {
+      h+='<div class="small">القرار: '+esc(dm[j.decision]||j.decision)+(j.decision_note?' — '+esc(j.decision_note):"")+'</div>';
+    }
+    h+='</div>';
+  });
   h+='<h2>الاقتراحات</h2>';
   if(!M.length)h+='<p class="small">ما كاين حتى اقتراح.</p>';
   M.forEach(function(m){
@@ -174,10 +224,22 @@ function draw(){
     call("mm_coach_purge_demo",{}).then(function(o){OV=o;draw()}).catch(function(x){$("qe").textContent=E(x)})};
   $("stale").onclick=function(){if(!confirm("حذف كل ملف ما تحركش منذ 12 شهر؟ كيتمسحو مع الاقتراحات المرتبطة بهم."))return;
     call("mm_coach_purge_stale",{}).then(function(o){OV=o;draw()}).catch(function(x){$("qe").textContent=E(x)})};
+  if($("js"))$("js").onclick=function(){var a=$("ja").value,b=$("jb").value;
+    if(a===b){$("je").textContent=E("MM_SAME");return}
+    var lines=function(v){return v.split("\n").map(function(x){return x.trim()}).filter(function(x){return x})};
+    var r=lines($("jr").value);if(!r.length){$("je").textContent=E("MM_REASONS");return}
+    $("js").disabled=true;$("je").textContent="...";
+    call("mm_coach_judgement_save",{p_a:a,p_b:b,p_verdict:$("jv").value,p_reasons:r,p_tensions:lines($("jt").value),p_questions:lines($("jq").value),p_model:"حكم يدوي"})
+      .then(function(o){JU=o;draw()}).catch(function(x){$("js").disabled=false;$("je").textContent=E(x)})};
+  [].forEach.call(document.querySelectorAll("[data-jdec]"),function(b){b.onclick=function(){
+    var d=b.dataset.jdec;
+    var n=d==="proposed"?(prompt("ملاحظة المدرب (كتظهر للطرفين، اختيارية)")||""):(d==="rejected"?(prompt("سبب الرفض (اختياري، كيبقى عندك)")||""):"");
+    if(d==="proposed"&&!confirm("تحويل هاد الحكم لاقتراح للطرفين؟"))return;
+    call("mm_coach_judgement_decide",{p_id:b.dataset.jid,p_decision:d,p_note:n}).then(function(o){JU=o;draw()}).catch(function(x){alert(E(x))})}});
 }
 function load(){
   if(DEMO){setTimeout(function(){var m=document.querySelector(".hd");if(m){var b=document.createElement("div");b.className="small";b.style.cssText="color:#C9A24B;margin:0 0 8px";b.textContent="معاينة توضيحية — بيانات تجريبية فقط، بلا أي اتصال بالخادم.";m.parentNode.insertBefore(b,m.nextSibling)}},50)}
-  return call("mm_coach_overview",{}).then(function(o){OV=o;draw()}).catch(function(x){
+  return Promise.all([call("mm_coach_overview",{}),call("mm_coach_judgements",{}).catch(function(){return []})]).then(function(r){OV=r[0];JU=r[1]||[];draw()}).catch(function(x){
     if(x==="MM_AUTH"||x==="expired"){setsess(null);loginView();return}
     if(x==="MM_COACH"){setsess(null);loginView("هاد الحساب ماشي مدرب.");return}
     $("app").innerHTML='<div class="err">'+esc(E(x))+'</div>';

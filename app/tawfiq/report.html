@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تقرير حكم التوافق | MASTERMIND ACADEMY</title>
+<style>
+:root{--green:#0F3D2E;--green2:#155843;--gold:#C9A24B;--ivory:#F6F0E0}
+*{box-sizing:border-box}
+body{margin:0;background:#0b2a1f;color:var(--ivory);font-family:"Cairo","Noto Sans Arabic",system-ui,sans-serif;line-height:1.75}
+.wrap{max-width:820px;margin:0 auto;padding:14px}
+.top{display:flex;align-items:center;gap:12px;padding:6px 0 12px}
+.top img{height:44px;width:auto}
+.top .t{flex:1}
+.top h1{margin:0;font-size:19px;color:#fff}
+.top .s{font-size:12px;color:var(--gold)}
+.doc{background:var(--ivory);color:#17231d;border-radius:14px;padding:18px 16px}
+.ban{background:#fdf0ee;border:1px solid #b3271e;color:#8e1f18;border-radius:8px;padding:8px 10px;font-size:12.5px;font-weight:700;text-align:center;margin-bottom:14px}
+.hd{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:12px}
+.hd img{height:46px;width:auto}
+.hd .x{flex:1}
+.hd .x b{display:block;font-size:15px;color:var(--green)}
+.hd .x span{font-size:11.5px;color:#5E6B63}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:700;border:1px solid var(--green2);color:var(--green2);background:#eef7f1}
+.pill.gold{border-color:var(--gold);color:#8a6d1f;background:#fdf8e8}
+.pill.red{border-color:#b3271e;color:#b3271e;background:#fdf0ee}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.ph{border:1px dashed #b9ae92;border-radius:10px;padding:8px;text-align:center;background:#fffdf6}
+.ph .box{height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:8px;background:#f0ebdc}
+.ph .box img{max-width:100%;max-height:190px;display:block}
+.ph .box span{color:#8a8474;font-size:12px}
+.ph .code{font-weight:700;color:var(--green);margin-top:6px;font-size:13px}
+.ph input{display:block;width:100%;margin-top:6px;font-size:11px}
+h2{font-size:14px;color:var(--green);border-bottom:1px solid var(--gold);padding-bottom:3px;margin:16px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 10px}
+th,td{border:1px solid #d8cdb2;padding:5px 7px;text-align:right;vertical-align:top}
+th{background:var(--green);color:var(--ivory);font-weight:700}
+tr:nth-child(even) td{background:#faf6ea}
+ul{padding-right:18px;margin:4px 0 10px}
+li{margin-bottom:4px;font-size:13px}
+.meta{font-size:12px;color:#5E6B63;margin:2px 0 10px}
+.sig{margin-top:14px;font-size:12.5px}
+.sig table td{border:0;border-bottom:1px solid #b9ae92;height:34px}
+.sig table th{border:0;border-bottom:1px solid var(--green);background:none;color:var(--green)}
+.ft{margin-top:12px;font-size:11px;color:#5E6B63;border-top:1px solid #d8cdb2;padding-top:8px}
+.bar{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.btn{background:var(--gold);color:#0F3D2E;border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.btn.alt{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.note{font-size:11.5px;color:#8a8474;margin-top:6px}
+@media print{
+  body{background:#fff}
+  .wrap{padding:0;max-width:none}
+  .top,.bar,.note,.ph input{display:none}
+  .doc{border-radius:0;padding:0}
+  .ban{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <img src="../logo-ivory.png" alt="MASTERMIND">
+    <div class="t"><h1>تقرير حكم التوافق</h1><div class="s">وثيقة عمل داخلية — للمدرب فقط</div></div>
+    <button class="btn" id="pr">طباعة / PDF</button>
+  </div>
+
+  <div class="doc" id="doc">
+    <div class="ban">وثيقة عمل داخلية · للمدرب فقط · ما تُسلَّمش لأي طرف · فيها صور، فكتيبقى عندك</div>
+    <div class="hd">
+      <img src="../logo.png" alt="MASTERMIND ACADEMY">
+      <div class="x"><b>MASTERMIND ACADEMY · الخاطبة — التوفيق</b><span id="sub">تقرير حكم قبل أي اقتراح</span></div>
+      <span class="pill" id="verdict">—</span>
+    </div>
+    <div class="meta" id="meta">...</div>
+    <div class="photos">
+      <div class="ph"><div class="box" id="phA"><span>صورة الطرف الأول</span></div><div class="code" id="codeA">—</div><input type="file" accept="image/*" data-ph="A" aria-label="صورة الطرف الأول"></div>
+      <div class="ph"><div class="box" id="phB"><span>صورة الطرف الثاني</span></div><div class="code" id="codeB">—</div><input type="file" accept="image/*" data-ph="B" aria-label="صورة الطرف الثاني"></div>
+    </div>
+    <div class="note">الصور كتزاد من جهازك أنت، وما كتتحملش لأي سيرفر: كيتصاوبو غير فهاد الـ PDF.</div>
+    <div id="body"></div>
+    <div class="sig">
+      <table><tr><th>قرار المدرب</th><th>التاريخ</th><th>التوقيع</th></tr><tr><td></td><td></td><td></td></tr></table>
+    </div>
+    <div class="ft" id="ft">—</div>
+  </div>
+</div>
+<script>
+var SB="https://eerwbqkdhujuehwrbbbg.supabase.co",KEY="sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ",LS="mm_tq_coach";
+var DEMO=(new URLSearchParams(location.search)).get("preview")==="tq-8f3a2c9e";
+var JID=(new URLSearchParams(location.search)).get("j")||"";
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var SAMPLE={id:"demo",verdict:"strong",model:"نموذج تجريبي · demo",judged_at:"2026-12-09T12:05:00Z",decision:"pending",
+ reasons:["الطرفان كتبا نفس القيمة الأولى: الصدق، وبنفس الصياغة تقريباً.","الطرف الأول طلب «شريك هادئ يحب الحوار»، والثاني كتب «شريكة تحب الحوار»: الطلب متطابق.","المدينة مختلفة، ولكن بجوج ما كتبوش المدينة كشرط."],
+ tensions:["الطرف الثاني مطلق، والأول ما ذكرش واش هادشي مقبول عندو.","العملان كيتطلبو تنقل، وهادشي ما تقالش صراحة."],
+ questions:["واش الطلاق مقبول عند الطرف الأول؟","شكون مستعد يتنقل، وشحال من مرة فالأسبوع؟"],
+ a:{code:"MM-7K2F",age:33,city:"الدار البيضاء",education:"إجازة في الاقتصاد",work:"موظفة بنك",marital_status:"عزباء",values_text:"الصدق، الانتظام",looking_for:"شريك هادئ يحب الحوار",deal_breakers:"التدخين"},
+ b:{code:"MM-3Q8D",age:36,city:"الرباط",education:"ماستر",work:"مهندس",marital_status:"مطلق",values_text:"الهدوء والالتزام",looking_for:"شريكة تحب الحوار",deal_breakers:"لا شيء محدد"}};
+function sess(){try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}}
+function dt(x){return x?new Date(x).toLocaleString("ar-MA",{dateStyle:"long",timeStyle:"short"}):"—"}
+function verdictPill(v){var m={strong:["توافق قوي",""],possible:["ممكن","gold"],weak:["ضعيف","red"]},x=m[v]||[v,""];return '<span class="pill '+x[1]+'">'+esc(x[0])+'</span>'}
+function list(a,empty){if(!a||!a.length)return '<p class="meta">'+esc(empty)+'</p>';return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'}
+function render(j){
+  document.getElementById("verdict").outerHTML=verdictPill(j.verdict);
+  document.getElementById("meta").innerHTML="الكودان: <b>"+esc(j.a.code)+"</b> ↔ <b>"+esc(j.b.code)+"</b> · تاريخ الحكم: "+esc(dt(j.judged_at))+" · المصدر: "+esc(j.model||"حكم يدوي");
+  document.getElementById("codeA").textContent=j.a.code;
+  document.getElementById("codeB").textContent=j.b.code;
+  var rows=[["السن",j.a.age,j.b.age],["المدينة",j.a.city,j.b.city],["المستوى",j.a.education,j.b.education],["العمل",j.a.work,j.b.work],["الوضعية",j.a.marital_status,j.b.marital_status],["القيم",j.a.values_text,j.b.values_text],["كيقلب على",j.a.looking_for,j.b.looking_for],["نقاط عدم التوافق",j.a.deal_breakers,j.b.deal_breakers]];
+  var h='<h2>المعطيات (بلا اسم وبلا رقم)</h2><table><tr><th>الخانة</th><th>'+esc(j.a.code)+'</th><th>'+esc(j.b.code)+'</th></tr>'
+   +rows.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1]||"—")+'</td><td>'+esc(r[2]||"—")+'</td></tr>'}).join("")+'</table>';
+  h+='<h2>الأسباب</h2>'+list(j.reasons,"ما كاين حتى سبب مسجل.");
+  h+='<h2>نقاط التوتر والانتباه</h2>'+list(j.tensions,"ما تسجلت حتى نقطة توتر.");
+  h+='<h2>أسئلة قبل أي اقتراح</h2>'+list(j.questions,"ما تسجل حتى سؤال.");
+  document.getElementById("body").innerHTML=h;
+  document.getElementById("ft").innerHTML="MASTERMIND ACADEMY · الخاطبة — التوفيق · تقرير حكم داخلي · "+esc(dt(new Date().toISOString()))+" · ما فيهش الاسم ولا الهاتف · ما كيتعرضش لأي طرف";
+}
+function loadDemo(){render(SAMPLE)}
+function loadReal(){
+  var s=sess();
+  if(!s||!s.at){document.getElementById("body").innerHTML='<p class="meta">خاصك تدخل من لوحة المدرب، ومن بعد تحل التقرير من هناك.</p>';return}
+  fetch(SB+"/rest/v1/rpc/mm_coach_judgements",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json",Authorization:"Bearer "+s.at},body:"{}"})
+   .then(function(r){return r.json()}).then(function(a){
+     if(!Array.isArray(a)){document.getElementById("body").innerHTML='<p class="meta">'+esc((a&&a.message)||"تعذر تحميل الحكم")+'</p>';return}
+     var j=a.filter(function(x){return x.id===JID})[0]||a[0];
+     if(!j){document.getElementById("body").innerHTML='<p class="meta">ما كاين حتى حكم.</p>';return}
+     render(j);
+   }).catch(function(e){document.getElementById("body").innerHTML='<p class="meta">'+esc(e)+'</p>'});
+}
+document.getElementById("pr").onclick=function(){window.print()};
+[].forEach.call(document.querySelectorAll("[data-ph]"),function(inp){inp.onchange=function(){
+  var f=inp.files&&inp.files[0];if(!f)return;
+  var box=document.getElementById(inp.dataset.ph==="A"?"phA":"phB");
+  var url=URL.createObjectURL(f);
+  box.innerHTML='<img alt="" src="'+url+'">';
+}});
+DEMO?loadDemo():loadReal();
+</script>
+</body>
+</html>
