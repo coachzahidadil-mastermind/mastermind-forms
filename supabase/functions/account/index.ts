@@ -1,8 +1,10 @@
 // Buyer account endpoint.
-// GET  ?t=<token>            -> the buyer's own account: orders, library, course progress, certificates
+// GET  ?t=<token>            -> the buyer's own account: orders, library, course progress, certificates, pack seats
 // POST ?request=1 {email}    -> mint an entry link for that email (sent by email when a sender is configured)
 // POST ?mint=1 {order_no}    -> coach only: mint an entry link and hand it back (for WhatsApp delivery)
 // POST ?claim=1 {order_no, order_token, email} -> attach an existing order link to an email account
+// POST ?seat=1 {t, name, email}      -> the pack leader fills one seat: a member account with their own order
+// POST ?seatlink=1 {t, order_no}     -> the pack leader mints a fresh entry link for one member
 // Nothing here changes the per-order link and token flow; the account sits on top of it.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -32,6 +34,7 @@ function mint() {
   crypto.getRandomValues(a);
   return [...a].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
+const okMail = (e: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
 
 async function buyerByToken(t: string) {
   if (!t || t.length < 20) return null;
@@ -58,7 +61,7 @@ async function newLink(buyerId: string) {
 
 async function ensureBuyer(email: string, name?: string | null, phone?: string | null) {
   const e = email.trim().toLowerCase();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return null;
+  if (!okMail(e)) return null;
   const { data: found } = await supa.from("buyers").select("id, email, name").eq("email", e).maybeSingle();
   if (found) return found;
   const { data: made } = await supa
@@ -90,6 +93,11 @@ async function sendMail(to: string, link: string, name: string | null) {
     }),
   });
   return r.ok;
+}
+
+async function offer() {
+  const { data } = await supa.from("app_settings").select("pack_seats").eq("id", 1).maybeSingle();
+  return { seats: Number((data as any)?.pack_seats || 7) };
 }
 
 Deno.serve(async (req) => {
@@ -156,6 +164,49 @@ Deno.serve(async (req) => {
     return json({ ok: true, emailed, link: emailed ? undefined : link });
   }
 
+  // ---------- the pack leader fills a seat ----------
+  if (req.method === "POST" && u.searchParams.get("seat")) {
+    const body = await req.json().catch(() => ({}));
+    const leader = await buyerByToken(String(body.t || ""));
+    if (!leader) return json({ error: "invalid" }, 401);
+    const name = String(body.name || "").trim();
+    const email = String(body.email || "").trim().toLowerCase();
+    if (name.length < 2) return json({ error: "bad_name" }, 400);
+    if (!okMail(email)) return json({ error: "bad_email" }, 400);
+
+    const { data: made, error } = await supa.rpc("pack_add_seat", {
+      p_leader_buyer: leader.id, p_name: name, p_email: email,
+    });
+    if (error) return json({ error: "server", detail: error.message }, 500);
+    if (!made || (made as any).error) return json(made || { error: "server" }, (made as any)?.error === "full" ? 409 : 400);
+    const seat = made as any;
+    const link = await newLink(seat.buyer_id);
+    const emailed = await sendMail(seat.email, link, seat.name);
+    return json({
+      ok: true,
+      seat: { no: seat.order_no, name: seat.name, email: seat.email, link, emailed },
+      seats_total: seat.seats_total,
+      seats_used: seat.seats_used,
+    });
+  }
+
+  // ---------- the pack leader mints a fresh link for one member ----------
+  if (req.method === "POST" && u.searchParams.get("seatlink")) {
+    const body = await req.json().catch(() => ({}));
+    const leader = await buyerByToken(String(body.t || ""));
+    if (!leader) return json({ error: "invalid" }, 401);
+    const no = String(body.order_no || "").trim().toUpperCase();
+    const { data: seat } = await supa
+      .from("orders").select("id, order_no, buyer_id, parent_order_id")
+      .eq("order_no", no).eq("kind", "seat").maybeSingle();
+    if (!seat) return json({ error: "no_seat" }, 404);
+    const { data: packRow } = await supa.from("orders").select("id, buyer_id").eq("id", (seat as any).parent_order_id).maybeSingle();
+    if (!packRow || (packRow as any).buyer_id !== leader.id) return json({ error: "forbidden" }, 403);
+    if (!seat.buyer_id) return json({ error: "no_buyer" }, 400);
+    const link = await newLink(seat.buyer_id);
+    return json({ ok: true, link });
+  }
+
   // ---------- the account itself ----------
   const t = (u.searchParams.get("t") || "").trim();
   if (!t) return json({ error: "missing" }, 400);
@@ -164,22 +215,37 @@ Deno.serve(async (req) => {
 
   const { data: orders } = await supa
     .from("orders")
-    .select("id, order_no, access_token, program, status, agreed_amount, currency, created_at, delivered_at")
+    .select("id, order_no, access_token, program, status, agreed_amount, currency, created_at, delivered_at, kind, seat_index, seat_name, seats_total, parent_order_id")
     .eq("buyer_id", buyer.id)
     .order("created_at", { ascending: false });
 
   const ids = (orders || []).map((o: any) => o.id);
-  const { data: grants } = ids.length
-    ? await supa.from("library_grants").select("order_id, item_id, library_items(id, title, kind, program)").in("order_id", ids)
+  const parentIds = [...new Set((orders || []).map((o: any) => o.parent_order_id).filter(Boolean))] as string[];
+  const { data: parents } = parentIds.length
+    ? await supa.from("orders").select("id, client_name, order_no").in("id", parentIds)
     : { data: [] as any[] };
-  const { data: progress } = ids.length
-    ? await supa.from("course_progress").select("order_id, lesson_id").in("order_id", ids)
+  const packIds = (orders || []).filter((o: any) => o.kind === "pack").map((o: any) => o.id);
+  const { data: seats } = packIds.length
+    ? await supa.from("orders")
+      .select("id, order_no, client_name, email, seat_index, status, parent_order_id")
+      .in("parent_order_id", packIds).order("seat_index")
     : { data: [] as any[] };
-  const { data: passes } = ids.length
-    ? await supa.from("course_passes").select("order_id, unit_id, score, total").in("order_id", ids)
+  const allIds = ids.concat((seats || []).map((s: any) => s.id));
+
+  const { data: grants } = allIds.length
+    ? await supa.from("library_grants").select("order_id, item_id, library_items(id, title, kind, program)").in("order_id", allIds)
     : { data: [] as any[] };
-  const { data: finals } = ids.length
-    ? await supa.from("course_finals").select("order_id, matched, of, passed, passed_at").in("order_id", ids)
+  const { data: progress } = allIds.length
+    ? await supa.from("course_progress").select("order_id, lesson_id").in("order_id", allIds)
+    : { data: [] as any[] };
+  const { data: passes } = allIds.length
+    ? await supa.from("course_passes").select("order_id, unit_id, score, total").in("order_id", allIds)
+    : { data: [] as any[] };
+  const { data: finals } = allIds.length
+    ? await supa.from("course_finals").select("order_id, matched, of, passed, passed_at").in("order_id", allIds)
+    : { data: [] as any[] };
+  const { data: sessions } = allIds.length
+    ? await supa.from("course_sessions").select("order_id, state, requested_at, decided_at").in("order_id", allIds).order("requested_at", { ascending: false })
     : { data: [] as any[] };
 
   const { data: courses } = await supa
@@ -188,6 +254,52 @@ Deno.serve(async (req) => {
     .eq("is_active", true);
   const { data: units } = await supa.from("course_units").select("id, course_id, is_active").eq("is_active", true);
   const { data: lessons } = await supa.from("course_lessons").select("id, unit_id");
+  const { seats: seatsSetting } = await offer();
+
+  // per-order course numbers, used for the buyer, the members and the pack leader
+  const stats = (oid: string) => {
+    const passed = (passes || []).filter((p: any) => p.order_id === oid);
+    const fin = (finals || []).find((f: any) => f.order_id === oid);
+    const done = (progress || []).filter((p: any) => p.order_id === oid).length;
+    const sess = (sessions || []).filter((s: any) => s.order_id === oid);
+    const sp = sess.find((s: any) => s.state === "passed") || null;
+    return { passed, fin, done, sess, last: sess[0] || null, sp };
+  };
+
+  const courseFor = (o: any) => {
+    const mine = (grants || []).filter((g: any) => g.order_id === o.id);
+    const courseIds = mine
+      .map((g: any) => (courses || []).find((c: any) => c.library_item_id === g.item_id)?.id)
+      .filter(Boolean);
+    if (!courseIds.length) return null;
+    const cid = courseIds[0];
+    const c = (courses || []).find((x: any) => x.id === cid);
+    const cu = (units || []).filter((x: any) => x.course_id === cid);
+    const cl = (lessons || []).filter((l: any) => cu.some((x: any) => x.id === l.unit_id));
+    const st = stats(o.id);
+    const certReady =
+      cu.length >= Number((c as any)?.units_expected || 0) && cu.length > 0 &&
+      st.passed.length === cu.length && !!st.fin?.passed && !!st.sp;
+    return {
+      title: (c as any)?.title || "",
+      units_total: cu.length,
+      units_passed: st.passed.length,
+      lessons_total: cl.length,
+      lessons_done: st.done,
+      final_passed: !!st.fin?.passed,
+      final_score: (st.fin as any)?.matched ?? null,
+      final_total: (st.fin as any)?.of ?? null,
+      session: {
+        passed: !!st.sp,
+        state: st.sp ? "passed" : st.last ? (st.last as any).state : null,
+        requested_at: st.last ? (st.last as any).requested_at : null,
+        decided_at: st.sp ? (st.sp as any).decided_at : null,
+      },
+      certificate_ready: certReady,
+      finished_at: (st.sp as any)?.decided_at || (st.fin as any)?.passed_at || null,
+      url: "../course/?o=" + encodeURIComponent(o.order_no) + "&t=" + encodeURIComponent(o.access_token),
+    };
+  };
 
   const out = (orders || []).map((o: any) => {
     const mine = (grants || []).filter((g: any) => g.order_id === o.id);
@@ -195,42 +307,43 @@ Deno.serve(async (req) => {
       title: g.library_items?.title || "",
       kind: g.library_items?.kind || "other",
     }));
-    const courseIds = mine
-      .map((g: any) => (courses || []).find((c: any) => c.library_item_id === g.item_id)?.id)
-      .filter(Boolean);
-    let course = null as any;
-    if (courseIds.length) {
-      const cid = courseIds[0];
-      const c = (courses || []).find((x: any) => x.id === cid);
-      const cu = (units || []).filter((x: any) => x.course_id === cid);
-      const cl = (lessons || []).filter((l: any) => cu.some((x: any) => x.id === l.unit_id));
-      const done = (progress || []).filter((p: any) => p.order_id === o.id).length;
-      const passed = (passes || []).filter((p: any) => p.order_id === o.id);
-      const fin = (finals || []).find((f: any) => f.order_id === o.id);
-      course = {
-        title: c?.title || "",
-        units_total: cu.length,
-        units_passed: passed.length,
-        lessons_total: cl.length,
-        lessons_done: done,
-        final_passed: !!fin?.passed,
-        final_score: fin?.matched ?? null,
-        final_total: fin?.of ?? null,
-        certificate_ready:
-          cu.length >= Number(c?.units_expected || 0) && cu.length > 0 && passed.length === cu.length && !!fin?.passed,
-        finished_at: fin?.passed_at || null,
-        url: "../course/?o=" + encodeURIComponent(o.order_no) + "&t=" + encodeURIComponent(o.access_token),
+    const course = courseFor(o);
+
+    let pack = null as any;
+    if (o.kind === "pack") {
+      const members = (seats || []).filter((s: any) => s.parent_order_id === o.id);
+      const total = Number(o.seats_total || seatsSetting);
+      pack = {
+        seats_total: total,
+        seats_used: members.length,
+        members: members.map((s: any) => {
+          const st = stats(s.id);
+          return {
+            no: s.order_no,
+            name: s.client_name || null,
+            email: s.email || null,
+            units_passed: st.passed.length,
+            final_passed: !!st.fin?.passed,
+            session: st.sp ? "passed" : st.last ? (st.last as any).state : null,
+            certificate_ready: !!st.sp && !!st.fin?.passed,
+          };
+        }),
       };
     }
+
     return {
       no: o.order_no,
       program: o.program,
       status: o.status,
-      amount: o.agreed_amount,
+      kind: o.kind || "single",
+      amount: o.kind === "seat" ? null : o.agreed_amount,
       currency: o.currency,
       created_at: o.created_at,
+      leader: (parents || []).find((p: any) => p.id === o.parent_order_id)?.client_name || null,
+      leader_order: (parents || []).find((p: any) => p.id === o.parent_order_id)?.order_no || null,
       items,
       course,
+      pack,
       library_url: "../library/?o=" + encodeURIComponent(o.order_no) + "&t=" + encodeURIComponent(o.access_token),
       certificate_url: course && course.certificate_ready
         ? "../course/certificate.html?o=" + encodeURIComponent(o.order_no) + "&t=" + encodeURIComponent(o.access_token)
