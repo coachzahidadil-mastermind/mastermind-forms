@@ -95,7 +95,7 @@ function refresh(){var s=sess();if(!s||!s.rt)return Promise.reject("no session")
 function needAuth(){var s=sess();if(!s||!s.at)return Promise.reject("MM_AUTH");if(s.exp&&Date.now()>s.exp-60000)return refresh();return Promise.resolve(s)}
 
 /* ---------- error text ---------- */
-var E={MM_CLOSED:"الخدمة مقفولة حالياً.",MM_AUTH:"خاصك تكون داخل بحسابك.",MM_CONSENT:"خاصك توافق على نص الموافقة قبل الحفظ.",MM_AGE:"السن المسموح من 21 عاماً فما فوق.",MM_RELIGION:"اختيار غير مقبول فالمعيار الديني.",MM_FIELDS:"عمّر الحقول الإلزامية.",MM_WITHDRAWN:"هاد الملف مسحوب. ما يمكنش تعديلو.",MM_NO_PROFILE:"ما عندكش ملف.",MM_NOT_FOUND:"الاقتراح ما بقاش موجود.",MM_COACH:"هاد الجزء خاص بالمدرب.",MM_SAME:"ما يمكنش تقترح شخص لنفسو."};
+var E={MM_CLOSED:"الخدمة مقفولة حالياً.",MM_AUTH:"خاصك تكون داخل بحسابك.",MM_CONSENT:"خاصك توافق على نص الموافقة قبل الحفظ.",MM_AGE:"السن المسموح من 21 عاماً فما فوق.",MM_RELIGION:"اختيار غير مقبول فالمعيار الديني.",MM_FIELDS:"عمر الحقول الإلزامية.",MM_WITHDRAWN:"هاد الملف مسحوب. ما يمكنش تعديلو.",MM_NO_PROFILE:"ما عندكش ملف.",MM_NOT_FOUND:"الاقتراح ما بقاش موجود.",MM_COACH:"هاد الجزء خاص بالمدرب.",MM_SAME:"ما يمكنش تقترح شخص لنفسو."};
 function errt(x){return E[x]||("وقع خطأ: "+x)}
 
 /* ---------- real backend ---------- */

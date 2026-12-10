@@ -81,7 +81,7 @@ h1 em{font-style:normal;color:var(--gold)}
 
   <div id="v-res" class="hidden">
     <div class="rep" id="rep"></div>
-    <button class="btn" id="dl">حمّل تقريرك PDF</button>
+    <button class="btn" id="dl">حمل تقريرك PDF</button>
     <div class="card" style="margin-top:14px">
       <div style="font-size:14px;margin-bottom:4px;text-align:center">تريد نسخة في بريدك؟ <span style="opacity:.7">(اختياري)</span></div>
       <div class="mailrow"><input type="email" id="mail" placeholder="بريدك الإلكتروني" dir="ltr" style="text-align:left"><button id="send">أرسل</button></div>
@@ -302,7 +302,7 @@ $('send').onclick = async ()=>{
       body: JSON.stringify({email:em, source:'miqyas-thiqqa', score:RESULT.total, profile:RESULT.prof.name})});
     let j=null; try{ j = await r.json(); }catch(e){}
     if(j&&j.ok) msg.textContent='تم التسجيل! ستصلك نسختك قريبا.';
-    else msg.textContent='خاصية الإرسال بالبريد قيد التفعيل حاليا، حمّل تقريرك الآن.';
+    else msg.textContent='خاصية الإرسال بالبريد قيد التفعيل حاليا، حمل تقريرك الآن.';
   }catch(e){ msg.textContent='تعذر الاتصال. تحقق من الإنترنت.'; }
   $('send').disabled=false;
 };

@@ -228,7 +228,7 @@ function paint(d){
       cp.innerHTML='<p class="num" style="margin-top:10px">الوحدات المجتازة: <b>'+k.units_passed+' / '+k.units_total+'</b> · الشاشات: <b>'+k.lessons_done+' / '+k.lessons_total+'</b></p><div class="bar"><i style="width:'+pct+'%"></i></div>';
       c.appendChild(cp);
       var row=el("div",null,"row");
-      if(ok){var go=el("a",k.units_done_placeholder||(k.lessons_done>0?"كمّل الدورة":"افتح الدورة"),"btn");go.href=k.url;row.appendChild(go)}
+      if(ok){var go=el("a",k.units_done_placeholder||(k.lessons_done>0?"كمل الدورة":"افتح الدورة"),"btn");go.href=k.url;row.appendChild(go)}
       if(o.certificate_url){var ce=el("a","شهادة الإتمام (PDF)","btn alt");ce.href=o.certificate_url;ce.target="_blank";ce.rel="noopener";row.appendChild(ce)}
       else if(k.final_passed&&k.session&&!k.session.passed){row.appendChild(el("span","نجحت فالاختبار النهائي — الشهادة كتتفتح من بعد الجلسة مع المدرب","tag ok"))}
       else if(k.final_passed&&!k.certificate_ready){row.appendChild(el("span","الاختبار النهائي: نجحت — الشهادة كتتفتح ملي تكمل كل الوحدات","tag ok"))}

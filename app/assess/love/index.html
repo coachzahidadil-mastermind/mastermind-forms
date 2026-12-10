@@ -173,7 +173,7 @@ $('send').onclick = async ()=>{
       body: JSON.stringify({email:em, source:'miqyas-love', score:RESULT.total, profile:RESULT.prof.name})});
     let j=null; try{ j = await r.json(); }catch(e){}
     if(j&&j.ok) msg.textContent='تم التسجيل! ستصلك نسختك قريبا.';
-    else msg.textContent='خاصية الإرسال بالبريد قيد التفعيل حاليا، حمّل تقريرك الآن.';
+    else msg.textContent='خاصية الإرسال بالبريد قيد التفعيل حاليا، حمل تقريرك الآن.';
   }catch(e){ msg.textContent='تعذر الاتصال. تحقق من الإنترنت.'; }
   $('send').disabled=false;
 };

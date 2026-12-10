@@ -89,7 +89,7 @@ select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radi
   <h1 id="title">الدورة</h1>
   <p class="sub" id="sub">كنقراو فالمحتوى…</p>
   <div id="box"><div class="spin">جار التحميل…</div></div>
-  <p class="foot">الرابط خاصك أنت. تقدمك محفوظ فحساب طلبك، وتقدر تكمّل من أي هاتف.<br><a id="wa" href="https://wa.me/212665112789" target="_blank" rel="noopener">واتساب المدرب</a></p>
+  <p class="foot">الرابط خاصك أنت. تقدمك محفوظ فحساب طلبك، وتقدر تكمل من أي هاتف.<br><a id="wa" href="https://wa.me/212665112789" target="_blank" rel="noopener">واتساب المدرب</a></p>
 </main>
 <script>
 var FN="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/course";
@@ -163,10 +163,10 @@ function paint(){
   top.innerHTML='<p class="pnum">الوحدات المجتازة: <b>\u2066'+p.units_passed+' / '+p.units_total+'\u2069</b> · الدروس المنجزة: <b>\u2066'+p.lessons_done+' / '+p.lessons_total+'\u2069</b></p><div class="bar"><i style="width:'+(p.units_total?Math.round(p.units_passed*100/p.units_total):0)+'%"></i></div>';
   var nxt=null;
   d.units.forEach(function(u){ if(nxt||u.locked)return; u.lessons.forEach(function(l){ if(!nxt&&!l.done)nxt={u:u,l:l} }) });
-  if(nxt&&!all){var rb=el("button","كمّل منين وقفتي: "+nxt.l.title,"btn");rb.style.marginTop="10px";rb.onclick=function(){location.hash="l="+nxt.l.id};top.appendChild(rb)}
+  if(nxt&&!all){var rb=el("button","كمل منين وقفتي: "+nxt.l.title,"btn");rb.style.marginTop="10px";rb.onclick=function(){location.hash="l="+nxt.l.id};top.appendChild(rb)}
   BOX.appendChild(top);
   if(all){var c=el("div",null,"card pass");c.appendChild(el("span","مكتملة","tag ok"));c.appendChild(el("h3","شهادتك جاهزة"));
-    c.appendChild(el("p","كمّلت الوحدات، نجحت في الاختبار النهائي، و نجحت في الجلسة مع المدرب. تقدر تحمّل شهادة الإتمام باسمك."));
+    c.appendChild(el("p","كملت الوحدات، نجحت في الاختبار النهائي، و نجحت في الجلسة مع المدرب. تقدر تحمل شهادة الإتمام باسمك."));
     var a=el("a","شهادة الإتمام (PDF)","btn");a.href="certificate.html?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T);a.target="_blank";a.rel="noopener";c.appendChild(a);BOX.appendChild(c)}
   d.units.forEach(function(u){
     var c=el("div",null,"card"+(u.locked?" lock":(u.passed?" pass":"")));
@@ -214,7 +214,7 @@ function paint(){
     wc.appendChild(el("span","تم","tag ok"));
     wc.appendChild(el("h3","نجحت في اختبار الإتقان النهائي"));
     wc.appendChild(el("p","النتيجة: "+fin.score+" من "+fin.total+"."));
-    if(!unitsAll)wc.appendChild(el("p","كمّل الوحدات باش تتفتح ليك جلسة الاختبار مع المدرب."));
+    if(!unitsAll)wc.appendChild(el("p","كمل الوحدات باش تتفتح ليك جلسة الاختبار مع المدرب."));
     else if(ses.state==="requested"){
       wc.appendChild(el("p","الجلسة الخاصة مع المدرب مطلوبة. غادي نتواصلو معاك على الواتساب باش نتفقو على الوقت، و فيها كتاخد الشهادة."));
       wc.appendChild(el("span","مطلوبة — فانتظار الموعد","tag"));
@@ -243,14 +243,14 @@ function paint(){
     cc.appendChild(el("p","المحتوى قادم."));
     BOX.appendChild(cc);
   }
-  if(!d.units.length){var m=el("div",null,"msg");m.appendChild(el("b","المحتوى قادم"));m.appendChild(el("p","هاد الدورة مازال ما تحمّل فيها المحتوى. غادي يبان هنا أوتوماتيكياً."));BOX.appendChild(m)}
+  if(!d.units.length){var m=el("div",null,"msg");m.appendChild(el("b","المحتوى قادم"));m.appendChild(el("p","هاد الدورة مازال ما تحمل فيها المحتوى. غادي يبان هنا أوتوماتيكياً."));BOX.appendChild(m)}
 }
 
 /* ---------------- one lesson, paged by section ---------------- */
 function openLesson(id,screen){
   BOX.innerHTML='<div class="spin">جار التحميل…</div>';
   fetch(qs("&lesson="+encodeURIComponent(id)),{cache:"no-store"}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(r){
-    if(!r.ok||!r.j.ok){ if(r.j.error==="locked"){alert("هاد الوحدة مقفلة. كمّل واجتز اختبار الوحدة اللي قبلها.");location.hash="";return} fail("تعذر فتح الدرس","عاود جرّب.");return }
+    if(!r.ok||!r.j.ok){ if(r.j.error==="locked"){alert("هاد الوحدة مقفلة. كمل واجتز اختبار الوحدة اللي قبلها.");location.hash="";return} fail("تعذر فتح الدرس","عاود جرّب.");return }
     var j=r.j,sc=screens(j.lesson.body),at=Math.max(0,Math.min(sc.length-1,screen||0));
     BOX.innerHTML="";
     var back=el("button","‹ رجوع للدورة","back");back.onclick=function(){location.hash=""};BOX.appendChild(back);
@@ -352,7 +352,7 @@ function openFinal(){
   fetch(qs("&final=1"),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
     BOX.innerHTML="";
     var back=el("button","‹ رجوع للدورة","back");back.onclick=function(){location.hash=""};BOX.appendChild(back);
-    if(!j.ok||!j.questions||!j.questions.length){var m=el("div",null,"msg");m.appendChild(el("b","ما كاين حتى اختبار نهائي"));m.appendChild(el("p","هاد الاختبار مازال ما تحمّلش."));BOX.appendChild(m);return}
+    if(!j.ok||!j.questions||!j.questions.length){var m=el("div",null,"msg");m.appendChild(el("b","ما كاين حتى اختبار نهائي"));m.appendChild(el("p","هاد الاختبار مازال ما تحملش."));BOX.appendChild(m);return}
     var n=j.questions.length,need=10;
     var c=el("div",null,"card");
     c.appendChild(el("span","اختبار الإتقان النهائي","tag"));
