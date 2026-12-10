@@ -160,7 +160,7 @@ function paint(){
   BOX.innerHTML="";
   var p=d.progress,all=!!d.certificate_ready;
   var top=el("div",null,"panel");
-  top.innerHTML='<p class="pnum">الوحدات المجتازة: <b>'+p.units_passed+' / '+p.units_total+'</b> · الدروس المنجزة: <b>'+p.lessons_done+' / '+p.lessons_total+'</b></p><div class="bar"><i style="width:'+(p.units_total?Math.round(p.units_passed*100/p.units_total):0)+'%"></i></div>';
+  top.innerHTML='<p class="pnum">الوحدات المجتازة: <b>\u2066'+p.units_passed+' / '+p.units_total+'\u2069</b> · الدروس المنجزة: <b>\u2066'+p.lessons_done+' / '+p.lessons_total+'\u2069</b></p><div class="bar"><i style="width:'+(p.units_total?Math.round(p.units_passed*100/p.units_total):0)+'%"></i></div>';
   var nxt=null;
   d.units.forEach(function(u){ if(nxt||u.locked)return; u.lessons.forEach(function(l){ if(!nxt&&!l.done)nxt={u:u,l:l} }) });
   if(nxt&&!all){var rb=el("button","كمّل منين وقفتي: "+nxt.l.title,"btn");rb.style.marginTop="10px";rb.onclick=function(){location.hash="l="+nxt.l.id};top.appendChild(rb)}
@@ -333,7 +333,7 @@ function openQuiz(unitId){
               .then(function(r){return r.json()}).then(function(h){
                 var res=el("p",h.passed?"نجحت ✓ الوحدة اللي بعدها تحلّت":"ما وصلتيش لـ"+need+" من "+nQ+". الأجوبة النموذجية فوق، عدّل جوابك وصيفط من جديد وقتما بغيتي.","res");
                 res.style.color=h.passed?"#1B5A44":"#B3271E";
-                if(tail.firstChild)tail.insertBefore(res,tail.firstChild);else tail.appendChild(res);
+                [].forEach.call(tail.querySelectorAll('.res'),function(e){e.remove()});if(tail.firstChild)tail.insertBefore(res,tail.firstChild);else tail.appendChild(res);
                 if(h.passed){fin.textContent="تم";fin.disabled=true;var bk=el("button","رجوع للدورة ›","btn");bk.onclick=function(){location.reload()};tail.appendChild(bk)}
                 else{fin.textContent="سلّم من جديد";fin.disabled=false}
               }).catch(function(){fin.disabled=false;fin.textContent="سلّم الوحدة"});
@@ -408,7 +408,7 @@ function openFinal(){
               .then(function(r){return r.json()}).then(function(h){
                 var res=el("p",h.passed?"نجحت ✓ الشهادة ديالك جاهزة":"ما نجحتيش. خاصك "+need+" من "+n+" وأجوبة قانونية صحيحة كاملة. مفتاح التصحيح فوق، عدّل جوابك وصيفط من جديد.","res");
                 res.style.color=h.passed?"#1B5A44":"#B3271E";
-                if(tail.firstChild)tail.insertBefore(res,tail.firstChild);else tail.appendChild(res);
+                [].forEach.call(tail.querySelectorAll('.res'),function(e){e.remove()});if(tail.firstChild)tail.insertBefore(res,tail.firstChild);else tail.appendChild(res);
                 if(h.passed){fin.textContent="تم";fin.disabled=true;var bk=el("button","رجوع للدورة ›","btn");bk.onclick=function(){location.reload()};tail.appendChild(bk)}
                 else{fin.textContent="سلّم من جديد";fin.disabled=false}
               }).catch(function(){fin.disabled=false;fin.textContent="سلّم الاختبار النهائي"});
