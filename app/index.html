@@ -376,6 +376,11 @@ body.mm-lock{overflow:hidden}
 #v-cards .aw-deep{font-size:15.5px;line-height:1.85;color:#fff;font-weight:700;margin-top:8px}
 #v-cards .aw-q .qsrc,#v-cards .aw-r .qsrc{display:block;margin-top:14px;font:700 10.5px/1.4 inherit;letter-spacing:1.6px;color:var(--dk-gold);opacity:.9}
 #v-cards .aw-q .tap,#v-cards .aw-r .tap{position:absolute;bottom:22px;font-size:11.5px;color:var(--dk-tap);opacity:.85}
+
+/* تباين زر «ادعم الفكرة» داخل بطاقة MASTERMIND AI: نص عاجي على خلفية ذهبية شفافة */
+.mmai .btn.alt{color:#F7EFD6;background:rgba(201,162,75,.18);border:1.5px solid #C9A24B;font-weight:800;letter-spacing:.2px;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.mmai .btn.alt:active{background:rgba(201,162,75,.3)}
+.mmai .btn{font-weight:800}
 </style>
 <script>try{var _u=new URLSearchParams(location.search);if(_u.get("intro")==="1"||(!localStorage.getItem("mm_intro")&&!_u.get("a")&&(!location.hash||location.hash==="#home")))document.documentElement.classList.add("fi")}catch(e){}</script>
 </head>
@@ -1000,28 +1005,42 @@ ref();
 var SG=[["الوعي","نقترح أن تبدأ بمكالمة تعارف مع المدرب لتحديد المسار، فهذه المرحلة تقوم على فهم الذات وأنماط التفكير."],["إعادة البناء","نقترح برنامج Paradigm Shift 2.0 الذي يعنى بإعادة بناء المعتقدات والأنماط الفكرية والسلوكية، بعد تأكيد المدرب لمناسبته لك."],["التحول","نقترح أن تحدد مع المدرب خطتك العملية في مكالمة قصيرة، ليختار معك الخدمة الأنسب لحالتك."]];
 document.querySelectorAll("[data-sg]").forEach(function(b){b.onclick=function(){var g=SG[b.dataset.sg];$("sgt").textContent="مرحلتك الأقرب: "+g[0];$("sgx").textContent=g[1];$("sgr").style.display="block"}});
 /* ---- المدونة ---- */
+/* المصدر الوحيد: نفس ملف الموقع (site/blog-feed.json) حتى لا يختلف التطبيق عن الموقع أبداً.
+   وإذا تعذّر الوصول إليه، يرجع التطبيق إلى قاعدة البيانات كما كان. */
+var SITE="https://mastermind-academy.pages.dev",FEEDU=SITE+"/blog-feed.json",FEEDP=null,FD=[];
 function cov(p){return SB+"/storage/v1/object/public/blog/"+p}
-function cimg(p,alt){var i=document.createElement("img");i.src=cov(p);i.alt=alt||"";i.loading="lazy";i.style.cssText="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px";return i}
+function cimg(p,alt){var i=document.createElement("img");i.src=/^https?:/.test(p)?p:cov(p);i.alt=alt||"";i.loading="lazy";i.style.cssText="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px";return i}
 var AR=null;
 function dt(x){var d=new Date(x);return("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear()}
 var BS={q:"",cat:"",off:0,n:10,more:false};
-function bfilter(){var f="&is_published=eq.true";if(BS.cat)f+="&category=eq."+encodeURIComponent(BS.cat);var q=BS.q.replace(/[,()*%\\:"]/g,"").trim();if(q){var e=encodeURIComponent(q);f+="&or=(title.ilike.*"+e+"*,body.ilike.*"+e+"*)"}return f}
 function cx(t){return (t||"").replace(/^[#>\s]+/,"").replace(/\s+/g," ").trim()}
+function nf(x){return {id:x.id,title:x.title,category:x.category||"",excerpt:x.excerpt||"",body:x.body||"",cover_path:(x.cover||"").indexOf("/")===0?SITE+x.cover:(x.cover||""),thumb_path:"",published_at:(x.date||"")+"T00:00:00"}}
+function tryFeed(us,i){return fetch(us[i],{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var a=(d&&d.ar)||[];if(!a.length)throw 0;FD=a.map(nf);return FD}).catch(function(e){if(i+1<us.length)return tryFeed(us,i+1);throw e})}
+function feed(){if(!FEEDP)FEEDP=tryFeed(["../blog-feed.json",FEEDU],0);return FEEDP}
 function bcard(x){var c=el("div",null,"card"),im=x.thumb_path||x.cover_path;if(im)c.appendChild(cimg(im,x.title));if(x.category){var k=el("p",x.category);k.style.cssText="margin:0;color:var(--gold);font-weight:800";c.appendChild(k)}
 c.appendChild(el("h3",x.title));c.appendChild(el("p",cx(x.excerpt)+"…"));var d=el("p",dt(x.published_at));d.style.fontSize="13px";c.appendChild(d);var bt=el("button","اقرأ","btn");bt.onclick=function(){openA(x.id)};c.appendChild(bt);return c}
-function loadHome(){api("/rest/v1/articles?select=id,title,excerpt,cover_path,thumb_path&is_published=eq.true&order=published_at.desc&limit=1").then(function(r){return r.json()}).then(function(L){var x=L&&L[0];if(!x)return;$("hlc").style.display="block";$("hlt").textContent=x.title;$("hlx").textContent=cx(x.excerpt)+"…";var hi=$("hli");hi.innerHTML="";var im=x.thumb_path||x.cover_path;if(im)hi.appendChild(cimg(im,x.title));$("hlb").onclick=function(){openA(x.id)}}).catch(function(){})}
-function loadCats(){api("/rest/v1/articles?select=category&is_published=eq.true&category=not.is.null&limit=1000").then(function(r){return r.json()}).then(function(L){if(!Array.isArray(L))return;var u={};L.forEach(function(x){if(x.category)u[x.category]=1});var sel=$("bk2"),cur=sel.value;sel.innerHTML='<option value="">كل التصنيفات</option>';Object.keys(u).sort().forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});sel.value=cur}).catch(function(){})}
+function loadHome(){feed().then(function(L){var x=L[0];if(!x)return;$("hlc").style.display="block";$("hlt").textContent=x.title;$("hlx").textContent=cx(x.excerpt)+"…";var hi=$("hli");hi.innerHTML="";var im=x.thumb_path||x.cover_path;if(im)hi.appendChild(cimg(im,x.title));$("hlb").onclick=function(){openA(x.id)}}).catch(sbHome)}
+function loadCats(){feed().then(function(L){var u={};L.forEach(function(x){if(x.category)u[x.category]=1});var sel=$("bk2"),cur=sel.value;sel.innerHTML='<option value="">كل التصنيفات</option>';Object.keys(u).sort().forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});sel.value=cur}).catch(sbCats)}
 function loadBlog(more){var b=$("bl");if(!more){BS.off=0;b.innerHTML="";if(!BS.q&&!BS.cat){loadHome();loadCats()}}
-api("/rest/v1/articles?select=id,title,category,excerpt,published_at,cover_path,thumb_path"+bfilter()+"&order=published_at.desc&limit="+BS.n+"&offset="+BS.off).then(function(r){return r.json()}).then(function(L){if(!Array.isArray(L))throw 0;
-if(!more&&!L.length)b.appendChild(el("p","لا توجد مقالات مطابقة"));L.forEach(function(x){b.appendChild(bcard(x))});BS.off+=L.length;BS.more=L.length===BS.n;$("bmr").style.display=BS.more?"flex":"none"}).catch(function(){b.textContent="تعذر تحميل المقالات"})}
+feed().then(function(L){var q=BS.q.toLowerCase(),f=L.filter(function(x){if(BS.cat&&x.category!==BS.cat)return false;if(q&&(x.title+" "+x.excerpt+" "+x.body).toLowerCase().indexOf(q)<0)return false;return true});var page=f.slice(BS.off,BS.off+BS.n);
+if(!more&&!page.length)b.appendChild(el("p","لا توجد مقالات مطابقة"));page.forEach(function(x){b.appendChild(bcard(x))});BS.off+=page.length;BS.more=f.length>BS.off;$("bmr").style.display=BS.more?"flex":"none"}).catch(function(){sbBlog(more)})}
 var bt0;$("bq").oninput=function(){clearTimeout(bt0);bt0=setTimeout(function(){BS.q=$("bq").value.trim();loadBlog()},350)};
 $("bk2").onchange=function(){BS.cat=$("bk2").value;loadBlog()};
 $("bm").onclick=function(){loadBlog(true)};
-function openA(id){api("/rest/v1/articles?id=eq."+encodeURIComponent(id)+"&is_published=eq.true&select=id,title,category,body,published_at,cover_path,quote").then(function(r){return r.json()}).then(function(a){var x=a&&a[0];if(!x)return;AR=x;$("bl").style.display="none";$("bc").style.display="none";$("bmr").style.display="none";$("ba").style.display="block";$("bat").textContent=x.title;var bo=$("bco");bo.innerHTML="";if(x.cover_path)bo.appendChild(cimg(x.cover_path,x.title));
-var w=x.body.trim().split(/\s+/).length;$("bam").textContent=(x.category?x.category+" · ":"")+dt(x.published_at)+" · "+Math.max(1,Math.round(w/180))+" دقيقة قراءة";
-var b=$("bab");b.innerHTML="";x.body.split(/\n{2,}/).forEach(function(par){par=par.trim();if(!par)return;var e;
+function openA(id){feed().then(function(L){var x=null;for(var i=0;i<L.length;i++)if(L[i].id===id)x=L[i];if(!x)throw 0;showArticle(x)}).catch(function(){sbOpen(id)})}
+function showArticle(x){AR=x;$("bl").style.display="none";$("bc").style.display="none";$("bmr").style.display="none";$("ba").style.display="block";$("bat").textContent=x.title;var bo=$("bco");bo.innerHTML="";if(x.cover_path)bo.appendChild(cimg(x.cover_path,x.title));
+var w=(x.body||"").trim().split(/\s+/).length;$("bam").textContent=(x.category?x.category+" · ":"")+dt(x.published_at)+" · "+Math.max(1,Math.round(w/180))+" دقيقة قراءة";
+var b=$("bab");b.innerHTML="";(x.body||"").split(/\n{2,}/).forEach(function(par){par=par.trim();if(!par)return;var e;
 if(par.indexOf("## ")===0)e=el("h2",par.slice(3));else if(par.indexOf("> ")===0){e=el("div",null,"quote");e.appendChild(el("p",par.slice(2)))}else{e=el("p",par);e.style.color="var(--ink)";e.style.whiteSpace="pre-line"}b.appendChild(e)});
-artCard(x);likeInit(x.id);location.hash="blog";window.scrollTo(0,0)}).catch(function(){})}
+artCard(x);likeInit(x.id);location.hash="blog";window.scrollTo(0,0)}
+/* الاحتياط: قاعدة البيانات، بنفس السلوك السابق */
+function sbHome(){api("/rest/v1/articles?select=id,title,excerpt,cover_path,thumb_path&is_published=eq.true&order=published_at.desc&limit=1").then(function(r){return r.json()}).then(function(L){var x=L&&L[0];if(!x)return;$("hlc").style.display="block";$("hlt").textContent=x.title;$("hlx").textContent=cx(x.excerpt)+"…";var hi=$("hli");hi.innerHTML="";var im=x.thumb_path||x.cover_path;if(im)hi.appendChild(cimg(im,x.title));$("hlb").onclick=function(){openA(x.id)}}).catch(function(){})}
+function sbCats(){api("/rest/v1/articles?select=category&is_published=eq.true&category=not.is.null&limit=1000").then(function(r){return r.json()}).then(function(L){if(!Array.isArray(L))return;var u={};L.forEach(function(x){if(x.category)u[x.category]=1});var sel=$("bk2"),cur=sel.value;sel.innerHTML='<option value="">كل التصنيفات</option>';Object.keys(u).sort().forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});sel.value=cur}).catch(function(){})}
+function sbBlog(more){var b=$("bl");if(!more){BS.off=0;b.innerHTML=""}
+var f="&is_published=eq.true";if(BS.cat)f+="&category=eq."+encodeURIComponent(BS.cat);var q=BS.q.replace(/[,()*%\\:"]/g,"").trim();if(q){var e=encodeURIComponent(q);f+="&or=(title.ilike.*"+e+"*,body.ilike.*"+e+"*)"}
+api("/rest/v1/articles?select=id,title,category,excerpt,published_at,cover_path,thumb_path"+f+"&order=published_at.desc&limit="+BS.n+"&offset="+BS.off).then(function(r){return r.json()}).then(function(L){if(!Array.isArray(L))throw 0;
+if(!more&&!L.length)b.appendChild(el("p","لا توجد مقالات مطابقة"));L.forEach(function(x){b.appendChild(bcard(x))});BS.off+=L.length;BS.more=L.length===BS.n;$("bmr").style.display=BS.more?"flex":"none"}).catch(function(){b.textContent="تعذر تحميل المقالات"})}
+function sbOpen(id){api("/rest/v1/articles?id=eq."+encodeURIComponent(id)+"&is_published=eq.true&select=id,title,category,body,published_at,cover_path,quote").then(function(r){return r.json()}).then(function(a){var x=a&&a[0];if(x)showArticle(x)}).catch(function(){})}
 $("bb").onclick=function(){$("ba").style.display="none";$("bl").style.display="block";$("bc").style.display="block";$("bmr").style.display=BS.more?"flex":"none";window.scrollTo(0,0)};
 function alink(){return SU+"?a="+AR.id+"#blog"}
 $("bsw").onclick=function(){if(AR)window.open("https://wa.me/?text="+encodeURIComponent(AR.title+"\n"+alink()),"_blank")};
