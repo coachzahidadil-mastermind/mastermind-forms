@@ -5,104 +5,221 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>تقرير حكم التوافق | MASTERMIND ACADEMY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--green:#0F3D2E;--green2:#155843;--gold:#C9A24B;--ivory:#F6F0E0}
-*{box-sizing:border-box}
-body{margin:0;background:#0b2a1f;color:var(--ivory);font-family:"Cairo","Noto Sans Arabic",system-ui,sans-serif;line-height:1.75}
-.wrap{max-width:820px;margin:0 auto;padding:14px}
-.top{display:flex;align-items:center;gap:12px;padding:6px 0 12px}
-.top img{height:44px;width:auto}
-.top .t{flex:1}
-.top h1{margin:0;font-size:19px;color:#fff}
-.top .s{font-size:12px;color:var(--gold)}
-.doc{background:var(--ivory);color:#17231d;border-radius:14px;padding:18px 16px}
-.ban{background:#fdf0ee;border:1px solid #b3271e;color:#8e1f18;border-radius:8px;padding:8px 10px;font-size:12.5px;font-weight:700;text-align:center;margin-bottom:14px}
-.hd{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:12px}
-.hd img{height:46px;width:auto}
-.hd .x{flex:1}
-.hd .x b{display:block;font-size:15px;color:var(--green)}
-.hd .x span{font-size:11.5px;color:#5E6B63}
-.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:700;border:1px solid var(--green2);color:var(--green2);background:#eef7f1}
-.pill.gold{border-color:var(--gold);color:#8a6d1f;background:#fdf8e8}
-.pill.red{border-color:#b3271e;color:#b3271e;background:#fdf0ee}
-.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
-.ph{border:1px dashed #b9ae92;border-radius:10px;padding:8px;text-align:center;background:#fffdf6}
-.ph .box{height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:8px;background:#f0ebdc}
-.ph .box img{max-width:100%;max-height:190px;display:block}
-.ph .box span{color:#8a8474;font-size:12px}
-.ph .code{font-weight:700;color:var(--green);margin-top:6px;font-size:13px}
-.ph input{display:block;width:100%;margin-top:6px;font-size:11px}
-h2{font-size:14px;color:var(--green);border-bottom:1px solid var(--gold);padding-bottom:3px;margin:16px 0 8px}
-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 10px}
-th,td{border:1px solid #d8cdb2;padding:5px 7px;text-align:right;vertical-align:top}
-th{background:var(--green);color:var(--ivory);font-weight:700}
-tr:nth-child(even) td{background:#faf6ea}
-ul{padding-right:18px;margin:4px 0 10px}
-li{margin-bottom:4px;font-size:13px}
-.meta{font-size:12px;color:#5E6B63;margin:2px 0 10px}
-.sig{margin-top:14px;font-size:12.5px}
-.sig table td{border:0;border-bottom:1px solid #b9ae92;height:34px}
-.sig table th{border:0;border-bottom:1px solid var(--green);background:none;color:var(--green)}
-.ft{margin-top:12px;font-size:11px;color:#5E6B63;border-top:1px solid #d8cdb2;padding-top:8px}
-.bar{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
-.btn{background:var(--gold);color:#0F3D2E;border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
-.btn.alt{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-.note{font-size:11.5px;color:#8a8474;margin-top:6px}
+:root{
+ --green:#06331C; --gold:#B9912F; --gold-lt:#D9BE63; --ivory:#FBF8F1; --card:#FFFDF8;
+ --hair:#E4DAC2; --ink:#22312A; --muted:#5F6E64; --track:#EDE6D6; --z1:#E9E1CD; --z2:#D8C288; --z3:#C9A94F;
+ --panel:#F6F1E2; --inner:rgba(217,190,99,.32); --sample:#A9946A; --red:#B3271E; --red-ink:#8E1F18;
+ --kufi:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif;
+ --naskh:"Noto Naskh Arabic","Noto Sans Arabic",serif;
+ --serif:"Liberation Serif","Times New Roman",serif;
+}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0}
+body{background:#E7E3D8;color:var(--ink);font-family:var(--naskh);font-size:9.6pt;line-height:1.95}
+
+/* ---------- screen chrome ---------- */
+.bar{position:sticky;top:0;z-index:9;display:flex;gap:8px;align-items:center;justify-content:center;padding:10px;background:#06331C;color:#F6F1E2;font-family:var(--kufi);font-size:12px}
+.bar .sp{flex:1}
+.bar button{background:var(--gold);color:#06331C;border:0;border-radius:6px;padding:9px 16px;font:600 13px var(--kufi);cursor:pointer}
+.bar span.sm{font-size:11px;color:#D9BE63}
+.stack{padding:10mm 0 14mm}
+.fitwrap{display:flex;justify-content:center;overflow:hidden}
+
+/* ---------- page ---------- */
+.sheet{position:relative;width:210mm;height:297mm;padding:0 16mm;margin:0 auto 8mm;background:var(--ivory);overflow:hidden;box-shadow:0 2mm 6mm rgba(6,51,28,.18)}
+.band{margin:0 -16mm;height:43mm;background:var(--green);position:relative;display:flex;flex-direction:column;align-items:center}
+.band img{height:20mm;margin-top:8mm;display:block}
+.band .nm{position:absolute;bottom:5mm;font-family:var(--kufi);font-size:7.4pt;font-weight:500;color:var(--gold-lt);letter-spacing:.3pt}
+.band:after{content:"";position:absolute;left:0;right:0;bottom:0;height:.55mm;background:linear-gradient(90deg,var(--gold),var(--gold-lt),var(--gold))}
+
+.kicker{margin-top:6mm;font-family:var(--kufi);font-size:7pt;font-weight:500;color:var(--gold);letter-spacing:.3pt}
+h1{margin:2mm 0 0;font-family:var(--kufi);font-size:26pt;font-weight:600;line-height:1.4;color:var(--green)}
+.sub{margin:2mm 0 0;font-family:var(--naskh);font-size:9.8pt;line-height:1.7;color:var(--muted)}
+.drule{position:relative;width:116mm;height:2.3mm;margin-top:4.5mm}
+.drule:before{content:"";position:absolute;top:50%;left:0;right:0;height:.22mm;background:var(--gold);transform:translateY(-50%)}
+.drule:after{content:"";position:absolute;left:50%;top:0;width:2.3mm;height:2.3mm;background:var(--gold);transform:translateX(-50%) rotate(45deg)}
+
+.intband{margin-top:5mm;border:.25mm solid var(--red);background:rgba(179,39,30,.05);border-radius:1.6mm;padding:1.8mm 3mm;text-align:center;font-family:var(--kufi);font-size:7.6pt;font-weight:500;color:var(--red-ink)}
+
+.idband{margin-top:5mm;border-top:.22mm solid var(--hair);border-bottom:.22mm solid var(--hair);padding:3mm 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.idband .lbl{font-family:var(--kufi);font-size:6.8pt;font-weight:500;color:var(--gold);letter-spacing:.3pt}
+.idband .val{font-family:var(--kufi);font-size:12.2pt;font-weight:500;color:var(--green);line-height:1.5}
+.idband .val.n{font-family:var(--naskh);font-size:10.2pt;font-weight:400;color:var(--ink);line-height:1.6}
+
+.verdict{margin-top:5mm;display:flex;align-items:flex-end;gap:8mm}
+.verdict .v{font-family:var(--kufi);font-size:19pt;font-weight:600;color:var(--green);line-height:1.2;white-space:nowrap}
+.verdict .scale{flex:1}
+.scale .track{display:flex;height:6mm;border-radius:3mm;overflow:hidden;background:var(--track)}
+.scale .seg{flex:1}
+.scale .seg.on{background:var(--gold)}
+.scale .seg.s1{background:var(--z1)} .scale .seg.s2{background:var(--z2)} .scale .seg.s3{background:var(--z3)}
+.scale .labs{display:flex;margin-top:1.2mm}
+.scale .labs span{flex:1;text-align:center;font-family:var(--kufi);font-size:6.4pt;color:var(--muted)}
+.scale .labs span.act{font-weight:600;color:var(--green)}
+
+h2{margin:3.6mm 0 1.4mm;font-family:var(--kufi);font-size:11.2pt;font-weight:600;color:var(--green);border-bottom:.22mm solid var(--hair);padding-bottom:1.6mm}
+h2:first-child{margin-top:0}
+
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:5mm}
+.ph{border:.25mm solid var(--hair);background:var(--card);border-radius:2.4mm;padding:2.6mm}
+.ph .box{height:30mm;background:#FFFDF8;border:.22mm solid var(--hair);border-radius:1.6mm;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ph .box img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.ph .box span{font-family:var(--kufi);font-size:7pt;color:var(--sample)}
+.ph .code{margin-top:2mm;text-align:center;font-family:var(--kufi);font-size:8pt;font-weight:500;color:var(--green)}
+.ph label{display:inline-block;margin-top:1.6mm;padding:.8mm 2.6mm;border:.22mm solid var(--gold);border-radius:1.2mm;color:var(--gold);font-family:var(--kufi);font-size:7pt;font-weight:500;cursor:pointer}
+.ph label input{display:none}
+
+table{width:100%;border-collapse:collapse;font-family:var(--naskh);font-size:8.1pt;line-height:1.45}
+th,td{border:.22mm solid var(--hair);padding:.9mm 1.8mm;text-align:right;vertical-align:top}
+th{background:var(--green);color:var(--panel);font-family:var(--kufi);font-size:8pt;font-weight:500}
+td b{font-family:var(--kufi);font-size:7.8pt;font-weight:500;color:var(--green)}
+tbody tr:nth-child(even) td{background:#FFFDF8}
+
+.cards{display:flex;flex-direction:column;gap:1.8mm}
+.card{display:flex;gap:3.2mm;align-items:center;background:var(--card);border:.25mm solid var(--hair);border-radius:2.4mm;padding:2.2mm 4.4mm}
+.card .bd{flex:0 0 auto;width:9mm;height:9mm;border-radius:50%;background:var(--gold);color:var(--ivory);font-family:var(--kufi);font-size:8.6pt;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:.4mm}
+.card .tx{flex:1;font-family:var(--naskh);font-size:9.2pt;line-height:1.75}
+.card.warn .bd{background:var(--red)}
+.card.ask .bd{background:var(--green)}
+
+.panel{position:relative;margin-top:4mm;background:var(--green);border-radius:2.4mm;padding:3.2mm 5.5mm;color:var(--panel)}
+.panel:before{content:"";position:absolute;inset:1.5mm;border:.25mm solid var(--inner);border-radius:1.6mm;pointer-events:none}
+.panel .lbl{font-family:var(--kufi);font-size:6.8pt;font-weight:500;color:var(--gold-lt);letter-spacing:.3pt}
+.panel .dec{font-family:var(--kufi);font-size:12.2pt;font-weight:500;color:#F6F1E2;margin-top:1mm}
+.panel .note{font-family:var(--naskh);font-size:9.6pt;line-height:1.95;color:var(--panel);margin-top:1.4mm}
+.panel .sign{margin-top:3mm;display:flex;gap:8mm;align-items:flex-end}
+.panel .sign div{flex:1;border-bottom:.25mm solid var(--gold-lt);height:8mm;padding-bottom:1mm;font-family:var(--kufi);font-size:6.6pt;color:var(--gold-lt)}
+
+.endblock{margin-top:3mm;text-align:center}
+.endblock img{width:27mm;height:27mm;display:block;margin:0 auto}
+.endblock .issue{margin-top:2mm;font-family:var(--kufi);font-size:7.6pt;font-weight:500;color:var(--muted)}
+
+.pfoot{position:absolute;left:16mm;right:16mm;bottom:9mm;border-top:.22mm solid var(--hair);padding-top:2mm;display:flex;gap:6mm;align-items:flex-end}
+.pfoot .dis{flex:1;font-family:var(--naskh);font-size:6.2pt;line-height:1.6;color:var(--muted)}
+.pfoot .pg{font-family:var(--kufi);font-size:6pt;color:var(--muted);white-space:nowrap}
+.pfoot .latin{font-family:var(--serif);font-size:6.4pt;letter-spacing:.6pt;color:var(--sample);white-space:nowrap}
+.pfoot .smp{display:block;font-family:var(--kufi);font-size:6.4pt;color:var(--sample);margin-bottom:.8mm}
+
+.topmark{padding-top:7mm;display:flex;justify-content:center}
+.topmark img{height:11mm;display:block}
+.hint{max-width:210mm;margin:0 auto 6mm;font-family:var(--kufi);font-size:11px;color:#4b5a50;background:#FBF8F1;border:1px solid #E4DAC2;border-radius:8px;padding:10px 12px}
+@media screen and (max-width:900px){ .stack{padding:6px 0 10px} }
 @media print{
-  body{background:#fff;font-size:12px}
-  .wrap{padding:0;max-width:none}
-  .top,.bar,.note,.ph input{display:none}
-  .doc{border-radius:0;padding:0}
-  .ban{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:11.5px;padding:6px 8px;margin-bottom:10px}
-  .ph .box{height:140px}
-  .ph .box img{max-height:140px}
-  .photos{margin:8px 0 10px}
-  h2{font-size:12.5px;margin:10px 0 5px}
-  table{font-size:11.5px;margin:4px 0 6px}
-  th,td{padding:3px 6px}
-  li{font-size:11.8px;margin-bottom:2px}
-  ul{margin:3px 0 6px}
-  .meta{font-size:11px;margin:2px 0 6px}
-  .sig{margin-top:8px;font-size:11.5px}
-  .sig table td{height:26px}
-  .ft{font-size:10px;margin-top:8px;padding-top:5px}
-  h2,table,.photos,.sig{page-break-inside:avoid}
-  @page{size:A4;margin:10mm}
+  .fitwrap{height:auto!important;display:block;overflow:visible}
+  .sheet{transform:none!important}
+  body{background:#fff}
+  .bar,.hint{display:none}
+  .stack{padding:0}
+  .sheet{margin:0;box-shadow:none;page-break-after:always}
+  .sheet:last-child{page-break-after:auto}
+  .ph label{display:none}
+  @page{size:A4;margin:0}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <img src="../logo-ivory.png" alt="MASTERMIND">
-    <div class="t"><h1>تقرير حكم التوافق</h1><div class="s">وثيقة عمل داخلية — للمدرب فقط</div></div>
-    <button class="btn" id="pr">طباعة / PDF</button>
+
+<div class="bar">
+  <span class="sm">وثيقة داخلية · للمدرب فقط</span>
+  <span class="sp"></span>
+  <button id="pr">طباعة / PDF</button>
+</div>
+
+<div class="stack">
+<!-- ================= PAGE 1 ================= -->
+<div class="fitwrap"><section class="sheet" id="p1">
+  <div class="band">
+    <img src="../logo-ivory.png" alt="">
+    <div class="nm">أكاديمية ماستر مايند</div>
   </div>
 
-  <div class="doc" id="doc">
-    <div class="ban">وثيقة عمل داخلية · للمدرب فقط · ما تُسلَّمش لأي طرف · فيها صور، فكتيبقى عندك</div>
-    <div class="hd">
-      <img src="../logo.png" alt="MASTERMIND ACADEMY">
-      <div class="x"><b>MASTERMIND ACADEMY · الخاطبة — التوفيق</b><span id="sub">تقرير حكم قبل أي اقتراح</span></div>
-      <span class="pill" id="verdict">—</span>
-    </div>
-    <div class="meta" id="meta">...</div>
-    <div class="photos">
-      <div class="ph"><div class="box" id="phA"><span>صورة الطرف الأول</span></div><div class="code" id="codeA">—</div><input type="file" accept="image/*" data-ph="A" aria-label="صورة الطرف الأول"></div>
-      <div class="ph"><div class="box" id="phB"><span>صورة الطرف الثاني</span></div><div class="code" id="codeB">—</div><input type="file" accept="image/*" data-ph="B" aria-label="صورة الطرف الثاني"></div>
-    </div>
-    <div class="note">الصور كتزاد من جهازك أنت، وما كتتحملش لأي سيرفر: كيتصاوبو غير فهاد الـ PDF.</div>
-    <div id="body"></div>
-    <div class="sig">
-      <table><tr><th>قرار المدرب</th><th>التاريخ</th><th>التوقيع</th></tr><tr><td></td><td></td><td></td></tr></table>
-    </div>
-    <div class="ft" id="ft">—</div>
+  <div class="kicker">الخاطبة — التوفيق · وثيقة داخلية للمدرب</div>
+  <h1>تقرير حكم التوافق</h1>
+  <p class="sub">قراءة في المعطيات المكتوبة. الحكم اقتراح للقراءة، والقرار النهائي ديال المدرب.</p>
+  <div class="drule"></div>
+
+  <div class="intband">وثيقة عمل داخلية · للمدرب فقط · ما تُسلَّمش لأي طرف · فيها صور، فكتبقى عندك</div>
+
+  <div class="idband">
+    <div><div class="lbl">الطرف الأول</div><div class="val" id="codeA">—</div></div>
+    <div><div class="lbl">الطرف الثاني</div><div class="val" id="codeB">—</div></div>
+    <div><div class="lbl">تاريخ الحكم والمرجع</div><div class="val n" id="ref">—</div></div>
   </div>
+
+  <div class="verdict">
+    <div class="v" id="vword">—</div>
+    <div class="scale">
+      <div class="track"><div class="seg s1" id="s1"></div><div class="seg s2" id="s2"></div><div class="seg s3" id="s3"></div></div>
+      <div class="labs"><span id="l1">ضعيف</span><span id="l2">ممكن</span><span id="l3">قوي</span></div>
+    </div>
+  </div>
+
+  <div class="photos">
+    <div class="ph">
+      <div class="box" id="phA"><span>صورة الطرف الأول</span></div>
+      <div class="code" id="capA">—</div>
+      <label>زيد صورة<input type="file" accept="image/*" data-ph="A" aria-label="صورة الطرف الأول"></label>
+    </div>
+    <div class="ph">
+      <div class="box" id="phB"><span>صورة الطرف الثاني</span></div>
+      <div class="code" id="capB">—</div>
+      <label>زيد صورة<input type="file" accept="image/*" data-ph="B" aria-label="صورة الطرف الثاني"></label>
+    </div>
+  </div>
+
+  <h2>المعطيات (بلا اسم وبلا رقم)</h2>
+  <table id="facts"></table>
+
+  <div class="pfoot">
+    <div class="dis"><span class="smp" id="SMP1"></span>أداة معرفة ذاتية ومساعدة على القرار. ماشي تشخيص طبي ولا نفسي، وماشي علاج، وما كتضمنش نتيجة.</div>
+    <div class="latin">MASTERMIND ACADEMY</div>
+    <div class="pg">١ / ٢</div>
+  </div>
+</section></div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="fitwrap"><section class="sheet" id="p2">
+  <div class="topmark"><img src="../logo-dark.png" alt=""></div>
+  <div class="drule" style="margin-top:5mm;width:116mm"></div>
+  <h1 style="font-size:19pt;margin-top:5mm">الأسباب وقرار المدرب</h1>
+
+  <h2 style="margin-top:5mm">الأسباب</h2>
+  <div id="reasons"></div>
+
+  <h2>نقاط التوتر والانتباه</h2>
+  <div id="tensions"></div>
+
+  <h2>أسئلة قبل أي اقتراح</h2>
+  <div id="questions"></div>
+
+  <div class="panel">
+    <div class="lbl">قرار المدرب</div>
+    <div class="dec" id="dec">—</div>
+    <div class="note" id="decNote"></div>
+    <div class="sign"><div>التوقيع</div><div>التاريخ</div></div>
+  </div>
+
+  <div class="endblock">
+    <img src="../seal.png" alt="" style="width:29mm;height:29mm">
+    <div class="issue">تقرير صادر عن أكاديمية ماستر مايند</div>
+  </div>
+
+  <div class="pfoot">
+    <div class="dis"><span class="smp" id="SMP2"></span>أداة معرفة ذاتية ومساعدة على القرار. ماشي تشخيص طبي ولا نفسي، وماشي علاج، وما كتضمنش نتيجة.</div>
+    <div class="latin">MASTERMIND ACADEMY</div>
+    <div class="pg">٢ / ٢</div>
+  </div>
+</section></div>
+
 </div>
+
 <script>
 var SB="https://eerwbqkdhujuehwrbbbg.supabase.co",KEY="sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ",LS="mm_tq_coach";
-var DEMO=(new URLSearchParams(location.search)).get("preview")==="tq-8f3a2c9e";
-var JID=(new URLSearchParams(location.search)).get("j")||"";
+var Q=new URLSearchParams(location.search),DEMO=Q.get("preview")==="tq-8f3a2c9e",JID=Q.get("j")||"";
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 var SAMPLE={id:"demo",verdict:"strong",model:"نموذج تجريبي · demo",judged_at:"2026-12-09T12:05:00Z",decision:"pending",
  reasons:["الطرفان كتبا نفس القيمة الأولى: الصدق، وبنفس الصياغة تقريباً.","الطرف الأول طلب «شريك هادئ يحب الحوار»، والثاني كتب «شريكة تحب الحوار»: الطلب متطابق.","المدينة مختلفة، ولكن بجوج ما كتبوش المدينة كشرط."],
@@ -110,35 +227,47 @@ var SAMPLE={id:"demo",verdict:"strong",model:"نموذج تجريبي · demo",j
  questions:["واش الطلاق مقبول عند الطرف الأول؟","شكون مستعد يتنقل، وشحال من مرة فالأسبوع؟"],
  a:{code:"MM-7K2F",age:33,city:"الدار البيضاء",education:"إجازة في الاقتصاد",work:"موظفة بنك",marital_status:"عزباء",values_text:"الصدق، الانتظام",looking_for:"شريك هادئ يحب الحوار",deal_breakers:"التدخين"},
  b:{code:"MM-3Q8D",age:36,city:"الرباط",education:"ماستر",work:"مهندس",marital_status:"مطلق",values_text:"الهدوء والالتزام",looking_for:"شريكة تحب الحوار",deal_breakers:"لا شيء محدد"}};
+var V={strong:{w:"توافق قوي",i:2},possible:{w:"ممكن",i:1},weak:{w:"ضعيف",i:0}};
+var D={pending:"فانتظار قرار المدرب",proposed:"مقترح — كيتسنى إخبار الطرفين",held:"مؤجل",rejected:"مرفوض"};
 function sess(){try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}}
 function dt(x){return x?new Date(x).toLocaleString("ar-MA",{dateStyle:"long",timeStyle:"short"}):"—"}
-function verdictPill(v){var m={strong:["توافق قوي",""],possible:["ممكن","gold"],weak:["ضعيف","red"]},x=m[v]||[v,""];return '<span class="pill '+x[1]+'">'+esc(x[0])+'</span>'}
-function list(a,empty){if(!a||!a.length)return '<p class="meta">'+esc(empty)+'</p>';return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'}
+function cards(arr,cls,empty){
+  if(!arr||!arr.length)return '<div class="cards"><div class="card"><div class="tx">'+esc(empty)+'</div></div></div>';
+  return '<div class="cards">'+arr.map(function(x,i){
+    return '<div class="card '+cls+'"><div class="bd">'+esc(i+1)+'</div><div class="tx">'+esc(x)+'</div></div>'}).join("")+'</div>';
+}
 function render(j){
-  document.getElementById("verdict").outerHTML=verdictPill(j.verdict);
-  document.getElementById("meta").innerHTML="الكودان: <b>"+esc(j.a.code)+"</b> ↔ <b>"+esc(j.b.code)+"</b> · تاريخ الحكم: "+esc(dt(j.judged_at))+" · المصدر: "+esc(j.model||"حكم يدوي");
+  var v=V[j.verdict]||{w:j.verdict,i:1};
+  document.getElementById("vword").textContent=v.w;
+  ["s1","s2","s3"].forEach(function(id,i){document.getElementById(id).className="seg "+(i===v.i?"on":["s1","s2","s3"][i])});
+  document.getElementById("l"+(v.i+1)).className="act";
   document.getElementById("codeA").textContent=j.a.code;
   document.getElementById("codeB").textContent=j.b.code;
+  document.getElementById("capA").textContent="صورة "+j.a.code;
+  document.getElementById("capB").textContent="صورة "+j.b.code;
+  document.getElementById("ref").innerHTML=esc(dt(j.judged_at))+"<br>"+esc(j.a.code)+" ↔ "+esc(j.b.code);
   var rows=[["السن",j.a.age,j.b.age],["المدينة",j.a.city,j.b.city],["المستوى",j.a.education,j.b.education],["العمل",j.a.work,j.b.work],["الوضعية",j.a.marital_status,j.b.marital_status],["القيم",j.a.values_text,j.b.values_text],["كيقلب على",j.a.looking_for,j.b.looking_for],["نقاط عدم التوافق",j.a.deal_breakers,j.b.deal_breakers]];
-  var h='<h2>المعطيات (بلا اسم وبلا رقم)</h2><table><tr><th>الخانة</th><th>'+esc(j.a.code)+'</th><th>'+esc(j.b.code)+'</th></tr>'
-   +rows.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1]||"—")+'</td><td>'+esc(r[2]||"—")+'</td></tr>'}).join("")+'</table>';
-  h+='<h2>الأسباب</h2>'+list(j.reasons,"ما كاين حتى سبب مسجل.");
-  h+='<h2>نقاط التوتر والانتباه</h2>'+list(j.tensions,"ما تسجلت حتى نقطة توتر.");
-  h+='<h2>أسئلة قبل أي اقتراح</h2>'+list(j.questions,"ما تسجل حتى سؤال.");
-  document.getElementById("body").innerHTML=h;
-  document.getElementById("ft").innerHTML="MASTERMIND ACADEMY · الخاطبة — التوفيق · تقرير حكم داخلي · "+esc(dt(new Date().toISOString()))+" · ما فيهش الاسم ولا الهاتف · ما كيتعرضش لأي طرف";
+  document.getElementById("facts").innerHTML='<thead><tr><th>الخانة</th><th>'+esc(j.a.code)+'</th><th>'+esc(j.b.code)+'</th></tr></thead><tbody>'
+    +rows.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1]||"—")+'</td><td>'+esc(r[2]||"—")+'</td></tr>'}).join("")+'</tbody>';
+  document.getElementById("reasons").innerHTML=cards(j.reasons,"","ما كاين حتى سبب مسجل.");
+  document.getElementById("tensions").innerHTML=cards(j.tensions,"warn","ما تسجلت حتى نقطة توتر.");
+  document.getElementById("questions").innerHTML=cards(j.questions,"ask","ما تسجل حتى سؤال.");
+  document.getElementById("dec").textContent=D[j.decision]||j.decision||"—";
+  document.getElementById("decNote").textContent=j.decision_note||(j.decision==="pending"?"ما تسجل حتى قرار. الحكم باقي بين يديك.":"");
+  var smp=j.id==="demo"?"نموذج توضيحي — بيانات تجريبية، ماشي حالة حقيقية":"";
+  ["SMP1","SMP2"].forEach(function(id){document.getElementById(id).textContent=smp});
 }
 function loadDemo(){render(SAMPLE)}
 function loadReal(){
   var s=sess();
-  if(!s||!s.at){document.getElementById("body").innerHTML='<p class="meta">خاصك تدخل من لوحة المدرب، ومن بعد تحل التقرير من هناك.</p>';return}
+  if(!s||!s.at){document.getElementById("reasons").innerHTML='<p class="sub">خاصك تدخل من لوحة المدرب، ومن بعد تحل التقرير من هناك.</p>';return}
   fetch(SB+"/rest/v1/rpc/mm_coach_judgements",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json",Authorization:"Bearer "+s.at},body:"{}"})
    .then(function(r){return r.json()}).then(function(a){
-     if(!Array.isArray(a)){document.getElementById("body").innerHTML='<p class="meta">'+esc((a&&a.message)||"تعذر تحميل الحكم")+'</p>';return}
+     if(!Array.isArray(a)){document.getElementById("reasons").innerHTML='<p class="sub">'+esc((a&&a.message)||"تعذر تحميل الحكم")+'</p>';return}
      var j=a.filter(function(x){return x.id===JID})[0]||a[0];
-     if(!j){document.getElementById("body").innerHTML='<p class="meta">ما كاين حتى حكم.</p>';return}
+     if(!j){document.getElementById("reasons").innerHTML='<p class="sub">ما كاين حتى حكم.</p>';return}
      render(j);
-   }).catch(function(e){document.getElementById("body").innerHTML='<p class="meta">'+esc(e)+'</p>'});
+   }).catch(function(e){document.getElementById("reasons").innerHTML='<p class="sub">'+esc(e)+'</p>'});
 }
 document.getElementById("pr").onclick=function(){window.print()};
 [].forEach.call(document.querySelectorAll("[data-ph]"),function(inp){inp.onchange=function(){
@@ -148,6 +277,18 @@ document.getElementById("pr").onclick=function(){window.print()};
   box.innerHTML='<img alt="" src="'+url+'">';
 }});
 DEMO?loadDemo():loadReal();
+/* fit the A4 sheet to narrow screens (phone) so it reads without pinching */
+function fit(){
+  var pw=210*3.7795, ph=297*3.7795, k=Math.min(1,(window.innerWidth-6)/pw);
+  [].forEach.call(document.querySelectorAll(".fitwrap"),function(w){
+    var sh=w.querySelector(".sheet");
+    sh.style.transformOrigin="top center";
+    sh.style.transform=k<1?"scale("+k+")":"none";
+    w.style.height=k<1?Math.round(ph*k)+"px":"auto";
+  });
+}
+window.addEventListener("resize",fit); fit();
+
 </script>
 </body>
 </html>
