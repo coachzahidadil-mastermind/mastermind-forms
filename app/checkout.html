@@ -44,9 +44,9 @@
   const orderId = params.get('order');
   const state = document.getElementById('state');
   const btn = document.getElementById('pay');
-  document.getElementById('total').textContent = money(params.get('total') || 490);
-  document.getElementById('item').textContent = params.get('item') || 'الدورة';
-  document.getElementById('buyer').textContent = params.get('name') || '';
+  document.getElementById('total').textContent = '—';
+  document.getElementById('item').textContent = '—';
+  document.getElementById('buyer').textContent = '';
 
   btn.addEventListener('click', async () => {
     btn.disabled = true;
@@ -54,6 +54,11 @@
       const out = await startCheckout({
         orderId,
         tokenEndpoint: '/functions/v1/ycp-tokenize',
+        onOrder: (d) => {
+          document.getElementById('total').textContent = money((d.amount_minor || 0) / 100);
+          document.getElementById('item').textContent = d.item || '—';
+          document.getElementById('buyer').textContent = d.buyer || '—';
+        },
         onState: (s) => {
           if (s === 'paid') { state.className = 'state ok'; state.textContent = 'تسجل الدفع. صيفطنا ليك الإيصال و حلّينا ليك الدورة.'; }
           else if (s === 'failed') { state.className = 'state bad'; state.textContent = 'ما تسجلش الدفع. عاود جرب ولا بدل الكارت.'; }
