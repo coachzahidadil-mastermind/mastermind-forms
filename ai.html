@@ -126,6 +126,8 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline
   var KEY = "sb_publishable_UwFRZEPxF6tkw3jsDoreqw_7sFf3hHp";
   var $ = function(i){ return document.getElementById(i); };
   var token = null, sessionId = null, fn = null, busy = false;
+  // staging only: ?fn=client-turn-staging points the page at a staging function
+  var FN_OVERRIDE = (new URLSearchParams(location.search).get("fn") || "");
   var STORE = "mmai.session";
 
   function say(t, bad){
@@ -177,9 +179,12 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline
 
   // ---- session ----
   function start(){
-    say("...");
+    // show the room right away: the client should not stare at the login screen while the assistant prepares
+    show("chat");
+    $("log").innerHTML = "";
+    typing(true);
     // follow-up first: a client past the discovery phase belongs here; the engine refuses politely before any model call
-    fn = "client-turn";
+    fn = FN_OVERRIDE || "client-turn";
     return callFn("start").then(function(r){
       if (!r.ok){
         // a brand-new client has no journey yet: the follow-up agent cannot start, the discovery agent can
@@ -188,15 +193,18 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline
       }
       return r;
     }).then(function(r){
+      typing(false);
       if (!r.ok) return onError(r);
       say("");
       sessionId = r.body.session_id;
       try { sessionStorage.setItem(STORE, JSON.stringify({ t: token, s: sessionId, f: fn })); } catch(e){}
-      show("chat");
-      $("log").innerHTML = "";
       if (r.body.reply) bubble("agent", r.body.reply);
       if (r.body.status === "closed") endView();
       focusText();
+    }).catch(function(){
+      typing(false);
+      show("login");
+      say("تعذّر الاتصال. تحقّق من الشبكة وحاول مرة أخرى.", true);
     });
   }
 
