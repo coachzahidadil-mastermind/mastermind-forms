@@ -297,14 +297,17 @@ function openQuiz(unitId){
           sel.value="0";tail.appendChild(sel);
           var fin=el("button","سلّم الوحدة","btn");fin.style.marginInlineStart="8px";
           fin.onclick=function(){
+            var ans=areas.map(function(a){return a.value.trim()});
+            var short=ans.filter(function(a){return a.length<25}).length;
+            if(short){alert("خاص كل جواب يكون 25 حرف على الأقل. باقي "+short+" جواب.");return}
             fin.disabled=true;fin.textContent="...";
-            fetch(qs("&unit="+encodeURIComponent(unitId)),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:answers,matched:Number(sel.value)})})
+            fetch(qs("&unit="+encodeURIComponent(unitId)),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:ans,matched:Number(sel.value)})})
               .then(function(r){return r.json()}).then(function(h){
-                var res=el("p",h.passed?"نجحت ✓ الوحدة اللي بعدها تحلّت":"ما وصلتيش لـ"+need+" من "+nQ+". عاود قرا الأجوبة النموذجية وعاود المحاولة.","res");
-                res.style.color=h.passed?"#1B5A44":"#B3271E";tail.insertBefore(res,sel);
-                fin.textContent="تم";
-                if(h.passed){var bk=el("button","رجوع للدورة ›","btn");bk.onclick=function(){location.reload()};tail.appendChild(bk)}
-                else{var ag=el("button","عاود المحاولة","btn alt");ag.onclick=function(){location.reload()};tail.appendChild(ag)}
+                var res=el("p",h.passed?"نجحت ✓ الوحدة اللي بعدها تحلّت":"ما وصلتيش لـ"+need+" من "+nQ+". الأجوبة النموذجية فوق، عدّل جوابك وصيفط من جديد وقتما بغيتي.","res");
+                res.style.color=h.passed?"#1B5A44":"#B3271E";
+                if(tail.firstChild)tail.insertBefore(res,tail.firstChild);else tail.appendChild(res);
+                if(h.passed){fin.textContent="تم";fin.disabled=true;var bk=el("button","رجوع للدورة ›","btn");bk.onclick=function(){location.reload()};tail.appendChild(bk)}
+                else{fin.textContent="سلّم من جديد";fin.disabled=false}
               }).catch(function(){fin.disabled=false;fin.textContent="سلّم الوحدة"});
           };
           tail.appendChild(fin);BOX.appendChild(tail);
@@ -369,14 +372,17 @@ function openFinal(){
           tail.appendChild(lab);
           var fin=el("button","سلّم الاختبار النهائي","btn");fin.style.marginTop="10px";
           fin.onclick=function(){
+            var ans=areas.map(function(a){return a.value.trim()});
+            var short=ans.filter(function(a){return a.length<25}).length;
+            if(short){alert("خاص كل جواب يكون 25 حرف على الأقل. باقي "+short+" جواب.");return}
             fin.disabled=true;fin.textContent="...";
-            fetch(qs("&final=1"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:answers,matched:Number(sel.value),legal_ok:!!cb.checked})})
+            fetch(qs("&final=1"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:ans,matched:Number(sel.value),legal_ok:!!cb.checked})})
               .then(function(r){return r.json()}).then(function(h){
-                var res=el("p",h.passed?"نجحت ✓ الشهادة ديالك جاهزة":"ما نجحتيش. خاصك "+need+" من "+n+" وأجوبة قانونية صحيحة كاملة. عاود المحاولة.","res");
+                var res=el("p",h.passed?"نجحت ✓ الشهادة ديالك جاهزة":"ما نجحتيش. خاصك "+need+" من "+n+" وأجوبة قانونية صحيحة كاملة. مفتاح التصحيح فوق، عدّل جوابك وصيفط من جديد.","res");
                 res.style.color=h.passed?"#1B5A44":"#B3271E";
-                tail.insertBefore(res,sel);
-                fin.textContent="تم";
-                var bk=el("button","رجوع للدورة ›","btn");bk.onclick=function(){location.reload()};tail.appendChild(bk);
+                if(tail.firstChild)tail.insertBefore(res,tail.firstChild);else tail.appendChild(res);
+                if(h.passed){fin.textContent="تم";fin.disabled=true;var bk=el("button","رجوع للدورة ›","btn");bk.onclick=function(){location.reload()};tail.appendChild(bk)}
+                else{fin.textContent="سلّم من جديد";fin.disabled=false}
               }).catch(function(){fin.disabled=false;fin.textContent="سلّم الاختبار النهائي"});
           };
           tail.appendChild(fin);BOX.appendChild(tail);
