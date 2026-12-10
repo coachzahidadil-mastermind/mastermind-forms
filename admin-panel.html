@@ -466,14 +466,20 @@ ca("/rest/v1/course_sessions?order_id=eq."+o.id+"&select=id,requested_at,state,d
   if(!S||!S.length){ses.appendChild(el("p","ما كاين حتى طلب جلسة. كيوصل هنا ملي المشتري يكمل الوحدات و الاختبار النهائي."));box.appendChild(ses);return}
   ses.appendChild(el("p","عدد الطلبات: "+S.length));
   S.forEach(function(x){
-    var li=el("div",null,"row");li.style.alignItems="center";
-    li.appendChild(el("span",dt(x.requested_at)+" — "+(x.state==="passed"?"نجح":x.state==="retry"?"معاود":"مطلوبة")));
+    var li=el("div");li.style.cssText="border:1px solid #E3DAC0;border-radius:12px;padding:10px 12px;margin-top:10px;background:#FFFDF6";
+    var hd=el("div");hd.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:8px";
+    hd.appendChild(el("span",dt(x.requested_at)));
+    var chip=el("span",x.state==="passed"?"نجح":x.state==="retry"?"معاود":"مطلوبة");
+    chip.style.cssText="font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap;"+(x.state==="passed"?"color:#2E7D5B;background:#EAF5EF;border:1px solid #BFE0CE":x.state==="retry"?"color:#8A6A1F;background:#FBF3DE;border:1px solid #EAD9A8":"color:#1F4A38;background:#EDF2EE;border:1px solid #CBD9CE");
+    hd.appendChild(chip);li.appendChild(hd);
     if(x.state==="requested"){
-      var ok=el("button","نجح","btn");
+      var bar=el("div");bar.style.cssText="display:flex;gap:8px;margin-top:10px";
+      var ok=el("button","نجح","btn");ok.style.flex="1";
       ok.onclick=function(){ok.disabled=true;ca("/rest/v1/course_sessions?id=eq."+x.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({state:"passed",decided_at:new Date().toISOString()})}).then(function(){cm("تسجل النجاح، الشهادة تفتحت ✓");lo()}).catch(function(){ok.disabled=false;cm("تعذر")})};
-      var no=el("button","معاود","btn alt");
+      var no=el("button","معاود","btn alt");no.style.flex="1";
       no.onclick=function(){no.disabled=true;ca("/rest/v1/course_sessions?id=eq."+x.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({state:"retry",decided_at:new Date().toISOString()})}).then(function(){cm("تسجل «معاود» — يقدر يطلب جلسة أخرى");lo()}).catch(function(){no.disabled=false;cm("تعذر")})};
-      li.appendChild(ok);li.appendChild(no);
+      bar.appendChild(ok);bar.appendChild(no);li.appendChild(bar);
+      var hint=el("p","نجح = الشهادة تفتح. معاود = ما كاين شهادة و يقدر يطلب جلسة أخرى.");hint.style.cssText="margin:8px 0 0;font-size:12px;color:#7A7A6A";li.appendChild(hint);
     }
     ses.appendChild(li);
   });
