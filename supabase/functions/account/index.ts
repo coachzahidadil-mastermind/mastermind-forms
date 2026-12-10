@@ -109,6 +109,11 @@ Deno.serve(async (req) => {
       if (!o) return json({ error: "no_order" }, 404);
       buyerId = o.buyer_id || undefined;
       if (!buyerId) {
+        const given = String(body.email || "").trim().toLowerCase();
+        if (!o.email && given) {
+          await supa.from("orders").update({ email: given }).eq("id", o.id);
+          o.email = given;
+        }
         if (!o.email) return json({ error: "no_email", need: "add the buyer's email first" }, 400);
         const b = await ensureBuyer(o.email, o.client_name, o.phone);
         if (!b) return json({ error: "bad_email" }, 400);

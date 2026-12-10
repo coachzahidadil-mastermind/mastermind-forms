@@ -64,7 +64,7 @@ input[type=email]:focus-visible{outline:3px solid var(--gold);outline-offset:1px
 </main>
 <script>
 var FN="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/account";
-var Q=new URLSearchParams(location.search),TK=(Q.get("t")||"").trim();
+var Q=new URLSearchParams(location.search),TK=(Q.get("t")||"").trim(),O=(Q.get("o")||"").trim(),OT=(Q.get("t")||"").trim();
 var BOX=document.getElementById("box");
 function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
 function esc(s){return String(s||"").replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
@@ -72,6 +72,33 @@ var AR=["","يناير","فبراير","مارس","أبريل","ماي","يون�
 function fd(iso){if(!iso)return "";var d=new Date(iso);return d.getDate()+" "+AR[d.getMonth()+1]+" "+d.getFullYear()}
 function money(a,c){return a==null?"":Number(a).toLocaleString("fr-MA")+" "+(c==="MAD"?"درهم":(c||""))}
 function fail(title,line){BOX.innerHTML="";var m=el("div",null,"msg");m.appendChild(el("b",title));m.appendChild(el("p",line));BOX.appendChild(m);document.getElementById("sub").textContent=""}
+
+/* ---------- an order link in hand: turn it into an account ---------- */
+function claim(){
+  document.getElementById("title").textContent="افتح حسابك";
+  document.getElementById("sub").textContent="عندك رابط الطلب — دخّل بريدك و نربطو ليك حسابك.";
+  BOX.innerHTML="";
+  var p=el("div",null,"panel");
+  p.appendChild(el("p","البريد الإلكتروني:","num"));
+  var i=document.createElement("input");i.type="email";i.placeholder="البريد الإلكتروني";i.autocomplete="email";i.style.marginTop="8px";
+  p.appendChild(i);
+  var b=el("button","افتح حسابي","btn");b.style.marginTop="12px";
+  var out=el("p","","num");
+  b.onclick=function(){
+    var v=i.value.trim();
+    if(!v){out.textContent="دخّل البريد أولاً.";return}
+    b.disabled=true;b.textContent="...";
+    fetch(FN+"?claim=1",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order_no:O,order_token:OT,email:v})})
+      .then(function(r){return r.json()}).then(function(j){
+        b.disabled=false;b.textContent="افتح حسابي";
+        if(j.error){out.textContent=j.error==="invalid"?"رابط الطلب ماشي صحيح.":"تعذر. تحقق من البريد.";return}
+        if(j.link){location.replace(j.link);return}
+        out.textContent="صيفطنا ليك رابط الدخول على البريد. حلّو من تما.";
+      }).catch(function(){b.disabled=false;b.textContent="افتح حسابي";out.textContent="تعذر الإرسال. عاود جرّب."});
+  };
+  p.appendChild(b);p.appendChild(out);
+  BOX.appendChild(p);
+}
 
 /* ---------- no link yet: ask for the email ---------- */
 function askEmail(){
@@ -156,6 +183,7 @@ function paint(d){
 
 function boot(){
   if(!TK){askEmail();return}
+  if(O&&TK.length===32){claim();return}
   fetch(FN+"?t="+encodeURIComponent(TK),{cache:"no-store"})
     .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
     .then(function(r){

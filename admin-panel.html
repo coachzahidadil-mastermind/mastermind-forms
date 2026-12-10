@@ -201,6 +201,11 @@ details.card summary{padding:2px 0}
   <div id="cd" style="display:none">
     <div class="row" style="margin-top:0"><select id="cf" style="flex:1"><option value="">كل الطلبات</option><option value="awaiting_transfer">في انتظار التحويل</option><option value="proof_sent">تم إرسال إثبات الدفع</option><option value="under_review">قيد التحقق</option><option value="confirmed">تم تأكيد الدفع</option><option value="rejected">مرفوض</option><option value="free_booked">جلسة اكتشاف مجانية (بلا خلاص)</option></select><button class="btn alt" id="cr">تحديث</button><button class="btn alt" id="cx">خروج</button></div>
     <div id="cls" style="margin-top:12px"></div>
+    <details class="card" style="margin-top:14px" id="byd"><summary>الزبائن وحساباتهم</summary>
+      <p>كل زبون عندو حساب واحد كيجمع مشترياته، تقدمه فالدورات، و شهاداتو. الدخول برابط، بلا كلمة سر.</p>
+      <div class="row"><button class="btn alt" id="byr" type="button">تحديث لائحة الزبائن</button></div>
+      <div id="byl" style="margin-top:10px"></div>
+    </details>
     <details class="card" style="margin-top:14px"><summary>ملخص ونسخة احتياطية</summary>
     <div class="row"><button class="btn alt" id="ksm">تحديث الملخص</button><button class="btn" id="kbk">تنزيل نسخة احتياطية (JSON)</button></div>
     <div id="ksr" style="margin-top:10px"></div>
@@ -373,6 +378,51 @@ if(o.status==="proof_sent"){var rb=el("button","قيد التحقق","btn alt");
 if(o.status==="awaiting_transfer"||o.status==="proof_sent"||o.status==="under_review"){var cb=el("button","تأكيد الدفع","btn");cb.onclick=function(){if(confirm("هل وصل المبلغ فعلاً إلى حساب الأكاديمية؟"))pt(o.id,{status:"confirmed",reviewed_at:new Date().toISOString(),rejection_reason:null},"تم تأكيد الدفع ✓")};r.appendChild(cb);
 var jb=el("button","رفض","btn alt");jb.onclick=function(){var why=prompt("سبب الرفض (إلزامي):");if(why&&why.trim())pt(o.id,{status:"rejected",rejection_reason:why.trim(),reviewed_at:new Date().toISOString()},"تم الرفض")};r.appendChild(jb)}
 c.appendChild(r);if(o.status==="rejected"&&o.rejection_reason)c.appendChild(el("p","السبب: "+o.rejection_reason));if(o.status==="confirmed")delivery(c,o);box.appendChild(c)})}).catch(function(){cm("تعذر التحميل. أعد الدخول.")})}
+function byLink(bid,phone,name){
+  return api("/functions/v1/account?mint=1",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+T},body:JSON.stringify({buyer_id:bid})}).then(jn).then(function(j){
+    if(!j.link)throw new Error(j.error||"no_link");
+    return j;
+  });
+}
+function byShow(c,j,phone,name){
+  var w=el("div",null,"msg");w.style.marginTop="8px";
+  var a=document.createElement("a");a.href=j.link;a.textContent="افتح حساب الزبون";a.target="_blank";a.rel="noopener";
+  w.appendChild(a);
+  var wb=el("a","صيفط بالواتساب","btn alt");wb.style.marginInlineStart="8px";wb.target="_blank";wb.rel="noopener";
+  wb.href="https://wa.me/"+intl(phone||"")+"?text="+encodeURIComponent("السلام عليكم "+(name||"")+"، معك المدرب زهيد عادل من أكاديمية ماستر مايند.\nهاد رابط حسابك: مشترياتك، تقدمك فالدورات، و شهاداتك، فبلاصة وحدة و بلا كلمة سر:\n"+j.link);
+  w.appendChild(wb);
+  if(j.emailed)w.appendChild(el("span"," · تصيفط بالبريد",""));
+  c.appendChild(w);
+}
+function byList(){
+  cm("...");
+  ca("/rest/v1/buyers?select=id,email,name,phone,created_at,last_seen_at,orders(order_no,program,status,agreed_amount,course_passes(unit_id),course_finals(matched,of,passed))&order=created_at.desc&limit=200").then(jn).then(function(L){
+    var b=$("byl");b.innerHTML="";cm("");
+    if(!L||!L.length){b.appendChild(el("p","ما كاين حتى زبون بعد. ملي يتأكد طلب عندو بريد، كيبان هنا."));return}
+    L.forEach(function(x){
+      var c=el("div",null,"card");
+      c.appendChild(el("h3",x.name||x.email));
+      c.appendChild(el("p",x.email+(x.phone?" · "+x.phone:"")));
+      var os=x.orders||[],passed=0,units=0,fin=0;
+      os.forEach(function(o){
+        passed+=(o.course_passes||[]).length;
+        var f=(o.course_finals||[])[0];
+        if(f&&f.passed)fin++;
+      });
+      var last=x.last_seen_at?dt(x.last_seen_at):"ما دخلش بعد";
+      c.appendChild(el("p",os.length+" طلب · وحدات مجتازة: "+passed+" · اختبار نهائي ناجح: "+fin+" · آخر دخول: "+last));
+      if(os.length){var ul=el("ul");ul.style.cssText="margin:6px 0 0;padding-inline-start:18px";
+        os.forEach(function(o){var li=el("li",o.program+" — "+o.order_no+" ("+(o.status==="confirmed"?"مؤكد":o.status)+")");ul.appendChild(li)});
+        c.appendChild(ul)}
+      var row=el("div",null,"row");
+      var g=el("button","رابط الحساب","btn alt");
+      g.onclick=function(){g.disabled=true;g.textContent="...";byLink(x.id).then(function(j){g.disabled=false;g.textContent="رابط الحساب";byShow(c,j,x.phone,x.name)}).catch(function(e){g.disabled=false;g.textContent="رابط الحساب";cm("تعذر: "+(e&&e.message||""))})};
+      row.appendChild(g);c.appendChild(row);b.appendChild(c);
+    });
+  }).catch(function(){cm("تعذر تحميل الزبائن")});
+}
+$("byr").onclick=byList;
+
 function liblink(o){return "https://coachzahidadil-mastermind.github.io/mastermind-forms/app/library/?o="+encodeURIComponent(o.order_no)+"&t="+encodeURIComponent(o.access_token)}
 function rmsg(o,link){var h="السلام عليكم "+o.client_name+"، معك المدرب زهيد عادل من أكاديمية ماستر مايند.\n";
 if(link)return h+"تم تأكيد دفعتك لبرنامج "+o.program+"، ومكتبتك واجدة فهاد الرابط:\n"+link+"\nالرابط خاصك أنت، حافظ عليه. إلا وقع ليك مشكل فأي ملف، صيفط ليا هنا.";
@@ -385,6 +435,27 @@ G.forEach(function(x){box.appendChild(el("p","• "+x.title))});
 var lk=el("input");lk.value=L;lk.readOnly=true;lk.dir="ltr";lk.style.marginTop="6px";lk.onclick=function(){lk.select()};box.appendChild(lk);
 var r1=el("div",null,"row");
 var cp=el("button","نسخ رابط المكتبة","btn alt");cp.onclick=function(){try{navigator.clipboard.writeText(L);cm("تنسخ الرابط ✓")}catch(e){lk.select();cm("انسخ الرابط يدوياً")}};r1.appendChild(cp);
+var ab=el("button","حساب الزبون","btn alt");ab.onclick=function(){
+  ab.disabled=true;ab.textContent="...";
+  var go=function(body){
+    return api("/functions/v1/account?mint=1",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+T},body:JSON.stringify(body)}).then(jn);
+  };
+  go({order_no:o.order_no}).then(function(j){
+    ab.disabled=false;ab.textContent="حساب الزبون";
+    if(j.link){byShow(box,j,o.phone,o.client_name);return}
+    if(j.error==="no_email"){
+      var em=prompt("بريد الزبون (باش يتخلق ليه حساب):");
+      if(!em||!em.trim())return;
+      ab.disabled=true;ab.textContent="...";
+      go({order_no:o.order_no,email:em.trim()}).then(function(k){
+        ab.disabled=false;ab.textContent="حساب الزبون";
+        if(k.link)byShow(box,k,o.phone,o.client_name);else cm("تعذر: "+(k.error||""));
+      });
+      return;
+    }
+    cm("تعذر: "+(j.error||""));
+  }).catch(function(){ab.disabled=false;ab.textContent="حساب الزبون";cm("تعذر إنشاء رابط الحساب")});
+};r1.appendChild(ab);
 var wb=el("a","واتساب: إشعار الجاهزية","btn");wb.href="https://wa.me/"+intl(o.phone)+"?text="+encodeURIComponent(rmsg(o,G.length?L:null));wb.target="_blank";wb.rel="noopener";r1.appendChild(wb);
 box.appendChild(r1);
 if(o.ready_notified_at){box.appendChild(el("p","الإشعار تصيفط: "+dt(o.ready_notified_at)))}
