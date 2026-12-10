@@ -132,13 +132,33 @@ Deno.serve(async (req) => {
     .order("idx");
   const finalTotal = (finalQs || []).length;
 
+  const { data: sessions } = preview ? { data: [] as any[] } : await supa
+    .from("course_sessions")
+    .select("id, requested_at, state, decided_at")
+    .eq("order_id", order.id)
+    .eq("course_id", course.id)
+    .order("requested_at", { ascending: false });
+  const lastSession = (sessions || [])[0] || null;
+  const sessionPassed = (sessions || []).find((x: any) => x.state === "passed") || null;
+
   const expected = Number((course as any).units_expected || 0);
   const allActive = (units || []).filter((x: any) => x.is_active);
   const allUnitsPassed =
     allActive.length > 0 &&
     allActive.length >= expected &&
     allActive.every((x: any) => passMap.has(x.id));
-  const certReady = allUnitsPassed && !!finalRow && finalRow.passed === true;
+  const certReady = allUnitsPassed && !!finalRow && finalRow.passed === true && !!sessionPassed;
+
+  // ---------- the private exam session with the coach ----------
+  if (u.searchParams.get("session")) {
+    if (preview) return json({ error: "preview" }, 403);
+    if (!allUnitsPassed || !(finalRow && finalRow.passed)) return json({ error: "locked" }, 403);
+    if (sessionPassed) return json({ ok: true, state: "passed" });
+    if (lastSession && lastSession.state === "requested") return json({ ok: true, state: "requested" });
+    const { error } = await supa.from("course_sessions").insert({ order_id: order.id, course_id: course.id });
+    if (error) return json({ error: "server" }, 500);
+    return json({ ok: true, state: "requested" });
+  }
 
   // ---------- final mastery test (unit nine): 12 written answers, 10 right, legal ones all right ----------
   if (u.searchParams.get("final")) {
@@ -192,7 +212,7 @@ Deno.serve(async (req) => {
       units_expected: expected,
       final_score: finalRow ? finalRow.matched : null,
       final_total: finalTotal,
-      finished_at: eligible ? (finalRow && finalRow.passed_at) || (passes || []).map((p: any) => p.passed_at).sort().pop() : null,
+      finished_at: eligible ? (sessionPassed && sessionPassed.decided_at) || (finalRow && finalRow.passed_at) : null,
     });
   }
 
@@ -322,6 +342,11 @@ Deno.serve(async (req) => {
     course: { title: course.title, subtitle: course.subtitle, program: course.program },
     units_expected: expected,
     annexes: (annexes || []).map((a: any) => ({ id: a.id, idx: a.idx, title: a.title })),
+    session: {
+      passed: !!sessionPassed,
+      state: sessionPassed ? "passed" : lastSession ? lastSession.state : null,
+      decided_at: sessionPassed ? sessionPassed.decided_at : null,
+    },
     certificate_ready: certReady,
     final: {
       exists: finalTotal > 0,

@@ -460,6 +460,25 @@ var wb=el("a","واتساب: إشعار الجاهزية","btn");wb.href="https:
 box.appendChild(r1);
 if(o.ready_notified_at){box.appendChild(el("p","الإشعار تصيفط: "+dt(o.ready_notified_at)))}
 else{var nb=el("button","تم إرسال الإشعار ✓","btn alt");nb.onclick=function(){pt(o.id,{ready_notified_at:new Date().toISOString()},"تسجل الإشعار ✓")};box.appendChild(nb)}
+var ses=el("div",null,"card");ses.style.marginTop="10px";
+ses.appendChild(el("h3","جلسة الاختبار مع المدرب"));
+ca("/rest/v1/course_sessions?order_id=eq."+o.id+"&select=id,requested_at,state,decided_at&order=requested_at.desc").then(jn).then(function(S){
+  if(!S||!S.length){ses.appendChild(el("p","ما كاين حتى طلب جلسة. كيوصل هنا ملي المشتري يكمل الوحدات و الاختبار النهائي."));box.appendChild(ses);return}
+  ses.appendChild(el("p","عدد الطلبات: "+S.length));
+  S.forEach(function(x){
+    var li=el("div",null,"row");li.style.alignItems="center";
+    li.appendChild(el("span",dt(x.requested_at)+" — "+(x.state==="passed"?"نجح":x.state==="retry"?"معاود":"مطلوبة")));
+    if(x.state==="requested"){
+      var ok=el("button","نجح","btn");
+      ok.onclick=function(){ok.disabled=true;ca("/rest/v1/course_sessions?id=eq."+x.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({state:"passed",decided_at:new Date().toISOString()})}).then(function(){cm("تسجل النجاح، الشهادة تفتحت ✓");lo()}).catch(function(){ok.disabled=false;cm("تعذر")})};
+      var no=el("button","معاود","btn alt");
+      no.onclick=function(){no.disabled=true;ca("/rest/v1/course_sessions?id=eq."+x.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({state:"retry",decided_at:new Date().toISOString()})}).then(function(){cm("تسجل «معاود» — يقدر يطلب جلسة أخرى");lo()}).catch(function(){no.disabled=false;cm("تعذر")})};
+      li.appendChild(ok);li.appendChild(no);
+    }
+    ses.appendChild(li);
+  });
+  box.appendChild(ses);
+}).catch(function(){box.appendChild(ses)});
 var d=el("details",null,"card");d.style.marginTop="10px";d.appendChild(el("summary","ربط ملفات بهاد الطلب"));
 var lb=el("div");lb.appendChild(el("p","حل هاد الخانة باش تربط ملفات يدوياً."));d.appendChild(lb);
 d.querySelector("summary").onclick=function(){if(d.dataset.done)return;d.dataset.done="1";
