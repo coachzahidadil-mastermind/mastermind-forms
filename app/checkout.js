@@ -1,0 +1,32 @@
+// Buyer side. One function, so the page and the tests share it.
+// yp.js is loaded from https://youcanpay.com/yp.js and exposes window.yp.
+export async function startCheckout({ orderId, tokenEndpoint, container = '#payment', ypFactory, onState = () => {} }) {
+  const yp = ypFactory || globalThis.yp;
+  if (typeof yp !== 'function') throw new Error('yp.js not loaded');
+  onState('tokenizing');
+
+  const res = await fetch(tokenEndpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ order_id: orderId }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.token) throw new Error(data.error || `tokenize ${res.status}`);
+
+  onState('form');
+  const payment = yp(data.public_key, { locale: 'ar' }).elements({ token: data.token, container });
+  payment.mount();
+
+  // confirm() never rejects. PaymentResult: {status:'succeeded'|'failed', gateway, transaction?, error?}
+  const result = await payment.confirm();
+  if (result && result.status === 'succeeded') {
+    onState('paid');
+    return { ok: true, gateway: result.gateway, transactionId: result.transaction?.id };
+  }
+  onState('failed');
+  return { ok: false, error: result?.error?.message || result?.error?.code || 'payment_failed' };
+}
+
+export function money(mad) {
+  return `${Number(mad).toLocaleString('ar-MA', { minimumFractionDigits: 0 })} درهم`;
+}

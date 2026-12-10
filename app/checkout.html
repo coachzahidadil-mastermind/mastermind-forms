@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>الدفع — MASTERMIND ACADEMY</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background: #f6f5f2; color: #1c1b19; }
+  .wrap { max-width: 460px; margin: 0 auto; padding: 24px 18px 40px; }
+  .card { background: #fff; border: 1px solid #e6e3dc; border-radius: 18px; padding: 20px; box-shadow: 0 10px 30px rgba(20,18,14,.06); }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  .sub { color: #6b665e; font-size: 14px; margin: 0 0 18px; }
+  .row { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px dashed #e6e3dc; font-size: 15px; }
+  .row:first-of-type { border-top: 0; }
+  .total { font-weight: 700; font-size: 18px; }
+  #payment { margin: 16px 0; min-height: 90px; }
+  button { width: 100%; padding: 15px; border: 0; border-radius: 14px; background: #1c1b19; color: #fff; font-size: 17px; font-weight: 600; }
+  button:disabled { opacity: .55; }
+  .state { font-size: 13px; color: #6b665e; text-align: center; margin-top: 10px; min-height: 18px; }
+  .ok { color: #1a7f45; font-weight: 600; }
+  .bad { color: #b3261e; font-weight: 600; }
+  .seal { display: flex; gap: 6px; align-items: center; font-size: 12px; color: #8a8479; margin-top: 14px; justify-content: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>تأكيد الطلب</h1>
+    <p class="sub">الدفع بالبطاقة البنكية، بالدرهم، عبر YouCan Pay.</p>
+    <div class="row"><span>المنتوج</span><span id="item">—</span></div>
+    <div class="row"><span>الاسم</span><span id="buyer">—</span></div>
+    <div class="row total"><span>المجموع</span><span id="total">—</span></div>
+    <div id="payment"></div>
+    <button id="pay">ادفع دابا</button>
+    <div class="state" id="state"></div>
+    <div class="seal">🔒 الدفع كيدار عند YouCan Pay، الكارت ديالك ما كيوصلناش</div>
+  </div>
+</div>
+<script src="https://youcanpay.com/yp.js"></script>
+<script type="module">
+  import { startCheckout, money } from './checkout.js';
+  const params = new URLSearchParams(location.search);
+  const orderId = params.get('order');
+  const state = document.getElementById('state');
+  const btn = document.getElementById('pay');
+  document.getElementById('total').textContent = money(params.get('total') || 490);
+  document.getElementById('item').textContent = params.get('item') || 'الدورة';
+  document.getElementById('buyer').textContent = params.get('name') || '';
+
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    try {
+      const out = await startCheckout({
+        orderId,
+        tokenEndpoint: '/functions/v1/ycp-tokenize',
+        onState: (s) => {
+          if (s === 'paid') { state.className = 'state ok'; state.textContent = 'تسجل الدفع. صيفطنا ليك الإيصال و حلّينا ليك الدورة.'; }
+          else if (s === 'failed') { state.className = 'state bad'; state.textContent = 'ما تسجلش الدفع. عاود جرب ولا بدل الكارت.'; }
+          else { state.className = 'state'; state.textContent = s === 'tokenizing' ? 'كنوجدو الدفع...' : ''; }
+        },
+      });
+      if (!out.ok) btn.disabled = false;
+    } catch (err) {
+      btn.disabled = false;
+      state.className = 'state bad';
+      state.textContent = String(err.message || err);
+    }
+  });
+</script>
+</body>
+</html>
