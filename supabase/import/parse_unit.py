@@ -72,7 +72,7 @@ def parse(path):
     if final:
         section = "q"
         for line in final["lines"]:
-            if line.strip().startswith("### مفتاح التصحيح"):
+            if line.strip().startswith("### مفتاح التصحيح") or line.strip().startswith("### الإجابات"):
                 section = "a"
                 continue
             m = re.match(r"\s*(\d+)[.)]\s*(.+)$", line)

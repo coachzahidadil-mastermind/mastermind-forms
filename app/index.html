@@ -959,13 +959,15 @@ var P=[
 ["الوعي الروحاني","جلسة 60 دقيقة","جلسة هادئة بعيون مفتوحة، بتوجيه وطمأنينة."],
 ["التسويق الشبكي بأخلاق وقيم","مدرسة دون فايلا والمدرسة الحديثة","محور أعمال احترافي لبناء شبكة وعلاقات على أسس سليمة."],
 ["كيف نفهم التغيير؟","عرض من 8 شرائح","الوعي، إعادة البناء، ثم التحول: خريطة لفهم التغيير قبل بدئه."],
-["التسويق الشبكي: من الصفر إلى الاحتراف","سعر الإطلاق","منهج تسع وحدات داخل التطبيق: تسعة اختبارات، اختبار إتقان نهائي، جلسة خاصة مع المدرب، و شهادة إتمام."]
+["التسويق الشبكي: من الصفر إلى الاحتراف","سعر الإطلاق","منهج تسع وحدات داخل التطبيق: تسعة اختبارات، اختبار إتقان نهائي، جلسة خاصة مع المدرب، و شهادة إتمام."],
+["التسويق الرقمي: من الصفر إلى العميل","سعر الإطلاق","منهج تسع وحدات داخل التطبيق: تسعة اختبارات، اختبار إتقان نهائي، جلسة خاصة مع المدرب، و شهادة إتمام."]
 ];
 var Q=["ما الفكرة التي تكررها لنفسك كل يوم، ومن علّمك إياها؟","ماذا كنت ستفعل لو لم تخف من حكم الآخرين؟","ما الشيء الذي تؤجله منذ شهور، وما الثمن الحقيقي للتأجيل؟","متى شعرت آخر مرة أنك أنت بحق؟","ما العادة الصغيرة التي لو داومت عليها 90 يوماً ستغيّر مسارك؟","ما الذي تحتاج أن تسامح نفسك عليه اليوم؟"];
 var $=function(i){return document.getElementById(i)};
 var B="https://coachzahidadil-mastermind.github.io/mastermind-forms/";
-var S2=["paradigm.html","pro.html#selflove","Soutien.html","zawaj.html","pro.html#parenting","ruqiah.html","Network.html","",""];
-var BN=["paradigm","selflove","soutien","zawaj","parenting","ruqiah","network","change",""];
+var S2=["paradigm.html","pro.html#selflove","Soutien.html","zawaj.html","pro.html#parenting","ruqiah.html","Network.html","","",""];
+var BN=["paradigm","selflove","soutien","zawaj","parenting","ruqiah","network","change","",""];
+var POPT='<option value="">اختر البرنامج</option>'+P.map(function(x){return '<option>'+x[0]+'</option>'}).join("");
 function renderP(){$("plist").innerHTML=P.map(function(x,i){return '<details class="card"><summary>'+x[0]+'</summary>'+(BN[i]?'<img class="pb" loading="lazy" src="banner-'+BN[i]+'.jpg" alt="'+x[0]+'">':'')+'<span class="meta">'+x[1]+'</span><p>'+x[2]+'</p><div class="row"><button class="btn" data-p="'+i+'">سجّل في هذا البرنامج</button>'+(S2[i]?'<a class="btn alt" href="'+B+S2[i]+'" target="_blank" rel="noopener">الاستمارة التفصيلية</a>':'')+'</div></details>'}).join("")}
 renderP();
 $("pp").innerHTML='<option value="">اختر البرنامج</option>'+P.map(function(x){return '<option>'+x[0]+'</option>'}).join("");
@@ -1010,12 +1012,14 @@ if(["image/jpeg","image/png","image/webp","application/pdf"].indexOf(f.type)<0){
 var path=o.no+"/"+o.tk+"/"+Date.now()+"."+(f.type==="application/pdf"?"pdf":f.type.split("/")[1]);say("جار الرفع...");
 api("/storage/v1/object/receipts/"+path,{method:"POST",headers:{"Content-Type":f.type},body:f}).then(function(r){if(!r.ok)throw 0;return rpc("register_proof",{p_order_no:o.no,p_token:o.tk,p_file_path:path,p_amount:AMT})}).then(function(ok){if(!ok){say("لم يُقبل الوصل");return}
 say("تم رفع الوصل ✓");ref();wa("السلام عليكم، رفعت وصل التحويل للطلب رقم "+o.no+". يرجى التحقق.")}).catch(function(){say("فشل الرفع")})};
-function applyOffer(o){if(!o)return;var i=-1;P.forEach(function(x,k){if(x[0].indexOf("من الصفر إلى الاحتراف")>=0)i=k});
-if(i<0)return;P[i][1]=o.single+" درهم — "+o.after+" بعد الإطلاق";
-var m=document.querySelectorAll("#plist .meta")[i];if(m)m.textContent=P[i][1];
-var op=$("pp").options[i+1];if(op)op.textContent=P[i][0];
-var lab=document.getElementById("packl");if(lab)lab.textContent="باقة فريق (حتى "+o.seats+" أشخاص) — "+o.pack+" درهم";window.MMSEATS=o.seats}
+function applyPrices(m){if(!m)return;P.forEach(function(x,i){var o=m[x[0]];if(!o||!o.price)return;
+x[1]=o.price+" درهم — "+o.after+" بعد الإطلاق";
+var meta=document.querySelectorAll("#plist .meta")[i];if(meta)meta.textContent=x[1];
+var op=$("pp").options[i+1];if(op)op.textContent=x[0];});
+POPT='<option value="">اختر البرنامج</option>'+P.map(function(x){return '<option>'+x[0]+'</option>'}).join("");}
+function applyOffer(o){if(!o)return;var lab=document.getElementById("packl");if(lab)lab.textContent="باقة فريق (حتى "+o.seats+" أشخاص) — "+o.pack+" درهم";window.MMSEATS=o.seats}
 rpc("get_offer",{}).then(applyOffer).catch(function(){});
+rpc("course_offers",{}).then(applyPrices).catch(function(){});
 $("pp").onchange=function(){var v=$("pp").value||"",isC=v.indexOf("من الصفر إلى الاحتراف")>=0,w=document.getElementById("packw");if(w)w.style.display=isC?"block":"none";if(!isC&&$("packc"))$("packc").checked=false};
 ref();
 var SG=[["الوعي","نقترح أن تبدأ بمكالمة تعارف مع المدرب لتحديد المسار، فهذه المرحلة تقوم على فهم الذات وأنماط التفكير."],["إعادة البناء","نقترح برنامج Paradigm Shift 2.0 الذي يعنى بإعادة بناء المعتقدات والأنماط الفكرية والسلوكية، بعد تأكيد المدرب لمناسبته لك."],["التحول","نقترح أن تحدد مع المدرب خطتك العملية في مكالمة قصيرة، ليختار معك الخدمة الأنسب لحالتك."]];
