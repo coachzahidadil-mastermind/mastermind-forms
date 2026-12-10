@@ -70,3 +70,17 @@ language sql stable security definer set search_path=public as $$
 $$;
 revoke all on function my_buyer_orders(uuid) from public, authenticated, anon;
 grant execute on function my_buyer_orders(uuid) to service_role;
+
+-- the coach reads buyers from the panel; nobody else does
+grant select on buyers to authenticated;
+drop policy if exists buyers_coach_read on buyers;
+create policy buyers_coach_read on buyers for select to authenticated using (is_coach());
+
+-- the coach also reads course passes and finals from the panel
+grant select on course_passes, course_finals, course_progress to authenticated;
+drop policy if exists passes_coach_read on course_passes;
+create policy passes_coach_read on course_passes for select to authenticated using (is_coach());
+drop policy if exists finals_coach_read on course_finals;
+create policy finals_coach_read on course_finals for select to authenticated using (is_coach());
+drop policy if exists progress_coach_read on course_progress;
+create policy progress_coach_read on course_progress for select to authenticated using (is_coach());

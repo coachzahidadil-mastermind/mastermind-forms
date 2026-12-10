@@ -957,13 +957,14 @@ var P=[
 ["تربية الأطفال والمراهقين","استمارة وجلسة تعريفية","أدوات لفهم الأبناء وبناء علاقة قائمة على الثقة والحوار."],
 ["الوعي الروحاني","جلسة 60 دقيقة","جلسة هادئة بعيون مفتوحة، بتوجيه وطمأنينة."],
 ["التسويق الشبكي بأخلاق وقيم","مدرسة دون فايلا والمدرسة الحديثة","محور أعمال احترافي لبناء شبكة وعلاقات على أسس سليمة."],
-["كيف نفهم التغيير؟","عرض من 8 شرائح","الوعي، إعادة البناء، ثم التحول: خريطة لفهم التغيير قبل بدئه."]
+["كيف نفهم التغيير؟","عرض من 8 شرائح","الوعي، إعادة البناء، ثم التحول: خريطة لفهم التغيير قبل بدئه."],
+["التسويق الشبكي: من الصفر إلى الاحتراف","490 درهم — 690 بعد الإطلاق","منهج تسع وحدات داخل التطبيق: تسعة اختبارات، اختبار إتقان نهائي، جلسة خاصة مع المدرب، و شهادة إتمام."]
 ];
 var Q=["ما الفكرة التي تكررها لنفسك كل يوم، ومن علّمك إياها؟","ماذا كنت ستفعل لو لم تخف من حكم الآخرين؟","ما الشيء الذي تؤجله منذ شهور، وما الثمن الحقيقي للتأجيل؟","متى شعرت آخر مرة أنك أنت بحق؟","ما العادة الصغيرة التي لو داومت عليها 90 يوماً ستغيّر مسارك؟","ما الذي تحتاج أن تسامح نفسك عليه اليوم؟"];
 var $=function(i){return document.getElementById(i)};
 var B="https://coachzahidadil-mastermind.github.io/mastermind-forms/";
-var S2=["paradigm.html","pro.html#selflove","Soutien.html","zawaj.html","pro.html#parenting","ruqiah.html","Network.html",""];
-var BN=["paradigm","selflove","soutien","zawaj","parenting","ruqiah","network","change"];
+var S2=["paradigm.html","pro.html#selflove","Soutien.html","zawaj.html","pro.html#parenting","ruqiah.html","Network.html","",""];
+var BN=["paradigm","selflove","soutien","zawaj","parenting","ruqiah","network","change",""];
 $("plist").innerHTML=P.map(function(x,i){return '<details class="card"><summary>'+x[0]+'</summary>'+(BN[i]?'<img class="pb" loading="lazy" src="banner-'+BN[i]+'.jpg" alt="'+x[0]+'">':'')+'<span class="meta">'+x[1]+'</span><p>'+x[2]+'</p><div class="row"><button class="btn" data-p="'+i+'">سجّل في هذا البرنامج</button>'+(S2[i]?'<a class="btn alt" href="'+B+S2[i]+'" target="_blank" rel="noopener">الاستمارة التفصيلية</a>':'')+'</div></details>'}).join("");
 var POPT='<option value="">اختر البرنامج</option>'+P.map(function(x){return '<option>'+x[0]+'</option>'}).join("");
 var qi=0;function nq(){$("q").textContent=Q[qi=(qi+1)%Q.length]}qi=new Date().getDate()%Q.length-1;nq();$("nq").onclick=nq;

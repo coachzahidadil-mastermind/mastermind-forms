@@ -412,7 +412,7 @@ function byList(){
       var last=x.last_seen_at?dt(x.last_seen_at):"ما دخلش بعد";
       c.appendChild(el("p",os.length+" طلب · وحدات مجتازة: "+passed+" · اختبار نهائي ناجح: "+fin+" · آخر دخول: "+last));
       if(os.length){var ul=el("ul");ul.style.cssText="margin:6px 0 0;padding-inline-start:18px";
-        os.forEach(function(o){var li=el("li",o.program+" — "+o.order_no+" ("+(o.status==="confirmed"?"مؤكد":o.status)+")");ul.appendChild(li)});
+        os.forEach(function(o){var li=el("li",o.program+" · "+(o.status==="confirmed"?"مؤكد":o.status));var bd=document.createElement("bdi");bd.dir="ltr";bd.textContent=" "+o.order_no;li.appendChild(bd);ul.appendChild(li)});
         c.appendChild(ul)}
       var row=el("div",null,"row");
       var g=el("button","رابط الحساب","btn alt");
