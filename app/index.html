@@ -1146,7 +1146,7 @@ $("mbcp").onclick=function(){try{navigator.clipboard.writeText(link);mm("تم ا
 $("mbwa").href="https://wa.me/?text="+encodeURIComponent("انضم إلى أكاديمية ماستر مايند عبر رابطي: "+link);
 $("mbpt").textContent=s.points;$("mbrs").textContent="الإحالات: "+s.referrals_total+" (مفعّل: "+s.referrals_active+")";
 ra("my_referrals",{},MT).then(function(L){var b=$("mbrl");b.innerHTML="";L.forEach(function(x){b.appendChild(el("p",x.first_name+" — "+(x.status==="active"?"مفعّل":"قيد المراجعة")))})});
-api("/rest/v1/library_items?select=id,title,description,kind,file_path,external_url&order=created_at.desc",{},MT).then(function(r){return r.json()}).then(function(L){var d=$("mblib"),m=$("mbmed"),ce=$("mbcert");d.innerHTML="";m.innerHTML="";ce.innerHTML="";var nd=0,nm=0,nc=0;
+ra("my_library",{},MT).then(function(L){L=L||[];var d=$("mblib"),m=$("mbmed"),ce=$("mbcert");d.innerHTML="";m.innerHTML="";ce.innerHTML="";var nd=0,nm=0,nc=0;
 L.forEach(function(x){var med=x.kind==="audio"||x.kind==="video";var c=el("div",null,"card");c.appendChild(el("h3",({workbook:"كراسة | ",book:"كتاب | ",audio:"صوتية | ",video:"فيديو | ",certificate:"شهادة | ",other:""})[x.kind]+x.title));if(x.description)c.appendChild(el("p",x.description));
 var box=el("div");c.appendChild(box);var bt=el("button",med?"تشغيل":x.kind==="certificate"?"عرض":"تحميل","btn");bt.onclick=function(){mopen(x,box,bt)};c.appendChild(bt);
 if(x.kind==="certificate"){ce.appendChild(c);nc++}else if(med){m.appendChild(c);nm++}else{d.appendChild(c);nd++}});

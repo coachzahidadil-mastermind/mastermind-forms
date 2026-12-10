@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>مكتبتك | أكاديمية ماستر مايند</title>
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="../icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0F3D2E;--g2:#1B5A44;--gold:#C9A24B;--bg:#F6F0E0;--card:#FFFBF0;--ink:#1B2A24;--mut:#5E6B63;--line:#E3D8BA;color-scheme:light}
+*{box-sizing:border-box}
+html{min-height:100%}
+body{margin:0;min-height:100%;background:radial-gradient(900px 420px at 100% -80px,#C9A24B1f,transparent 70%),var(--bg);color:var(--ink);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.8;padding-bottom:30px}
+header{position:relative;overflow:hidden;padding:26px 20px 34px;background:radial-gradient(420px 200px at 85% -20%,#2C7A5C99,transparent 70%),linear-gradient(160deg,#145139 0%,var(--g) 55%,#082219 100%);border-radius:0 0 26px 26px;color:#fff}
+header::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,transparent,#C9A24B,#F6E3A0,#C9A24B,transparent)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:60px;height:60px;border-radius:16px;border:2px solid var(--gold);background:#fff;object-fit:contain;padding:3px;flex:none}
+.brand b{font-size:19px;display:block;line-height:1.3}
+.brand small{color:var(--gold);letter-spacing:.14em;font-size:11px}
+main{max-width:640px;margin:-14px auto 0;padding:0 16px;position:relative;z-index:2}
+h1{font-size:24px;line-height:1.5;margin:22px 0 4px;color:var(--g)}
+.sub{color:var(--mut);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,61,46,.06),0 8px 22px rgba(15,61,46,.08);border-right:4px solid var(--gold)}
+.card h3{margin:0 0 2px;font-size:17px;color:var(--g)}
+.card p{margin:0 0 8px;color:var(--mut);font-size:14px}
+.kind{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 11px;margin-bottom:8px;background:#C9A24B22;color:#8A6D22;border:1px solid #C9A24B66}
+.btn{display:inline-block;border:0;border-radius:14px;padding:11px 20px;font:inherit;font-weight:700;background:linear-gradient(135deg,#B8923A,#F0D88A 48%,#C9A24B);color:#1B2A24;cursor:pointer;text-decoration:none;box-shadow:0 6px 16px #C9A24B55}
+.btn.alt{background:transparent;box-shadow:none;border:1.5px solid var(--gold);color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px;color:var(--ink)}
+.msg b{color:var(--g)}
+.foot{margin:26px 0 0;text-align:center;color:var(--mut);font-size:12.5px;line-height:1.9}
+.foot a{color:var(--g2)}
+.spin{color:var(--mut);padding:24px 0;text-align:center}
+@media (prefers-color-scheme:dark){:root{--g:#0B2A20;--bg:#0E1713;--card:#16241D;--ink:#EFE8D2;--mut:#A7B3AB;--line:#2A3B32}body{background:var(--bg)}h1,.card h3{color:var(--gold)}.kind{background:#C9A24B22;color:#E8CE8A}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img class="logo" src="../logo.png" alt="شعار أكاديمية ماستر مايند">
+    <div><b>أكاديمية ماستر مايند</b><small>LEARN · TRANSFORM · ACHIEVE</small></div>
+  </div>
+</header>
+<main>
+  <h1>مكتبتك</h1>
+  <p class="sub" id="sub">كنقراو فالمكتبة…</p>
+  <div id="box"><div class="spin">جار التحميل…</div></div>
+  <p class="foot">هاد الرابط خاصك أنت ومرتبط بطلبك. إلا وقع ليك مشكل، تواصل مع المدرب.<br><a id="wa" href="https://wa.me/212665112789" target="_blank" rel="noopener">واتساب المدرب</a></p>
+</main>
+<script>
+var FN="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/library";
+var Q=new URLSearchParams(location.search),O=(Q.get("o")||"").trim(),T=(Q.get("t")||"").trim();
+var KIND={book:"كتاب",workbook:"كراسة",audio:"صوتية",video:"فيديو",certificate:"شهادة",other:"ملف"};
+function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function fail(title,line){
+  var b=document.getElementById("box");b.innerHTML="";
+  var m=el("div",null,"msg");
+  m.appendChild(el("b",title));m.appendChild(el("p",line));b.appendChild(m);
+  document.getElementById("sub").textContent="";
+}
+function itemUrl(id){return FN+"?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)+"&item="+encodeURIComponent(id)}
+function render(d){
+  var b=document.getElementById("box");b.innerHTML="";
+  var name=(d.order&&d.order.name)||"",prog=(d.order&&d.order.program)||"";
+  document.getElementById("sub").textContent=(name?name+" — ":"")+(prog||"");
+  if(!d.items.length){
+    var m=el("div",null,"msg");
+    m.appendChild(el("b","ما كاين حتى ملف فهاد المكتبة دابا"));
+    m.appendChild(el("p","طلبك مؤكد. إلا كان برنامجك فيه ملفات، غادي تبان هنا أوتوماتيكياً. إلا بقا خاوي، المدرب غادي يتواصل معاك."));
+    b.appendChild(m);return;
+  }
+  d.items.forEach(function(x){
+    var c=el("div",null,"card");
+    c.appendChild(el("span",KIND[x.kind]||"ملف","kind"));
+    c.appendChild(el("h3",x.title));
+    if(x.description)c.appendChild(el("p",x.description));
+    var a=el("a",x.kind==="audio"||x.kind==="video"?"تشغيل":"تحميل","btn");
+    a.href=itemUrl(x.id);a.target="_blank";a.rel="noopener";
+    c.appendChild(a);
+    b.appendChild(c);
+  });
+}
+if(!O||!T){fail("الرابط ناقص","خاص هاد الرابط يكون فيه رقم الطلب والرمز ديالك. حل الرابط اللي وصلك من المدرب.");}
+else{
+  fetch(FN+"?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T),{cache:"no-store"})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+    .then(function(r){
+      if(r.ok&&r.j.ok)return render(r.j);
+      if(r.j&&r.j.error==="not_confirmed")return fail("الطلب مازال ما تأكدش","مكتبتك كتفتح من بعد ما يتأكد الدفع. إلا كنت خلصت، صيفط لينا وصل التحويل.");
+      if(r.j&&r.j.error==="invalid")return fail("الرابط ماشي صحيح","تحقق من الرابط اللي وصلك، ولا طلب رابطاً جديد من المدرب.");
+      fail("تعذر فتح المكتبة","وقع مشكل فالاتصال. عاود جرّب من بعد شوية.");
+    })
+    .catch(function(){fail("تعذر فتح المكتبة","تحقق من الاتصال بالإنترنت وعاود جرّب.")});
+}
+</script>
+</body>
+</html>

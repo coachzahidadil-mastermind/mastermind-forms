@@ -199,7 +199,7 @@ details.card summary{padding:2px 0}
     <div class="row"><button class="btn" id="cg">دخول</button><button class="btn alt" id="cfp">نسيت كلمة السر</button></div>
   </div>
   <div id="cd" style="display:none">
-    <div class="row" style="margin-top:0"><select id="cf" style="flex:1"><option value="awaiting_transfer">في انتظار التحويل</option><option value="proof_sent">تم إرسال إثبات الدفع</option><option value="under_review">قيد التحقق</option><option value="confirmed">تم تأكيد الدفع</option><option value="rejected">مرفوض</option><option value="free_booked">جلسة اكتشاف مجانية (بلا خلاص)</option></select><button class="btn alt" id="cr">تحديث</button><button class="btn alt" id="cx">خروج</button></div>
+    <div class="row" style="margin-top:0"><select id="cf" style="flex:1"><option value="">كل الطلبات</option><option value="awaiting_transfer">في انتظار التحويل</option><option value="proof_sent">تم إرسال إثبات الدفع</option><option value="under_review">قيد التحقق</option><option value="confirmed">تم تأكيد الدفع</option><option value="rejected">مرفوض</option><option value="free_booked">جلسة اكتشاف مجانية (بلا خلاص)</option></select><button class="btn alt" id="cr">تحديث</button><button class="btn alt" id="cx">خروج</button></div>
     <div id="cls" style="margin-top:12px"></div>
     <details class="card" style="margin-top:14px"><summary>ملخص ونسخة احتياطية</summary>
     <div class="row"><button class="btn alt" id="ksm">تحديث الملخص</button><button class="btn" id="kbk">تنزيل نسخة احتياطية (JSON)</button></div>
@@ -238,7 +238,7 @@ details.card summary{padding:2px 0}
     <details class="card"><summary>مكتبة الأعضاء (الكراسة والكتب)</summary>
     <label for="klt">العنوان</label><input id="klt"><label for="kld">الوصف (اختياري)</label><input id="kld">
     <label for="klk">النوع</label><select id="klk"><option value="workbook">كراسة الزبون</option><option value="book">كتاب</option><option value="audio">محاضرة صوتية</option><option value="video">فيديو</option><option value="certificate">شهادة / ديبلوم (للأعضاء فقط)</option><option value="other">ملف آخر</option></select>
-    <label for="klf">الملف (PDF أو EPUB أو DOCX أو MP3 أو M4A أو MP4، حتى 50MB)</label><input id="klf" type="file" accept=".pdf,.epub,.docx,.mp3,.m4a,.mp4,.webm,image/jpeg,image/png,audio/*,video/mp4,video/webm">
+    <label for="klp">البرنامج (اختياري: الملف كيتسلّم أوتوماتيكياً لطلبات هاد البرنامج)</label><input id="klp" list="klpl" placeholder="اختار ولا كتب اسم البرنامج"><datalist id="klpl"><option value="Paradigm Shift 2.0 (برنامج النخبة)"></option><option value="رحلة المصالحة مع النفس"></option><option value="المرافقة بعد الفقد"></option><option value="بروتوكول المشاكل الأسرية"></option><option value="تربية الأطفال والمراهقين"></option><option value="الوعي الروحاني"></option><option value="التسويق الشبكي بأخلاق وقيم"></option><option value="كيف نفهم التغيير؟"></option></datalist><label for="klf">الملف (PDF أو EPUB أو DOCX أو MP3 أو M4A أو MP4، حتى 50MB)</label><input id="klf" type="file" accept=".pdf,.epub,.docx,.mp3,.m4a,.mp4,.webm,image/jpeg,image/png,audio/*,video/mp4,video/webm">
     <label for="klx">أو رابط فيديو (يوتيوب «غير مدرج» أو Vimeo) بدل رفع ملف</label><input id="klx" type="url" placeholder="https://">
     <div class="row"><button class="btn" id="klu">إضافة</button></div><div id="kll" style="margin-top:10px"></div>
     </details>
@@ -331,11 +331,11 @@ if(m.status!=="active"){var a=el("button","تفعيل","btn");a.onclick=function
 if(m.status==="active"){var sp=el("button","إيقاف","btn alt");sp.onclick=function(){if(confirm("إيقاف هذا العضو؟"))mpatch(m.user_id,{status:"suspended"})};r.appendChild(sp);
 var pb=el("button","تعديل النقاط","btn alt");pb.onclick=function(){var v=parseInt(prompt("عدد النقاط (يمكن أن يكون سالباً):"),10);if(!v)return;var why=prompt("السبب (إلزامي):");if(!why||why.trim().length<2)return;ca("/rest/v1/points_ledger",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({member_id:m.user_id,points:v,reason:why.trim()})}).then(function(x){if(!x.ok)throw 0;cm("تم ✓");lm()}).catch(function(){cm("فشل")})};r.appendChild(pb)}
 c.appendChild(r);b.appendChild(c)})}).catch(function(){cm("تعذر تحميل الأعضاء")})}
-function ll(){ca("/rest/v1/library_items?select=*&order=created_at.desc").then(function(r){return r.json()}).then(function(L){var b=$("kll");b.innerHTML="";L.forEach(function(x){var c=el("div",null,"card");c.appendChild(el("h3",x.title));c.appendChild(el("p",x.kind+(x.is_active?"":" · مخفي")));var r=el("div",null,"row");
+function ll(){ca("/rest/v1/library_items?select=*&order=created_at.desc").then(function(r){return r.json()}).then(function(L){var b=$("kll");b.innerHTML="";L.forEach(function(x){var c=el("div",null,"card");c.appendChild(el("h3",x.title));c.appendChild(el("p",x.kind+(x.program?" · "+x.program:"")+(x.is_active?"":" · مخفي")));var r=el("div",null,"row");
 var h=el("button",x.is_active?"إخفاء":"إظهار","btn alt");h.onclick=function(){ca("/rest/v1/library_items?id=eq."+x.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({is_active:!x.is_active})}).then(ll)};r.appendChild(h);
 var d=el("button","حذف","btn alt");d.onclick=function(){if(!confirm("حذف الملف نهائياً؟"))return;ca("/storage/v1/object/library/"+x.file_path,{method:"DELETE"}).then(function(){return ca("/rest/v1/library_items?id=eq."+x.id,{method:"DELETE"})}).then(function(){ll()})};r.appendChild(d);c.appendChild(r);b.appendChild(c)})})}
 $("klu").onclick=function(){var f=$("klf").files[0],t=$("klt").value.trim(),xu=$("klx").value.trim();if(t.length<2||(!f&&!xu)){cm("أدخل العنوان واختر ملفاً أو ضع رابطاً");return}
-function ins(path,url){return ca("/rest/v1/library_items",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({title:t,description:$("kld").value.trim()||null,kind:$("klk").value,file_path:path,external_url:url})}).then(function(r){if(!r.ok)throw 0;cm("تمت الإضافة ✓");$("klt").value="";$("kld").value="";$("klf").value="";$("klx").value="";ll()})}
+function ins(path,url){return ca("/rest/v1/library_items",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({title:t,description:$("kld").value.trim()||null,kind:$("klk").value,program:$("klp").value.trim()||null,file_path:path,external_url:url})}).then(function(r){if(!r.ok)throw 0;cm("تمت الإضافة ✓");$("klt").value="";$("kld").value="";$("klp").value="";$("klf").value="";$("klx").value="";ll()})}
 if(xu){if(!/^https:\/\//.test(xu)){cm("الرابط يجب أن يبدأ بـ https://");return}ins(null,xu).catch(function(){cm("فشل الحفظ")});return}
 if(f.size>50*1024*1024){cm("الملف أكبر من 50MB. للفيديوهات الكبيرة استعمل رابط يوتيوب أو Vimeo");return}
 var ext=(f.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"bin",path=Date.now()+"-"+Math.floor(Math.random()*1e6)+"."+ext;cm("جار الرفع...");
@@ -363,16 +363,44 @@ $("cg").onclick=function(){cm("...");api("/auth/v1/token?grant_type=password",{m
 $("cx").onclick=function(){T=null;$("cd").style.display="none";$("cl").style.display="block";$("cls").innerHTML=""};
 $("cr").onclick=lo;$("cf").onchange=lo;
 function pt(id,b,msg){ca("/rest/v1/orders?id=eq."+id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;cm(msg||"تم ✓");lo()}).catch(function(){cm("فشل الحفظ")})}
-function lo(){cm("...");ca("/rest/v1/orders?select=*,payment_proofs(file_path,amount,sent_at)&order=created_at.desc&status=eq."+$("cf").value).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(L){cm(L.length?"":"لا توجد طلبات");var box=$("cls");box.innerHTML="";L.forEach(function(o){var c=el("div",null,"card");c.appendChild(el("h3",o.client_name+" — "+o.order_no));
+function lo(){cm("...");var SF=$("cf").value?("&status=eq."+encodeURIComponent($("cf").value)):"";ca("/rest/v1/orders?select=*,payment_proofs(file_path,amount,sent_at),library_grants(item_id,library_items(id,title,kind))&order=created_at.desc"+SF).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(L){cm(L.length?"":"لا توجد طلبات");var box=$("cls");box.innerHTML="";L.forEach(function(o){var c=el("div",null,"card");c.appendChild(el("h3",o.client_name+" — "+o.order_no));
 c.appendChild(el("p",o.program+" · "+new Date(o.created_at).toLocaleDateString("fr-FR")));
 var ph=el("a",o.phone,"btn alt");ph.href="tel:"+o.phone.replace(/[^+\d]/g,"");c.appendChild(ph);var wb=el("a","واتساب العميل","btn alt");wb.href="https://wa.me/"+intl(o.phone)+"?text="+encodeURIComponent(wmsg(o));wb.target="_blank";wb.rel="noopener";c.appendChild(wb);
 var am=el("input");am.type="number";am.inputMode="decimal";am.placeholder="المبلغ المتفق عليه (MAD)";am.value=o.agreed_amount==null?"":o.agreed_amount;am.style.marginTop="8px";c.appendChild(am);
 var r=el("div",null,"row");var sb=el("button","حفظ المبلغ","btn alt");sb.onclick=function(){var v=parseFloat(am.value);if(isNaN(v)||v<0){cm("مبلغ غير صالح");return}pt(o.id,{agreed_amount:v},"حُفظ المبلغ ✓")};r.appendChild(sb);
 var P=o.payment_proofs||[];if(P.length){P.sort(function(a,b){return a.sent_at<b.sent_at?1:-1});var vb=el("button","عرض الوصل","btn alt");vb.onclick=function(){var w=window.open("","_blank");ca("/storage/v1/object/sign/receipts/"+P[0].file_path,{method:"POST",body:JSON.stringify({expiresIn:300})}).then(function(x){return x.json()}).then(function(j){if(!j.signedURL)throw 0;w.location=SB+"/storage/v1"+j.signedURL}).catch(function(){if(w)w.close();cm("تعذر فتح الوصل")})};r.appendChild(vb)}
 if(o.status==="proof_sent"){var rb=el("button","قيد التحقق","btn alt");rb.onclick=function(){pt(o.id,{status:"under_review"})};r.appendChild(rb)}
-if(o.status==="proof_sent"||o.status==="under_review"){var cb=el("button","تأكيد الدفع","btn");cb.onclick=function(){if(confirm("هل وصل المبلغ فعلاً إلى حساب الأكاديمية؟"))pt(o.id,{status:"confirmed",reviewed_at:new Date().toISOString(),rejection_reason:null},"تم تأكيد الدفع ✓")};r.appendChild(cb);
+if(o.status==="awaiting_transfer"||o.status==="proof_sent"||o.status==="under_review"){var cb=el("button","تأكيد الدفع","btn");cb.onclick=function(){if(confirm("هل وصل المبلغ فعلاً إلى حساب الأكاديمية؟"))pt(o.id,{status:"confirmed",reviewed_at:new Date().toISOString(),rejection_reason:null},"تم تأكيد الدفع ✓")};r.appendChild(cb);
 var jb=el("button","رفض","btn alt");jb.onclick=function(){var why=prompt("سبب الرفض (إلزامي):");if(why&&why.trim())pt(o.id,{status:"rejected",rejection_reason:why.trim(),reviewed_at:new Date().toISOString()},"تم الرفض")};r.appendChild(jb)}
-c.appendChild(r);if(o.status==="rejected"&&o.rejection_reason)c.appendChild(el("p","السبب: "+o.rejection_reason));box.appendChild(c)})}).catch(function(){cm("تعذر التحميل. أعد الدخول.")})}
+c.appendChild(r);if(o.status==="rejected"&&o.rejection_reason)c.appendChild(el("p","السبب: "+o.rejection_reason));if(o.status==="confirmed")delivery(c,o);box.appendChild(c)})}).catch(function(){cm("تعذر التحميل. أعد الدخول.")})}
+function liblink(o){return "https://coachzahidadil-mastermind.github.io/mastermind-forms/app/library/?o="+encodeURIComponent(o.order_no)+"&t="+encodeURIComponent(o.access_token)}
+function rmsg(o,link){var h="السلام عليكم "+o.client_name+"، معك المدرب زهيد عادل من أكاديمية ماستر مايند.\n";
+if(link)return h+"تم تأكيد دفعتك لبرنامج "+o.program+"، ومكتبتك واجدة فهاد الرابط:\n"+link+"\nالرابط خاصك أنت، حافظ عليه. إلا وقع ليك مشكل فأي ملف، صيفط ليا هنا.";
+return h+"تم تأكيد دفعتك لبرنامج "+o.program+". غادي نتواصل معاك لتحديد الموعد."}
+function delivery(c,o){
+var G=(o.library_grants||[]).map(function(g){return g.library_items}).filter(Boolean),L=liblink(o);
+var box=el("div");box.style.marginTop="10px";box.style.borderTop="1px dashed var(--line)";box.style.paddingTop="10px";
+var st=el("p",G.length?("التسليم: "+G.length+" ملف فمكتبة العميل ✓"):"التسليم: ما كاين حتى ملف مرتبط بهاد البرنامج");st.style.fontWeight="700";box.appendChild(st);
+G.forEach(function(x){box.appendChild(el("p","• "+x.title))});
+var lk=el("input");lk.value=L;lk.readOnly=true;lk.dir="ltr";lk.style.marginTop="6px";lk.onclick=function(){lk.select()};box.appendChild(lk);
+var r1=el("div",null,"row");
+var cp=el("button","نسخ رابط المكتبة","btn alt");cp.onclick=function(){try{navigator.clipboard.writeText(L);cm("تنسخ الرابط ✓")}catch(e){lk.select();cm("انسخ الرابط يدوياً")}};r1.appendChild(cp);
+var wb=el("a","واتساب: إشعار الجاهزية","btn");wb.href="https://wa.me/"+intl(o.phone)+"?text="+encodeURIComponent(rmsg(o,G.length?L:null));wb.target="_blank";wb.rel="noopener";r1.appendChild(wb);
+box.appendChild(r1);
+if(o.ready_notified_at){box.appendChild(el("p","الإشعار تصيفط: "+dt(o.ready_notified_at)))}
+else{var nb=el("button","تم إرسال الإشعار ✓","btn alt");nb.onclick=function(){pt(o.id,{ready_notified_at:new Date().toISOString()},"تسجل الإشعار ✓")};box.appendChild(nb)}
+var d=el("details",null,"card");d.style.marginTop="10px";d.appendChild(el("summary","ربط ملفات بهاد الطلب"));
+var lb=el("div");lb.appendChild(el("p","حل هاد الخانة باش تربط ملفات يدوياً."));d.appendChild(lb);
+d.querySelector("summary").onclick=function(){if(d.dataset.done)return;d.dataset.done="1";
+ca("/rest/v1/library_items?select=id,title,kind,program,is_active&order=created_at.desc").then(function(r){return r.json()}).then(function(LI){
+lb.innerHTML="";if(!LI.length){lb.appendChild(el("p","المكتبة خاوية. زيد ملف من خانة «المكتبة» فوق."));return}
+var have={};(o.library_grants||[]).forEach(function(g){have[g.item_id]=1});
+LI.forEach(function(x){var row=el("div",null,"row");row.style.alignItems="center";row.appendChild(el("span",x.title+(x.program?" · "+x.program:"")));
+var b=el("button",have[x.id]?"فكّ الربط":"ربط","btn alt");
+b.onclick=function(){var req=have[x.id]?ca("/rest/v1/library_grants?order_id=eq."+o.id+"&item_id=eq."+x.id,{method:"DELETE"}):ca("/rest/v1/library_grants",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({order_id:o.id,item_id:x.id,source:"manual"})});
+req.then(function(r){if(!r.ok)throw 0;cm("تم ✓");lo()}).catch(function(){cm("فشل")})};
+row.appendChild(b);lb.appendChild(row)})}).catch(function(){lb.textContent="تعذر التحميل"})};
+c.appendChild(box);c.appendChild(d)}
 function lb(){ca("/rest/v1/bank_settings?id=eq.1&select=*").then(function(r){return r.json()}).then(function(a){var b=a[0]||{};$("bh").value=b.account_holder||"";$("bn").value=b.bank_name||"";$("br").value=b.rib||"";$("bi").value=b.iban||"";$("bs").value=b.swift||"";$("bt").value=b.note||""})}
 $("bsv").onclick=function(){ca("/rest/v1/bank_settings?id=eq.1",{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({account_holder:$("bh").value.trim()||null,bank_name:$("bn").value.trim()||null,rib:$("br").value.trim()||null,iban:$("bi").value.trim()||null,swift:$("bs").value.trim()||null,note:$("bt").value.trim()||null})}).then(function(r){cm(r.ok?"حُفظت معلومات الحساب ✓":"فشل الحفظ")})};
 </script>
