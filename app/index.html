@@ -1029,7 +1029,7 @@ document.querySelectorAll("[data-sg]").forEach(function(b){b.onclick=function(){
    وإذا تعذّر الوصول إليه، يرجع التطبيق إلى قاعدة البيانات كما كان. */
 var SITE="https://mastermind-academy.pages.dev",FEEDU=SITE+"/blog-feed.json",FEEDP=null,FD=[];
 function cov(p){return SB+"/storage/v1/object/public/blog/"+p}
-function cimg(p,alt){var i=document.createElement("img");i.src=/^https?:/.test(p)?p:cov(p);i.alt=alt||"";i.loading="lazy";i.style.cssText="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px";return i}
+function cimg(p,alt){var i=document.createElement("img");i.src=/^https?:/.test(p)?p:cov(p);i.alt=alt||"";i.loading="lazy";i.decoding="async";i.style.cssText="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px;background:#0F3D2E14";i.onerror=function(){i.style.display="none"};return i}
 var AR=null;
 function dt(x){var d=new Date(x);return("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear()}
 var BS={q:"",cat:"",off:0,n:10,more:false};
