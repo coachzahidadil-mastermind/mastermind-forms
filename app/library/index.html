@@ -53,7 +53,7 @@ h1{font-size:24px;line-height:1.5;margin:22px 0 4px;color:var(--g)}
 <script>
 var FN="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/library";
 var Q=new URLSearchParams(location.search),O=(Q.get("o")||"").trim(),T=(Q.get("t")||"").trim();
-var KIND={book:"كتاب",workbook:"كراسة",audio:"صوتية",video:"فيديو",certificate:"شهادة",other:"ملف"};
+var KIND={book:"كتاب",workbook:"كراسة",audio:"صوتية",video:"فيديو",certificate:"شهادة",course:"دورة",other:"ملف"};
 function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
 function fail(title,line){
   var b=document.getElementById("box");b.innerHTML="";
@@ -77,8 +77,10 @@ function render(d){
     c.appendChild(el("span",KIND[x.kind]||"ملف","kind"));
     c.appendChild(el("h3",x.title));
     if(x.description)c.appendChild(el("p",x.description));
-    var a=el("a",x.kind==="audio"||x.kind==="video"?"تشغيل":"تحميل","btn");
-    a.href=itemUrl(x.id);a.target="_blank";a.rel="noopener";
+    var isCourse=x.kind==="course";
+    var a=el("a",isCourse?"افتح الدورة":(x.kind==="audio"||x.kind==="video"?"تشغيل":"تحميل"),"btn");
+    a.href=isCourse?("../course/?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)):itemUrl(x.id);
+    a.target="_blank";a.rel="noopener";
     c.appendChild(a);
     b.appendChild(c);
   });

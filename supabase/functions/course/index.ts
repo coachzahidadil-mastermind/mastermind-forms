@@ -1,0 +1,284 @@
+// Course reader endpoint.
+// GET  ?o=<order>&t=<token>              -> course structure + this order's progress
+// GET  ?o&t&lesson=<id>                  -> one lesson (body) + neighbours
+// POST ?o&t&done=<lesson id>             -> mark a lesson finished
+// POST ?o&t&unit=<unit id>  {answers:[]} -> grade the unit check, record the pass
+// GET  ?o&t&cert=1                       -> certificate data, only when every unit is passed
+// Access: the order must hold the library_grants row for the course's library item.
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+};
+const supa = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+  auth: { persistSession: false },
+});
+const json = (b: unknown, s = 200) =>
+  new Response(JSON.stringify(b), {
+    status: s,
+    headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+
+const PASS_RATIO = 0.7;
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  const u = new URL(req.url);
+  const o = (u.searchParams.get("o") || "").trim().toUpperCase();
+  const t = (u.searchParams.get("t") || "").trim().toLowerCase();
+  const lessonId = (u.searchParams.get("lesson") || "").trim();
+  const doneId = (u.searchParams.get("done") || "").trim();
+  const unitId = (u.searchParams.get("unit") || "").trim();
+  const cert = u.searchParams.get("cert");
+  if (!o || !t) return json({ error: "missing" }, 400);
+
+  const { data: order } = await supa
+    .from("orders")
+    .select("id, order_no, client_name, program, status")
+    .eq("order_no", o)
+    .eq("access_token", t)
+    .maybeSingle();
+  if (!order) return json({ error: "invalid" }, 401);
+  if (order.status !== "confirmed") return json({ error: "not_confirmed", status: order.status }, 403);
+
+  // which course does this order own? (grant on the course's library item)
+  const { data: grants } = await supa
+    .from("library_grants")
+    .select("item_id, library_items(id, title, kind, is_active)")
+    .eq("order_id", order.id);
+  const itemIds = (grants || [])
+    .filter((g: any) => g.library_items && g.library_items.is_active && g.library_items.kind === "course")
+    .map((g: any) => g.item_id);
+  if (!itemIds.length) return json({ error: "no_course" }, 403);
+
+  const { data: course } = await supa
+    .from("courses")
+    .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected")
+    .in("library_item_id", itemIds)
+    .eq("is_active", true)
+    .maybeSingle();
+  if (!course) return json({ error: "no_course" }, 403);
+
+  const { data: units } = await supa
+    .from("course_units")
+    .select("id, idx, title, summary, is_active")
+    .eq("course_id", course.id)
+    .eq("is_active", true)
+    .order("idx");
+  const { data: lessons } = await supa
+    .from("course_lessons")
+    .select("id, unit_id, idx, title")
+    .in("unit_id", (units || []).map((x: any) => x.id))
+    .order("idx");
+  const { data: done } = await supa.from("course_progress").select("lesson_id").eq("order_id", order.id);
+  const { data: passes } = await supa.from("course_passes").select("unit_id, score, total").eq("order_id", order.id);
+  const doneSet = new Set((done || []).map((d: any) => d.lesson_id));
+  const passMap = new Map((passes || []).map((p: any) => [p.unit_id, p]));
+
+  // ---------- certificate ----------
+  const { data: finalRow } = await supa
+    .from("course_finals")
+    .select("matched, of, passed, passed_at")
+    .eq("order_id", order.id)
+    .eq("course_id", course.id)
+    .maybeSingle();
+  const { data: finalQs } = await supa
+    .from("course_final_questions")
+    .select("id, idx, prompt, answer_text, must_pass")
+    .eq("course_id", course.id)
+    .order("idx");
+  const finalTotal = (finalQs || []).length;
+
+  const expected = Number((course as any).units_expected || 0);
+  const allActive = (units || []).filter((x: any) => x.is_active);
+  const allUnitsPassed =
+    allActive.length > 0 &&
+    allActive.length >= expected &&
+    allActive.every((x: any) => passMap.has(x.id));
+  const certReady = allUnitsPassed && !!finalRow && finalRow.passed === true;
+
+  // ---------- final mastery test (unit nine): 12 written answers, 10 right, legal ones all right ----------
+  if (u.searchParams.get("final")) {
+    if (req.method === "POST") {
+      const body = await req.json().catch(() => ({}));
+      const answers: string[] = Array.isArray(body.answers) ? body.answers.map((a: any) => String(a || "").trim()) : [];
+      if (!finalTotal) return json({ error: "no_final" }, 400);
+      if (!allUnitsPassed) return json({ error: "locked" }, 403);
+      if (answers.length !== finalTotal || answers.some((a) => a.length < 25))
+        return json({ error: "answers_incomplete", need: finalTotal, min_chars: 25 }, 400);
+      const revealed = (finalQs || []).map((q: any) => ({ idx: q.idx, prompt: q.prompt, answer: q.answer_text, must_pass: q.must_pass }));
+      const matched = typeof body.matched === "number" ? Math.max(0, Math.min(finalTotal, Math.round(body.matched))) : null;
+      const legalOk = body.legal_ok === true;
+      await supa.from("course_attempts").insert({
+        order_id: order.id, unit_id: null, answers, matched, of: finalTotal,
+      }).then(() => {}, () => {});
+      if (matched === null) return json({ ok: true, revealed, total: finalTotal, matched: null, passed: false, need_review: true });
+      const need = Math.ceil(finalTotal * 10 / 12);
+      const passed = matched >= need && legalOk;
+      if (passed) {
+        await supa.from("course_finals").upsert(
+          { order_id: order.id, course_id: course.id, matched, of: finalTotal, legal_ok: legalOk, passed: true, passed_at: new Date().toISOString() },
+          { onConflict: "order_id,course_id" },
+        );
+      }
+      return json({ ok: true, revealed, total: finalTotal, matched, legal_ok: legalOk, need, passed });
+    }
+    if (!finalTotal) return json({ error: "no_final" }, 400);
+    if (!allUnitsPassed) return json({ error: "locked" }, 403);
+    return json({
+      ok: true,
+      course: { title: course.title },
+      total: finalTotal,
+      questions: (finalQs || []).map((q: any) => ({ id: q.id, idx: q.idx, prompt: q.prompt, must_pass: q.must_pass })),
+      passed: !!(finalRow && finalRow.passed),
+      score: finalRow ? finalRow.matched : null,
+    });
+  }
+
+  if (cert) {
+    const all = allActive;
+    const eligible = certReady;
+    return json({
+      ok: true,
+      eligible,
+      name: order.client_name,
+      order_no: order.order_no,
+      course: { title: course.title, subtitle: course.subtitle },
+      units: all.length,
+      units_expected: expected,
+      final_score: finalRow ? finalRow.matched : null,
+      final_total: finalTotal,
+      finished_at: eligible ? (finalRow && finalRow.passed_at) || (passes || []).map((p: any) => p.passed_at).sort().pop() : null,
+    });
+  }
+
+  // ---------- unit check: written answers, model answers revealed, pass at 5 of 6 ----------
+  if (req.method === "POST" && unitId) {
+    const body = await req.json().catch(() => ({}));
+    const answers: string[] = Array.isArray(body.answers) ? body.answers.map((a: any) => String(a || "").trim()) : [];
+    const { data: qs } = await supa
+      .from("course_questions")
+      .select("id, idx, prompt, answer_text")
+      .eq("unit_id", unitId)
+      .order("idx");
+    if (!qs || !qs.length) return json({ error: "no_check" }, 400);
+    const total = qs.length;
+    if (answers.length !== total || answers.some((a) => a.length < 25))
+      return json({ error: "answers_incomplete", need: total, min_chars: 25 }, 400);
+
+    const matched = typeof body.matched === "number" ? Math.max(0, Math.min(total, Math.round(body.matched))) : null;
+    const revealed = qs.map((q: any) => ({ idx: q.idx, prompt: q.prompt, answer: q.answer_text }));
+    await supa.from("course_attempts").insert({
+      order_id: order.id, unit_id: unitId, answers, matched, of: total,
+    });
+    if (matched === null) return json({ ok: true, revealed, total, matched: null, passed: false, need_review: true });
+
+    const passed = matched >= Math.ceil(total * 0.8);
+    if (passed) {
+      await supa.from("course_passes").upsert(
+        { order_id: order.id, unit_id: unitId, score: matched, total, matched, of: total, passed_at: new Date().toISOString() },
+        { onConflict: "order_id,unit_id" },
+      );
+    }
+    return json({ ok: true, revealed, total, matched, passed });
+  }
+
+  // ---------- unit check questions (no answers) ----------
+  const askUnit = (u.searchParams.get("questions") || "").trim();
+  if (askUnit) {
+    const unit = (units || []).find((x: any) => x.id === askUnit);
+    if (!unit) return json({ error: "not_found" }, 404);
+    const prev = (units || []).find((x: any) => x.idx === unit.idx - 1);
+    const unlocked = unit.idx === 1 || !prev || passMap.has(prev.id) || passMap.has(unit.id);
+    if (!unlocked) return json({ error: "locked" }, 403);
+    const { data: qs } = await supa
+      .from("course_questions")
+      .select("id, idx, prompt")
+      .eq("unit_id", askUnit)
+      .order("idx");
+    return json({
+      ok: true,
+      unit: { id: unit.id, idx: unit.idx, title: unit.title },
+      questions: (qs || []).map((q: any) => ({ id: q.id, idx: q.idx, prompt: q.prompt })),
+    });
+  }
+
+  // ---------- mark a lesson finished ----------
+  if (req.method === "POST" && doneId) {
+    const { error } = await supa
+      .from("course_progress")
+      .upsert({ order_id: order.id, lesson_id: doneId }, { onConflict: "order_id,lesson_id" });
+    if (error) return json({ error: "server" }, 500);
+    return json({ ok: true });
+  }
+
+  // ---------- one lesson ----------
+  if (lessonId) {
+    const { data: lesson } = await supa
+      .from("course_lessons")
+      .select("id, unit_id, idx, title, body")
+      .eq("id", lessonId)
+      .maybeSingle();
+    if (!lesson) return json({ error: "not_found" }, 404);
+    const unit = (units || []).find((x: any) => x.id === lesson.unit_id);
+    if (!unit) return json({ error: "not_found" }, 404);
+    // the unit must be unlocked
+    const idx = unit.idx;
+    const prev = (units || []).find((x: any) => x.idx === idx - 1);
+    const unlocked = idx === 1 || !prev || passMap.has(prev.id) || passMap.has(unit.id);
+    if (!unlocked) return json({ error: "locked" }, 403);
+    const inUnit = (lessons || []).filter((x: any) => x.unit_id === unit.id).sort((a: any, b: any) => a.idx - b.idx);
+    const at = inUnit.findIndex((x: any) => x.id === lesson.id);
+    return json({
+      ok: true,
+      lesson,
+      unit: { id: unit.id, idx: unit.idx, title: unit.title },
+      prev: at > 0 ? inUnit[at - 1].id : null,
+      next: at >= 0 && at < inUnit.length - 1 ? inUnit[at + 1].id : null,
+      done: doneSet.has(lesson.id),
+    });
+  }
+
+  // ---------- structure ----------
+  const structure = (units || []).map((un: any) => {
+    const ls = (lessons || []).filter((x: any) => x.unit_id === un.id).sort((a: any, b: any) => a.idx - b.idx);
+    const prev = (units || []).find((x: any) => x.idx === un.idx - 1);
+    const unlocked = un.idx === 1 || !prev || passMap.has(prev.id) || passMap.has(un.id);
+    const p: any = passMap.get(un.id);
+    return {
+      id: un.id,
+      idx: un.idx,
+      title: un.title,
+      summary: un.summary,
+      locked: !unlocked,
+      passed: !!p,
+      score: p ? p.score : null,
+      total: p ? p.total : null,
+      lessons: ls.map((l: any) => ({ id: l.id, idx: l.idx, title: l.title, done: doneSet.has(l.id) })),
+    };
+  });
+  const allLessons = structure.flatMap((s: any) => s.lessons);
+  return json({
+    ok: true,
+    order: { no: order.order_no, name: order.client_name },
+    course: { title: course.title, subtitle: course.subtitle, program: course.program },
+    units_expected: expected,
+    certificate_ready: certReady,
+    final: {
+      exists: finalTotal > 0,
+      total: finalTotal,
+      unlocked: allUnitsPassed,
+      passed: !!(finalRow && finalRow.passed),
+      score: finalRow ? finalRow.matched : null,
+    },
+    units: structure,
+    progress: {
+      lessons_done: allLessons.filter((l: any) => l.done).length,
+      lessons_total: allLessons.length,
+      units_passed: structure.filter((s: any) => s.passed).length,
+      units_total: structure.length,
+    },
+  });
+});

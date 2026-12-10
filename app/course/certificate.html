@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>شهادة الإتمام | MASTERMIND ACADEMY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#06331C;--gold:#B9912F;--gold-lt:#D9BE63;--ivory:#FBF8F1;--hair:#E4DAC2;--ink:#22312A;--muted:#5F6E64;
+ --kufi:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif;--naskh:"Noto Naskh Arabic","Noto Sans Arabic",serif}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0}
+body{background:#E7E3D8;color:var(--ink);font-family:var(--naskh);font-size:10pt;line-height:1.9}
+.bar{position:sticky;top:0;z-index:9;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px;background:#06331C;color:#F6F1E2;font-family:var(--kufi);font-size:12px}
+.bar .sp{flex:1}
+.bar button{background:var(--gold);color:#06331C;border:0;border-radius:6px;padding:9px 16px;font:600 13px var(--kufi);cursor:pointer}
+.bar span.sm{font-size:11px;color:#D9BE63}
+.stack{padding:10mm 0 14mm;display:flex;justify-content:center}
+.sheet{position:relative;width:210mm;height:297mm;padding:0 16mm;margin:0 auto;background:var(--ivory);overflow:hidden;box-shadow:0 2mm 6mm rgba(6,51,28,.18)}
+.band{margin:0 -16mm;height:40mm;background:var(--green);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.band img{height:19mm;display:block}
+.band .nm{position:absolute;bottom:5mm;font-family:var(--kufi);font-size:7.2pt;font-weight:500;color:var(--gold-lt);letter-spacing:.3pt}
+.band:after{content:"";position:absolute;left:0;right:0;bottom:0;height:.55mm;background:linear-gradient(90deg,var(--gold),var(--gold-lt),var(--gold))}
+.inner{margin-top:14mm;text-align:center}
+.kicker{font-family:var(--kufi);font-size:8pt;font-weight:500;color:var(--gold);letter-spacing:.4pt}
+h1{margin:3mm 0 0;font-family:var(--kufi);font-size:30pt;font-weight:600;line-height:1.4;color:var(--green)}
+.lead{margin:6mm 0 0;font-size:11pt;color:var(--muted)}
+.name{margin:7mm 0 2mm;font-family:var(--kufi);font-size:24pt;font-weight:600;color:var(--green);border-bottom:.4mm solid var(--gold);display:inline-block;padding:0 12mm 3mm}
+.rule{height:.4mm;width:40mm;margin:8mm auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.course{margin:2mm 0 0;font-family:var(--kufi);font-size:15pt;font-weight:600;color:var(--ink)}
+.bodytxt{margin:6mm 12mm 0;font-size:10.5pt;color:var(--ink);line-height:2.1}
+.seal{position:absolute;left:16mm;bottom:26mm;width:32mm;height:32mm}
+.sign{position:absolute;right:16mm;bottom:24mm;text-align:center}
+.sign .ln{width:52mm;height:.4mm;background:var(--hair);margin:0 0 2mm}
+.sign .who{font-family:var(--kufi);font-size:9pt;font-weight:600;color:var(--green)}
+.sign .role{font-size:8pt;color:var(--muted)}
+.meta{position:absolute;left:16mm;right:16mm;bottom:12mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--muted);border-top:.3mm solid var(--hair);padding-top:3mm}
+.center{padding:16mm;text-align:center;font-family:var(--kufi)}
+.center h2{color:var(--green);font-size:18pt;margin:0 0 4mm}
+.center p{color:var(--muted);font-size:11pt;margin:0}
+@media print{
+  body{background:#fff}
+  .bar{display:none}
+  .stack{padding:0}
+  .sheet{box-shadow:none;margin:0}
+  @page{size:A4;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="bar"><span class="sm">للحفظ PDF: اضغط «طباعة» ثم اختر «حفظ كـ PDF»</span><span class="sp"></span><button id="pr">طباعة / حفظ PDF</button></div>
+<div class="stack"><div class="sheet" id="sheet"><div class="center"><h2>جار التحميل…</h2><p>كنتحققو من الشهادة.</p></div></div></div>
+<script>
+var FN="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/course";
+var Q=new URLSearchParams(location.search),O=(Q.get("o")||"").trim(),T=(Q.get("t")||"").trim();
+var AR=["","يناير","فبراير","مارس","أبريل","ماي","يونيو","يوليوز","غشت","شتنبر","أكتوبر","نونبر","دجنبر"];
+function fd(iso){var d=new Date(iso||Date.now());return d.getDate()+" "+AR[d.getMonth()+1]+" "+d.getFullYear()}
+function esc(s){return String(s||"").replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function sheet(){return document.getElementById("sheet")}
+function no(title,line){sheet().innerHTML='<div class="center"><h2>'+esc(title)+'</h2><p>'+esc(line)+'</p></div>'}
+if(!O||!T){no("الرابط ناقص","خاص هاد الرابط يكون فيه رقم الطلب والرمز ديالك.")}
+else{
+ fetch(FN+"?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)+"&cert=1",{cache:"no-store"})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(r){
+    if(!r.ok||!r.j.ok){ if(r.j&&r.j.error==="not_confirmed")return no("الطلب مازال ما تأكدش","الشهادة كتخرج من بعد ما يتأكد الدفع."); if(r.j&&r.j.error==="no_course")return no("ما كاين حتى دورة فهاد الطلب","تحقق من الرابط."); return no("الرابط ماشي صحيح","تحقق من الرابط اللي وصلك، ولا طلب رابطاً جديد من المدرب.") }
+    var j=r.j;
+    if(!j.eligible)return no("الشهادة مازال ما وجداتش","خاصك تجتاز كل وحدات الدورة واختباراتها. رجع للدورة وكمل اللي باقي.");
+    sheet().innerHTML=
+      '<div class="band"><img src="../logo-ivory.png" alt="MASTERMIND ACADEMY"><div class="nm">LEARN · TRANSFORM · ACHIEVE</div></div>'
+      +'<div class="inner">'
+      +'<div class="kicker">أكاديمية ماستر مايند · MASTERMIND ACADEMY</div>'
+      +'<h1>شهادة إتمام</h1>'
+      +'<p class="lead">تشهد الأكاديمية بأن</p>'
+      +'<div class="name">'+esc(j.name)+'</div>'
+      +'<p class="lead">أتمّ بنجاح دورة</p>'
+      +'<p class="course">'+esc(j.course.title)+'</p>'
+      +'<div class="rule"></div>'
+      +'<p class="bodytxt">أتمّ جميع وحدات المنهج ('+j.units+' وحدات)، وأنجز تمارينه وأوراق عمله، ونجح في اختبار الإتقان النهائي بنتيجة '+esc(String(j.final_score))+' من '+esc(String(j.final_total))+'.</p>'
+      +'<p class="bodytxt" style="font-size:9.5pt">وهذه الشهادة تشهد على إتمام التعلّم، لا على نتيجة مالية ولا على وعد بعمل.</p>'
+      +'</div>'
+      +'<img class="seal" src="../seal.png" alt="ختم الأكاديمية">'
+      +'<div class="sign"><div class="ln"></div><div class="who">زهيد عادل</div><div class="role">مؤسس ومدرب الأكاديمية</div></div>'
+      +'<div class="meta"><span>رقم الطلب: '+esc(j.order_no)+'</span><span>تاريخ الإتمام: '+fd(j.finished_at)+'</span></div>';
+    document.title="شهادة إتمام — "+j.name;
+  })
+  .catch(function(){no("تعذر فتح الشهادة","تحقق من الاتصال وعاود جرّب.")});
+}
+document.getElementById("pr").onclick=function(){window.print()};
+</script>
+</body>
+</html>

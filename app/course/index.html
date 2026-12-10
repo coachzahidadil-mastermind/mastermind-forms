@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>الدورة | أكاديمية ماستر مايند</title>
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="../icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0F3D2E;--g2:#1B5A44;--gold:#C9A24B;--bg:#F6F0E0;--card:#FFFBF0;--ink:#1B2A24;--mut:#5E6B63;--line:#E3D8BA;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:radial-gradient(900px 420px at 100% -80px,#C9A24B1f,transparent 70%),var(--bg);color:var(--ink);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.9;padding-bottom:34px}
+header{position:relative;overflow:hidden;padding:24px 20px 30px;background:radial-gradient(420px 200px at 85% -20%,#2C7A5C99,transparent 70%),linear-gradient(160deg,#145139 0%,var(--g) 55%,#082219 100%);border-radius:0 0 26px 26px;color:#fff}
+header::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,transparent,#C9A24B,#F6E3A0,#C9A24B,transparent)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:15px;border:2px solid var(--gold);background:#fff;object-fit:contain;padding:3px;flex:none}
+.brand b{font-size:17px;display:block;line-height:1.3}
+.brand small{color:var(--gold);letter-spacing:.14em;font-size:10.5px}
+main{max-width:640px;margin:-16px auto 0;padding:0 16px;position:relative;z-index:2}
+h1{font-size:23px;line-height:1.5;margin:20px 0 2px;color:var(--g)}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14.5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,61,46,.06),0 8px 22px rgba(15,61,46,.08)}
+.bar{height:9px;border-radius:6px;background:#E7DCC0;overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#B8923A,#F0D88A,#C9A24B);transition:width .4s ease}
+.pnum{font-size:13px;color:var(--mut);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-right:4px solid var(--gold);border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,61,46,.06),0 8px 22px rgba(15,61,46,.08)}
+.card.lock{border-right-color:#CFC5AC;opacity:.72}
+.card.pass{border-right-color:#2C7A5C}
+.card h3{margin:0 0 2px;font-size:17.5px;color:var(--g);display:flex;gap:8px;align-items:baseline}
+.card h3 .n{flex:none;font-size:13px;font-weight:800;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center}
+.card p{margin:0 0 8px;color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 11px;margin:0 0 8px;background:#C9A24B22;color:#8A6D22;border:1px solid #C9A24B66}
+.tag.ok{background:#2C7A5C1f;color:#1B5A44;border-color:#2C7A5C66}
+.tag.lk{background:#CFC5AC33;color:#7B7263;border-color:#CFC5AC}
+.les{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:transparent;border:0;border-top:1px dashed var(--line);padding:11px 2px;font:inherit;color:var(--ink);cursor:pointer}
+.les:first-of-type{border-top:0}
+.les .ic{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut)}
+.les.done .ic{background:#2C7A5C;border-color:#2C7A5C;color:#fff}
+.les .t{flex:1;font-size:15px;font-weight:600}
+.les .ar{color:var(--gold);font-size:18px}
+.btn{display:inline-block;border:0;border-radius:14px;padding:11px 20px;font:inherit;font-weight:700;background:linear-gradient(135deg,#B8923A,#F0D88A 48%,#C9A24B);color:#1B2A24;cursor:pointer;text-decoration:none;box-shadow:0 6px 16px #C9A24B55}
+.btn.alt{background:transparent;box-shadow:none;border:1.5px solid var(--gold);color:var(--ink)}
+.btn:disabled{opacity:.6}
+.btn:focus-visible,.les:focus-visible,.opt:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--g2);font:inherit;font-weight:700;padding:0;margin:6px 0 10px;cursor:pointer}
+.screens{font-size:12.5px;color:var(--mut);margin:0 0 10px}
+.body p{margin:0 0 14px;color:#2C3A33;font-size:16.5px;line-height:2.05}
+.body strong{color:var(--g)}
+.body ul{margin:0 0 14px;padding-inline-start:20px}
+.body li{margin:0 0 7px;color:#2C3A33;font-size:16.5px}
+.body blockquote{margin:0 0 16px;padding:13px 16px;background:#0F3D2E;color:#F3EBD2;border-radius:14px;border-right:4px solid var(--gold)}
+.body blockquote p{color:#F3EBD2;margin:0 0 8px;font-weight:600}
+.body blockquote p:last-child{margin:0}
+.body blockquote strong{color:var(--gold)}
+.body table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14.5px;display:block;overflow-x:auto}
+.body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+.body th{background:#0F3D2E;color:#F3EBD2;font-weight:700;white-space:nowrap}
+.body tr:nth-child(even) td{background:#F7F0DD}
+.q{border-top:1px dashed var(--line);padding:14px 0 4px}
+.q:first-of-type{border-top:0}
+.q p.prompt{margin:0 0 8px;font-weight:700;color:var(--ink);font-size:15.5px}
+textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:86px;resize:vertical}
+.model{background:#0F3D2E0d;border:1px solid #C9A24B66;border-radius:12px;padding:11px 13px;margin:8px 0 0;color:#2C3A33;font-size:15px}
+.model b{color:var(--g)}
+select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.res{margin-top:10px;font-weight:700}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+.msg b{color:var(--g)}
+.msg p{color:var(--mut);margin:6px 0 0}
+.spin{color:var(--mut);padding:22px 0;text-align:center}
+.foot{margin:24px 0 0;text-align:center;color:var(--mut);font-size:12.5px}
+.foot a{color:var(--g2)}
+@media (prefers-color-scheme:dark){:root{--g:#0B2A20;--bg:#0E1713;--card:#16241D;--ink:#EFE8D2;--mut:#A7B3AB;--line:#2A3B32}h1,.card h3{color:var(--gold)}body{background:var(--bg)}.body p,.body li{color:#DCD5BF}.bar{background:#26362E}.body tr:nth-child(even) td{background:#1B2A22}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img class="logo" src="../logo.png" alt="شعار أكاديمية ماستر مايند">
+    <div><b>أكاديمية ماستر مايند</b><small>LEARN · TRANSFORM · ACHIEVE</small></div>
+  </div>
+</header>
+<main>
+  <h1 id="title">الدورة</h1>
+  <p class="sub" id="sub">كنقراو فالمحتوى…</p>
+  <div id="box"><div class="spin">جار التحميل…</div></div>
+  <p class="foot">الرابط خاصك أنت. تقدمك محفوظ فحساب طلبك، وتقدر تكمّل من أي هاتف.<br><a id="wa" href="https://wa.me/212665112789" target="_blank" rel="noopener">واتساب المدرب</a></p>
+</main>
+<script>
+var FN="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/course";
+var Q=new URLSearchParams(location.search),O=(Q.get("o")||"").trim(),T=(Q.get("t")||"").trim();
+var ST=null,BOX=document.getElementById("box"),SCREEN=0;
+function qs(extra){return FN+"?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)+(extra||"")}
+function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function esc(s){return String(s||"").replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")}
+function fail(title,line){BOX.innerHTML="";var m=el("div",null,"msg");m.appendChild(el("b",title));m.appendChild(el("p",line));BOX.appendChild(m);document.getElementById("sub").textContent=""}
+
+/* ---- content renderer: paragraphs, lists, callouts, tables, bold ---- */
+function renderInto(host,text){
+  host.className="body";host.innerHTML="";
+  var lines=String(text||"").split(/\n/),i=0;
+  while(i<lines.length){
+    var ln=lines[i];
+    if(!ln.trim()){i++;continue}
+    if(ln.indexOf("> ")===-1 && ln.charAt(0)===">"){
+      var q=[];
+      while(i<lines.length&&lines[i].charAt(0)===">"){q.push(lines[i].replace(/^>\s?/,""));i++}
+      var bq=el("blockquote");
+      q.forEach(function(l){ if(!l.trim())return; bq.appendChild(el("p",l.replace(/\*\*/g,""),null)); });
+      // bold the callout title line
+      if(bq.firstChild){bq.firstChild.innerHTML=inline(q[0])}
+      host.appendChild(bq);continue;
+    }
+    if(ln.indexOf("|")===0){
+      var rows=[];
+      while(i<lines.length&&lines[i].indexOf("|")===0){rows.push(lines[i]);i++}
+      var tbl=el("table"),head=rows[0].split("|").slice(1,-1).map(function(x){return x.trim()});
+      var tr=el("tr");head.forEach(function(h){tr.appendChild(el("th",h.replace(/\*\*/g,"")))});tbl.appendChild(tr);
+      rows.slice(1).forEach(function(r){
+        if(/^\|[\s\-:|]+\|$/.test(r))return;
+        var cells=r.split("|").slice(1,-1),row=el("tr");
+        cells.forEach(function(c){var td=el("td");td.innerHTML=inline(c.trim());row.appendChild(td)});
+        tbl.appendChild(row);
+      });
+      host.appendChild(tbl);continue;
+    }
+    if(/^[-•]\s/.test(ln)){
+      var ul=el("ul");
+      while(i<lines.length&&/^[-•]\s/.test(lines[i])){var li=el("li");li.innerHTML=inline(lines[i].replace(/^[-•]\s/,""));ul.appendChild(li);i++}
+      host.appendChild(ul);continue;
+    }
+    var par=[];
+    while(i<lines.length&&lines[i].trim()&&lines[i].indexOf("|")!==0&&!/^[-•]\s/.test(lines[i])&&lines[i].charAt(0)!==">"&&!(/^#{1,4}\s/.test(lines[i]))){par.push(lines[i]);i++}
+    if(!par.length){i++;continue}
+    var p=el("p");p.innerHTML=inline(par.join("\n")).replace(/\n/g,"<br>");host.appendChild(p);
+  }
+}
+/* split a lesson into screens on "### " headings */
+function screens(body){
+  var out=[],cur=null;
+  String(body||"").split(/\n/).forEach(function(ln){
+    if(/^###\s+/.test(ln)){ if(cur)out.push(cur); cur={head:ln.replace(/^###\s+/,""),body:""} }
+    else if(cur){cur.body+=ln+"\n"}
+  });
+  if(cur)out.push(cur);
+  if(!out.length)out.push({head:null,body:body});
+  return out;
+}
+
+/* ---------------- course overview ---------------- */
+function paint(){
+  var d=ST;document.getElementById("title").textContent=d.course.title;
+  document.getElementById("sub").textContent=(d.course.subtitle||"")+(d.order&&d.order.name?(d.course.subtitle?" · ":"")+d.order.name:"");
+  BOX.innerHTML="";
+  var p=d.progress,all=!!d.certificate_ready;
+  var top=el("div",null,"panel");
+  top.innerHTML='<p class="pnum">الوحدات المجتازة: <b>'+p.units_passed+' / '+p.units_total+'</b> · الدروس المنجزة: <b>'+p.lessons_done+' / '+p.lessons_total+'</b></p><div class="bar"><i style="width:'+(p.units_total?Math.round(p.units_passed*100/p.units_total):0)+'%"></i></div>';
+  var nxt=null;
+  d.units.forEach(function(u){ if(nxt||u.locked)return; u.lessons.forEach(function(l){ if(!nxt&&!l.done)nxt={u:u,l:l} }) });
+  if(nxt&&!all){var rb=el("button","كمّل منين وقفتي: "+nxt.l.title,"btn");rb.style.marginTop="10px";rb.onclick=function(){location.hash="l="+nxt.l.id};top.appendChild(rb)}
+  BOX.appendChild(top);
+  if(all){var c=el("div",null,"card pass");c.appendChild(el("span","مكتملة","tag ok"));c.appendChild(el("h3","شهادتك جاهزة"));
+    c.appendChild(el("p","كمّلت كل الوحدات واجتزت اختباراتها. تقدر تحمّل شهادة الإتمام باسمك."));
+    var a=el("a","شهادة الإتمام (PDF)","btn");a.href="certificate.html?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T);a.target="_blank";a.rel="noopener";c.appendChild(a);BOX.appendChild(c)}
+  d.units.forEach(function(u){
+    var c=el("div",null,"card"+(u.locked?" lock":(u.passed?" pass":"")));
+    var h=el("h3");h.appendChild(el("span",String(u.idx),"n"));h.appendChild(el("span",u.title));c.appendChild(h);
+    if(u.passed)c.appendChild(el("span","تم الاجتياز · "+u.score+"/"+u.total,"tag ok"));
+    else if(u.locked)c.appendChild(el("span","مقفلة","tag lk"));
+    else c.appendChild(el("span","مفتوحة","tag"));
+    if(u.summary)c.appendChild(el("p",u.summary));
+    if(!u.lessons.length)c.appendChild(el("p","المحتوى قادم."));
+    u.lessons.forEach(function(l){
+      var b=el("button",null,"les"+(l.done?" done":""));
+      b.appendChild(el("span",l.done?"✓":String(l.idx),"ic"));
+      b.appendChild(el("span",l.title,"t"));
+      b.appendChild(el("span","‹","ar"));
+      b.onclick=function(){location.hash="l="+l.id};
+      c.appendChild(b);
+    });
+    if(!u.locked&&!u.passed&&u.lessons.length){
+      var qb=el("button","اختبار الوحدة ›","btn alt");qb.style.marginTop="10px";qb.onclick=function(){location.hash="q="+u.id};c.appendChild(qb);
+    }
+    BOX.appendChild(c);
+  });
+  var fin=d.final||{};
+  var unitsAll=d.units.length&&d.units.every(function(u){return u.passed})&&d.units.length>=(Number(d.units_expected)||0);
+  if(fin.exists&&unitsAll&&!fin.passed){
+    var fc=el("div",null,"card pass");
+    fc.appendChild(el("span","الخطوة الأخيرة","tag ok"));
+    fc.appendChild(el("h3","اختبار الإتقان النهائي"));
+    fc.appendChild(el("p","اثنا عشر سؤالاً تغطي المنهج كله. النجاح: عشرة أجوبة صحيحة على الأقل، وأجوبة الأسئلة القانونية كلها صحيحة."));
+    var fb=el("button","ابدأ اختبار الإتقان النهائي","btn");fb.onclick=function(){location.hash="f=1"};fc.appendChild(fb);
+    BOX.appendChild(fc);
+  }
+  if(fin.exists&&fin.passed&&!all){
+    var wc=el("div",null,"card");
+    wc.appendChild(el("span","تم","tag ok"));
+    wc.appendChild(el("h3","نجحت في اختبار الإتقان النهائي"));
+    wc.appendChild(el("p","النتيجة: "+fin.score+" من "+fin.total+". الشهادة كتتفتح من بعد ما تكمل كل الوحدات."));
+    BOX.appendChild(wc);
+  }
+  var have={};d.units.forEach(function(u){have[u.idx]=1});
+  var exp=Number(d.units_expected||0);
+  for(var i=1;i<=exp;i++){
+    if(have[i])continue;
+    var cc=el("div",null,"card lock");
+    var hh=el("h3");hh.appendChild(el("span",String(i),"n"));hh.appendChild(el("span","الوحدة "+i));cc.appendChild(hh);
+    cc.appendChild(el("span","مقفلة","tag lk"));
+    cc.appendChild(el("p","المحتوى قادم."));
+    BOX.appendChild(cc);
+  }
+  if(!d.units.length){var m=el("div",null,"msg");m.appendChild(el("b","المحتوى قادم"));m.appendChild(el("p","هاد الدورة مازال ما تحمّل فيها المحتوى. غادي يبان هنا أوتوماتيكياً."));BOX.appendChild(m)}
+}
+
+/* ---------------- one lesson, paged by section ---------------- */
+function openLesson(id,screen){
+  BOX.innerHTML='<div class="spin">جار التحميل…</div>';
+  fetch(qs("&lesson="+encodeURIComponent(id)),{cache:"no-store"}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(r){
+    if(!r.ok||!r.j.ok){ if(r.j.error==="locked"){alert("هاد الوحدة مقفلة. كمّل واجتز اختبار الوحدة اللي قبلها.");location.hash="";return} fail("تعذر فتح الدرس","عاود جرّب.");return }
+    var j=r.j,sc=screens(j.lesson.body),at=Math.max(0,Math.min(sc.length-1,screen||0));
+    BOX.innerHTML="";
+    var back=el("button","‹ رجوع للدورة","back");back.onclick=function(){location.hash=""};BOX.appendChild(back);
+    var c=el("div",null,"card");
+    c.appendChild(el("span","الوحدة "+j.unit.idx,"tag"));
+    c.appendChild(el("h3",j.lesson.title));
+    if(sc.length>1)c.appendChild(el("p",(at+1)+" / "+sc.length,"screens"));
+    if(sc[at].head)c.appendChild(el("h3",sc[at].head));
+    var bd=el("div");c.appendChild(bd);renderInto(bd,sc[at].body);
+    BOX.appendChild(c);
+    var row=el("div",null,"row");
+    if(at>0){var pv=el("button","‹ السابق","btn alt");pv.onclick=function(){openLesson(id,at-1)};row.appendChild(pv)}
+    if(at<sc.length-1){var nx=el("button","التالي ›","btn");nx.onclick=function(){openLesson(id,at+1)};row.appendChild(nx)}
+    else{
+      if(!j.done){var dn=el("button","أنهيت هذا الدرس ✓","btn");dn.onclick=function(){dn.disabled=true;dn.textContent="...";
+        fetch(qs("&done="+encodeURIComponent(j.lesson.id)),{method:"POST",body:"{}"}).then(function(){dn.textContent="تم ✓";dn.className="btn alt"}).catch(function(){dn.disabled=false;dn.textContent="تعذر الحفظ"})};row.appendChild(dn)}
+      var nx2=el("button","التالي ›","btn");nx2.onclick=function(){ if(j.next){location.hash="l="+j.next} else {location.hash="q="+j.unit.id} };row.appendChild(nx2);
+    }
+    BOX.appendChild(row);
+    window.scrollTo(0,0);
+  }).catch(function(){fail("تعذر فتح الدرس","تحقق من الاتصال وعاود جرّب.")});
+}
+
+/* ---------------- unit check: write, compare, declare ---------------- */
+function openQuiz(unitId){
+  var un=ST.units.filter(function(u){return u.id===unitId})[0];
+  BOX.innerHTML='<div class="spin">جار التحميل…</div>';
+  fetch(qs("&questions="+encodeURIComponent(unitId)),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+    BOX.innerHTML="";
+    var back=el("button","‹ رجوع للدورة","back");back.onclick=function(){location.hash=""};BOX.appendChild(back);
+    if(!j.ok||!j.questions||!j.questions.length){var m=el("div",null,"msg");m.appendChild(el("b","ما كاين حتى اختبار"));m.appendChild(el("p","هاد الوحدة مازال ما فيها أسئلة."));BOX.appendChild(m);return}
+    var c=el("div",null,"card");
+    c.appendChild(el("span","اختبار الوحدة "+(un?un.idx:""),"tag"));
+    c.appendChild(el("h3",un?un.title:""));
+    var nQ=j.questions.length,need=Math.ceil(nQ*0.8);
+    c.appendChild(el("p","جاوب بكلماتك على "+nQ+" أسئلة. من بعد ما تصيفط، كتشوف الأجوبة النموذجية وتقارن. الوحدة كتتفتح إلا طابقتي "+need+" من "+nQ+" على الأقل."));
+    BOX.appendChild(c);
+    var form=el("div",null,"panel"),areas=[];
+    j.questions.forEach(function(q,i){
+      var w=el("div",null,"q");w.appendChild(el("p",q.prompt,"prompt"));
+      var ta=document.createElement("textarea");ta.placeholder="جوابك…";ta.rows=4;areas.push(ta);w.appendChild(ta);
+      form.appendChild(w);
+    });
+    BOX.appendChild(form);
+    var row=el("div",null,"row");
+    var sb=el("button","صيفط الأجوبة","btn");
+    sb.onclick=function(){
+      var answers=areas.map(function(a){return a.value.trim()});
+      var short=answers.filter(function(a){return a.length<25}).length;
+      if(short){alert("خاص كل جواب يكون 25 حرف على الأقل. باقي "+short+" جواب.");return}
+      sb.disabled=true;sb.textContent="...";
+      fetch(qs("&unit="+encodeURIComponent(unitId)),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:answers})})
+        .then(function(r){return r.json()}).then(function(g){
+          if(!g.ok){sb.disabled=false;sb.textContent="صيفط الأجوبة";alert("تعذر الإرسال");return}
+          sb.style.display="none";
+          var modelBox=el("div",null,"panel");
+          modelBox.appendChild(el("p","الأجوبة النموذجية — قارنها بأجوبتك:","res"));
+          g.revealed.forEach(function(rv,i){
+            var w=el("div",null,"q");
+            w.appendChild(el("p",j.questions[i].prompt,"prompt"));
+            var m=el("div",null,"model");m.innerHTML="<b>الجواب النموذجي:</b> "+inline(rv.answer);w.appendChild(m);
+            var mine=el("div",null,"model");mine.innerHTML="<b>جوابك:</b> "+inline(answers[i]);w.appendChild(mine);
+            modelBox.appendChild(w);
+          });
+          BOX.appendChild(modelBox);
+          var tail=el("div",null,"panel");
+          tail.appendChild(el("p","شحال من جواب ديالك طابق الجواب النموذجي؟","res"));
+          var sel=document.createElement("select");
+          for(var k=0;k<=j.questions.length;k++){var o=document.createElement("option");o.value=String(k);o.textContent=k+" من "+j.questions.length;sel.appendChild(o)}
+          sel.value="0";tail.appendChild(sel);
+          var fin=el("button","سلّم الوحدة","btn");fin.style.marginInlineStart="8px";
+          fin.onclick=function(){
+            fin.disabled=true;fin.textContent="...";
+            fetch(qs("&unit="+encodeURIComponent(unitId)),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:answers,matched:Number(sel.value)})})
+              .then(function(r){return r.json()}).then(function(h){
+                var res=el("p",h.passed?"نجحت ✓ الوحدة اللي بعدها تحلّت":"ما وصلتيش لـ"+need+" من "+nQ+". عاود قرا الأجوبة النموذجية وعاود المحاولة.","res");
+                res.style.color=h.passed?"#1B5A44":"#B3271E";tail.insertBefore(res,sel);
+                fin.textContent="تم";
+                if(h.passed){var bk=el("button","رجوع للدورة ›","btn");bk.onclick=function(){location.reload()};tail.appendChild(bk)}
+                else{var ag=el("button","عاود المحاولة","btn alt");ag.onclick=function(){location.reload()};tail.appendChild(ag)}
+              }).catch(function(){fin.disabled=false;fin.textContent="سلّم الوحدة"});
+          };
+          tail.appendChild(fin);BOX.appendChild(tail);
+          window.scrollTo(0,document.body.scrollHeight);
+        }).catch(function(){sb.disabled=false;sb.textContent="صيفط الأجوبة"});
+    };
+    row.appendChild(sb);BOX.appendChild(row);
+  }).catch(function(){fail("تعذر فتح الاختبار","عاود جرّب.")});
+}
+
+/* ---------------- final mastery test ---------------- */
+function openFinal(){
+  BOX.innerHTML='<div class="spin">جار التحميل…</div>';
+  fetch(qs("&final=1"),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+    BOX.innerHTML="";
+    var back=el("button","‹ رجوع للدورة","back");back.onclick=function(){location.hash=""};BOX.appendChild(back);
+    if(!j.ok||!j.questions||!j.questions.length){var m=el("div",null,"msg");m.appendChild(el("b","ما كاين حتى اختبار نهائي"));m.appendChild(el("p","هاد الاختبار مازال ما تحمّلش."));BOX.appendChild(m);return}
+    var n=j.questions.length,need=10;
+    var c=el("div",null,"card");
+    c.appendChild(el("span","اختبار الإتقان النهائي","tag"));
+    c.appendChild(el("h3",j.course&&j.course.title?j.course.title:""));
+    c.appendChild(el("p","جاوب بكلماتك على "+n+" سؤالاً. النجاح: "+need+" أجوبة صحيحة على الأقل، وأجوبة الأسئلة القانونية كلها صحيحة."));
+    BOX.appendChild(c);
+    var form=el("div",null,"panel"),areas=[];
+    j.questions.forEach(function(q,i){
+      var w=el("div",null,"q");
+      if(q.must_pass){var tg=el("span","سؤال قانوني — لازم يكون صحيح","tag lk");tg.style.marginBottom="6px";w.appendChild(tg)}
+      w.appendChild(el("p",q.prompt,"prompt"));
+      var ta=document.createElement("textarea");ta.placeholder="جوابك…";ta.rows=4;areas.push(ta);w.appendChild(ta);
+      form.appendChild(w);
+    });
+    BOX.appendChild(form);
+    var row=el("div",null,"row");
+    var sb=el("button","صيفط الأجوبة","btn");
+    sb.onclick=function(){
+      var answers=areas.map(function(a){return a.value.trim()});
+      var short=answers.filter(function(a){return a.length<25}).length;
+      if(short){alert("خاص كل جواب يكون 25 حرف على الأقل. باقي "+short+" جواب.");return}
+      sb.disabled=true;sb.textContent="...";
+      fetch(qs("&final=1"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:answers})})
+        .then(function(r){return r.json()}).then(function(g){
+          if(!g.ok){sb.disabled=false;sb.textContent="صيفط الأجوبة";alert("تعذر الإرسال");return}
+          sb.style.display="none";
+          var mb=el("div",null,"panel");
+          mb.appendChild(el("p","مفتاح التصحيح — قارن:","res"));
+          g.revealed.forEach(function(rv,i){
+            var w=el("div",null,"q");
+            w.appendChild(el("p",j.questions[i].prompt,"prompt"));
+            var m=el("div",null,"model");m.innerHTML="<b>الجواب النموذجي:</b> "+inline(rv.answer);w.appendChild(m);
+            var mine=el("div",null,"model");mine.innerHTML="<b>جوابك:</b> "+inline(answers[i]);w.appendChild(mine);
+            mb.appendChild(w);
+          });
+          BOX.appendChild(mb);
+          var tail=el("div",null,"panel");
+          tail.appendChild(el("p","شحال من جواب ديالك طابق مفتاح التصحيح؟","res"));
+          var sel=document.createElement("select");
+          for(var k=0;k<=n;k++){var o=document.createElement("option");o.value=String(k);o.textContent=k+" من "+n;sel.appendChild(o)}
+          sel.value="0";tail.appendChild(sel);
+          var lab=document.createElement("label");lab.style.display="block";lab.style.marginTop="10px";
+          var cb=document.createElement("input");cb.type="checkbox";cb.style.marginInlineEnd="6px";
+          lab.appendChild(cb);lab.appendChild(document.createTextNode("أجوبة الأسئلة القانونية كلها صحيحة"));
+          tail.appendChild(lab);
+          var fin=el("button","سلّم الاختبار النهائي","btn");fin.style.marginTop="10px";
+          fin.onclick=function(){
+            fin.disabled=true;fin.textContent="...";
+            fetch(qs("&final=1"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:answers,matched:Number(sel.value),legal_ok:!!cb.checked})})
+              .then(function(r){return r.json()}).then(function(h){
+                var res=el("p",h.passed?"نجحت ✓ الشهادة ديالك جاهزة":"ما نجحتيش. خاصك "+need+" من "+n+" وأجوبة قانونية صحيحة كاملة. عاود المحاولة.","res");
+                res.style.color=h.passed?"#1B5A44":"#B3271E";
+                tail.insertBefore(res,sel);
+                fin.textContent="تم";
+                var bk=el("button","رجوع للدورة ›","btn");bk.onclick=function(){location.reload()};tail.appendChild(bk);
+              }).catch(function(){fin.disabled=false;fin.textContent="سلّم الاختبار النهائي"});
+          };
+          tail.appendChild(fin);BOX.appendChild(tail);
+          window.scrollTo(0,document.body.scrollHeight);
+        }).catch(function(){sb.disabled=false;sb.textContent="صيفط الأجوبة"});
+    };
+    row.appendChild(sb);BOX.appendChild(row);
+  }).catch(function(){fail("تعذر فتح الاختبار","عاود جرّب.")});
+}
+
+function route(){
+  var h=(location.hash||"").replace(/^#/,"");
+  if(h.indexOf("l=")===0)return openLesson(h.slice(2),0);
+  if(h.indexOf("q=")===0)return openQuiz(h.slice(2));
+  if(h.indexOf("f=")===0)return openFinal();
+  if(ST)return paint();
+}
+function boot(){
+  if(!O||!T){fail("الرابط ناقص","خاص هاد الرابط يكون فيه رقم الطلب والرمز ديالك. حل الرابط اللي وصلك من المدرب.");return}
+  fetch(qs(),{cache:"no-store"}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(r){
+    if(r.ok&&r.j.ok){ST=r.j;route();window.addEventListener("hashchange",route);return}
+    if(r.j&&r.j.error==="not_confirmed")return fail("الطلب مازال ما تأكدش","الدورة كتفتح من بعد ما يتأكد الدفع.");
+    if(r.j&&r.j.error==="no_course")return fail("ما كاين حتى دورة فهاد الطلب","هاد الرابط مرتبط بطلب ما فيهاش دورة. إلا كنت خلصت، تواصل مع المدرب.");
+    if(r.j&&r.j.error==="invalid")return fail("الرابط ماشي صحيح","تحقق من الرابط اللي وصلك، ولا طلب رابطاً جديد من المدرب.");
+    fail("تعذر فتح الدورة","وقع مشكل فالاتصال. عاود جرّب من بعد شوية.");
+  }).catch(function(){fail("تعذر فتح الدورة","تحقق من الاتصال بالإنترنت وعاود جرّب.")});
+}
+boot();
+</script>
+</body>
+</html>
