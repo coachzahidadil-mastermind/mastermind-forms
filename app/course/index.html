@@ -91,9 +91,9 @@ select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radi
 </main>
 <script>
 var FN="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/course";
-var Q=new URLSearchParams(location.search),O=(Q.get("o")||"").trim(),T=(Q.get("t")||"").trim();
+var Q=new URLSearchParams(location.search),O=(Q.get("o")||"").trim(),T=(Q.get("t")||"").trim(),PV=(Q.get("pv")||"").trim();
 var ST=null,BOX=document.getElementById("box"),SCREEN=0;
-function qs(extra){return FN+"?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)+(extra||"")}
+function qs(extra){return FN+"?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)+(PV?"&pv="+encodeURIComponent(PV):"")+(extra||"")}
 function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
 function esc(s){return String(s||"").replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")}
@@ -187,8 +187,9 @@ function paint(){
     }
     BOX.appendChild(c);
   });
+  if(d.preview){var pb=el("div",null,"panel");pb.innerHTML='<p class="pnum"><b>معاينة للمدرب.</b> هاد الرابط للقراءة فقط: التقدم ما كيتسجلش، والشهادة ما كتخرجش.</p>';BOX.appendChild(pb)}
   var fin=d.final||{};
-  var unitsAll=d.units.length&&d.units.every(function(u){return u.passed})&&d.units.length>=(Number(d.units_expected)||0);
+  var unitsAll=(d.units.length&&d.units.every(function(u){return u.passed})&&d.units.length>=(Number(d.units_expected)||0))||!!d.preview;
   if(fin.exists&&unitsAll&&!fin.passed){
     var fc=el("div",null,"card pass");
     fc.appendChild(el("span","الخطوة الأخيرة","tag ok"));
@@ -236,7 +237,7 @@ function openLesson(id,screen){
     if(at>0){var pv=el("button","‹ السابق","btn alt");pv.onclick=function(){openLesson(id,at-1)};row.appendChild(pv)}
     if(at<sc.length-1){var nx=el("button","التالي ›","btn");nx.onclick=function(){openLesson(id,at+1)};row.appendChild(nx)}
     else{
-      if(!j.done){var dn=el("button","أنهيت هذا الدرس ✓","btn");dn.onclick=function(){dn.disabled=true;dn.textContent="...";
+      if(!j.done&&!(ST&&ST.preview)){var dn=el("button","أنهيت هذا الدرس ✓","btn");dn.onclick=function(){dn.disabled=true;dn.textContent="...";
         fetch(qs("&done="+encodeURIComponent(j.lesson.id)),{method:"POST",body:"{}"}).then(function(){dn.textContent="تم ✓";dn.className="btn alt"}).catch(function(){dn.disabled=false;dn.textContent="تعذر الحفظ"})};row.appendChild(dn)}
       var nx2=el("button","التالي ›","btn");nx2.onclick=function(){ if(j.next){location.hash="l="+j.next} else {location.hash="q="+j.unit.id} };row.appendChild(nx2);
     }
@@ -267,7 +268,9 @@ function openQuiz(unitId){
     });
     BOX.appendChild(form);
     var row=el("div",null,"row");
+    if(ST&&ST.preview){var pn=el("p","هاد الاختبار للقراءة فقط فالمعاينة. المشتري هو اللي كيصيفط الأجوبة.","res");BOX.appendChild(pn)}
     var sb=el("button","صيفط الأجوبة","btn");
+    if(ST&&ST.preview)sb.style.display="none";
     sb.onclick=function(){
       var answers=areas.map(function(a){return a.value.trim()});
       var short=answers.filter(function(a){return a.length<25}).length;
@@ -392,7 +395,7 @@ function route(){
   if(ST)return paint();
 }
 function boot(){
-  if(!O||!T){fail("الرابط ناقص","خاص هاد الرابط يكون فيه رقم الطلب والرمز ديالك. حل الرابط اللي وصلك من المدرب.");return}
+  if(!PV&&(!O||!T)){fail("الرابط ناقص","خاص هاد الرابط يكون فيه رقم الطلب والرمز ديالك. حل الرابط اللي وصلك من المدرب.");return}
   fetch(qs(),{cache:"no-store"}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(r){
     if(r.ok&&r.j.ok){ST=r.j;route();window.addEventListener("hashchange",route);return}
     if(r.j&&r.j.error==="not_confirmed")return fail("الطلب مازال ما تأكدش","الدورة كتفتح من بعد ما يتأكد الدفع.");

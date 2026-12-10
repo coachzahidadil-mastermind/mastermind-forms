@@ -21,7 +21,14 @@ const json = (b: unknown, s = 200) =>
     headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
 
-const PASS_RATIO = 0.7;
+async function pvSig(exp: string) {
+  const key = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(Deno.env.get("PREVIEW_SECRET") || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("preview:" + exp));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -32,34 +39,62 @@ Deno.serve(async (req) => {
   const doneId = (u.searchParams.get("done") || "").trim();
   const unitId = (u.searchParams.get("unit") || "").trim();
   const cert = u.searchParams.get("cert");
-  if (!o || !t) return json({ error: "missing" }, 400);
+  // ---------- coach preview: a signed link, read-only, writes nothing ----------
+  const pv = (u.searchParams.get("pv") || "").trim();
+  let preview = false;
+  if (pv) {
+    const [pexp, psig] = pv.split(".");
+    const ok = !!pexp && !!psig && Number(pexp) * 1000 > Date.now() && psig === (await pvSig(pexp));
+    if (!ok) return json({ error: "invalid" }, 401);
+    preview = true;
+  }
+  if (!preview && (!o || !t)) return json({ error: "missing" }, 400);
 
-  const { data: order } = await supa
-    .from("orders")
-    .select("id, order_no, client_name, program, status")
-    .eq("order_no", o)
-    .eq("access_token", t)
-    .maybeSingle();
-  if (!order) return json({ error: "invalid" }, 401);
-  if (order.status !== "confirmed") return json({ error: "not_confirmed", status: order.status }, 403);
+  let order: any = null;
+  let course: any = null;
+  if (preview) {
+    const { data: c } = await supa
+      .from("courses")
+      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected")
+      .eq("slug", "network")
+      .eq("is_active", true)
+      .maybeSingle();
+    if (!c) return json({ error: "no_course" }, 403);
+    course = c;
+    order = { id: null, order_no: "معاينة", client_name: "معاينة", program: c.program, status: "confirmed" };
+  } else {
+    const { data: o1 } = await supa
+      .from("orders")
+      .select("id, order_no, client_name, program, status")
+      .eq("order_no", o)
+      .eq("access_token", t)
+      .maybeSingle();
+    if (!o1) return json({ error: "invalid" }, 401);
+    if (o1.status !== "confirmed") return json({ error: "not_confirmed", status: o1.status }, 403);
+    order = o1;
 
-  // which course does this order own? (grant on the course's library item)
-  const { data: grants } = await supa
-    .from("library_grants")
-    .select("item_id, library_items(id, title, kind, is_active)")
-    .eq("order_id", order.id);
-  const itemIds = (grants || [])
-    .filter((g: any) => g.library_items && g.library_items.is_active && g.library_items.kind === "course")
-    .map((g: any) => g.item_id);
-  if (!itemIds.length) return json({ error: "no_course" }, 403);
+    // which course does this order own? (grant on the course's library item)
+    const { data: grants } = await supa
+      .from("library_grants")
+      .select("item_id, library_items(id, title, kind, is_active)")
+      .eq("order_id", order.id);
+    const itemIds = (grants || [])
+      .filter((g: any) => g.library_items && g.library_items.is_active && g.library_items.kind === "course")
+      .map((g: any) => g.item_id);
+    if (!itemIds.length) return json({ error: "no_course" }, 403);
 
-  const { data: course } = await supa
-    .from("courses")
-    .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected")
-    .in("library_item_id", itemIds)
-    .eq("is_active", true)
-    .maybeSingle();
-  if (!course) return json({ error: "no_course" }, 403);
+    const { data: c2 } = await supa
+      .from("courses")
+      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected")
+      .in("library_item_id", itemIds)
+      .eq("is_active", true)
+      .maybeSingle();
+    if (!c2) return json({ error: "no_course" }, 403);
+    course = c2;
+  }
+
+  // a preview never writes: marking done, unit checks and the final test are closed
+  if (preview && req.method === "POST") return json({ error: "preview" }, 403);
 
   const { data: units } = await supa
     .from("course_units")
@@ -72,13 +107,13 @@ Deno.serve(async (req) => {
     .select("id, unit_id, idx, title")
     .in("unit_id", (units || []).map((x: any) => x.id))
     .order("idx");
-  const { data: done } = await supa.from("course_progress").select("lesson_id").eq("order_id", order.id);
-  const { data: passes } = await supa.from("course_passes").select("unit_id, score, total").eq("order_id", order.id);
+  const { data: done } = preview ? { data: [] as any[] } : await supa.from("course_progress").select("lesson_id").eq("order_id", order.id);
+  const { data: passes } = preview ? { data: [] as any[] } : await supa.from("course_passes").select("unit_id, score, total").eq("order_id", order.id);
   const doneSet = new Set((done || []).map((d: any) => d.lesson_id));
   const passMap = new Map((passes || []).map((p: any) => [p.unit_id, p]));
 
   // ---------- certificate ----------
-  const { data: finalRow } = await supa
+  const { data: finalRow } = preview ? { data: null as any } : await supa
     .from("course_finals")
     .select("matched, of, passed, passed_at")
     .eq("order_id", order.id)
@@ -101,6 +136,7 @@ Deno.serve(async (req) => {
 
   // ---------- final mastery test (unit nine): 12 written answers, 10 right, legal ones all right ----------
   if (u.searchParams.get("final")) {
+    if (req.method === "POST" && preview) return json({ error: "preview" }, 403);
     if (req.method === "POST") {
       const body = await req.json().catch(() => ({}));
       const answers: string[] = Array.isArray(body.answers) ? body.answers.map((a: any) => String(a || "").trim()) : [];
@@ -126,7 +162,7 @@ Deno.serve(async (req) => {
       return json({ ok: true, revealed, total: finalTotal, matched, legal_ok: legalOk, need, passed });
     }
     if (!finalTotal) return json({ error: "no_final" }, 400);
-    if (!allUnitsPassed) return json({ error: "locked" }, 403);
+    if (!allUnitsPassed && !preview) return json({ error: "locked" }, 403);
     return json({
       ok: true,
       course: { title: course.title },
@@ -191,7 +227,7 @@ Deno.serve(async (req) => {
     const unit = (units || []).find((x: any) => x.id === askUnit);
     if (!unit) return json({ error: "not_found" }, 404);
     const prev = (units || []).find((x: any) => x.idx === unit.idx - 1);
-    const unlocked = unit.idx === 1 || !prev || passMap.has(prev.id) || passMap.has(unit.id);
+    const unlocked = preview || unit.idx === 1 || !prev || passMap.has(prev.id) || passMap.has(unit.id);
     if (!unlocked) return json({ error: "locked" }, 403);
     const { data: qs } = await supa
       .from("course_questions")
@@ -227,7 +263,7 @@ Deno.serve(async (req) => {
     // the unit must be unlocked
     const idx = unit.idx;
     const prev = (units || []).find((x: any) => x.idx === idx - 1);
-    const unlocked = idx === 1 || !prev || passMap.has(prev.id) || passMap.has(unit.id);
+    const unlocked = preview || idx === 1 || !prev || passMap.has(prev.id) || passMap.has(unit.id);
     if (!unlocked) return json({ error: "locked" }, 403);
     const inUnit = (lessons || []).filter((x: any) => x.unit_id === unit.id).sort((a: any, b: any) => a.idx - b.idx);
     const at = inUnit.findIndex((x: any) => x.id === lesson.id);
@@ -245,7 +281,7 @@ Deno.serve(async (req) => {
   const structure = (units || []).map((un: any) => {
     const ls = (lessons || []).filter((x: any) => x.unit_id === un.id).sort((a: any, b: any) => a.idx - b.idx);
     const prev = (units || []).find((x: any) => x.idx === un.idx - 1);
-    const unlocked = un.idx === 1 || !prev || passMap.has(prev.id) || passMap.has(un.id);
+    const unlocked = preview || un.idx === 1 || !prev || passMap.has(prev.id) || passMap.has(un.id);
     const p: any = passMap.get(un.id);
     return {
       id: un.id,
@@ -262,6 +298,7 @@ Deno.serve(async (req) => {
   const allLessons = structure.flatMap((s: any) => s.lessons);
   return json({
     ok: true,
+    preview,
     order: { no: order.order_no, name: order.client_name },
     course: { title: course.title, subtitle: course.subtitle, program: course.program },
     units_expected: expected,
@@ -269,7 +306,7 @@ Deno.serve(async (req) => {
     final: {
       exists: finalTotal > 0,
       total: finalTotal,
-      unlocked: allUnitsPassed,
+      unlocked: allUnitsPassed || preview,
       passed: !!(finalRow && finalRow.passed),
       score: finalRow ? finalRow.matched : null,
     },
