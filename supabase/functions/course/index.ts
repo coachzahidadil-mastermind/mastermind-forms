@@ -243,6 +243,15 @@ Deno.serve(async (req) => {
         { order_id: order.id, unit_id: unitId, score: matched, total, matched, of: total, passed_at: new Date().toISOString() },
         { onConflict: "order_id,unit_id" },
       );
+      // a passed unit means its lessons are behind the buyer: tick them, so the
+      // lessons counter matches the units counter instead of showing 1/99
+      const { data: ul } = await supa.from("course_lessons").select("id").eq("unit_id", unitId);
+      if (ul && ul.length) {
+        await supa.from("course_progress").upsert(
+          ul.map((l: any) => ({ order_id: order.id, lesson_id: l.id })),
+          { onConflict: "order_id,lesson_id", ignoreDuplicates: true },
+        );
+      }
     }
     return json({ ok: true, revealed, total, matched, passed });
   }
