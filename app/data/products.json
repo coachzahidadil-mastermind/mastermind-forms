@@ -2113,7 +2113,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-046",
@@ -2141,7 +2142,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-047",
@@ -2169,7 +2171,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-048",
@@ -2197,7 +2200,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-049",
@@ -2225,7 +2229,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-050",
@@ -2253,7 +2258,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-051",
@@ -2281,7 +2287,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-052",
@@ -2309,7 +2316,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-053",
@@ -2337,7 +2345,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-054",
@@ -2365,7 +2374,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-055",
@@ -2393,7 +2403,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-056",
@@ -2421,7 +2432,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-057",
@@ -2449,7 +2461,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-058",
@@ -2477,7 +2490,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-059",
@@ -2505,7 +2519,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-060",
@@ -2533,7 +2548,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-061",
@@ -2561,7 +2577,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-062",
@@ -2589,7 +2606,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-063",
@@ -2617,7 +2635,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-064",
@@ -2645,7 +2664,8 @@
    "packs_fr": "",
    "type": "digital",
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "notebooks-065",
@@ -2673,7 +2693,8 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "part_of": "network"
   },
   {
    "id": "cards-001",

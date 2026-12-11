@@ -1,0 +1,16 @@
+{
+  "note": "One short recording per unit, in his voice. A unit with url=null shows an empty, clearly marked slot; nothing pretends to play. Files live in a private storage bucket and are served as short-lived signed links, so the url here is filled at render time by the endpoint, never committed.",
+  "courses": {
+    "network": {
+      "1": { "url": null, "duration": null },
+      "2": { "url": null, "duration": null },
+      "3": { "url": null, "duration": null },
+      "4": { "url": null, "duration": null },
+      "5": { "url": null, "duration": null },
+      "6": { "url": null, "duration": null },
+      "7": { "url": null, "duration": null },
+      "8": { "url": null, "duration": null },
+      "9": { "url": null, "duration": null }
+    }
+  }
+}

@@ -76,8 +76,25 @@ select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radi
 .foot{margin:24px 0 0;text-align:center;color:var(--mut);font-size:12.5px}
 .foot a{color:var(--g2)}
 @media (prefers-color-scheme:dark){:root{--g:#0B2A20;--bg:#0E1713;--card:#16241D;--ink:#EFE8D2;--mut:#A7B3AB;--line:#2A3B32}h1,.card h3{color:var(--gold)}body{background:var(--bg)}.body p,.body li{color:#DCD5BF}.bar{background:#26362E}.body tr:nth-child(even) td{background:#1B2A22}}
+
+.mm-audio{margin:10px 0 4px;padding:10px 12px;border:1px dashed rgba(201,162,75,.7);border-radius:14px;background:rgba(201,162,75,.05)}
+.mm-audio-h{display:block;font-size:13px;font-weight:700;color:#0F3D2E;margin-bottom:6px}
+.mm-audio audio{width:100%}
+.mm-audio-empty{display:flex;align-items:center;gap:8px;opacity:.75}
+.mm-audio-ic{width:26px;height:26px;border-radius:50%;border:1px solid rgba(15,61,46,.4);display:flex;align-items:center;justify-content:center;font-size:11px;color:#0F3D2E}
+.mm-audio-tx{font-size:13px;color:#4a5b52}
+.mm-pack{margin-top:12px;padding-top:12px;border-top:1px solid rgba(15,61,46,.12)}
+.mm-pack-h{display:block;font-size:13px;font-weight:800;color:#8a6d1f;margin-bottom:8px}
+.mm-pack-none{font-size:13px;color:#4a5b52;margin:0 0 8px}
+.mm-pack-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(15,61,46,.12);font-size:14px}
+.mm-pack-t{flex:1;color:#0F3D2E}
+.mm-pack-p{font-size:12px;color:#8a6d1f;font-weight:700;white-space:nowrap}
+.mm-pack-b{font-size:12px;font-weight:800;color:#0F3D2E;border:1px solid rgba(15,61,46,.35);border-radius:999px;padding:5px 10px;text-decoration:none}
+.mm-pack-bundle{margin-top:10px;padding:12px;border:1px solid rgba(201,162,75,.6);border-radius:16px;background:rgba(201,162,75,.06);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.mm-pack-tag{font-size:11px;font-weight:800;color:#8a6d1f;letter-spacing:.04em}
+.mm-pack-bundle .btn{margin-top:4px}
 </style>
-</head>
+<script src="../protect.js"></script></head>
 <body>
 <header>
   <div class="brand">
@@ -95,6 +112,86 @@ select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radi
 var FN="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/course";
 var Q=new URLSearchParams(location.search),O=(Q.get("o")||"").trim(),T=(Q.get("t")||"").trim(),PV=(Q.get("pv")||"").trim();
 var ST=null,BOX=document.getElementById("box"),SCREEN=0;
+/* ---- content protection: casual copying off, sharing open, every copy traceable ---- */
+function mmStamp(){
+  var ref=(ST&&ST.order&&ST.order.order_no)||"معاينة";
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200">'
+    +'<text x="8" y="96" fill="#0F3D2E" font-family="Cairo,Arial,sans-serif" font-size="14">MASTERMIND ACADEMY</text>'
+    +'<text x="8" y="118" fill="#0F3D2E" font-family="Cairo,Arial,sans-serif" font-size="13">'+String(ref).replace(/[<>&]/g,'')+'</text></svg>';
+  document.documentElement.style.setProperty('--mm-wm','url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")');
+}
+var PACKS=null,PRODS=null,MEDIA=null;
+function mmLoad(){
+  function get(u){return fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+  return Promise.all([get("../data/course-packs.json"),get("../data/products.json"),get("../data/course-media.json")])
+    .then(function(a){PACKS=a[0];PRODS=a[1];MEDIA=a[2]});
+}
+function mmProd(id){
+  if(!PRODS)return null;
+  var ps=PRODS.products||PRODS;
+  for(var i=0;i<ps.length;i++) if(ps[i].id===id) return ps[i];
+  return null;
+}
+function mmPackSlug(){
+  return (ST&&ST.course&&/الشبكي/.test(ST.course.title))?'network':null;
+}
+function mmMediaBlock(u){
+  var slug=mmPackSlug();
+  var m=slug&&MEDIA&&MEDIA.courses&&MEDIA.courses[slug]&&MEDIA.courses[slug][String(u.idx)];
+  var wrap=el("div",null,"mm-audio");
+  if(m&&m.url){
+    wrap.appendChild(el("span","التسجيل الصوتي لهذه الوحدة","mm-audio-h"));
+    var au=el("audio");au.controls=true;au.preload="none";au.src=m.url;wrap.appendChild(au);
+  }else{
+    wrap.appendChild(el("span","التسجيل الصوتي لهذه الوحدة","mm-audio-h"));
+    var empty=el("div",null,"mm-audio-empty");
+    empty.appendChild(el("span","▶","mm-audio-ic"));
+    empty.appendChild(el("span","ما تسجلش بعد · غادي يوصلك التسجيل قريباً","mm-audio-tx"));
+    wrap.appendChild(empty);
+  }
+  return wrap;
+}
+function mmPackBlock(u){
+  var slug=mmPackSlug();
+  if(!slug||!PACKS||!PACKS.courses||!PACKS.courses[slug])return null;
+  var conf=PACKS.courses[slug];
+  var ids=(conf.units&&conf.units[String(u.idx)])||[];
+  var annexIdx=(conf.annexes&&conf.annexes[String(u.idx)])||[];
+  var box=el("div",null,"mm-pack");
+  box.appendChild(el("span","حزمة المسوق · أدوات هذه الوحدة","mm-pack-h"));
+  if(!ids.length&&!annexIdx.length){
+    box.appendChild(el("p","أدوات هاد الوحدة كاملة فالحزمة تحت.","mm-pack-none"));
+  }
+  ids.forEach(function(id){
+    var pr=mmProd(id); if(!pr)return;
+    var row=el("div",null,"mm-pack-row");
+    var t=el("span",pr.name_ar,"mm-pack-t");
+    var meta=el("span",(pr.price?pr.price+" درهم":""),"mm-pack-p");
+    row.appendChild(t);row.appendChild(meta);
+    if(pr.wa){var a=el("a","اطلبها","mm-pack-b");a.href=pr.wa;a.target="_blank";a.rel="noopener noreferrer";row.appendChild(a)}
+    box.appendChild(row);
+  });
+  annexIdx.forEach(function(n){
+    var an=(ST.annexes||[]).filter(function(a){return a.idx===n})[0];
+    if(!an)return;
+    var row=el("div",null,"mm-pack-row mm-pack-annex");
+    row.appendChild(el("span","من داخل التكوين · "+an.title,"mm-pack-t"));
+    var btn=el("button","اقرأه","mm-pack-b");
+    btn.onclick=function(){location.hash="a="+an.id};
+    row.appendChild(btn);
+    box.appendChild(row);
+  });
+  var b=mmProd(conf.bundle);
+  if(b){
+    var card=el("div",null,"mm-pack-bundle");
+    card.appendChild(el("span","الحزمة الكاملة","mm-pack-tag"));
+    card.appendChild(el("b",b.name_ar));
+    card.appendChild(el("span",(b.price?b.price+" درهم":""),"mm-pack-p"));
+    if(b.wa){var ba=el("a","اطلب الحزمة","btn");ba.href=b.wa;ba.target="_blank";ba.rel="noopener noreferrer";card.appendChild(ba)}
+    box.appendChild(card);
+  }
+  return box;
+}
 function qs(extra){return FN+"?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)+(PV?"&pv="+encodeURIComponent(PV):"")+(extra||"")}
 function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
 function esc(s){return String(s||"").replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
@@ -165,6 +262,9 @@ function paint(){
   d.units.forEach(function(u){ if(nxt||u.locked)return; u.lessons.forEach(function(l){ if(!nxt&&!l.done)nxt={u:u,l:l} }) });
   if(nxt&&!all){var rb=el("button","كمل منين وقفتي: "+nxt.l.title,"btn");rb.style.marginTop="10px";rb.onclick=function(){location.hash="l="+nxt.l.id};top.appendChild(rb)}
   BOX.appendChild(top);
+  var sh=el("button","شارك التكوين","btn alt");sh.style.marginTop="10px";sh.setAttribute("data-mm-share","1");
+  sh.onclick=function(){MMShare(location.origin+location.pathname,ST.course.title)};
+  top.appendChild(sh);
   if(all){var c=el("div",null,"card pass");c.appendChild(el("span","مكتملة","tag ok"));c.appendChild(el("h3","شهادتك جاهزة"));
     c.appendChild(el("p","كملت الوحدات، نجحت في الاختبار النهائي، و نجحت في الجلسة مع المدرب. تقدر تحمل شهادة الإتمام باسمك."));
     var a=el("a","شهادة الإتمام (PDF)","btn");a.href="certificate.html?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T);a.target="_blank";a.rel="noopener";c.appendChild(a);BOX.appendChild(c)}
@@ -175,6 +275,7 @@ function paint(){
     else if(u.locked)c.appendChild(el("span","مقفلة","tag lk"));
     else c.appendChild(el("span","مفتوحة","tag"));
     if(u.summary)c.appendChild(el("p",u.summary));
+    if(!u.locked)c.appendChild(mmMediaBlock(u));
     if(!u.lessons.length)c.appendChild(el("p","المحتوى قادم."));
     u.lessons.forEach(function(l){
       var b=el("button",null,"les"+(l.done?" done":""));
@@ -187,6 +288,7 @@ function paint(){
     if(!u.locked&&!u.passed&&u.lessons.length){
       var qb=el("button","اختبار الوحدة ›","btn alt");qb.style.marginTop="10px";qb.onclick=function(){location.hash="q="+u.id};c.appendChild(qb);
     }
+    if(!u.locked){var pb=mmPackBlock(u);if(pb)c.appendChild(pb)}
     BOX.appendChild(c);
   });
   if(d.preview){var pb=el("div",null,"panel");pb.innerHTML='<p class="pnum"><b>معاينة للمدرب.</b> هاد الرابط للقراءة فقط: التقدم ما كيتسجلش، والشهادة ما كتخرجش.</p>';BOX.appendChild(pb)}
@@ -461,7 +563,7 @@ function route(){
 function boot(){
   if(!PV&&(!O||!T)){fail("الرابط ناقص","خاص هاد الرابط يكون فيه رقم الطلب والرمز ديالك. حل الرابط اللي وصلك من المدرب.");return}
   fetch(qs(),{cache:"no-store"}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(r){
-    if(r.ok&&r.j.ok){ST=r.j;route();window.addEventListener("hashchange",route);return}
+    if(r.ok&&r.j.ok){ST=r.j;mmStamp();mmLoad().then(function(){route()});window.addEventListener("hashchange",route);return}
     if(r.j&&r.j.error==="not_confirmed")return fail("الطلب مازال ما تأكدش","الدورة كتفتح من بعد ما يتأكد الدفع.");
     if(r.j&&r.j.error==="no_course")return fail("ما كاين حتى دورة فهاد الطلب","هاد الرابط مرتبط بطلب ما فيهاش دورة. إلا كنت خلصت، تواصل مع المدرب.");
     if(r.j&&r.j.error==="invalid")return fail("الرابط ماشي صحيح","تحقق من الرابط اللي وصلك، ولا طلب رابطاً جديد من المدرب.");

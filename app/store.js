@@ -43,11 +43,14 @@
     var st = document.createElement('style');
     st.id = 'mm-store-css';
     st.textContent =
-      '#v-store .mm-bar{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;' +
-      'padding:2px 0 10px;margin:0 0 6px;position:sticky;top:0;z-index:20;background:var(--bg)}' +
-      '#v-store .mm-bar::-webkit-scrollbar{display:none}' +
+      '#v-store .mm-bar{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;' +
+      'scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity;' +
+      'padding:2px 16px 10px;margin:0 -16px 6px;position:sticky;top:0;z-index:20;background:var(--bg);' +
+      '-webkit-mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);' +
+      'mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}' +
+      '#v-store .mm-bar::-webkit-scrollbar{display:none;width:0;height:0}' +
       '#v-store .mm-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;' +
-      'font-weight:700;line-height:1;white-space:nowrap;padding:10px 14px;border-radius:999px;' +
+      'font-weight:700;line-height:1;white-space:nowrap;padding:10px 14px;border-radius:999px;scroll-snap-align:start;' +
       'border:1px solid rgba(201,162,75,.6);background:var(--card);color:#efe8d2;cursor:pointer}' +
       '#v-store .mm-chip span{font-size:11px;color:var(--gold)}' +
       '#v-store .mm-chip[aria-pressed="true"]{background:linear-gradient(135deg,#d8b45e,#b8903a);' +
@@ -60,6 +63,12 @@
       '#v-store .mm-tools--one label{grid-column:1 / -1}' +
       '#v-store .mm-tools select{font:inherit;font-size:12px;font-weight:700;color:var(--gold);background:transparent;' +
       'border:0;outline:0;padding:2px;min-width:0}' +
+      '#v-store{padding-inline:16px}' +
+      '#v-store .bk.wide>img{aspect-ratio:auto;height:auto;object-fit:contain;background:transparent}' +
+      '#v-store .catph{aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;' +
+      'background:linear-gradient(135deg,#0f3d2e,#145a43);color:#c9a24b;font-size:11px;font-weight:700;' +
+      'letter-spacing:.16em;text-indent:.16em;padding-inline:10px;text-align:center;overflow:hidden}' +
+      '#v-store .bk.wide .catph{aspect-ratio:16/9}' +
       '#v-store .mm-panel{display:none}#v-store .mm-panel.on{display:block}' +
       '#v-store .mm-soon{border:1px dashed rgba(201,162,75,.6);border-radius:14px;padding:24px 16px;text-align:center;' +
       'color:#cfd8d2;font-weight:700;background:var(--card)}' +
@@ -69,6 +78,9 @@
       '#v-store .mm-load{color:#a7b3ab;font-size:14px;padding:10px 0}' +
       '#v-store .mm-load button{font:inherit;font-size:13px;font-weight:700;color:var(--gold);background:transparent;' +
       'border:1px solid rgba(201,162,75,.6);border-radius:999px;padding:7px 14px;margin-top:10px;cursor:pointer}';
+    st.textContent += '.bkt2{margin:8px 0 2px;padding:8px 10px;border:1px dashed rgba(201,162,75,.7);border-radius:12px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}' +
+      '.bkt2 span{flex:1 1 100%;color:#0F3D2E;font-weight:700}' +
+      '.bkt2 a{color:#8a6d1f;font-weight:800;text-decoration:none;border-bottom:1px solid rgba(138,109,31,.4)}';
     document.head.appendChild(st);
   }
 
@@ -84,7 +96,8 @@
 
   function tile(p, i) {
     var href = p.app_href || p.wa;
-    var h = '<div class="bk" data-i="' + i + '" data-price="' +
+    var wide = /^banner-/.test(p.img || '');
+    var h = '<div class="bk' + (wide ? ' wide' : '') + '" data-i="' + i + '" data-price="' +
       (p.price === null || p.price === undefined ? '' : p.price) + '" data-type="' + esc(p.type || '') + '">';
     h += p.img ? '<img src="covers/' + esc(p.img) + '" alt="' + esc(p.name_ar) + '" loading="lazy">'
                : '<div class="catph">MASTERMIND</div>';
@@ -93,6 +106,11 @@
     if (p.desc_ar) h += '<p class="bkm">' + esc(p.desc_ar) + '</p>';
     if (p.hook_ar) h += '<p class="bkt">' + esc(p.hook_ar) + '</p>';
     h += priceHtml(p);
+    if (p.part_of === 'network') {
+      h += '<div class="bkt2"><span>هذا ضمن تكوين التسويق الشبكي · 9 وحدات</span>' +
+        '<a href="library/">دخول التكوين</a>' +
+        '<a href="https://wa.me/212669184157?text=' + encodeURIComponent('بغيت تكوين التسويق الشبكي') + '" target="_blank" rel="noopener">طلب التكوين</a></div>';
+    }
     if (p.packs_ar) h += '<details class="catt">' + p.packs_ar + '</details>';
     if (href) {
       h += '<a class="btn" href="' + esc(href) + '"' + (p.app_href ? '' : ' target="_blank" rel="noopener"') + '>' +

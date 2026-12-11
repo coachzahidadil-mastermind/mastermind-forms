@@ -1,0 +1,53 @@
+{
+ "note": "Mapping unit -> workbook, decided here: each of the twenty workbooks is used exactly once, and a unit that has few workbooks also carries a real annex from the course itself, so no unit shows an empty block.",
+ "courses": {
+  "network": {
+   "bundle": "notebooks-065",
+   "units": {
+    "1": [
+     "notebooks-047",
+     "notebooks-048"
+    ],
+    "2": [
+     "notebooks-061"
+    ],
+    "3": [
+     "notebooks-045",
+     "notebooks-049"
+    ],
+    "4": [
+     "notebooks-050",
+     "notebooks-051"
+    ],
+    "5": [
+     "notebooks-055",
+     "notebooks-046",
+     "notebooks-059"
+    ],
+    "6": [
+     "notebooks-053",
+     "notebooks-052"
+    ],
+    "7": [
+     "notebooks-054",
+     "notebooks-056",
+     "notebooks-058"
+    ],
+    "8": [
+     "notebooks-062",
+     "notebooks-057"
+    ],
+    "9": [
+     "notebooks-063",
+     "notebooks-064",
+     "notebooks-060"
+    ]
+   },
+   "annexes": {
+    "2": [
+     1
+    ]
+   }
+  }
+ }
+}
