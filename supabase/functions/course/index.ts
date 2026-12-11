@@ -115,6 +115,21 @@ Deno.serve(async (req) => {
     .order("idx");
   const { data: done } = preview ? { data: [] as any[] } : await supa.from("course_progress").select("lesson_id").eq("order_id", order.id);
   const { data: passes } = preview ? { data: [] as any[] } : await supa.from("course_passes").select("unit_id, score, total").eq("order_id", order.id);
+  // one short recording per unit, served as a short-lived signed link
+  const { data: mediaRows } = await supa
+    .from("course_media")
+    .select("unit_id, storage_path, duration_seconds, kind, is_published")
+    .in("unit_id", (units || []).map((x: any) => x.id))
+    .eq("is_published", true);
+  const mediaMap = new Map<string, any>();
+  for (const m of mediaRows || []) {
+    const { data: signed } = await supa.storage.from("course-audio").createSignedUrl(m.storage_path, 60 * 60 * 2);
+    mediaMap.set(m.unit_id, {
+      url: signed && signed.signedUrl ? signed.signedUrl : null,
+      duration: m.duration_seconds,
+      kind: m.kind,
+    });
+  }
   const doneSet = new Set((done || []).map((d: any) => d.lesson_id));
   const passMap = new Map((passes || []).map((p: any) => [p.unit_id, p]));
 
@@ -340,6 +355,7 @@ Deno.serve(async (req) => {
       passed: !!p,
       score: p ? p.score : null,
       total: p ? p.total : null,
+      media: mediaMap.get(un.id) || null,
       lessons: ls.map((l: any) => ({ id: l.id, idx: l.idx, title: l.title, done: doneSet.has(l.id) })),
     };
   });

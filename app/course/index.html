@@ -137,7 +137,7 @@ function mmPackSlug(){
 }
 function mmMediaBlock(u){
   var slug=mmPackSlug();
-  var m=slug&&MEDIA&&MEDIA.courses&&MEDIA.courses[slug]&&MEDIA.courses[slug][String(u.idx)];
+  var m=(u&&u.media&&u.media.url)?u.media:(slug&&MEDIA&&MEDIA.courses&&MEDIA.courses[slug]&&MEDIA.courses[slug][String(u.idx)]);
   var wrap=el("div",null,"mm-audio");
   if(m&&m.url){
     wrap.appendChild(el("span","التسجيل الصوتي لهذه الوحدة","mm-audio-h"));
