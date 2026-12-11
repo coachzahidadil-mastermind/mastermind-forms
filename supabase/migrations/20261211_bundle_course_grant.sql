@@ -2,36 +2,21 @@
 -- A man who pays for the twenty workbooks opens the training from the same order,
 -- with no second link to chase. Price unchanged: this adds what he receives.
 
--- 1. an explicit map: which bundle opens which course
+-- 1. which order program opens which course
 create table if not exists public.bundle_courses (
-  bundle_item_id uuid not null references public.library_items(id) on delete cascade,
+  program text primary key,
   course_item_id uuid not null references public.library_items(id) on delete cascade,
-  created_at timestamptz not null default now(),
-  primary key (bundle_item_id, course_item_id)
+  created_at timestamptz not null default now()
 );
 
--- 2. the bundle becomes a library item, so the order grants it like anything else
-insert into public.library_items (title, description, kind, program, is_active)
-select 'حزمة المسوق الكاملة — الـ20 كراسة',
-       'عشرون كراسة تطبيقية تُسلَّم ملفات، ومعها تكوين التسويق الشبكي كاملاً داخل التطبيق.',
-       'bundle',
-       'حزمة المسوق الكاملة — الـ20 كراسة',
-       true
-where not exists (
-  select 1 from public.library_items
-  where kind = 'bundle' and program = 'حزمة المسوق الكاملة — الـ20 كراسة'
-);
+insert into public.bundle_courses (program, course_item_id)
+select 'حزمة المسوق الكاملة — الـ20 كراسة', c.id
+from public.library_items c
+where c.kind = 'course'
+  and c.program = 'التسويق الشبكي: من الصفر إلى الاحتراف'
+on conflict (program) do nothing;
 
--- 3. bundle -> course
-insert into public.bundle_courses (bundle_item_id, course_item_id)
-select b.id, c.id
-from public.library_items b
-join public.library_items c
-  on c.kind = 'course' and c.program = 'التسويق الشبكي: من الصفر إلى الاحتراف'
-where b.kind = 'bundle' and b.program = 'حزمة المسوق الكاملة — الـ20 كراسة'
-on conflict do nothing;
-
--- 4. the grant follows the bundle automatically
+-- 2. the grant follows the bundle order, at the moment it is confirmed
 create or replace function public.tg_bundle_grants_course()
 returns trigger
 language plpgsql
@@ -39,16 +24,18 @@ security definer
 set search_path to 'public'
 as $fn$
 begin
-  insert into public.library_grants (order_id, item_id, source)
-  select new.order_id, bc.course_item_id, 'bundle'
-  from public.bundle_courses bc
-  where bc.bundle_item_id = new.item_id
-  on conflict (order_id, item_id) do nothing;
+  if new.status = 'confirmed' and (tg_op = 'INSERT' or old.status is distinct from 'confirmed') then
+    insert into public.library_grants (order_id, item_id, source)
+    select new.id, bc.course_item_id, 'bundle'
+    from public.bundle_courses bc
+    where btrim(bc.program) = btrim(coalesce(new.program, ''))
+    on conflict (order_id, item_id) do nothing;
+  end if;
   return new;
 end
 $fn$;
 
-drop trigger if exists bundle_grants_course on public.library_grants;
+drop trigger if exists bundle_grants_course on public.orders;
 create trigger bundle_grants_course
-after insert on public.library_grants
+after insert or update of status on public.orders
 for each row execute function public.tg_bundle_grants_course();
