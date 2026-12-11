@@ -115,20 +115,29 @@ Deno.serve(async (req) => {
     .order("idx");
   const { data: done } = preview ? { data: [] as any[] } : await supa.from("course_progress").select("lesson_id").eq("order_id", order.id);
   const { data: passes } = preview ? { data: [] as any[] } : await supa.from("course_passes").select("unit_id, score, total").eq("order_id", order.id);
-  // one short recording per unit, served as a short-lived signed link
+  // films and recordings: signed links valid for twelve hours, minted per request
+  const unitIds = (units || []).map((x: any) => x.id);
+  const lessonIds = (lessons || []).map((x: any) => x.id);
   const { data: mediaRows } = await supa
     .from("course_media")
-    .select("unit_id, storage_path, duration_seconds, kind, is_published")
-    .in("unit_id", (units || []).map((x: any) => x.id))
+    .select("unit_id, lesson_id, storage_path, poster_path, duration_seconds, kind, is_published")
+    .or("unit_id.in.(" + unitIds.join(",") + "),lesson_id.in.(" + lessonIds.join(",") + ")")
     .eq("is_published", true);
-  const mediaMap = new Map<string, any>();
+  const mediaMap = new Map<string, any>();   // unit-level recordings
+  const lessonMedia = new Map<string, any>(); // one film per lesson
   for (const m of mediaRows || []) {
-    const { data: signed } = await supa.storage.from("course-audio").createSignedUrl(m.storage_path, 60 * 60 * 2);
-    mediaMap.set(m.unit_id, {
+    const { data: signed } = await supa.storage.from("course-media").createSignedUrl(m.storage_path, 60 * 60 * 12);
+    const { data: poster } = m.poster_path
+      ? await supa.storage.from("course-media").createSignedUrl(m.poster_path, 60 * 60 * 12)
+      : { data: null } as any;
+    const item = {
       url: signed && signed.signedUrl ? signed.signedUrl : null,
+      poster: poster && poster.signedUrl ? poster.signedUrl : null,
       duration: m.duration_seconds,
       kind: m.kind,
-    });
+    };
+    if (m.lesson_id) lessonMedia.set(m.lesson_id, item);
+    else if (m.unit_id) mediaMap.set(m.unit_id, item);
   }
   const doneSet = new Set((done || []).map((d: any) => d.lesson_id));
   const passMap = new Map((passes || []).map((p: any) => [p.unit_id, p]));
@@ -337,6 +346,7 @@ Deno.serve(async (req) => {
       prev: at > 0 ? inUnit[at - 1].id : null,
       next: at >= 0 && at < inUnit.length - 1 ? inUnit[at + 1].id : null,
       done: doneSet.has(lesson.id),
+      media: lessonMedia.get(lesson.id) || null,
     });
   }
 
@@ -356,7 +366,7 @@ Deno.serve(async (req) => {
       score: p ? p.score : null,
       total: p ? p.total : null,
       media: mediaMap.get(un.id) || null,
-      lessons: ls.map((l: any) => ({ id: l.id, idx: l.idx, title: l.title, done: doneSet.has(l.id) })),
+      lessons: ls.map((l: any) => ({ id: l.id, idx: l.idx, title: l.title, done: doneSet.has(l.id), media: lessonMedia.get(l.id) || null })),
     };
   });
   const allLessons = structure.flatMap((s: any) => s.lessons);

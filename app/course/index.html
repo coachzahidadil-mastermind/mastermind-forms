@@ -135,21 +135,32 @@ function mmProd(id){
 function mmPackSlug(){
   return (ST&&ST.course&&/الشبكي/.test(ST.course.title))?'network':null;
 }
+/* ---- one film per lesson, one recording per unit: video when video, audio when audio ---- */
+function mmPlayer(m,label){
+  var box=el("div",null,"mm-audio");
+  box.appendChild(el("span",label||"","mm-audio-h"));
+  if(!m||!m.url){
+    var empty=el("div",null,"mm-audio-empty");
+    empty.appendChild(el("span","▶","mm-audio-ic"));
+    empty.appendChild(el("span","ما تسجلش بعد · غادي يوصلك قريباً","mm-audio-tx"));
+    box.appendChild(empty);return box;
+  }
+  if(m.kind==="audio"){
+    var au=el("audio");au.controls=true;au.preload="none";au.src=m.url;
+    au.setAttribute("controlslist","nodownload");au.disablePictureInPicture=true;
+    box.appendChild(au);return box;
+  }
+  var v=el("video");v.controls=true;v.preload="none";v.playsInline=true;v.src=m.url;
+  v.setAttribute("controlslist","nodownload noplaybackrate nofullscreen");
+  v.setAttribute("disablepictureinpicture","");
+  v.disablePictureInPicture=true;
+  if(m.poster)v.poster=m.poster;
+  box.appendChild(v);return box;
+}
 function mmMediaBlock(u){
   var slug=mmPackSlug();
   var m=(u&&u.media&&u.media.url)?u.media:(slug&&MEDIA&&MEDIA.courses&&MEDIA.courses[slug]&&MEDIA.courses[slug][String(u.idx)]);
-  var wrap=el("div",null,"mm-audio");
-  if(m&&m.url){
-    wrap.appendChild(el("span","التسجيل الصوتي لهذه الوحدة","mm-audio-h"));
-    var au=el("audio");au.controls=true;au.preload="none";au.src=m.url;wrap.appendChild(au);
-  }else{
-    wrap.appendChild(el("span","التسجيل الصوتي لهذه الوحدة","mm-audio-h"));
-    var empty=el("div",null,"mm-audio-empty");
-    empty.appendChild(el("span","▶","mm-audio-ic"));
-    empty.appendChild(el("span","ما تسجلش بعد · غادي يوصلك التسجيل قريباً","mm-audio-tx"));
-    wrap.appendChild(empty);
-  }
-  return wrap;
+  return mmPlayer(m,"التسجيل الصوتي لهذه الوحدة");
 }
 function mmPackBlock(u){
   var slug=mmPackSlug();
@@ -359,6 +370,8 @@ function openLesson(id,screen){
     var c=el("div",null,"card");
     c.appendChild(el("span","الوحدة "+j.unit.idx,"tag"));
     c.appendChild(el("h3",j.lesson.title));
+    var lm=(j.media&&j.media.url)?j.media:null;
+    if(at===0)c.appendChild(mmPlayer(lm,"فيلم الدرس"));
     if(sc.length>1)c.appendChild(el("p",(at+1)+" / "+sc.length,"screens"));
     if(sc[at].head)c.appendChild(el("h3",sc[at].head));
     var bd=el("div");c.appendChild(bd);renderInto(bd,sc[at].body);
