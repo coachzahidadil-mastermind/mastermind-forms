@@ -2,7 +2,7 @@
    المصدر: site/data/products.json (نسخة مطابقة كتجي فـ data/products.json وكتستعمل غير
    إلا كان السيت ما جاوبش، باش المتجر يخدم بلا إنترنت). */
 (function () {
-  var SITE_DATA = 'https://mastermind-academy.pages.dev/data/products.json';
+  var SITE_DATA = 'https://mastermindacademyglobal.com/data/products.json';
   var SNAP = 'data/products.json';
   var CACHE = 'mm_store_v1';
   var root = null;
