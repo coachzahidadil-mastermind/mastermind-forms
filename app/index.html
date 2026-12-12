@@ -387,7 +387,9 @@ body.mm-lock{overflow:hidden}
 #ba .bhead .btn{margin:0}
 #bco{margin:0 0 4px}
 #bat{margin:22px 0 8px;background:none;background-image:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--g);-webkit-text-fill-color:var(--g);animation:none;line-height:1.45;overflow:visible}
-</style>
+
+.mm-demo{margin:0 0 10px;padding:11px 12px;border:1.5px solid #C9A24B;border-radius:12px;background:#FBF3DC;color:#7A5713;font-size:13.5px;font-weight:800;text-align:center;line-height:1.7}
+.mm-gate-note{margin:0 0 14px;padding:9px 12px;border-radius:10px;background:rgba(201,162,75,.18);color:#7A5713;font-size:12.5px;font-weight:700;text-align:center;line-height:1.6}</style>
 <script>try{var _u=new URLSearchParams(location.search);if(_u.get("intro")==="1"||(!localStorage.getItem("mm_intro")&&!_u.get("a")&&(!location.hash||location.hash==="#home")))document.documentElement.classList.add("fi")}catch(e){}</script>
 </head>
 <body>
@@ -529,6 +531,8 @@ body.mm-lock{overflow:hidden}
 </section>
 
 <section class="view" id="v-support">
+  <div class="mm-demo" role="note">وضع تجريبي: لا ترسل أي أموال، هذه نسخة للتجربة فقط</div>
+  <p class="mm-gate-note" role="note">فهاد النسخة التجريبية، المساهمة ورفع الوصولات متوقفين: ما كاين حتى تحويل حقيقي.</p>
   <div class="sp-hero"><img src="supporters-logo.png" alt="MASTERMIND ACADEMY" width="130" height="95"><small>برنامج داعمي</small><b>MASTERMIND AI</b><h1>ساهم باش الفكرة تخرج للوجود</h1><p>MASTERMIND AI مساعد ذكي بالدارجة كيعاون الناس فرحلة الوعي و التغيير. دعمك كيبني الفكرة، و اسمك كيبقى فيها.</p></div>
   <div id="sf" class="card">
     <input id="sh" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden">
@@ -539,7 +543,7 @@ body.mm-lock{overflow:hidden}
     <div class="sp-pm" id="spm" role="radiogroup"><button type="button" role="radio" data-m="bank" aria-checked="true" class="on">تحويل مالي</button><button type="button" role="radio" data-m="cashplus" aria-checked="false">CashPlus</button><button type="button" role="radio" data-m="wafacash" aria-checked="false">WafaCash</button><button type="button" role="radio" data-m="moneygram" aria-checked="false">MoneyGram</button><button type="button" role="radio" data-m="westernunion" aria-checked="false">Western Union</button><button type="button" role="radio" data-m="ria" aria-checked="false">Ria</button></div>
     <label class="sp-tg"><span>اظهر اسمي فلوحة المؤسسين</span><input id="ss" type="checkbox" checked></label>
     <p class="meta" style="text-align:center;margin:6px 0">أو اختار: داعم مجهول</p>
-    <div class="row" style="margin-top:8px"><button class="btn" id="sg" style="width:100%;font-size:18px;padding:14px">ساهم الآن</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="sg" disabled style="width:100%;font-size:18px;padding:14px;opacity:.55;cursor:not-allowed">ساهم الآن (متوقف فهاد النسخة التجريبية)</button></div>
   </div>
   <div id="so" class="card" style="display:none">
     <h3>شكراً على مساهمتك</h3>
@@ -548,7 +552,7 @@ body.mm-lock{overflow:hidden}
     <p>الحالة : <b id="sst"></b></p>
     <p id="srj" style="color:#B3261E"></p>
     <div id="sbkw" style="display:none"><h3 id="sbkh">معلومات التحويل</h3><p id="sbk" style="white-space:pre-line;color:var(--ink)"></p></div>
-    <div id="sup" style="display:none"><label for="spf">وصل التحويل (صورة أو PDF، حتى 5MB)</label><input id="spf" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><div class="row"><button class="btn" id="spu">ارفع الوصل</button></div></div>
+    <div id="sup" style="display:none"><label for="spf">وصل التحويل (صورة أو PDF، حتى 5MB)</label><input id="spf" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><div class="row"><button class="btn" id="spu" disabled style="opacity:.55;cursor:not-allowed">ارفع الوصل (متوقف فالتجربة)</button></div></div>
     <p style="margin-top:12px;font-size:14px">يؤكد المدرب كل تحويل بنفسه. بعد التأكيد يبان اسمك فلوحة المؤسسين و يرسل لك شهادتك.</p>
     <div class="row" style="margin-top:0"><button class="btn alt" id="spg">تحديث الحالة</button><button class="btn alt" id="spc">مساهمة جديدة</button></div>
   </div>
