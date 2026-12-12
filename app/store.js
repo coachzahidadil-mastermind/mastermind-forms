@@ -69,7 +69,7 @@
       'background:linear-gradient(135deg,#0f3d2e,#145a43);color:#c9a24b;font-size:11px;font-weight:700;' +
       'letter-spacing:.16em;text-indent:.16em;padding-inline:10px;text-align:center;overflow:hidden}' +
       '#v-store .bk.wide .catph{aspect-ratio:16/9}' +
-      '#v-store .mm-driver{grid-column:1/-1}#v-store .mm-driver .bkb .mm-driver-logo{width:64px;height:64px;aspect-ratio:1;object-fit:contain;border-radius:7px;float:inline-end;margin-inline-start:12px}#v-store .mm-driver .btn{display:inline-flex;align-items:center;min-height:44px}#v-store .mm-driver-en{font-size:12px;border-top:1px solid var(--line);padding-top:8px}' +
+      '#v-store .mm-driver{grid-column:1/-1}#v-store .mm-driver>img.mm-driver-cover{display:block;width:100%;height:auto;aspect-ratio:960/570;object-fit:contain}#v-store .mm-driver .btn{display:inline-flex;align-items:center;min-height:44px}#v-store .mm-driver-en{font-size:12px;border-top:1px solid var(--line);padding-top:8px}' +
       '#v-store .mm-panel{display:none}#v-store .mm-panel.on{display:block}' +
       '#v-store .mm-soon{border:1px dashed rgba(201,162,75,.6);border-radius:14px;padding:24px 16px;text-align:center;' +
       'color:#cfd8d2;font-weight:700;background:var(--card)}' +
@@ -107,7 +107,7 @@
 
   function driverTile(p, i) {
     return '<div class="bk mm-driver" data-product="driver-card" data-i="' + i + '" data-price="' + p.price + '">' +
-      '<div class="bkb"><img class="mm-driver-logo" src="logo.png" alt="MASTERMIND ACADEMY" width="64" height="64">' +
+      '<img class="mm-driver-cover" src="covers/driver-card.webp" alt="صفحة سائق وملصق السيارة" width="960" height="570" loading="lazy"><div class="bkb">' +
       '<h3><a href="' + esc(p.product_url) + '" style="color:inherit">' + esc(p.name_ar) + '</a></h3>' +
       '<span class="bkl">' + esc(p.label_ar) + '</span><p class="bkm">' + esc(p.desc_ar) + '</p>' +
       '<div class="bkp">' + p.price + ' ' + T.cur + '</div><p class="bkm">' + esc(p.price_note_ar) + '</p>' +
