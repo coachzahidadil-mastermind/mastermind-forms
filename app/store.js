@@ -84,10 +84,20 @@
     document.head.appendChild(st);
   }
 
+  function lowestPack(p) {
+    var src = (p.packs_ar || p.packs_fr || '');
+    var m = src.match(/\d[\d\s.,]*\s*MAD/g) || [];
+    var v = m.map(function (x) { return parseInt(x.replace(/[^\d]/g, ''), 10); })
+             .filter(function (n) { return n > 0; });
+    return v.length ? Math.min.apply(null, v) : null;
+  }
+
   function priceHtml(p) {
     if (p.price === 0) return '<div class="bkp">مجاني</div>';
     if (p.price === null || p.price === undefined) return '';
-    var out = '<div class="bkp">' + (p.price_from ? ('ابتداء من ' + p.price + ' ' + T.cur) : (p.price + ' ' + T.cur));
+    var from = p.price_from ? lowestPack(p) : null;
+    var shown = (from || p.price);
+    var out = '<div class="bkp">' + (p.price_from ? ('ابتداء من ' + shown + ' ' + T.cur) : (shown + ' ' + T.cur));
     if (p.old_price) out += ' <s style="opacity:.6;font-weight:600;font-size:13px">' + p.old_price + ' ' + T.cur + '</s>';
     if (p.discount) out += ' <small style="color:#c9a24b;font-size:12px">−' + p.discount + '%</small>';
     if (p.price_note_ar && !p.old_price) out += ' <small style="opacity:.7;font-size:12px">· ' + esc(p.price_note_ar) + '</small>';
