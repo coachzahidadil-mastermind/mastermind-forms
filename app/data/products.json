@@ -436,6 +436,27 @@
    "app_href": null
   },
   {
+   "id": "driver-card",
+   "cat": "services",
+   "order": 0,
+   "name_ar": "كرت السوّاق",
+   "name_fr": "Carte Chauffeur",
+   "name_en": "Driver Card",
+   "label_ar": "Carte Chauffeur · Driver Card",
+   "label_fr": "كرت السوّاق · Driver Card",
+   "desc_ar": "صفحة تعريفية بالعربية لسائقي الطاكسي وتطبيقات النقل، برابط خاص وملصقات QR للسيارة.",
+   "desc_fr": "Une page de présentation en arabe pour les chauffeurs de taxi et VTC, avec son propre lien et des autocollants QR pour la voiture.",
+   "price": 99,
+   "price_from": false,
+   "price_note_ar": "مرة واحدة. يشمل صفحة السائق، جوج ملصقات QR مطبوعة وتعديل واحد فالشهر الأول. كل تعديل إضافي: 20 درهم.",
+   "price_note_fr": "Paiement unique. Page chauffeur, deux autocollants QR imprimés et une modification le premier mois inclus. Chaque modification supplémentaire : 20 MAD.",
+   "price_note_en": "One-time price. Includes the driver page, two printed QR stickers and one edit in the first month. Each additional edit: 20 MAD.",
+   "wa": "https://wa.me/212669184157?text=%D8%A8%D8%BA%D9%8A%D8%AA+%D9%83%D8%B1%D8%AA+%D8%A7%D9%84%D8%B3%D9%88%D9%91%D8%A7%D9%82",
+   "wa_fr": "https://wa.me/212669184157?text=%D8%A8%D8%BA%D9%8A%D8%AA+%D9%83%D8%B1%D8%AA+%D8%A7%D9%84%D8%B3%D9%88%D9%91%D8%A7%D9%82",
+   "order_mode": "whatsapp_only",
+   "product_url": "https://mastermindacademyglobal.com/ar/store/driver-card/"
+  },
+  {
    "id": "services-001",
    "cat": "services",
    "order": 1,

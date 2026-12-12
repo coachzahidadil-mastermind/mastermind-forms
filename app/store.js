@@ -4,7 +4,7 @@
 (function () {
   var SITE_DATA = 'https://mastermindacademyglobal.com/data/products.json';
   var SNAP = 'data/products.json';
-  var CACHE = 'mm_store_v1';
+  var CACHE = 'mm_store_v2';
   var root = null;
   var doc = null;
   var active = null;
@@ -69,6 +69,7 @@
       'background:linear-gradient(135deg,#0f3d2e,#145a43);color:#c9a24b;font-size:11px;font-weight:700;' +
       'letter-spacing:.16em;text-indent:.16em;padding-inline:10px;text-align:center;overflow:hidden}' +
       '#v-store .bk.wide .catph{aspect-ratio:16/9}' +
+      '#v-store .mm-driver{grid-column:1/-1}#v-store .mm-driver .bkb .mm-driver-logo{width:64px;height:64px;aspect-ratio:1;object-fit:contain;border-radius:7px;float:inline-end;margin-inline-start:12px}#v-store .mm-driver .btn{display:inline-flex;align-items:center;min-height:44px}#v-store .mm-driver-en{font-size:12px;border-top:1px solid var(--line);padding-top:8px}' +
       '#v-store .mm-panel{display:none}#v-store .mm-panel.on{display:block}' +
       '#v-store .mm-soon{border:1px dashed rgba(201,162,75,.6);border-radius:14px;padding:24px 16px;text-align:center;' +
       'color:#cfd8d2;font-weight:700;background:var(--card)}' +
@@ -104,7 +105,20 @@
     return out + '</div>';
   }
 
+  function driverTile(p, i) {
+    return '<div class="bk mm-driver" data-product="driver-card" data-i="' + i + '" data-price="' + p.price + '">' +
+      '<div class="bkb"><img class="mm-driver-logo" src="logo.png" alt="MASTERMIND ACADEMY" width="64" height="64">' +
+      '<h3><a href="' + esc(p.product_url) + '" style="color:inherit">' + esc(p.name_ar) + '</a></h3>' +
+      '<span class="bkl">' + esc(p.label_ar) + '</span><p class="bkm">' + esc(p.desc_ar) + '</p>' +
+      '<div class="bkp">' + p.price + ' ' + T.cur + '</div><p class="bkm">' + esc(p.price_note_ar) + '</p>' +
+      '<details class="mm-driver-en"><summary>Français / English</summary>' +
+      '<p class="bkm" lang="fr" dir="ltr"><b>' + p.price + ' MAD</b> · ' + esc(p.price_note_fr) + '</p>' +
+      '<p class="bkm" lang="en" dir="ltr"><b>' + p.price + ' MAD</b> · ' + esc(p.price_note_en) + '</p></details>' +
+      '<a class="btn" href="' + esc(p.wa) + '" target="_blank" rel="noopener noreferrer">' + T.order + '</a></div></div>';
+  }
+
   function tile(p, i) {
+    if (p.id === 'driver-card' && p.order_mode === 'whatsapp_only') return driverTile(p, i);
     var href = p.app_href || p.wa;
     var wide = /^banner-/.test(p.img || '');
     var h = '<div class="bk' + (wide ? ' wide' : '') + '" data-i="' + i + '" data-price="' +
@@ -174,7 +188,8 @@
     root.addEventListener('change', function (e) {
       if (e.target && e.target.tagName === 'SELECT') apply(e.target.closest('.mm-panel'));
     });
-    setCat(doc.categories[0].id);
+    var requested = new URLSearchParams(location.search).get('category');
+    setCat(doc.categories.some(function (c) { return c.id === requested; }) ? requested : doc.categories[0].id);
   }
 
   function items(panel) { return [].slice.call(panel.querySelectorAll('.bk')); }
