@@ -35,6 +35,7 @@ h2{font-size:18px;color:var(--g);margin:18px 0 4px}.item{display:flex;justify-co
 <div id="v"></div></div>
 <div class="msg" id="m" role="status"></div>
 </main>
+<script src="app/admin/session.js"></script>
 <script>
 var SB="https://eyvihtunrwxtmdhpjvua.supabase.co",KEY="sb_publishable_UwFRZEPxF6tkw3jsDoreqw_7sFf3hHp",T=null,CUR=null;
 var $=function(i){return document.getElementById(i)};
@@ -181,4 +182,7 @@ var c3=el("div",null,"card");v.appendChild(c3);sec(c3,"سجل التواصل",f.
 var fl=el("div",null,"box");var ch=el("select");Object.keys(CH).forEach(function(x){var o=el("option",CH[x]);o.value=x;ch.appendChild(o)});var dr=el("select");[["outbound","أنا تواصلت"],["inbound","العميل تواصل"]].forEach(function(x){var o=el("option",x[1]);o.value=x[0];dr.appendChild(o)});var ln=el("input");ln.placeholder="ملخص قصير";var lb=el("button","تسجيل تواصل","btn");lb.onclick=function(){act("rpc_crm_contact_log",{p_client_id:id,p_channel:ch.value,p_direction:dr.value,p_note:ln.value},"سُجّل ✓",function(){file(id)})};[ch,dr,ln,lb].forEach(function(x){fl.appendChild(x)});c3.appendChild(fl);
 var c4=el("div",null,"card");v.appendChild(c4);sec(c4,"ملاحظات المدرب (خاصة)",f.notes.length);f.notes.forEach(function(n){var d=el("div",null,"note");d.textContent=n.body;d.appendChild(el("small"," "+fd(n.at)));c4.appendChild(d)});
 var fn=el("div",null,"box");var ta=el("textarea");ta.style.minHeight="90px";ta.placeholder="ملاحظة جديدة";var nb=el("button","حفظ الملاحظة","btn");nb.onclick=function(){if(!ta.value.trim()){say("اكتب الملاحظة",1);return}act("rpc_crm_note_add",{p_client_id:id,p_body:ta.value},"حُفظت ✓",function(){file(id)})};fn.appendChild(ta);fn.appendChild(nb);c4.appendChild(fn)}).catch(fail)}
+(function(){if(!window.MMSession||!MMSession.has('b'))return;
+MMSession.token('b').then(function(t){T=t;var lg=document.getElementById('lg'),ap=document.getElementById('ap');
+if(lg)lg.style.display='none';if(ap)ap.style.display='block';dash();}).catch(function(){});})();
 </script></body></html>

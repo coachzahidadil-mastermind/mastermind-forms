@@ -1130,6 +1130,13 @@ function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if
 
 $("th").onclick=function(){var r=document.documentElement,d=matchMedia("(prefers-color-scheme: dark)").matches;var cur=r.dataset.theme||(d?"dark":"light");r.dataset.theme=cur==="dark"?"light":"dark"};
 </script>
+<script>
+/* Discreet way into the admin page: long-press the logo. No visible button. */
+(function(){var l=document.querySelector('.brand .logo');if(!l)return;var t=null;
+l.addEventListener('pointerdown',function(){if(t)clearTimeout(t);t=setTimeout(function(){t=null;location.href='admin/';},900)});
+['pointerup','pointercancel','pointerleave'].forEach(function(e){l.addEventListener(e,function(){if(t){clearTimeout(t);t=null}})});
+l.addEventListener('contextmenu',function(e){e.preventDefault()});})();
+</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 <script>
 /* MASTERMIND AI countdown. Target: 1 Jan 2027 00:00 Casablanca (UTC+1) = 2026-12-31 23:00 UTC */

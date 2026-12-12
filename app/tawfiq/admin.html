@@ -59,6 +59,7 @@ details summary{cursor:pointer;color:var(--gd);font-size:12.5px;font-weight:700}
   <main id="app"><div class="spin"></div></main>
   <p class="ft"><a href="index.html">صفحة الخدمة</a> · <a href="lock.html">ما المقفول وما الناقص (دقيقتين)</a> · <a href="../index.html">التطبيق</a></p>
 </div>
+<script src="../admin/session.js"></script>
 <script>
 var SB="https://eerwbqkdhujuehwrbbbg.supabase.co",KEY="sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ",LS="mm_tq_coach";
 var $=function(i){return document.getElementById(i)};
@@ -245,7 +246,10 @@ function load(){
     $("app").innerHTML='<div class="err">'+esc(E(x))+'</div>';
   });
 }
-load();
+(function(){if(sess()){load();return;}
+if(window.MMSession&&MMSession.has('a')){MMSession.token('a').then(function(t){var r=MMSession.get('a');
+setsess({at:t,rt:(r&&r.rt)||null,exp:(r&&r.exp)||0});load();}).catch(function(){load();});}
+else{load();}})();
 </script>
 </body>
 </html>

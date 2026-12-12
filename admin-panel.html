@@ -596,6 +596,15 @@ m.addEventListener("click",function(e){var a=e.target.closest("a.it");if(!a)retu
  if(t)setTimeout(function(){t.scrollIntoView({behavior:"smooth",block:"start"})},380)});
 })();
 </script>
+<script src="app/admin/session.js"></script>
+<script>
+/* One admin code: adopt the session saved by app/admin/ instead of asking again. */
+(function(){if(!window.MMSession||!MMSession.has('a'))return;
+MMSession.token('a').then(function(t){window.T=t;
+document.getElementById('cl').style.display='none';
+document.getElementById('cd').style.display='block';
+lo();lb();lm();ll();ls();la();rlr();}).catch(function(){});})();
+</script>
 <script>
 /* Project status page: carries the coach session token across so it opens without a second sign-in. */
 (function(){var a=document.getElementById("mmstatus");if(!a)return;a.addEventListener("click",function(){try{if(window.T)sessionStorage.setItem("mm_tok",window.T);}catch(e){}});})();
