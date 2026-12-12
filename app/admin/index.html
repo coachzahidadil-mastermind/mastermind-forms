@@ -93,23 +93,27 @@ button.alt{background:#fff;color:var(--g);border:1px solid var(--line);font-weig
       body: '{}'
     }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
-  function stat(v, label) {
-    var d = document.createElement('div'); d.className = 'stat';
-    var b = document.createElement('b'); b.textContent = n(v);
-    var s = document.createElement('span'); s.textContent = label;
-    d.appendChild(b); d.appendChild(s); return d;
+  var TILES = [['orders', 'طلبات'], ['payment_proofs', 'إثباتات دفع'], ['buyers', 'زبائن'],
+               ['supporters', 'داعمون'], ['members', 'أعضاء'], ['library_items', 'مواد المكتبة'],
+               ['clients', 'ملفات الزبائن'], ['signups', 'طلبات تسجيل']];
+  function buildTiles() {
+    var box = $('stats'); box.innerHTML = '';
+    TILES.forEach(function (t) {
+      var d = document.createElement('div'); d.className = 'stat';
+      var b = document.createElement('b'); b.textContent = '—'; b.id = 'st-' + t[0];
+      var s = document.createElement('span'); s.textContent = t[1];
+      d.appendChild(b); d.appendChild(s); box.appendChild(d);
+    });
   }
+  function setTile(id, v) { var e = $('st-' + id); if (e) e.textContent = n(v); }
   function fill() {
+    buildTiles();
     Promise.all([S.token('a'), S.token('b')]).then(function (t) {
-      var box = $('stats'); box.innerHTML = '';
-      countA('orders', t[0]).then(function (v) { box.appendChild(stat(v, 'طلبات')); });
-      countA('payment_proofs', t[0]).then(function (v) { box.appendChild(stat(v, 'إثباتات دفع')); });
-      countA('buyers', t[0]).then(function (v) { box.appendChild(stat(v, 'زبائن')); });
-      countA('supporters', t[0]).then(function (v) { box.appendChild(stat(v, 'داعمون')); });
-      countA('members', t[0]).then(function (v) { box.appendChild(stat(v, 'أعضاء')); });
-      countA('library_items', t[0]).then(function (v) { box.appendChild(stat(v, 'مواد المكتبة')); });
-      rpcB('rpc_crm_clients', t[1]).then(function (c) { box.appendChild(stat(c ? c.length : null, 'ملفات الزبائن')); });
-      rpcB('rpc_signup_pending', t[1]).then(function (p) { box.appendChild(stat(p ? p.length : null, 'طلبات تسجيل')); });
+      ['orders', 'payment_proofs', 'buyers', 'supporters', 'members', 'library_items'].forEach(function (tb) {
+        countA(tb, t[0]).then(function (v) { setTile(tb, v); });
+      });
+      rpcB('rpc_crm_clients', t[1]).then(function (c) { setTile('clients', c ? c.length : null); });
+      rpcB('rpc_signup_pending', t[1]).then(function (p) { setTile('signups', p ? p.length : null); });
       $('when').textContent = 'الدخول محفوظ على هذا الجهاز.';
       show(true);
     }).catch(function () { S.clear(); show(false); });
