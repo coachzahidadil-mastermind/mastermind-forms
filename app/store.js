@@ -64,6 +64,7 @@
       '#v-store .mm-tools select{font:inherit;font-size:12px;font-weight:700;color:var(--gold);background:transparent;' +
       'border:0;outline:0;padding:2px;min-width:0}' +
       '#v-store{padding-inline:16px}' +
+      '#v-store .bk.wide{grid-column:1/-1}' +
       '#v-store .bk.wide>img{aspect-ratio:auto;height:auto;object-fit:contain;background:transparent}' +
       '#v-store .catph{aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;' +
       'background:linear-gradient(135deg,#0f3d2e,#145a43);color:#c9a24b;font-size:11px;font-weight:700;' +
