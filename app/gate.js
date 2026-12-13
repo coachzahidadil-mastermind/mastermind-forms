@@ -30,12 +30,67 @@
     name: 'الاسم الكامل', mail: 'البريد الإلكتروني', pass: 'كلمة السر',
     go: 'دير الحساب', have: 'عندك حساب من قبل؟ دخل', back: 'رجع',
     login: 'دخل', loginGo: 'دخول',
+    headLogin: 'دخل لحسابك', subLogin: 'كتب الإيميل وكلمة السر، وكتلقى كلشي محلول.',
     needName: 'كتب سميتك.', needMail: 'كتب بريد إلكتروني صحيح.', needPass: 'كلمة السر خاصها 6 حروف على الأقل.',
     sent: 'صيفطنا ليك إيميل باش تأكد الحساب. حل الإيميل وكليكي على الرابط، ومن بعد رجع هنا.',
     bad: 'ما قدرناش. تحقق من المعلومات وعاود.',
     net: 'ما كاين اتصال. عاود المحاولة.',
     trust: 'الحساب ديالك محفوظ، وما كنشاركوهش مع حتى واحد.'
   };
+  var T_FR = {
+    head: 'Créez votre compte en une minute',
+    sub: "Pour entrer dans l'application, il faut un compte. Une minute suffit, ensuite tout est ouvert.",
+    google: 'Google', facebook: 'Facebook', email: 'E-mail',
+    soon: 'bientôt',
+    soonNote: 'Cette option arrive bientôt. Pour le moment, entrez avec votre e-mail.',
+    name: 'Nom complet', mail: 'Adresse e-mail', pass: 'Mot de passe',
+    go: 'Créer le compte', have: 'Vous avez déjà un compte ? Connectez-vous', back: 'Retour',
+    login: 'Se connecter', loginGo: 'Connexion',
+    headLogin: 'Connectez-vous', subLogin: 'Entrez votre e-mail et votre mot de passe, et tout s\'ouvre.',
+    needName: 'Écrivez votre nom.', needMail: 'Écrivez une adresse e-mail valide.', needPass: 'Le mot de passe doit faire au moins 6 caractères.',
+    sent: "Nous vous avons envoyé un e-mail pour confirmer le compte. Ouvrez-le, cliquez sur le lien, puis revenez ici.",
+    bad: "Nous n'avons pas pu. Vérifiez les informations et réessayez.",
+    net: 'Pas de connexion. Réessayez.',
+    trust: 'Votre compte est protégé et nous ne le partageons avec personne.'
+  };
+  var LANG = ((document.documentElement.lang || 'ar') + '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'ar';
+  if (LANG === 'fr') T = T_FR;
+
+  var E = {
+    ar: {
+      exists: 'هاد الحساب كاين من قبل. دخل بيه.',
+      badcreds: 'الإيميل ولا كلمة السر ما متطابقينش. عاود المحاولة، ولا بدل كلمة السر.',
+      unconfirmed: 'خاصك تأكد الإيميل قبل ما تدخل. حل الإيميل اللي صيفطنا ليك.',
+      weak: 'كلمة السر ضعيفة: ستة حروف على الأقل.',
+      bademail: 'البريد الإلكتروني ماشي صحيح.',
+      rate: 'محاولات كثيرة. تسنى شي دقايق وعاود.',
+      disabled: 'التسجيل موقف دابا. عاود من بعد.',
+      unknown: 'ما قدرناش ندخلوك. عاود المحاولة.'
+    },
+    fr: {
+      exists: 'Ce compte existe déjà. Connectez-vous avec.',
+      badcreds: "L'e-mail ou le mot de passe ne correspondent pas. Réessayez, ou changez le mot de passe.",
+      unconfirmed: "Confirmez d'abord votre e-mail. Ouvrez le message que nous vous avons envoyé.",
+      weak: 'Mot de passe trop faible : six caractères au minimum.',
+      bademail: "L'adresse e-mail n'est pas valide.",
+      rate: 'Trop de tentatives. Patientez quelques minutes et réessayez.',
+      disabled: "L'inscription est fermée pour le moment. Réessayez plus tard.",
+      unknown: "Nous n'avons pas pu vous connecter. Réessayez."
+    }
+  };
+  function authCode(j) {
+    var code = ((j && (j.error_code || j.code)) || '') + ' ';
+    var raw = ((j && (j.msg || j.error_description || j.message)) || '') + '';
+    var s = (code + raw).toLowerCase();
+    if (/already[_ ]?registered|user_already_exists/.test(s)) return 'exists';
+    if (/invalid[_ ]?credentials|invalid login credentials|invalid_grant/.test(s)) return 'badcreds';
+    if (/email[_ ]?not[_ ]?confirmed/.test(s)) return 'unconfirmed';
+    if (/weak[_ ]?password|password should be|password is too short/.test(s)) return 'weak';
+    if (/email_address_invalid|invalid[_ ]?email|validation_failed/.test(s)) return 'bademail';
+    if (/rate[_ ]?limit|over_email_send_rate_limit|over_request_rate_limit|too many/.test(s)) return 'rate';
+    if (/signup[_ ]?disabled|signups not allowed/.test(s)) return 'disabled';
+    return 'unknown';
+  }
 
   function css() {
     var s = document.createElement('style');
@@ -122,19 +177,43 @@
     document.getElementById('mm-g-login').addEventListener('click', function () {
       if (mode === 'signup') {
         mode = 'login';
-        document.getElementById('mm-g-name').parentNode.style.display = 'none';
-        document.getElementById('mm-g-name').style.display = 'none';
+        showName(false);
+        setHead('login');
         document.getElementById('mm-g-go').textContent = T.login;
         this.textContent = T.back;
         msg.textContent = '';
       } else {
         mode = 'signup';
-        document.getElementById('mm-g-name').style.display = 'block';
+        showName(true);
+        setHead('signup');
         document.getElementById('mm-g-go').textContent = T.go;
         this.textContent = T.have;
         msg.textContent = '';
       }
     });
+
+    function setHead(m) {
+      var h = document.querySelector('#mm-gate h1');
+      var sub = document.querySelector('#mm-gate p.sub');
+      if (h) h.textContent = (m === 'login' && T.headLogin) ? T.headLogin : T.head;
+      if (sub) sub.textContent = (m === 'login' && T.subLogin) ? T.subLogin : T.sub;
+    }
+
+    function showName(on) {
+      var inp = document.getElementById('mm-g-name');
+      var lab = document.querySelector('label[for="mm-g-name"]');
+      inp.style.display = on ? 'block' : 'none';
+      if (lab) lab.style.display = on ? 'block' : 'none';
+    }
+
+    function toLogin(mail) {
+      mode = 'login';
+      showName(false);
+      setHead('login');
+      document.getElementById('mm-g-go').textContent = T.login;
+      document.getElementById('mm-g-login').textContent = T.back;
+      if (mail) document.getElementById('mm-g-mail').value = mail;
+    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -153,7 +232,17 @@
         .then(function (res) {
           go.disabled = false; go.textContent = mode === 'signup' ? T.go : T.login;
           var j = res.j || {};
-          if (!res.ok) { fail(j.msg || j.error_description || j.message || T.bad); return; }
+          if (!res.ok) {
+            var code = authCode(j);
+            if (code === 'exists') {
+              toLogin(mail);
+              fail(E[LANG].exists);
+              document.getElementById('mm-g-pass').focus();
+              return;
+            }
+            fail(E[LANG][code] || E[LANG].unknown);
+            return;
+          }
           if (j.access_token) {
             write({ at: j.access_token, rt: j.refresh_token || null, exp: Date.now() + ((j.expires_in || 3600) * 1000), email: (j.user && j.user.email) || mail, name: (j.user && j.user.user_metadata && j.user.user_metadata.full_name) || name, uid: j.user && j.user.id });
             unlock();
