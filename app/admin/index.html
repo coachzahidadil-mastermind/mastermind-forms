@@ -32,6 +32,15 @@ button.alt{background:#fff;color:var(--g);border:1px solid var(--line);font-weig
 .stat span{font-size:13px;color:var(--mut)}
 .hint{font-size:12px;color:var(--mut);margin-top:6px}
 .off{display:none}
+.upl{display:flex;align-items:center;gap:12px;border:1px dashed var(--line);border-radius:12px;padding:9px;background:#fff;cursor:pointer;position:relative;margin-bottom:4px}
+.upl input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.upl .prev{width:54px;height:54px;border-radius:12px;background:#F1EBDC;display:grid;place-items:center;overflow:hidden;flex:0 0 auto;color:#8A6D22;font-weight:800;font-size:20px}
+.upl .prev.wide{width:92px}
+.upl .prev img{width:100%;height:100%;object-fit:cover}
+.upl.has{border-style:solid;border-color:var(--gold)}
+.upl b{display:block;font-size:14px;color:var(--g);line-height:1.5}
+.upl small{color:var(--mut);font-size:12px}
+button.rm{background:none;border:0;color:#B3261E;font:inherit;font-size:12.5px;padding:0 0 6px;cursor:pointer;text-decoration:underline;width:auto;margin:0}
 </style>
 </head>
 <body>
@@ -66,8 +75,52 @@ button.alt{background:#fff;color:var(--g);border:1px solid var(--line);font-weig
 
     <div class="card" id="drv">
       <h2>كرت السوّاق</h2>
-      <p class="hint">كود للبيع النقدي: صاوبو، عطيه للسوّاق مع رابط الفورم، ومن بعد تلقى السوّاق مسجل هنا.</p>
-      <button id="drvMint">صاوب كود جديد</button>
+      <p class="hint">جوج طرق: صاوب الكرت بيدك من هنا، ولا صاوب كود للبيع النقدي وعطيه للسوّاق باش يعمّر الفورم براسو. الجوج كيوصلو لنفس الكرت.</p>
+      <button id="drvNew">صاوب كرت بيد المدرب</button>
+      <button id="drvMint" class="alt">صاوب كود جديد</button>
+
+      <form id="drvForm" class="off" style="margin-top:12px;border-top:1px dashed var(--line);padding-top:12px">
+        <label for="dName">الاسم الكامل</label>
+        <input id="dName" dir="rtl" style="text-align:right" autocomplete="off">
+        <label for="dPhone">الهاتف (واتساب)</label>
+        <input id="dPhone" dir="ltr" inputmode="tel" placeholder="06XXXXXXXX" autocomplete="off">
+        <label for="dCity">المدينة</label>
+        <input id="dCity" dir="rtl" style="text-align:right" autocomplete="off">
+        <label for="dCar">السيارة</label>
+        <input id="dCar" dir="ltr" placeholder="Dacia Logan 2019" autocomplete="off">
+        <label for="dPlate">رقم اللوحة</label>
+        <input id="dPlate" dir="ltr" placeholder="12345-A-1" autocomplete="off">
+
+        <label>صورتو <span style="font-weight:600">(اختياري)</span></label>
+        <label class="upl" id="uplMe" for="photoMe">
+          <span class="prev" id="prevMe"><span>+</span></span>
+          <span><b>زيد الصورة</b><small>من الكاميرا ولا من الغاليري</small></span>
+          <input id="photoMe" type="file" accept="image/*">
+        </label>
+        <button type="button" class="rm" id="rmMe" hidden>حيّد الصورة</button>
+
+        <label>صورة السيارة <span style="font-weight:600">(اختياري)</span></label>
+        <label class="upl" id="uplCar" for="photoCar">
+          <span class="prev wide" id="prevCar"><span>+</span></span>
+          <span><b>زيد صورة السيارة</b><small>الراكب كيشوفها قبل ما يطلع</small></span>
+          <input id="photoCar" type="file" accept="image/*">
+        </label>
+        <button type="button" class="rm" id="rmCar" hidden>حيّد صورة السيارة</button>
+
+        <label for="dIg">إنستغرام (اختياري)</label>
+        <input id="dIg" dir="ltr" placeholder="@username" autocomplete="off">
+        <label for="dTt">تيك توك (اختياري)</label>
+        <input id="dTt" dir="ltr" placeholder="@username" autocomplete="off">
+        <label for="dFb">فيسبوك (اختياري)</label>
+        <input id="dFb" dir="ltr" placeholder="اسم الحساب" autocomplete="off">
+        <label for="dLink">رابط إضافي (اختياري)</label>
+        <input id="dLink" dir="ltr" inputmode="url" placeholder="https://…" autocomplete="off">
+
+        <button id="drvSave" type="submit">صاوب الكرت</button>
+        <button id="drvCancel" class="alt" type="button">سد الفورم</button>
+      </form>
+
+      <div id="drvDone" class="off" style="margin-top:12px"></div>
       <div class="err" id="drvErr" role="alert"></div>
       <div id="drvList" style="margin-top:12px"></div>
     </div>
@@ -156,10 +209,11 @@ button.alt{background:#fff;color:var(--g);border:1px solid var(--line);font-weig
 </script>
 
 <script>
-/* كرت السوّاق: التوليد والتتبع من نفس الجلسة الإدارية، بلا رمز ثانٍ */
+/* كرت السوّاق: تصاوبو بيد المدرب ولا بكود، من نفس الجلسة الإدارية، بلا رمز ثانٍ */
 (function () {
   var S = window.MMSession, $ = function (i) { return document.getElementById(i); };
   var FORM = 'https://mastermindacademyglobal.com/driver/';
+  var CARD = 'https://mastermindacademyglobal.com/driver/card/?s=';
   function rpc(fn, body, token) {
     return fetch(S.cfg.a.url + '/rest/v1/rpc/' + fn, {
       method: 'POST',
@@ -173,23 +227,145 @@ button.alt{background:#fff;color:var(--g);border:1px solid var(--line);font-weig
       'عمّر الفورم من هنا: ' + FORM + '\n' +
       'الكود كيتستعمل مرة وحدة، ومن بعد كتلقى رابط صفحتك اللي كيقراها الراكب من الستيكر.';
   }
+
+  /* ---------- photo pickers ---------- */
+  var pick = { me: null, car: null };
+  function wire(kind, inputId, prevId, wrapId, rmId) {
+    $(inputId).addEventListener('change', function () {
+      var f = this.files && this.files[0], box = $(prevId), wrap = $(wrapId), rm = $(rmId);
+      if (!f) { pick[kind] = null; box.innerHTML = '<span>+</span>'; wrap.classList.remove('has'); rm.hidden = true; return; }
+      pick[kind] = f; wrap.classList.add('has'); rm.hidden = false;
+      var u = URL.createObjectURL(f), im = new Image(); im.src = u; im.alt = '';
+      box.innerHTML = ''; box.appendChild(im);
+    });
+    $(rmId).addEventListener('click', function () {
+      $(inputId).value = ''; pick[kind] = null;
+      $(prevId).innerHTML = '<span>+</span>'; $(wrapId).classList.remove('has'); this.hidden = true;
+    });
+  }
+  function shrink(file, max) {
+    return new Promise(function (res) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var w = im.naturalWidth, h = im.naturalHeight, s = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u);
+        res({ b64: c.toDataURL('image/jpeg', 0.82).split(',')[1], mime: 'image/jpeg' });
+      };
+      im.onerror = function () { URL.revokeObjectURL(u); res(null); };
+      im.src = u;
+    });
+  }
+  function resetForm() {
+    ['dName', 'dPhone', 'dCity', 'dCar', 'dPlate', 'dIg', 'dTt', 'dFb', 'dLink'].forEach(function (i) { $(i).value = ''; });
+    ['me', 'car'].forEach(function (k) {
+      var cap = k === 'me' ? 'Me' : 'Car';
+      pick[k] = null; $('photo' + cap).value = '';
+      $('prev' + cap).innerHTML = '<span>+</span>';
+      $('upl' + cap).classList.remove('has');
+      $('rm' + cap).hidden = true;
+    });
+    $('drvErr').textContent = '';
+  }
+  $('drvNew').addEventListener('click', function () {
+    var f = $('drvForm');
+    if (f.classList.contains('off')) { resetForm(); $('drvDone').classList.add('off'); f.classList.remove('off'); $('dName').focus(); }
+    else { f.classList.add('off'); }
+  });
+  $('drvCancel').addEventListener('click', function () { $('drvForm').classList.add('off'); $('drvErr').textContent = ''; });
+
+  $('drvForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var name = $('dName').value.trim(), phone = $('dPhone').value.trim();
+    if (name.length < 2 || phone.length < 6) { $('drvErr').textContent = 'عمر الاسم والتيليفون.'; return; }
+    $('drvErr').textContent = '';
+    $('drvSave').disabled = true; $('drvSave').textContent = 'كنصاوبو…';
+    var body = {
+      p_name: name, p_phone: phone,
+      p_city: $('dCity').value.trim() || null, p_car: $('dCar').value.trim() || null, p_plate: $('dPlate').value.trim() || null,
+      p_ig: $('dIg').value.trim() || null, p_tt: $('dTt').value.trim() || null,
+      p_fb: $('dFb').value.trim() || null, p_link: $('dLink').value.trim() || null
+    };
+    try {
+      if (pick.me) { var a = await shrink(pick.me, 720); if (a) { body.p_photo_b64 = a.b64; body.p_photo_mime = a.mime; } }
+      if (pick.car) { var b = await shrink(pick.car, 1000); if (b) { body.p_car_b64 = b.b64; body.p_car_mime = b.mime; } }
+      var t = await S.token('a');
+      var j = await rpc('driver_create', body, t);
+      $('drvSave').disabled = false; $('drvSave').textContent = 'صاوب الكرت';
+      if (!j || !j.ok) {
+        var msg = 'ما قدرناش نصاوبو الكرت.';
+        if (j && j.reason === 'bad_social') {
+          var L = { ig: 'إنستغرام', tt: 'تيك توك', fb: 'فيسبوك', link: 'الرابط' };
+          msg = 'حساب ' + (L[j.field] || '') + ' ماشي صحيح. كتب @username ولا الرابط الكامل.';
+        } else if (j && j.reason === 'bad_photo') { msg = 'الصورة ماشي صحيحة ولا كبيرة بزاف.'; }
+        else if (j && j.reason === 'bad_input') { msg = 'عمر الاسم والتيليفون.'; }
+        else if (j && j.reason === 'not_allowed') { msg = 'ما مسموحش: تحقق من الدخول.'; }
+        $('drvErr').textContent = msg; return;
+      }
+      var url = CARD + encodeURIComponent(j.slug);
+      var d = $('drvDone');
+      d.innerHTML = '<div class="stat"><b style="font-size:15px;line-height:1.6">الكرت تصاوب: ' + esc(j.name) + '</b>' +
+        '<span style="display:block;direction:ltr;text-align:left;word-break:break-all">' + esc(url) + '</span>' +
+        '<button type="button" class="alt" id="drvCopy" style="margin-top:8px">انسخ رابط الكرت</button> ' +
+        '<a class="hint" style="display:inline-block;margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('صفحتك: ' + url) + '">صيفطها فواتساب</a></div>';
+      d.classList.remove('off');
+      $('drvCopy').addEventListener('click', function () {
+        var btn = this, done = function () { btn.textContent = 'تنسخ ✓'; setTimeout(function () { btn.textContent = 'انسخ رابط الكرت'; }, 2000); };
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, fb); } else fb();
+        function fb() { var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (x) { } document.body.removeChild(ta); done(); }
+      });
+      resetForm();
+      $('drvForm').classList.add('off');
+      load();
+    } catch (err) {
+      $('drvSave').disabled = false; $('drvSave').textContent = 'صاوب الكرت';
+      $('drvErr').textContent = 'ما قدرناش نصاوبو الكرت: ' + err.message;
+    }
+  });
+
+  /* ---------- list ---------- */
+  var thumbs = {};
+  function loadThumb(code, slug, img) {
+    if (thumbs[slug]) { img.src = thumbs[slug]; return; }
+    S.token('a').then(function (t) { return rpc('driver_photo_get', { p_slug: slug, p_kind: 'me' }, t); })
+      .then(function (j) { if (j && j.ok && j.photo) { thumbs[slug] = j.photo; img.src = j.photo; } })
+      .catch(function () { });
+  }
   function render(rows) {
     var box = $('drvList');
-    if (!rows || !rows.length) { box.innerHTML = '<p class="hint">ما كاين حتى كود دابا.</p>'; return; }
+    if (!rows || !rows.length) { box.innerHTML = '<p class="hint">ما كاين حتى كرت دابا.</p>'; return; }
     box.innerHTML = rows.map(function (r) {
       var state = r.state === 'used' ? 'مستعمل' : (r.state === 'void' ? 'ملغى' : 'جديد');
       var color = r.state === 'used' ? '#1B5A44' : (r.state === 'void' ? '#B3261E' : '#8A6D22');
+      var how = r.created_by === 'admin' ? 'بيد المدرب' : (r.created_by === 'driver' ? 'من الفورم' : '—');
       var rec = r.name ? ('<div class="hint">' + esc(r.name) + ' · ' + esc(r.phone) + (r.city ? ' · ' + esc(r.city) : '') + (r.car ? ' · ' + esc(r.car) : '') + (r.plate ? ' · ' + esc(r.plate) : '') + '</div>') : '';
-      var page = r.slug ? ('<div class="hint"><a href="https://mastermindacademyglobal.com/driver/card/?s=' + encodeURIComponent(r.slug) + '" target="_blank" rel="noopener">صفحة السوّاق</a></div>') : '';
+      var socials = [];
+      if (r.ig) socials.push('إنستغرام'); if (r.tt) socials.push('تيك توك'); if (r.fb) socials.push('فيسبوك'); if (r.link) socials.push('رابط');
+      var socLine = socials.length ? '<div class="hint">حسابات: ' + socials.join(' · ') + (r.has_car_photo ? ' · صورة السيارة ✓' : '') + '</div>' : (r.has_car_photo ? '<div class="hint">صورة السيارة ✓</div>' : '');
+      var page = r.slug ? ('<div class="hint"><a href="' + CARD + encodeURIComponent(r.slug) + '" target="_blank" rel="noopener">صفحة السوّاق</a></div>') : '';
       var actions = '';
       if (r.state === 'new') {
         actions = '<a class="hint" style="display:inline-block;margin-top:6px" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(waText(r.code)) + '">صيفط الكود فواتساب</a>' +
           ' · <a class="hint" href="#" data-void="' + esc(r.code) + '">ألغي الكود</a>';
       }
-      return '<div class="stat" style="margin-bottom:8px">' +
+      if (r.state === 'used') {
+        actions = '<div class="hint" style="margin-top:6px">' +
+          '<a href="#" data-photo="' + esc(r.code) + '" data-kind="me">بدّل صورتو</a>' +
+          (r.has_photo ? ' · <a href="#" data-del="' + esc(r.code) + '" data-kind="me">حيّد صورتو</a>' : '') +
+          ' · <a href="#" data-photo="' + esc(r.code) + '" data-kind="car">بدّل صورة السيارة</a>' +
+          (r.has_car_photo ? ' · <a href="#" data-del="' + esc(r.code) + '" data-kind="car">حيّد صورة السيارة</a>' : '') +
+          '</div>';
+      }
+      var thumb = r.has_photo && r.slug
+        ? '<img data-thumb="' + esc(r.slug) + '" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#eee;float:left;margin:2px 0 2px 10px">'
+        : '';
+      return '<div class="stat" style="margin-bottom:8px;overflow:hidden">' + thumb +
         '<b style="font-size:19px;letter-spacing:.14em;direction:ltr;text-align:left">' + esc(r.code) + '</b>' +
-        '<span style="color:' + color + ';font-weight:700">' + state + '</span>' + rec + page + actions + '</div>';
+        '<span style="color:' + color + ';font-weight:700">' + state + ' · ' + how + '</span>' + rec + socLine + page + actions + '</div>';
     }).join('');
+    [].forEach.call(box.querySelectorAll('[data-thumb]'), function (img) { loadThumb(null, img.getAttribute('data-thumb'), img); });
     [].forEach.call(box.querySelectorAll('[data-void]'), function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
@@ -198,6 +374,37 @@ button.alt{background:#fff;color:var(--g);border:1px solid var(--line);font-weig
         S.token('a').then(function (t) { return rpc('driver_void', { p_code: code }, t); })
           .then(function () { load(); })
           .catch(function (err) { $('drvErr').textContent = 'ما قدرناش نلغيو: ' + err.message; });
+      });
+    });
+    [].forEach.call(box.querySelectorAll('[data-del]'), function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var code = a.getAttribute('data-del'), kind = a.getAttribute('data-kind');
+        if (!confirm(kind === 'car' ? 'تحيّد صورة السيارة؟' : 'تحيّد صورتو؟')) return;
+        S.token('a').then(function (t) { return rpc('driver_photo_del', { p_code: code, p_kind: kind }, t); })
+          .then(function (j) { delete thumbs[code]; load(); })
+          .catch(function (err) { $('drvErr').textContent = 'ما قدرناش نحيّدو الصورة: ' + err.message; });
+      });
+    });
+    [].forEach.call(box.querySelectorAll('[data-photo]'), function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var code = a.getAttribute('data-photo'), kind = a.getAttribute('data-kind');
+        var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+        inp.addEventListener('change', function () {
+          var f = inp.files && inp.files[0]; if (!f) return;
+          $('drvErr').textContent = '';
+          shrink(f, kind === 'car' ? 1000 : 720).then(function (im) {
+            if (!im) { $('drvErr').textContent = 'الصورة ماشي صحيحة.'; return; }
+            return S.token('a').then(function (t) {
+              return rpc('driver_photo_set', { p_code: code, p_b64: im.b64, p_mime: im.mime, p_kind: kind }, t);
+            }).then(function (j) {
+              if (!j || !j.ok) { $('drvErr').textContent = 'ما قدرناش نبدلو الصورة.'; return; }
+              load();
+            });
+          }).catch(function (err) { $('drvErr').textContent = 'ما قدرناش نبدلو الصورة: ' + err.message; });
+        });
+        inp.click();
       });
     });
   }
