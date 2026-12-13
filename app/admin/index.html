@@ -63,6 +63,14 @@ button.alt{background:#fff;color:var(--g);border:1px solid var(--line);font-weig
       <button class="alt" data-go="crm.html">ملفات الزبائن</button>
       <button class="alt" data-go="app/tawfiq/admin.html">لوحة التوفيق</button>
     </div>
+
+    <div class="card" id="drv">
+      <h2>كرت السوّاق</h2>
+      <p class="hint">كود للبيع النقدي: صاوبو، عطيه للسوّاق مع رابط الفورم، ومن بعد تلقى السوّاق مسجل هنا.</p>
+      <button id="drvMint">صاوب كود جديد</button>
+      <div class="err" id="drvErr" role="alert"></div>
+      <div id="drvList" style="margin-top:12px"></div>
+    </div>
     <div class="card">
       <button class="alt" id="out">خروج من هذا الجهاز</button>
     </div>
@@ -144,6 +152,77 @@ button.alt{background:#fff;color:var(--g);border:1px solid var(--line);font-weig
   $('out').onclick = function () { S.clear(); $('code').value = ''; show(false); };
 
   if (S.has('a') && S.has('b')) fill(); else { S.clear(); show(false); }
+})();
+</script>
+
+<script>
+/* كرت السوّاق: التوليد والتتبع من نفس الجلسة الإدارية، بلا رمز ثانٍ */
+(function () {
+  var S = window.MMSession, $ = function (i) { return document.getElementById(i); };
+  var FORM = 'https://mastermindacademyglobal.com/driver/';
+  function rpc(fn, body, token) {
+    return fetch(S.cfg.a.url + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { apikey: S.cfg.a.key, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j && (j.message || j.hint)) || ('HTTP ' + r.status)); return j; }); });
+  }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function waText(code) {
+    return 'أهلاً، هاك كود كرت السوّاق: ' + code + '\n' +
+      'عمّر الفورم من هنا: ' + FORM + '\n' +
+      'الكود كيتستعمل مرة وحدة، ومن بعد كتلقى رابط صفحتك اللي كيقراها الراكب من الستيكر.';
+  }
+  function render(rows) {
+    var box = $('drvList');
+    if (!rows || !rows.length) { box.innerHTML = '<p class="hint">ما كاين حتى كود دابا.</p>'; return; }
+    box.innerHTML = rows.map(function (r) {
+      var state = r.state === 'used' ? 'مستعمل' : (r.state === 'void' ? 'ملغى' : 'جديد');
+      var color = r.state === 'used' ? '#1B5A44' : (r.state === 'void' ? '#B3261E' : '#8A6D22');
+      var rec = r.name ? ('<div class="hint">' + esc(r.name) + ' · ' + esc(r.phone) + (r.city ? ' · ' + esc(r.city) : '') + (r.car ? ' · ' + esc(r.car) : '') + (r.plate ? ' · ' + esc(r.plate) : '') + '</div>') : '';
+      var page = r.slug ? ('<div class="hint"><a href="https://mastermindacademyglobal.com/driver/card/?s=' + encodeURIComponent(r.slug) + '" target="_blank" rel="noopener">صفحة السوّاق</a></div>') : '';
+      var actions = '';
+      if (r.state === 'new') {
+        actions = '<a class="hint" style="display:inline-block;margin-top:6px" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(waText(r.code)) + '">صيفط الكود فواتساب</a>' +
+          ' · <a class="hint" href="#" data-void="' + esc(r.code) + '">ألغي الكود</a>';
+      }
+      return '<div class="stat" style="margin-bottom:8px">' +
+        '<b style="font-size:19px;letter-spacing:.14em;direction:ltr;text-align:left">' + esc(r.code) + '</b>' +
+        '<span style="color:' + color + ';font-weight:700">' + state + '</span>' + rec + page + actions + '</div>';
+    }).join('');
+    [].forEach.call(box.querySelectorAll('[data-void]'), function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var code = a.getAttribute('data-void');
+        if (!confirm('تلغي الكود ' + code + '؟')) return;
+        S.token('a').then(function (t) { return rpc('driver_void', { p_code: code }, t); })
+          .then(function () { load(); })
+          .catch(function (err) { $('drvErr').textContent = 'ما قدرناش نلغيو: ' + err.message; });
+      });
+    });
+  }
+  function load() {
+    $('drvErr').textContent = '';
+    return S.token('a').then(function (t) { return rpc('driver_list', { p_limit: 60 }, t); })
+      .then(function (j) {
+        if (!j || !j.ok) { $('drvErr').textContent = 'ما مسموحش: تحقق من الدخول.'; return; }
+        render(j.rows);
+      })
+      .catch(function (err) { $('drvErr').textContent = 'ما قدرناش نجيبو اللائحة: ' + err.message; });
+  }
+  $('drvMint').addEventListener('click', function () {
+    $('drvErr').textContent = '';
+    $('drvMint').disabled = true;
+    S.token('a').then(function (t) { return rpc('driver_mint', { p_count: 1 }, t); })
+      .then(function (j) {
+        $('drvMint').disabled = false;
+        if (!j || !j.ok) { $('drvErr').textContent = 'ما مسموحش: تحقق من الدخول.'; return; }
+        load();
+      })
+      .catch(function (err) { $('drvMint').disabled = false; $('drvErr').textContent = 'ما قدرناش نصاوبو كود: ' + err.message; });
+  });
+  document.addEventListener('mm-admin-in', function () { load(); });
+  if (S && S.has && S.has('a')) load();
 })();
 </script>
 </body>
