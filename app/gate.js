@@ -3,6 +3,8 @@
    الجلسة كتخزن فـlocalStorage "mm_user" (at, rt, exp, email, name, uid). */
 (function () {
   var SB = 'https://eerwbqkdhujuehwrbbbg.supabase.co';
+  var SELF = (document.currentScript && document.currentScript.src) || '';
+  var LOGO = SELF ? SELF.replace(/gate\.js(\?.*)?$/, 'logo.png') : 'logo.png';
   var KEY = 'sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ';
   var K = 'mm_user';
 
@@ -41,9 +43,10 @@
       '#mm-gate{position:fixed;inset:0;z-index:2147483000;background:linear-gradient(165deg,#145139 0%,#0F3D2E 55%,#082219 100%);color:#F6F0E0;font-family:Cairo,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:auto;padding:26px 18px 40px}' +
       '#mm-gate *{box-sizing:border-box}' +
       '#mm-gate .g-wrap{width:100%;max-width:420px;margin:auto}' +
-      '#mm-gate .g-brand{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:22px}' +
+      '#mm-gate .g-brand{display:flex;align-items:center;gap:12px;justify-content:center;margin:0 auto 22px;width:max-content;max-width:100%}' +
+      '#mm-gate .g-brand>div{text-align:start;line-height:1.3}' +
       '#mm-gate .g-brand img{width:56px;height:56px;border-radius:14px;background:#fff;object-fit:contain;padding:3px;border:2px solid #C9A24B}' +
-      '#mm-gate .g-brand b{display:block;font-size:17px;line-height:1.4}' +
+      '#mm-gate .g-brand b{display:block;font-size:17px;line-height:1.35;white-space:nowrap}' +
       '#mm-gate .g-brand small{display:block;color:#C9A24B;letter-spacing:.16em;font-size:10px}' +
       '#mm-gate h1{font-size:26px;line-height:1.5;text-align:center;margin:6px 0 8px;color:#F3D98B}' +
       '#mm-gate p.sub{text-align:center;font-size:14.5px;line-height:1.9;color:#D9D2BC;margin:0 0 20px}' +
@@ -82,7 +85,7 @@
     g.id = 'mm-gate';
     g.innerHTML =
       '<div class="g-wrap">' +
-        '<div class="g-brand"><img src="/logo.png" alt=""><div><b>أكاديمية ماستر مايند</b><small>MASTERMIND ACADEMY</small></div></div>' +
+        '<div class="g-brand"><img src="' + LOGO + '" alt=""><div><b>أكاديمية ماستر مايند</b><small>MASTERMIND ACADEMY</small></div></div>' +
         '<h1>' + T.head + '</h1>' +
         '<p class="sub">' + T.sub + '</p>' +
         '<div id="mm-gate-choose">' +

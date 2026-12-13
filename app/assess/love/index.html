@@ -72,7 +72,7 @@ h1 em{font-style:normal;color:var(--gold)}
   <div class="brand"><div class="en">MASTERMIND ACADEMY</div><div class="ar">سلسلة مقاييس ماسترمايند · إعداد: زهيد عادل</div></div>
  <a class="backlink" href="../../index.html#store">‹ رجوع للمتجر</a>
 
-  <div id="v-intro">
+  <div id="v-intro" hidden>
     <h1>مقياس <em>لغات الحب</em></h1>
     <p class="sub">عشرون عبارة تكشف لغتك الأساسية في الحب بين خمس لغات، من كلمات التقدير إلى التواصل الجسدي، وتقرير يشرح كيف تعبّر عن حبك وكيف تستقبله.<br>أجب بصدق تام، فلا إجابة صحيحة وأخرى خاطئة.</p>
     <div class="facts"><span>24 عبارة</span><span>دقيقتان</span><span>تقريرك فورا</span></div>
@@ -131,7 +131,7 @@ function lockView(){
 }
 function unlockView(){
   var l=$('v-lock'); if(l) l.classList.add('hidden');
-  var i=$('v-intro'); if(i) i.classList.remove('hidden');
+  var i=$('v-intro'); if(i){i.hidden=false;i.classList.remove('hidden');}
 }
 function boot(){
   var q=null,o=null;
