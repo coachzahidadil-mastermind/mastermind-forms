@@ -4763,6 +4763,36 @@
    "discount": null,
    "img": "cards-01.jpg",
    "wa": "https://wa.me/212669184157?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%3A%20%D9%83%D9%84%20%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D8%A8%D8%B9%D8%8C%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20299%20%D8%AF%D8%B1%D9%87%D9%85.%20%D8%A7%D9%84%D9%85%D8%B1%D8%AC%D9%88%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D9%88%D8%A7%D9%84%D8%AF%D9%81%D8%B9."
+  },
+  {
+   "id": "books-011",
+   "cat": "books",
+   "order": 11,
+   "name_ar": "عين الحكيم",
+   "name_fr": "عين الحكيم (Ayn al-Hakim)",
+   "label_ar": "",
+   "label_fr": "",
+   "desc_ar": "كتاب رقمي (PDF + EPUB)، 353 صفحة، أربعة أقسام وتسعة وعشرون فصلاً.",
+   "desc_fr": "Livre numérique (PDF + EPUB), 353 pages, quatre parties et vingt-neuf chapitres.",
+   "hook_ar": "كتاب الأكاديمية الأول: كيف ترى عصر الشاشات بعين لا تُشترى.",
+   "hook_fr": "Le premier livre de l’Académie : voir l’époque des écrans d’un œil qui ne s’achète pas.",
+   "price": null,
+   "free": false,
+   "price_from": false,
+   "price_note_ar": "الطلب عبر واتساب، والثمن يُؤكَّد في المحادثة.",
+   "price_note_fr": "Commande via WhatsApp, prix confirmé dans la conversation.",
+   "old_price": null,
+   "discount": null,
+   "img": "ain-alhakim-cover.jpg",
+   "wa": "https://wa.me/212669184157?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D9%83%D8%AA%D8%A7%D8%A8%20%C2%AB%D8%B9%D9%8A%D9%86%20%D8%A7%D9%84%D8%AD%D9%83%D9%8A%D9%85%C2%BB%20%D9%84%D8%B2%D9%87%D9%8A%D8%AF%20%D8%B9%D8%A7%D8%AF%D9%84.%20%D8%A7%D9%84%D9%85%D8%B1%D8%AC%D9%88%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D9%88%D8%A7%D9%84%D8%AF%D9%81%D8%B9.",
+   "wa_fr": "https://wa.me/212669184157?text=Bonjour%2C%20je%20souhaite%20commander%20le%20livre%20%C2%AB%20%D8%B9%D9%8A%D9%86%20%D8%A7%D9%84%D8%AD%D9%83%D9%8A%D9%85%20%C2%BB%20de%20Zahid%20Adil.%20Merci%20de%20m%E2%80%99indiquer%20comment%20commander%20et%20payer.",
+   "packs_ar": "",
+   "packs_fr": "",
+   "type": "digital",
+   "app_only": false,
+   "app_href": null,
+   "url_ar": "/ar/store/books-011/",
+   "url_fr": "/fr/store/books-011/"
   }
  ]
 }
