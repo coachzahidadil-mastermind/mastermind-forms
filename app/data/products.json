@@ -185,7 +185,7 @@
   },
   {
    "id": "formations-006",
-   "cat": "formations",
+   "cat": "audio",
    "order": 6,
    "name_ar": "نصيحة الأسبوع (اشتراك شهري)",
    "name_fr": "Le Conseil de la Semaine (abonnement mensuel)",
@@ -195,7 +195,7 @@
    "desc_fr": "Un épisode audio court chaque semaine, avec la voix du coach Adil Zahid.",
    "hook_ar": "",
    "hook_fr": "",
-   "price": 39.0,
+   "price": 49.0,
    "free": false,
    "price_from": false,
    "price_note_ar": "",
@@ -209,11 +209,12 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "cover_price": true
   },
   {
    "id": "formations-007",
-   "cat": "formations",
+   "cat": "audio",
    "order": 7,
    "name_ar": "سلسلة الوعي (7 حلقات)",
    "name_fr": "Série Conscience (7 épisodes)",
@@ -223,7 +224,7 @@
    "desc_fr": "Sept épisodes audio sur la conscience, dans l'esprit du conseil.",
    "hook_ar": "",
    "hook_fr": "",
-   "price": 59.0,
+   "price": 99.0,
    "free": false,
    "price_from": false,
    "price_note_ar": "",
@@ -237,11 +238,12 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "cover_price": true
   },
   {
    "id": "formations-008",
-   "cat": "formations",
+   "cat": "audio",
    "order": 8,
    "name_ar": "سلسلة إعادة البناء (7 حلقات)",
    "name_fr": "Série Reconstruction (7 épisodes)",
@@ -251,7 +253,7 @@
    "desc_fr": "Sept épisodes audio sur la reconstruction, pas à pas.",
    "hook_ar": "",
    "hook_fr": "",
-   "price": 59.0,
+   "price": 99.0,
    "free": false,
    "price_from": false,
    "price_note_ar": "",
@@ -265,11 +267,12 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "cover_price": true
   },
   {
    "id": "formations-009",
-   "cat": "formations",
+   "cat": "audio",
    "order": 9,
    "name_ar": "سلسلة التحول (7 حلقات)",
    "name_fr": "Série Transformation (7 épisodes)",
@@ -279,7 +282,7 @@
    "desc_fr": "Sept épisodes audio pour transformer la compréhension en pratique.",
    "hook_ar": "",
    "hook_fr": "",
-   "price": 59.0,
+   "price": 99.0,
    "free": false,
    "price_from": false,
    "price_note_ar": "",
@@ -293,11 +296,12 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "cover_price": true
   },
   {
    "id": "formations-010",
-   "cat": "formations",
+   "cat": "audio",
    "order": 10,
    "name_ar": "فكرة في دقيقة (30 حلقة)",
    "name_fr": "Une idée en une minute (30 épisodes)",
@@ -307,7 +311,7 @@
    "desc_fr": "Trente idées audio courtes, une minute chacune.",
    "hook_ar": "",
    "hook_fr": "",
-   "price": 29.0,
+   "price": 99.0,
    "free": false,
    "price_from": false,
    "price_note_ar": "",
@@ -321,11 +325,12 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "cover_price": true
   },
   {
    "id": "formations-011",
-   "cat": "formations",
+   "cat": "audio",
    "order": 11,
    "name_ar": "جلسات صباحية موجهة (10)",
    "name_fr": "Séances guidées du matin (10)",
@@ -335,7 +340,7 @@
    "desc_fr": "Dix séances audio courtes pour démarrer la journée avec une intention (coaching, pas thérapie).",
    "hook_ar": "",
    "hook_fr": "",
-   "price": 49.0,
+   "price": 79.0,
    "free": false,
    "price_from": false,
    "price_note_ar": "",
@@ -349,11 +354,12 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "cover_price": true
   },
   {
    "id": "formations-012",
-   "cat": "formations",
+   "cat": "audio",
    "order": 12,
    "name_ar": "حوارات الكوتش (5 حلقات)",
    "name_fr": "Dialogues avec le coach (5 épisodes)",
@@ -377,11 +383,12 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "cover_price": true
   },
   {
    "id": "formations-013",
-   "cat": "formations",
+   "cat": "audio",
    "order": 13,
    "name_ar": "أسئلة المساء (10 حلقات)",
    "name_fr": "Questions du soir (10 épisodes)",
@@ -391,7 +398,7 @@
    "desc_fr": "Dix épisodes courts avec des questions calmes pour relire sa journée.",
    "hook_ar": "",
    "hook_fr": "",
-   "price": 39.0,
+   "price": 79.0,
    "free": false,
    "price_from": false,
    "price_note_ar": "",
@@ -405,11 +412,12 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "cover_price": true
   },
   {
    "id": "formations-014",
-   "cat": "formations",
+   "cat": "audio",
    "order": 14,
    "name_ar": "حزمة الصوتيات الكاملة",
    "name_fr": "Pack audio complet",
@@ -419,7 +427,7 @@
    "desc_fr": "Toutes les séries audio réunies dans un pack à prix unique.",
    "hook_ar": "",
    "hook_fr": "",
-   "price": 79.0,
+   "price": 149.0,
    "free": false,
    "price_from": false,
    "price_note_ar": "",
@@ -433,7 +441,8 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "cover_price": true
   },
   {
    "id": "formations-015",
@@ -608,7 +617,7 @@
    "desc_fr": "Sept jours de suivi et d'orientation par messages avec le coach, sans engagement long.",
    "hook_ar": "",
    "hook_fr": "",
-   "price": 290.0,
+   "price": 690.0,
    "free": false,
    "price_from": false,
    "price_note_ar": "· ثمن قيد التأكيد",
@@ -622,7 +631,8 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "cover_price": true
   },
   {
    "id": "services-002",
@@ -636,7 +646,7 @@
    "desc_fr": "Une séance de coaching individuelle avec le coach Zahid Adil.",
    "hook_ar": "",
    "hook_fr": "",
-   "price": 250.0,
+   "price": 350.0,
    "free": false,
    "price_from": false,
    "price_note_ar": "· ثمن قيد التأكيد",
@@ -650,7 +660,8 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "cover_price": true
   },
   {
    "id": "services-003",
@@ -664,7 +675,7 @@
    "desc_fr": "Communauté privée, rencontre en direct mensuelle avec le coach et remise sur les programmes.",
    "hook_ar": "",
    "hook_fr": "",
-   "price": 149.0,
+   "price": 199.0,
    "free": false,
    "price_from": false,
    "price_note_ar": "· ثمن قيد التأكيد",
@@ -678,7 +689,8 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "cover_price": true
   },
   {
    "id": "services-004",
@@ -692,7 +704,7 @@
    "desc_fr": "Atelier de coaching pour équipes sur la conscience, la communication et le leadership, sur demande.",
    "hook_ar": "",
    "hook_fr": "",
-   "price": 4500.0,
+   "price": 6000.0,
    "free": false,
    "price_from": false,
    "price_note_ar": "· ثمن قيد التأكيد",
@@ -706,7 +718,8 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "cover_price": true
   },
   {
    "id": "services-005",
@@ -720,7 +733,7 @@
    "desc_fr": "Une journée complète de coaching pour équipes avec exercices pratiques, sur demande.",
    "hook_ar": "",
    "hook_fr": "",
-   "price": 8500.0,
+   "price": 12000.0,
    "free": false,
    "price_from": false,
    "price_note_ar": "· ثمن قيد التأكيد",
@@ -734,7 +747,8 @@
    "packs_fr": "",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "cover_price": true
   },
   {
    "id": "books-001",
