@@ -3,7 +3,21 @@
 (function () {
   var d = document;
   function member() {
-    try { return JSON.parse(localStorage.getItem('mm_member') || 'null'); } catch (e) { return null; }
+    try {
+      var m = JSON.parse(localStorage.getItem('mm_member') || 'null');
+      if (m && m.name) return m;
+    } catch (e) { }
+    /* signed in through the account gate or the member panel, without a completed order */
+    try {
+      var u = JSON.parse(localStorage.getItem('mm_user') || 'null');
+      if (u && u.at && Date.now() < (u.exp || 0) - 60000 && (u.email || u.name)) {
+        return { name: u.name || u.email, program: '', phone: '', email: u.email || '', signedIn: true };
+      }
+    } catch (e) { }
+    try {
+      if (localStorage.getItem('mm_rt')) return { name: '', program: '', phone: '', signedIn: true };
+    } catch (e) { }
+    return null;
   }
   function style() {
     if (d.getElementById('mm-member-css')) return;
@@ -30,9 +44,11 @@
     var b = d.createElement('b');
     var p = d.createElement('p');
     var a = d.createElement('a');
-    if (m && m.name) {
+    if (m) {
       b.textContent = 'مساحتي';
-      p.textContent = (m.program ? m.program : 'حسابك جاهز') + ' · ' + (m.phone || '');
+      var sub = m.program || 'حسابك جاهز';
+      if (m.phone) sub += ' · ' + m.phone;
+      p.textContent = sub;
       a.textContent = 'افتح مساحتي';
       a.href = 'member/';
     } else {
