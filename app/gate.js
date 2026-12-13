@@ -30,7 +30,7 @@
     name: 'الاسم الكامل', mail: 'البريد الإلكتروني', pass: 'كلمة السر',
     go: 'دير الحساب', have: 'عندك حساب من قبل؟ دخل', back: 'رجع',
     login: 'دخل', loginGo: 'دخول',
-    headLogin: 'دخل لحسابك', subLogin: 'كتب الإيميل وكلمة السر، وكتلقى كلشي محلول.',
+    headLogin: 'دخل لحسابك', subLogin: 'كتب الإيميل وكلمة السر، وكتلقى كلشي محلول.', forgot: 'نسيت كلمة السر؟',
     needName: 'كتب سميتك.', needMail: 'كتب بريد إلكتروني صحيح.', needPass: 'كلمة السر خاصها 6 حروف على الأقل.',
     sent: 'صيفطنا ليك إيميل باش تأكد الحساب. حل الإيميل وكليكي على الرابط، ومن بعد رجع هنا.',
     bad: 'ما قدرناش. تحقق من المعلومات وعاود.',
@@ -46,7 +46,7 @@
     name: 'Nom complet', mail: 'Adresse e-mail', pass: 'Mot de passe',
     go: 'Créer le compte', have: 'Vous avez déjà un compte ? Connectez-vous', back: 'Retour',
     login: 'Se connecter', loginGo: 'Connexion',
-    headLogin: 'Connectez-vous', subLogin: 'Entrez votre e-mail et votre mot de passe, et tout s\'ouvre.',
+    headLogin: 'Connectez-vous', subLogin: 'Entrez votre e-mail et votre mot de passe, et tout s\'ouvre.', forgot: 'Mot de passe oublié ?',
     needName: 'Écrivez votre nom.', needMail: 'Écrivez une adresse e-mail valide.', needPass: 'Le mot de passe doit faire au moins 6 caractères.',
     sent: "Nous vous avons envoyé un e-mail pour confirmer le compte. Ouvrez-le, cliquez sur le lien, puis revenez ici.",
     bad: "Nous n'avons pas pu. Vérifiez les informations et réessayez.",
@@ -156,6 +156,7 @@
           '<button class="g-btn g-mail" type="submit" id="mm-g-go" style="margin-top:16px">' + T.go + '</button>' +
           '<div class="g-msg" id="mm-g-msg"></div>' +
           '<button class="g-alt" type="button" id="mm-g-login">' + T.have + '</button>' +
+          '<a class="g-alt" id="mm-g-forgot" href="/app/reset/" style="display:none">' + T.forgot + '</a>' +
         '</form>' +
         '<div class="g-trust">' + T.trust + '</div>' +
       '</div>';
@@ -193,6 +194,8 @@
     });
 
     function setHead(m) {
+      var fg = document.getElementById('mm-g-forgot');
+      if (fg) fg.style.display = (m === 'login') ? 'block' : 'none';
       var h = document.querySelector('#mm-gate h1');
       var sub = document.querySelector('#mm-gate p.sub');
       if (h) h.textContent = (m === 'login' && T.headLogin) ? T.headLogin : T.head;

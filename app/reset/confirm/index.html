@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كلمة سر جديدة | MASTERMIND ACADEMY</title>
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/app/logo.png" type="image/png">
+<style>
+:root{--green:#0F3D2E;--gold:#C9A24B;--ivory:#F6F0E0;--soft:#D9D2BC;--line:rgba(201,162,75,.5)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:linear-gradient(165deg,#145139 0%,#0F3D2E 55%,#082219 100%);color:var(--ivory);font-family:Cairo,"Segoe UI",Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;padding:26px 18px}
+.wrap{width:100%;max-width:420px}
+.brand{display:flex;align-items:center;gap:12px;justify-content:center;margin:0 auto 22px;width:max-content;max-width:100%}
+.brand img{width:56px;height:56px;border-radius:14px;background:#fff;object-fit:contain;padding:3px;border:2px solid var(--gold)}
+.brand b{display:block;font-size:17px;line-height:1.35}
+.brand small{display:block;color:var(--gold);letter-spacing:.16em;font-size:10px}
+h1{font-size:24px;line-height:1.5;text-align:center;margin:6px 0 8px;color:#F3D98B}
+p.sub{text-align:center;font-size:14.5px;line-height:1.9;color:var(--soft);margin:0 0 20px}
+label{display:block;font-size:13px;color:#CFC7AE;margin:12px 0 6px;font-weight:700}
+input{width:100%;padding:14px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:16px}
+input::placeholder{color:#9FB0A6}
+button{display:block;width:100%;padding:15px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:16px;cursor:pointer;background:linear-gradient(180deg,#E4C777,#C9A24B);color:#10281F;margin-top:16px}
+button[disabled]{opacity:.6;cursor:default}
+.msg{font-size:13.5px;text-align:center;margin-top:12px;min-height:20px;color:#F3D98B}
+.msg.err{color:#F0A79B}
+.msg.ok{color:#9FE3B8}
+a.alt{display:block;text-align:center;color:#CFC7AE;font-size:13.5px;margin-top:16px;text-decoration:underline;text-underline-offset:3px}
+.foot{font-size:11.5px;color:#8FA396;text-align:center;margin-top:18px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="/app/logo.png" alt=""><div><b>أكاديمية ماستر مايند</b><small>MASTERMIND ACADEMY</small></div></div>
+  <h1 id="h1"></h1>
+  <p class="sub" id="sub"></p>
+  <form id="f" novalidate>
+    <label for="p1" id="l1"></label>
+    <input id="p1" type="password" autocomplete="new-password" dir="ltr" placeholder="••••••">
+    <label for="p2" id="l2"></label>
+    <input id="p2" type="password" autocomplete="new-password" dir="ltr" placeholder="••••••">
+    <button type="submit" id="go"></button>
+  </form>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <a class="alt" id="back" href="/app/"></a>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+(function(){
+  var SB='https://eerwbqkdhujuehwrbbbg.supabase.co';
+  var KEY='sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ';
+  var FR=((document.documentElement.lang||'ar')+'').toLowerCase().indexOf('fr')===0;
+  if(FR){document.documentElement.lang='fr';document.documentElement.dir='ltr';}
+  var T=FR?{
+    h1:'Nouveau mot de passe',sub:'Choisissez un mot de passe pour votre compte.',
+    l1:'Nouveau mot de passe',l2:'Répétez le mot de passe',go:'Enregistrer le mot de passe',
+    short:'Le mot de passe doit faire au moins 6 caractères.',mismatch:'Les deux mots de passe ne sont pas identiques.',
+    done:'Mot de passe enregistré. Vous pouvez entrer dans l\'application.',open:"Entrer dans l'application",
+    expired:'Ce lien a expiré ou a déjà servi. Demandez un nouveau lien.',weak:'Mot de passe trop faible : choisissez-en un plus long.',
+    net:'Pas de connexion. Réessayez.',unknown:"Nous n'avons pas pu enregistrer le mot de passe. Réessayez.",
+    need:"Ce lien n'est pas complet. Demandez un nouveau lien depuis la page de connexion.",
+    back:'Demander un nouveau lien',foot:'Après ce changement, votre ancien mot de passe ne fonctionne plus.'
+  }:{
+    h1:'كلمة سر جديدة',sub:'اختار كلمة سر جديدة لحسابك.',
+    l1:'كلمة السر الجديدة',l2:'عاود كلمة السر',go:'سجل كلمة السر',
+    short:'كلمة السر خاصها 6 حروف على الأقل.',mismatch:'كلمتين السر ما متطابقتينش.',
+    done:'تسجلت كلمة السر. دابا تقدر تدخل للتطبيق.',open:'دخل للتطبيق',
+    expired:'هاد الرابط صلاح ولا تستعمل من قبل. طلب رابط جديد.',weak:'كلمة السر ضعيفة: اختار واحدة أطول.',
+    net:'ما كاين اتصال. عاود المحاولة.',unknown:'ما قدرناش نسجلو كلمة السر. عاود المحاولة.',
+    need:'الرابط ناقص. طلب رابط جديد من صفحة الدخول.',
+    back:'طلب رابط جديد',foot:'من بعد هاد التغيير، كلمة السر القديمة ما غاديش تخدم.'
+  };
+  document.getElementById('h1').textContent=T.h1;
+  document.getElementById('sub').textContent=T.sub;
+  document.getElementById('l1').textContent=T.l1;
+  document.getElementById('l2').textContent=T.l2;
+  document.getElementById('go').textContent=T.go;
+  document.getElementById('back').textContent=T.back;
+  document.getElementById('foot').textContent=T.foot;
+  var f=document.getElementById('f'),p1=document.getElementById('p1'),p2=document.getElementById('p2'),
+      g=document.getElementById('go'),msg=document.getElementById('msg');
+  function say(t,cls){msg.className='msg '+(cls||'');msg.textContent=t;}
+  function token(){
+    var h=(location.hash||'').replace(/^#/,''),q={};
+    h.split('&').forEach(function(kv){var p=kv.split('=');if(p[0])q[decodeURIComponent(p[0])]=decodeURIComponent(p[1]||'')});
+    if(q.access_token) return {tok:q.access_token,type:q.type||''};
+    var s=new URLSearchParams(location.search);
+    if(s.get('access_token')) return {tok:s.get('access_token'),type:s.get('type')||''};
+    return null;
+  }
+  var tk=token();
+  if(!tk){f.style.display='none';say(T.need,'err');}
+  else if(tk.type && tk.type!=='recovery'){f.style.display='none';say(T.need,'err');}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var a=p1.value,b=p2.value;
+    if(a.length<6){say(T.short,'err');p1.focus();return;}
+    if(a!==b){say(T.mismatch,'err');p2.focus();return;}
+    g.disabled=true;g.textContent='…';say('');
+    fetch(SB+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,'Authorization':'Bearer '+tk.tok,'Content-Type':'application/json'},
+      body:JSON.stringify({password:a})})
+      .then(function(r){return r.text().then(function(t){return {ok:r.ok,status:r.status,t:t}})})
+      .then(function(res){
+        g.disabled=false;g.textContent=T.go;
+        if(res.ok){
+          f.style.display='none';
+          say(T.done,'ok');
+          var a2=document.getElementById('back');
+          a2.textContent=T.open;a2.href='/app/';
+          try{history.replaceState(null,'','/app/reset/confirm/');}catch(e){}
+          return;
+        }
+        var low=(res.t||'').toLowerCase();
+        if(/expired|invalid|jwt/.test(low)){say(T.expired,'err');return;}
+        if(/weak|short|password/.test(low)&&/weak|short/.test(low)){say(T.weak,'err');return;}
+        say(T.unknown,'err');
+      })
+      .catch(function(){g.disabled=false;g.textContent=T.go;say(T.net,'err');});
+  });
+})();
+</script>
+</body>
+</html>
