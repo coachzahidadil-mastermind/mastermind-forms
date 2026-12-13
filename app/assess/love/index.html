@@ -61,6 +61,10 @@ h1 em{font-style:normal;color:var(--gold)}
 .upnote{font-size:11px;opacity:.65;text-align:center;margin-top:8px}
 .hidden{display:none}
 .backlink{display:inline-block;color:var(--gold);text-decoration:none;font-size:13px;border:1px solid rgba(201,162,75,.45);border-radius:999px;padding:5px 14px;margin-bottom:14px;opacity:.9}
+.locknote{font-size:14px;line-height:2;opacity:.92;text-align:center;margin-bottom:12px}
+.buyer{text-align:center;color:var(--green);font-size:13px;font-weight:700;background:rgba(15,61,46,.08);border-radius:10px;padding:6px 10px;margin-bottom:10px}
+.lk input{display:block;width:100%;margin:8px 0;padding:13px;border-radius:12px;border:1px solid rgba(201,162,75,.5);background:rgba(246,240,224,.08);color:var(--ivory);font:inherit}
+.lkmsg{font-size:13px;text-align:center;margin-top:10px;min-height:18px}
 </style>
 </head>
 <body>
@@ -100,11 +104,68 @@ h1 em{font-style:normal;color:var(--gold)}
     </div>
     <button class="btn ghost" id="again">أعد المقياس</button>
   </div>
+
+  <div id="v-lock" class="hidden lk">
+    <h1>مقياس <em>لغات الحب</em></h1>
+    <p class="sub">تقييم مدفوع: تفتحو من بعد الشراء، وتوصلك رسالة واتساب فيها رابط الدخول.</p>
+    <div class="card">
+      <p class="locknote">التقييم كامل مع تقريرك الشخصي PDF باسمك بختم الأكاديمية.<br>كتب سميتك وتيليفونك، صيفط الطلب، ومن بعد التحويل كيتصاوب ليك رابط خاص بك.</p>
+      <input id="lkName" placeholder="الاسم الكامل" autocomplete="name">
+      <input id="lkPhone" inputmode="tel" placeholder="06XXXXXXXX" autocomplete="tel">
+      <button class="btn" id="lkGo" type="button">شري و ابدأ – 49 درهم</button>
+      <div class="lkmsg" id="lkMsg"></div>
+    </div>
+    <p class="disc">هاد التقييم أداة تطوير ذاتي للتأمل والوعي، وليس تشخيصا نفسيا ولا بديلا عن الاستشارة المتخصصة عند الحاجة.</p>
+  </div>
 </div>
 
 <script>
 (function(){
-const DATA = {"dims": ["كلمات التقدير", "وقت الجودة", "الهدايا", "أعمال الخدمة", "التواصل الجسدي"], "options": ["أبدا", "أحيانا", "غالبا", "دائما"], "questions": [{"n": 1, "dim": 0, "rev": false, "t": "تسعدني كلمة تقدير صادقة أكثر من أي هدية."}, {"n": 2, "dim": 0, "rev": false, "t": "أعبر عن حبي بالكلام: أمدح وأشجع وأطمئن."}, {"n": 3, "dim": 0, "rev": false, "t": "يجرحني التجاهل الكلامي أكثر من أي شيء."}, {"n": 4, "dim": 0, "rev": false, "t": "أحتفظ برسائل المقربين الجميلة وأعيد قراءتها."}, {"n": 5, "dim": 1, "rev": false, "t": "أسعد لحظاتي جلسة هادئة مع من أحب بلا هواتف."}, {"n": 6, "dim": 1, "rev": false, "t": "أشعر بالإهمال حين ينشغل عني من أحب وهو معي."}, {"n": 7, "dim": 1, "rev": false, "t": "أخصص وقتا ثابتا لأحبابي مهما ضغط العمل."}, {"n": 8, "dim": 1, "rev": false, "t": "الحوار العميق الطويل أغلى عندي من أي مفاجأة."}, {"n": 9, "dim": 2, "rev": false, "t": "تفرحني الهدية الصغيرة المدروسة فرحا كبيرا."}, {"n": 10, "dim": 2, "rev": false, "t": "أعبر عن حبي بهدايا تلمس حاجة أو ذكرى."}, {"n": 11, "dim": 2, "rev": false, "t": "أحتفظ بالهدايا الرمزية لسنوات مهما بسُطت."}, {"n": 12, "dim": 2, "rev": false, "t": "يؤلمني نسيان المناسبات التي تهمني."}, {"n": 13, "dim": 3, "rev": false, "t": "أشعر بالحب حين يخفف عني من أحب أعبائي."}, {"n": 14, "dim": 3, "rev": false, "t": "أعبر عن حبي بالفعل: أساعد وأنجز وأرتب."}, {"n": 15, "dim": 3, "rev": false, "t": "الوعود بلا أفعال لا تعني لي شيئا."}, {"n": 16, "dim": 3, "rev": false, "t": "ألاحظ ما يحتاجه من أحب وأبادر إليه دون طلب."}, {"n": 17, "dim": 4, "rev": false, "t": "تطمئنني اللمسة الحانية أكثر من ألف كلمة."}, {"n": 18, "dim": 4, "rev": false, "t": "أعبر عن حبي بالقرب: يد على كتف، عناق، سلام حار."}, {"n": 19, "dim": 4, "rev": false, "t": "أفتقد الأحضان في علاقاتي فتبرد عندي."}, {"n": 20, "dim": 4, "rev": false, "t": "الجلوس قريبا ممن أحب يريحني حتى بلا كلام."}], "profiles": [{"name": "كلمات التقدير", "secs": {"معنى لغتك": "لغتك الأساسية هي كلمات التقدير: أنت تُحب بالكلمة وتُحَب بها. المدح الصادق يسكن قلبك طويلا، والتشجيع وقودك، والتجاهل الكلامي أقسى عليك من الصمت.", "كيف تعبر عن حبك": "تمدح بسخاء، وتشجع بصدق، وترسل الرسائل الطيبة في وقتها. كلماتك هدايا مغلفة بالحنان، ومن حولك يحفظون عباراتك لأنها تصل.", "كيف تستقبل الحب": "كلمة «أنا فخور بك» تساوي عندك كنزا. لا تنتظر قصائد؛ عبارة صادقة في وقتها تكفيك. ويجرحك النقد الجارح أو التقليل من جهدك جرحا عميقا، لأن الكلمة عندك ليست هواء.", "نصائح لشريكك": "قلها ولا تفترض أنها مفهومة. عبارة تقدير يومية صغيرة أبلغ من خطبة مناسباتية. واحذر السخرية من جهده؛ ما يبدو لك مزاحا يُسمعه هو حكما.", "نموك في لغتك": "تعلم ألا تشرب حبك من الكلام وحده، فبعض الناس يحبون بصمت بلغات أخرى. ودرب نفسك على قبول المدح بامتنان بدل صده. وازن كلماتك بالفعل، فالكلمة أقوى حين يشهد لها العمل."}}, {"name": "وقت الجودة", "secs": {"معنى لغتك": "لغتك الأساسية هي وقت الجودة: أنت تُحب بالحضور وتُحَب به. جلسة صادقة بلا هواتف تملأ خزانك أياما، والحضور الجسدي بقلب غائب يشعرك بالوحدة حتى في الزحام.", "كيف تعبر عن حبك": "تمنح وقتك، وهو أغلى ما تملك. تخصص لأحبابك مواعيد لا تتزحزح، وتصغي بكليتك، وتصنع ذكريات مشتركة بدل الهدايا الجاهزة.", "كيف تستقبل الحب": "حين يطفئ من تحب هاتفه ليجلس معك، تسمع أعلى إعلان حب ممكن. ويؤلمك الإلغاء المتكرر والانشغال الدائم، لأن الوقت عندك هو الحب نفسه بلا ترجمة.", "نصائح لشريكك": "الكم قبل الكيف: خصص وقتا ثابتا لا يُمس. حين تجلس معه، كن هناك فعلا: العين قبل الأذن. والمشوار القصير معا قد يغني عن هدية فاخرة.", "نموك في لغتك": "افهم أن انشغال من تحب ليس دائما إهمالا؛ لغته قد تكون غير لغتك. وتعلم أن تقول حاجتك بصراحة بدل انتظار من يخمنها. ولا تنسَ وقت جودة مع نفسك، فمن أعطى من فراغه أعطى شظايا."}}, {"name": "الهدايا", "secs": {"معنى لغتك": "لغتك الأساسية هي الهدايا: أنت تُحب بالرمز وتُحَب به. الهدية المدروسة مهما صغُرت تسكن قلبك، لأنك تقرأ فيها الجملة الكاملة: «فكرت فيك».", "كيف تعبر عن حبك": "تلتقط الهدايا بعين خبير: شيء يحتاجه، شيء ذكّرك به، شيء يليق بذوقه. تغلف بعناية وتقدم في وقتها، والابتسامة التي ترسمها هديتك عندك أثمن من ثمنها.", "كيف تستقبل الحب": "وردة بلا مناسبة تسعدك أكثر من باقة مناسبات مجامَلة. ويحزنك نسيان من تحب لمناسباتك، لأن الهدية عندك دليل حضور في القلب، لا التزام اجتماعي.", "نصائح لشريكك": "القيمة في الفكرة لا الثمن: شيء صغير يخصّه يغني عن مكلف عام. سجّل مناسباته وتنبّه لإشاراته؛ هو يخبرك دائما بما يحب إن أحسنت الاستماع.", "نموك في لغتك": "لا تقس الحب بميزان الهدايا، فبعض القلوب تعطي بلغات أخرى أثقل. ودرب نفسك على إظهار الفرح بالهدية مهما كانت، فالرد البارد يكسر يد المعطي. وتذكر أن حضورك أحيانا هو الهدية."}}, {"name": "أعمال الخدمة", "secs": {"معنى لغتك": "لغتك الأساسية هي أعمال الخدمة: أنت تُحب بالفعل وتُحَب به. حين يخفف عنك من تحب عبئا دون أن تطلب، تسمع أصدق قصيدة حب، والوعود الجميلة بلا أفعال لا تحرك فيك شيئا.", "كيف تعبر عن حبك": "تخدم بصمت: تنجز، ترتب، تصلح، تخفف. لغتك عملية حتى لُقّبت بالجدية، ومن يفهمها يعرف أن كل مهمة أنجزتها كانت رسالة حب.", "كيف تستقبل الحب": "المبادرة العملية تملأ خزانك: كوب شاي في وقت التعب، مهمة تُنجز عنك، عبء يُرفع عن كتفك. ويؤلمك أن تطلب فلا يُستجاب، لأن عدم الفعل عندك رسالة أيضا.", "نصائح لشريكك": "لا تنتظر الطلب: لاحظ ما يتعبه وابدأ به. فعل صغير منتظم أبلغ من عمل كبير سنوي. وكلمة شكر على خدمتك تضاعف وقوده، فهو يخدم ليُرى لا ليُستغل.", "نموك في لغتك": "احذر أن تتحول خدمتك إلى شكوى صامتة؛ اطلب حاجتك بلسان صريح. وتعلم استقبال الخدمة بامتنان بدل «كان يمكنني وحدي». ولا تنسَ أن بعض القلوب تحتاج الكلمة واللمسة لا الأعمال وحدها."}}, {"name": "التواصل الجسدي", "secs": {"معنى لغتك": "لغتك الأساسية هي التواصل الجسدي: أنت تُحب باللمسة الحانية وتُحَب بها. يد على كتف في وقتها تطمئنك أكثر من خطبة عصماء، وبعدُ الأحباء جسديا يبرّد قلبك مهما سخنت الكلمات.", "كيف تعبر عن حبك": "سلامك حار، وعناقك صادق، وقربك لغة. تلمس الكتف وأنت تتكلم، وتجلس قريبا ممن تحب، وتعرف أن اللمسة أحيانا أبلغ تعبير عن المواساة.", "كيف تستقبل الحب": "اللمسة الحانية في لحظة التعب تعيد شحنك كاملا. ويؤلمك الفتور الجسدي في علاقاتك، فتشعر بالوحدة وأنت بين أهلك، لأن القرب عندك هو اللغة التي لا تكذب.", "نصائح لشريكك": "لا تبخل باللمسة اليومية البسيطة: سلام طويل، يد تُمسك، جلوس قريب. هذه التفاصيل عنده هي الحب نفسه، وغيابها يُسمعه صمتا قاسيا وإن لم تقصد.", "نموك في لغتك": "افهم أن برود من تحب لمسيا ليس رفضا لك؛ لغته مختلفة فقط. وعبّر عن حاجتك بالكلام بدل الانسحاب الجريح. وتذكر أن اللمسة لغة تحتاج أذنا: راقب راحة الآخر وحدوده دائما."}}], "secList": ["معنى لغتك", "كيف تعبر عن حبك", "كيف تستقبل الحب", "نصائح لشريكك", "نموك في لغتك"]};
+
+const SB="https://eerwbqkdhujuehwrbbbg.supabase.co", KEY="sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ", SLUG="love", PROG="مقياس لغات الحب — التقرير الكامل";
+let TOKEN=null, ONO=null, BUYER='';
+function lockView(){
+  ['v-intro','v-q','v-res'].forEach(function(x){var e=$(x); if(e) e.classList.add('hidden');});
+  var l=$('v-lock'); if(l) l.classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function unlockView(){
+  var l=$('v-lock'); if(l) l.classList.add('hidden');
+  var i=$('v-intro'); if(i) i.classList.remove('hidden');
+}
+function boot(){
+  var q=null,o=null;
+  try{ var u=new URLSearchParams(location.search); q=u.get('t'); o=u.get('o'); }catch(e){}
+  if(q&&o){ TOKEN=q; ONO=o; try{ localStorage.setItem('mm_acc', JSON.stringify({o:o,t:q})); }catch(e){} }
+  else { try{ var sv=JSON.parse(localStorage.getItem('mm_acc')||'null'); if(sv&&sv.t&&sv.o){TOKEN=sv.t;ONO=sv.o;} }catch(e){} }
+  if(!TOKEN||!ONO){ lockView(); return; }
+  fetch(SB+'/rest/v1/rpc/assess_get',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({p_order_no:ONO,p_token:TOKEN,p_slug:SLUG})})
+    .then(function(r){return r.json()})
+    .then(function(d){
+      if(!d||!d.ok){ lockView(); return; }
+      DATA=d.payload; BUYER=d.name||'';
+      unlockView();
+    })
+    .catch(function(){ lockView(); });
+  var g=$('lkGo');
+  if(g) g.onclick=function(){
+    var n=($('lkName').value||'').trim(), p=($('lkPhone').value||'').trim();
+    if(n.length<2||p.length<6){ $('lkMsg').textContent='خاصنا الاسم و التيليفون.'; return; }
+    g.disabled=true; g.textContent='كنسجّلو…';
+    fetch(SB+'/rest/v1/rpc/create_order',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({p_name:n,p_phone:p,p_city:null,p_program:PROG,p_callback:null,p_free:false,p_email:null,p_kind:'single'})})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        var row=j&&j[0]; if(!row){throw new Error('x')}
+        g.textContent='الطلب تسجل: '+row.order_no;
+        var msg='السلام عليكم، بغيت نخلص '+PROG+' (49 درهم).\nالاسم: '+n+'\nالتيليفون: '+p+'\nرقم الطلب: '+row.order_no;
+        $('lkMsg').innerHTML='<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/212669184157?text='+encodeURIComponent(msg)+'">صيفط الطلب فواتساب</a>';
+      })
+      .catch(function(){ g.disabled=false; g.textContent='شري و ابدأ – 49 درهم'; $('lkMsg').textContent='ما قدرناش نسجلو. عاود المحاولة.'; });
+  };
+}
+let DATA = null;
 const ANAME = 'مقياس لغات الحب';const $ = id => document.getElementById(id);
 let answers = new Array(20).fill(null), cur = 0;
 
@@ -146,7 +207,7 @@ function finish(){
 }
 function renderResult(){
   const {dimScores, prof, secondary} = RESULT;
-  let h = '<div class="rh">سلسلة مقاييس ماسترمايند ✦ مقياس لغات الحب</div><h2>تقريرك الشخصي</h2><div class="dv">✦</div>';
+  let h = (BUYER? '<div class="buyer">تقرير باسم: ' + BUYER + '</div>' : '') + '<div class="rh">سلسلة مقاييس ماسترمايند ✦ مقياس لغات الحب</div><h2>تقريرك الشخصي</h2><div class="dv">✦</div>';
   h += '<div class="score"><div class="n" style="font-size:30px;line-height:1.6">' + prof.name + '</div><div class="p">لغتك الأساسية في الحب · الثانوية: ' + secondary + '</div></div>';
   h += '<div class="dbars">';
   DATA.dims.forEach((d,i)=>{
@@ -177,6 +238,7 @@ $('send').onclick = async ()=>{
   }catch(e){ msg.textContent='تعذر الاتصال. تحقق من الإنترنت.'; }
   $('send').disabled=false;
 };
+boot();
 })();
 </script>
 </body>

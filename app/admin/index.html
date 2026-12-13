@@ -125,9 +125,8 @@ button.rm{background:none;border:0;color:#B3261E;font:inherit;font-size:12.5px;p
       <div id="drvList" style="margin-top:12px"></div>
     </div>
     <div class="card" id="ord">
-      <h2>طلبات التقييمات</h2>
-      <p class="hint">الطلب كيتسجل من صفحة التأكيد. من بعد ما تشوف التحويل البنكي، أكّد الدفع هنا، وتلقى رابط الدخول ورسالة واتساب جاهزة للزبون.</p>
-      <div id="ordDone" class="off" style="margin-bottom:10px"></div>
+      <h2>روابط التقييمات</h2>
+      <p class="hint">الطلب كيتسجل من صفحة الشراء، والدفع كيتأكد فملفات الزبائن. هاد البطاقة كتعطيك رابط الدخول ورسالة واتساب جاهزة للطلب اللي تأكد.</p>
       <div class="err" id="ordErr" role="alert"></div>
       <div id="ordList"></div>
     </div>
@@ -440,9 +439,10 @@ button.rm{background:none;border:0;color:#B3261E;font:inherit;font-size:12.5px;p
 })();
 </script>
 <script>
-/* طلبات التقييمات: تأكيد الدفع، رابط الدخول، رسالة واتساب */
+/* روابط التقييمات: قراءة فقط من جدول الطلبات الموحد، بلا تأكيد دفع هنا */
 (function () {
   var S = window.MMSession, $ = function (i) { return document.getElementById(i); };
+  var SITE = 'https://mastermindacademyglobal.com';
   function rpc(fn, body, token) {
     return fetch(S.cfg.a.url + '/rest/v1/rpc/' + fn, {
       method: 'POST',
@@ -451,69 +451,34 @@ button.rm{background:none;border:0;color:#B3261E;font:inherit;font-size:12.5px;p
     }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j && (j.message || j.hint)) || ('HTTP ' + r.status)); return j; }); });
   }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
-  var SITE = 'https://mastermindacademyglobal.com';
-  function link(slug, token) { return SITE + '/assess/' + slug + '/?t=' + encodeURIComponent(token); }
-  function waMsg(name, slug, title, token) {
-    return 'أهلاً ' + name + '، تبارك الله عليك على الشراء.\n' +
-      'هاك رابط ' + title + ' خاص بك:\n' + link(slug, token) + '\n' +
-      'الرابط باسمك، ما تصيفطوش لغيرك. إلا وقع ليك مشكل، رد على هاد الرسالة.';
+  function link(slug, o) { return SITE + '/assess/' + slug + '/?o=' + encodeURIComponent(o.order_no) + '&t=' + encodeURIComponent(o.token); }
+  function wa(name, title, o) {
+    return 'أهلاً ' + name + '، تبارك الله عليك على الشراء.\nهاك رابط ' + title + ' خاص بك:\n' + link(o.slugs[0], o) +
+      '\nالرابط باسمك، ما تصيفطوش لغيرك.';
   }
-  function showAccess(o) {
-    var box = $('ordDone');
-    var items = (o.items || []).map(function (i) {
-      return '<div class="hint" style="margin-top:6px"><b style="display:block;direction:ltr;text-align:left;word-break:break-all">' + esc(link(i.slug, o.token)) + '</b>' +
-        '<a class="hint" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(waMsg(o.name, i.slug, i.title, o.token)) + '">صيفط رابط ' + esc(i.title) + ' فواتساب</a></div>';
-    }).join('');
-    box.innerHTML = '<div class="stat"><b style="font-size:15px">الطلب ' + esc(o.order_no) + ' تأكد</b><span>' + esc(o.name) + '</span>' + items + '</div>';
-    box.classList.remove('off');
-  }
+  var ST = { awaiting_transfer: 'كيتسنى التحويل', proof_sent: 'تصيفط إثبات الدفع', under_review: 'قيد التحقق', confirmed: 'مؤكد', rejected: 'مرفوض' };
   function render(rows) {
     var box = $('ordList');
-    if (!rows || !rows.length) { box.innerHTML = '<p class="hint">ما كاين حتى طلب دابا.</p>'; return; }
+    if (!rows || !rows.length) { box.innerHTML = '<p class="hint">ما كاين حتى طلب تقييم دابا.</p>'; return; }
     box.innerHTML = rows.map(function (r) {
-      var st = r.state === 'paid' ? 'مدفوع' : (r.state === 'canceled' ? 'ملغى' : 'كيتسنى التحويل');
-      var col = r.state === 'paid' ? '#1B5A44' : '#8A6D22';
-      var items = (r.items || []).map(function (i) { return esc(i.name) + ' × ' + (i.qty || 1); }).join(' · ');
+      var st = ST[r.status] || r.status;
+      var ok = r.status === 'confirmed';
+      var col = ok ? '#1B5A44' : '#8A6D22';
+      var act = ok && r.token
+        ? '<div class="hint" style="margin-top:6px;direction:ltr;text-align:left;word-break:break-all"><b>' + esc(link(r.slugs[0], r)) + '</b></div>' +
+          '<a class="hint" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(wa(r.name, r.program, r)) + '">صيفط الرابط فواتساب</a>'
+        : '<div class="hint">الرابط كيتصاوب من بعد تأكيد الدفع.</div>';
       var when = r.created_at ? new Date(r.created_at).toLocaleString('ar-MA') : '';
-      var act = '';
-      if (r.state !== 'paid') {
-        act = '<button type="button" class="alt" data-ok="' + esc(r.order_no) + '" style="margin-top:8px">تأكيد الدفع وإعطاء الوصول</button>';
-      } else {
-        act = '<div class="hint" style="margin-top:6px"><a href="#" data-revoke="' + esc(r.order_no) + '">' + (r.has_token ? 'إلغاء الوصول' : 'ما كاين رابط (ملغى)') + '</a></div>' +
-          (r.has_token ? '<div class="hint">الرابط صالح. إلا بغيت تعاود تصيفطو، اضغط «تأكيد الدفع» مرة أخرى باش يتصاوب رابط جديد.</div>' : '');
-      }
-      return '<div class="stat" style="margin-bottom:8px"><b style="font-size:16px;letter-spacing:.06em;direction:ltr;text-align:left">' + esc(r.order_no) + '</b>' +
-        '<span style="color:' + col + ';font-weight:700">' + st + ' · ' + esc(String(r.total)) + ' درهم</span>' +
+      return '<div class="stat" style="margin-bottom:8px"><b style="font-size:15px;letter-spacing:.06em;direction:ltr;text-align:left">' + esc(r.order_no) + '</b>' +
+        '<span style="color:' + col + ';font-weight:700">' + esc(st) + ' · ' + esc(String(r.amount || '')) + ' درهم</span>' +
         '<div class="hint">' + esc(r.name) + ' · ' + esc(r.phone) + '</div>' +
-        '<div class="hint">' + items + '</div>' +
+        '<div class="hint">' + esc(r.program) + '</div>' +
         '<div class="hint">' + esc(when) + '</div>' + act + '</div>';
     }).join('');
-    [].forEach.call(box.querySelectorAll('[data-ok]'), function (b) {
-      b.addEventListener('click', function () {
-        var no = b.getAttribute('data-ok');
-        b.disabled = true; b.textContent = 'كنأكدو…';
-        S.token('a').then(function (t) { return rpc('order_confirm', { p_order_no: no }, t); })
-          .then(function (j) {
-            if (!j || !j.ok) { b.disabled = false; b.textContent = 'تأكيد الدفع وإعطاء الوصول'; $('ordErr').textContent = 'ما قدرناش نأكدو الطلب.'; return; }
-            showAccess(j); load();
-          })
-          .catch(function (e) { b.disabled = false; b.textContent = 'تأكيد الدفع وإعطاء الوصول'; $('ordErr').textContent = 'ما قدرناش نأكدو: ' + e.message; });
-      });
-    });
-    [].forEach.call(box.querySelectorAll('[data-revoke]'), function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        var no = a.getAttribute('data-revoke');
-        if (!confirm('تلغي الوصول للطلب ' + no + '؟ الرابط اللي عند الزبون ما غاديش يخدم.')) return;
-        S.token('a').then(function (t) { return rpc('order_revoke', { p_order_no: no }, t); })
-          .then(function () { $('ordDone').classList.add('off'); load(); })
-          .catch(function (err) { $('ordErr').textContent = 'ما قدرناش نلغيو: ' + err.message; });
-      });
-    });
   }
   function load() {
     $('ordErr').textContent = '';
-    return S.token('a').then(function (t) { return rpc('order_list', { p_limit: 50 }, t); })
+    return S.token('a').then(function (t) { return rpc('assess_links', { p_limit: 80 }, t); })
       .then(function (j) {
         if (!j || !j.ok) { $('ordErr').textContent = 'ما مسموحش: تحقق من الدخول.'; return; }
         render(j.rows);
