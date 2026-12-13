@@ -447,7 +447,7 @@ body.mm-lock{overflow:hidden}
   <h1>البرامج والخدمات</h1>
   <p>اضغط على أي برنامج لرؤية تفاصيله، ثم سجّل مباشرة.</p>
   <div id="plist"></div>
-  <div class="card"><h3>التكوينات</h3><p>التكوينات ما كتتباعش دابا: المحتوى فالإنتاج. كل تكوين كيتحل بوحدو ملي يكمل، ودابا كلشي «غير متوفر الآن».</p><span class="meta" style="font-weight:800;color:#8A6D1F">غير متوفر الآن</span></div>
+  <div class="card"><h3>التكوينات</h3><p>التكوينات ما كتتباعش دابا: المحتوى فالإنتاج. كل تكوين كيتحل بوحدو ملي يكمل، ودابا كلشي «غير متوفر الآن».</p><span class="soonx" style="font-weight:800;color:#8A6D1F">غير متوفر الآن</span></div>
   <h2>تعرّف على الأكاديمية</h2>
   <div id="forms"></div>
 </section>
@@ -917,7 +917,7 @@ var B="https://coachzahidadil-mastermind.github.io/mastermind-forms/";
 var S2=["paradigm.html","pro.html#selflove","Soutien.html","zawaj.html","pro.html#parenting","ruqiah.html","Network.html","","",""];
 var BN=["paradigm","selflove","soutien","zawaj","parenting","ruqiah","network","change","",""];
 var POPT='<option value="">اختر البرنامج</option>'+P.map(function(x){return '<option>'+x[0]+'</option>'}).join("");
-function renderP(){$("plist").innerHTML=P.map(function(x,i){return '<details class="card"><summary>'+x[0]+'</summary>'+(BN[i]?'<img class="pb" loading="lazy" src="banner-'+BN[i]+'.jpg" alt="'+x[0]+'">':'')+'<span class="meta">'+x[1]+'</span><p>'+x[2]+'</p><div class="row"><span class="meta" style="font-weight:800;color:#8A6D1F">غير متوفر الآن</span>'+(S2[i]?'<a class="btn alt" href="'+B+S2[i]+'" target="_blank" rel="noopener">الاستمارة التفصيلية</a>':'')+'</div></details>'}).join("")}
+function renderP(){$("plist").innerHTML=P.map(function(x,i){return '<details class="card"><summary>'+x[0]+'</summary>'+(BN[i]?'<img class="pb" loading="lazy" src="banner-'+BN[i]+'.jpg" alt="'+x[0]+'">':'')+'<span class="meta">'+x[1]+'</span><p>'+x[2]+'</p><div class="row"><span class="soonx" style="font-weight:800;color:#8A6D1F">غير متوفر الآن</span>'+(S2[i]?'<a class="btn alt" href="'+B+S2[i]+'" target="_blank" rel="noopener">الاستمارة التفصيلية</a>':'')+'</div></details>'}).join("")}
 renderP();
 $("pp").innerHTML='<option value="">اختر البرنامج</option>'+P.map(function(x){return '<option>'+x[0]+'</option>'}).join("");
 var qi=0;function nq(){$("q").textContent=Q[qi=(qi+1)%Q.length]}qi=new Date().getDate()%Q.length-1;nq();$("nq").onclick=nq;
