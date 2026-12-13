@@ -21,6 +21,30 @@
   };
   if (valid()) return;
 
+  /* A signed-in user must never be shown the signup card. Two other places keep a
+     session: the member panel stores its refresh token in mm_rt, and this gate's own
+     session (mm_user) can be past its hour while still refreshable. Try both before
+     building the gate; only build it when there is no session to restore. */
+  function adopt(j, mail) {
+    if (!j || !j.access_token) return false;
+    write({ at: j.access_token, rt: j.refresh_token || null, exp: Date.now() + ((j.expires_in || 3600) * 1000),
+            email: (j.user && j.user.email) || mail || (read() || {}).email || '', name: (j.user && j.user.user_metadata && j.user.user_metadata.full_name) || (read() || {}).name || '', uid: j.user && j.user.id });
+    try { if (j.refresh_token) localStorage.setItem('mm_rt', j.refresh_token); } catch (e) { }
+    return true;
+  }
+  function restore(done) {
+    var rt = null, s0 = read();
+    try { rt = localStorage.getItem('mm_rt'); } catch (e) { }
+    if (!rt && s0 && s0.rt) rt = s0.rt;
+    if (!rt) { done(false); return; }
+    fetch(SB + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: rt })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) { if (res.ok && adopt(res.j, null)) { done(true); return; } try { localStorage.removeItem('mm_rt'); } catch (e) { } done(false); })
+      .catch(function () { done(false); });
+  }
+
   var T = {
     head: 'أنشئ حسابك في دقيقة',
     sub: 'باش تدخل للتطبيق، خاصك حساب. دقيقة وحدة وكافي، ومن بعد كتلقى كلشي محلول.',
@@ -271,5 +295,13 @@
   function iconF() { return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 21v-7.1h2.4l.4-2.8h-2.8V9.3c0-.8.2-1.4 1.4-1.4h1.5V5.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8.1v2.8h2.5V21h3z"/></svg>'; }
   function iconM() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.6" y="5" width="18.8" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>'; }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  var started = false;
+  function boot() {
+    if (started) return; started = true;
+    restore(function (signedIn) {
+      if (signedIn) { document.dispatchEvent(new CustomEvent('mm-user-in')); return; }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+    });
+  }
+  boot();
 })();
