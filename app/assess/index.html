@@ -299,9 +299,12 @@ $('send').onclick = async ()=>{
   $('send').disabled=true; msg.textContent='...';
   try{
     const SBURL='https://eerwbqkdhujuehwrbbbg.supabase.co', SBKEY='sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ';
+    const hasR = (typeof RESULT!=='undefined' && RESULT);
+    const score = hasR ? RESULT.total : null;
+    const prof  = (hasR && RESULT.prof) ? RESULT.prof.name : null;
     const r = await fetch(SBURL+'/rest/v1/rpc/collect_lead',{method:'POST',
       headers:{'apikey':SBKEY,'Authorization':'Bearer '+SBKEY,'Content-Type':'application/json'},
-      body: JSON.stringify({p_email:em, p_source:'miqyas-thiqqa', p_program:'مقياس الثقة في النفس', p_score:RESULT.total, p_profile:RESULT.prof.name})});
+      body: JSON.stringify({p_email:em, p_source:'miqyas-thiqqa', p_program:'مقياس الثقة في النفس', p_score:score, p_profile:prof})});
     let j=null; try{ j = await r.json(); }catch(e){}
     if(j&&j.ok) msg.textContent='تم التسجيل! ستصلك نسختك قريبا.';
     else msg.textContent='خاصية الإرسال بالبريد قيد التفعيل حاليا، حمل تقريرك الآن.';
