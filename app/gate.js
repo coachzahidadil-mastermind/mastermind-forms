@@ -19,6 +19,37 @@
     clear: clear,
     signOut: function () { clear(); location.reload(); }
   };
+  /* Coming back from Google: Supabase hands the session back in the URL hash.
+     Take it, keep it the same way the password form does, and clean the address. */
+  function fromHash() {
+    var h = location.hash || '';
+    if (h.indexOf('access_token=') < 0) return false;
+    var p = {};
+    h.replace(/^#/, '').split('&').forEach(function (kv) {
+      var i = kv.indexOf('=');
+      if (i > 0) { try { p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); } catch (e) { } }
+    });
+    if (!p.access_token) return false;
+    write({ at: p.access_token, rt: p.refresh_token || null,
+            exp: Date.now() + ((parseInt(p.expires_in, 10) || 3600) * 1000),
+            email: '', name: '', uid: '' });
+    try { if (p.refresh_token) localStorage.setItem('mm_rt', p.refresh_token); } catch (e) { }
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    /* the name and address live behind the token */
+    fetch(SB + '/auth/v1/user', { headers: { apikey: KEY, Authorization: 'Bearer ' + p.access_token } })
+      .then(function (r) { return r.json(); })
+      .then(function (u) {
+        if (!u || !u.id) return;
+        var s2 = read() || {};
+        s2.email = u.email || s2.email || '';
+        s2.name = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || s2.name || '';
+        s2.uid = u.id;
+        write(s2);
+      }).catch(function () { });
+    return true;
+  }
+  fromHash();
+
   if (valid()) return;
 
   /* A signed-in user must never be shown the signup card. Two other places keep a
@@ -168,7 +199,7 @@
         '<h1>' + T.head + '</h1>' +
         '<p class="sub">' + T.sub + '</p>' +
         '<div id="mm-gate-choose">' +
-          '<button class="g-btn g-google" type="button" disabled>' + iconG() + T.google + '<span class="soon">' + T.soon + '</span></button>' +
+          '<button class="g-btn g-google" type="button" id="mm-gate-google">' + iconG() + T.google + '</button>' +
           '<button class="g-btn g-fb" type="button" disabled>' + iconF() + T.facebook + '<span class="soon">' + T.soon + '</span></button>' +
           '<button class="g-btn g-mail" type="button" id="mm-gate-mail">' + iconM() + T.email + '</button>' +
           '<p class="g-note" id="mm-gate-note"></p>' +
@@ -187,7 +218,11 @@
     document.body.appendChild(g);
 
     var note = document.getElementById('mm-gate-note');
-    g.querySelector('.g-google').addEventListener('click', function () { note.textContent = T.soonNote; });
+    g.querySelector('#mm-gate-google').addEventListener('click', function () {
+      note.textContent = '...';
+      location.href = SB + '/auth/v1/authorize?provider=google&redirect_to=' +
+        encodeURIComponent(location.origin + location.pathname);
+    });
     g.querySelector('.g-fb').addEventListener('click', function () { note.textContent = T.soonNote; });
 
     var choose = document.getElementById('mm-gate-choose');
