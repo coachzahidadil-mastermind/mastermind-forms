@@ -33,6 +33,7 @@ Deno.serve(async (req) => {
   const t = (u.searchParams.get("t") || "").trim().toLowerCase();
   const lessonParam = (u.searchParams.get("lesson") || "").trim();
   const doneParam = (u.searchParams.get("done") || "").trim();
+  const lang = (u.searchParams.get("lang") || "ar").trim().toLowerCase() === "fr" ? "fr" : "ar";
   if (!o || !t) return json({ error: "missing" }, 400);
 
   // ---------- who is asking ----------
@@ -47,7 +48,7 @@ Deno.serve(async (req) => {
 
   const { data: course } = await supa
     .from("courses")
-    .select("id, slug, title, subtitle, library_item_id")
+    .select("id, slug, title, title_fr, subtitle, subtitle_fr, library_item_id")
     .eq("slug", SLUG)
     .eq("is_active", true)
     .maybeSingle();
@@ -68,7 +69,7 @@ Deno.serve(async (req) => {
     .eq("course_id", course.id).eq("is_active", true).order("idx");
   const unitIds = (units || []).map((x: any) => x.id);
   const { data: lessons } = unitIds.length
-    ? await supa.from("course_lessons").select("id, unit_id, idx, title, body").in("unit_id", unitIds).order("idx")
+    ? await supa.from("course_lessons").select("id, unit_id, idx, title, title_fr, body").in("unit_id", unitIds).order("idx")
     : { data: [] as any[] };
   const lessonIds = (lessons || []).map((x: any) => x.id);
   const { data: media } = lessonIds.length
@@ -85,7 +86,7 @@ Deno.serve(async (req) => {
     return {
       id: l.id,
       idx: l.idx,
-      title: l.title,
+      title: lang === "fr" && l.title_fr ? l.title_fr : l.title,
       duration: m ? m.duration_seconds : null,
       done: doneSet.has(l.id),
       has_media: !!m,
@@ -128,7 +129,7 @@ Deno.serve(async (req) => {
     return json({
       ok: true,
       student: order.client_name,
-      course: { title: course.title, subtitle: course.subtitle },
+      course: { title: lang === "fr" && course.title_fr ? course.title_fr : course.title, subtitle: lang === "fr" && course.subtitle_fr ? course.subtitle_fr : course.subtitle },
       lesson: { ...target, body: (lessons || []).find((l: any) => l.id === target.id)?.body || "" },
       media: { url, poster, duration: m ? m.duration_seconds : null, expires_in: TTL },
       lessons: list,
@@ -140,7 +141,7 @@ Deno.serve(async (req) => {
   return json({
     ok: true,
     student: order.client_name,
-    course: { title: course.title, subtitle: course.subtitle },
+    course: { title: lang === "fr" && course.title_fr ? course.title_fr : course.title, subtitle: lang === "fr" && course.subtitle_fr ? course.subtitle_fr : course.subtitle },
     lessons: list,
     progress: { done: doneCount, total, pct: pct(doneCount, total) },
   });
