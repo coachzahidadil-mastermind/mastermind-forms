@@ -1,0 +1,147 @@
+// Lesson endpoint for video courses (first course: «الذكاء المالي»).
+// Access: ?o=<order_no>&t=<access_token> — the order must be confirmed and hold the
+// library grant for the course's library item. Nothing else opens a lesson.
+// Media: a signed link valid for fifteen minutes, minted on every request, so a copied
+// URL dies quickly and pressing play always gets a fresh one.
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+};
+const supa = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+  auth: { persistSession: false },
+});
+const json = (b: unknown, s = 200) =>
+  new Response(JSON.stringify(b), {
+    status: s,
+    headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+
+const TTL = 60 * 15; // fifteen minutes, refreshed on play
+const SLUG = "money";
+
+function pct(done: number, total: number) {
+  return total > 0 ? Math.round((done / total) * 100) : 0;
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  const u = new URL(req.url);
+  const o = (u.searchParams.get("o") || "").trim().toUpperCase();
+  const t = (u.searchParams.get("t") || "").trim().toLowerCase();
+  const lessonParam = (u.searchParams.get("lesson") || "").trim();
+  const doneParam = (u.searchParams.get("done") || "").trim();
+  if (!o || !t) return json({ error: "missing" }, 400);
+
+  // ---------- who is asking ----------
+  const { data: order } = await supa
+    .from("orders")
+    .select("id, order_no, client_name, status")
+    .eq("order_no", o)
+    .eq("access_token", t)
+    .maybeSingle();
+  if (!order) return json({ error: "invalid" }, 401);
+  if (order.status !== "confirmed") return json({ error: "not_confirmed", status: order.status }, 403);
+
+  const { data: course } = await supa
+    .from("courses")
+    .select("id, slug, title, subtitle, library_item_id")
+    .eq("slug", SLUG)
+    .eq("is_active", true)
+    .maybeSingle();
+  if (!course) return json({ error: "no_course" }, 404);
+
+  // ---------- the gate: a confirmed order that owns this course ----------
+  const { data: grant } = await supa
+    .from("library_grants")
+    .select("item_id")
+    .eq("order_id", order.id)
+    .eq("item_id", course.library_item_id)
+    .maybeSingle();
+  if (!grant) return json({ error: "not_entitled" }, 403);
+
+  // ---------- structure ----------
+  const { data: units } = await supa
+    .from("course_units").select("id, idx, title, is_active")
+    .eq("course_id", course.id).eq("is_active", true).order("idx");
+  const unitIds = (units || []).map((x: any) => x.id);
+  const { data: lessons } = unitIds.length
+    ? await supa.from("course_lessons").select("id, unit_id, idx, title, body").in("unit_id", unitIds).order("idx")
+    : { data: [] as any[] };
+  const lessonIds = (lessons || []).map((x: any) => x.id);
+  const { data: media } = lessonIds.length
+    ? await supa.from("course_media")
+        .select("lesson_id, storage_path, poster_path, duration_seconds, kind, is_published")
+        .in("lesson_id", lessonIds).eq("is_published", true)
+    : { data: [] as any[] };
+  const mediaBy = new Map((media || []).map((m: any) => [m.lesson_id, m]));
+  const { data: doneRows } = await supa.from("course_progress").select("lesson_id").eq("order_id", order.id);
+  const doneSet = new Set((doneRows || []).map((d: any) => d.lesson_id));
+
+  const list = (lessons || []).map((l: any) => {
+    const m = mediaBy.get(l.id);
+    return {
+      id: l.id,
+      idx: l.idx,
+      title: l.title,
+      duration: m ? m.duration_seconds : null,
+      done: doneSet.has(l.id),
+      has_media: !!m,
+    };
+  });
+  const total = list.length;
+  const doneCount = list.filter((x) => x.done).length;
+
+  // ---------- mark one lesson finished ----------
+  if (req.method === "POST" && doneParam) {
+    const target = list.find((x) => x.id === doneParam || String(x.idx) === doneParam);
+    if (!target) return json({ error: "no_lesson" }, 404);
+    const { error } = await supa
+      .from("course_progress")
+      .upsert({ order_id: order.id, lesson_id: target.id }, { onConflict: "order_id,lesson_id" });
+    if (error) return json({ error: "server" }, 500);
+    const doneAfter = new Set(doneSet); doneAfter.add(target.id);
+    return json({
+      ok: true,
+      lesson_id: target.id,
+      progress: { done: doneAfter.size, total, pct: pct(doneAfter.size, total) },
+    });
+  }
+
+  // ---------- one lesson, with a fresh fifteen-minute link ----------
+  if (lessonParam) {
+    const target = list.find((x) => x.id === lessonParam || String(x.idx) === lessonParam) || list[0];
+    if (!target) return json({ error: "no_lesson" }, 404);
+    const m = mediaBy.get(target.id);
+    let url: string | null = null;
+    let poster: string | null = null;
+    if (m) {
+      const { data: signed } = await supa.storage.from("course-media").createSignedUrl(m.storage_path, TTL);
+      url = signed?.signedUrl || null;
+      if (m.poster_path) {
+        const { data: ps } = await supa.storage.from("course-media").createSignedUrl(m.poster_path, TTL);
+        poster = ps?.signedUrl || null;
+      }
+    }
+    return json({
+      ok: true,
+      student: order.client_name,
+      course: { title: course.title, subtitle: course.subtitle },
+      lesson: { ...target, body: (lessons || []).find((l: any) => l.id === target.id)?.body || "" },
+      media: { url, poster, duration: m ? m.duration_seconds : null, expires_in: TTL },
+      lessons: list,
+      progress: { done: doneCount, total, pct: pct(doneCount, total) },
+    });
+  }
+
+  // ---------- the course index ----------
+  return json({
+    ok: true,
+    student: order.client_name,
+    course: { title: course.title, subtitle: course.subtitle },
+    lessons: list,
+    progress: { done: doneCount, total, pct: pct(doneCount, total) },
+  });
+});

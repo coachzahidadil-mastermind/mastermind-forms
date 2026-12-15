@@ -1,0 +1,118 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>الجلسات | أكاديمية ماستر مايند</title>
+<link rel="icon" type="image/png" href="../logo.png">
+<style>
+body{background:#F6F1E4;color:#31463c;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 14px}
+.top img{height:38px;width:auto}
+h1{color:#0F3D2E;font-size:24px;margin:0 0 4px}
+.sub{color:#6b7a72;font-size:14px;margin:0 0 14px}
+.bar{background:#fffbf0;border:1px solid #e8ddb8;border-radius:16px;padding:12px 16px;margin:0 0 16px}
+.bar b{color:#0F3D2E}
+.track{height:10px;background:#e8ddb8;border-radius:999px;overflow:hidden;margin-top:8px}
+.track i{display:block;height:100%;background:#C9A24B;width:0%}
+.player{background:#0b2019;border-radius:18px;overflow:hidden;margin:0 0 12px}
+video{width:100%;display:block;background:#000}
+.ex{background:#fffbf0;border:1px solid #e8ddb8;border-inline-start:4px solid #C9A24B;border-radius:16px;padding:14px 16px;margin:12px 0;display:none}
+.ex h3{margin:0 0 6px;color:#0F3D2E;font-size:17px}
+.ex textarea{width:100%;min-height:70px;border:1px solid #d8cba4;border-radius:12px;padding:10px;font:inherit;background:#fff}
+.btn{display:inline-block;background:#0F3D2E;color:#F6F0DF;border:1.5px solid #0F3D2E;border-radius:999px;padding:11px 22px;font-weight:700;cursor:pointer;font-size:15px}
+.btn.alt{background:transparent;color:#0F3D2E;border-color:#C9A24B}
+.btn[disabled]{opacity:.5;cursor:default}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;align-items:center;gap:12px;background:#fffbf0;border:1px solid #e8ddb8;border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.list .n{flex:none;width:30px;font-weight:800;color:#8a6d1f}
+.list .t{flex:1;min-width:0;font-weight:700;color:#0F3D2E;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.list .d{display:block;color:#6b7a72;font-size:13px;font-weight:400;margin:0}
+.list .ok{color:#0F3D2E;font-weight:800;font-size:13px}
+.list a{color:inherit;text-decoration:none}
+.lock{background:#fffbf0;border:1px solid #e8ddb8;border-radius:16px;padding:22px;text-align:center;color:#6b5a2a}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../index.html"><img src="../logo.png" alt="MASTERMIND ACADEMY"></a><a class="btn alt" href="../index.html">التطبيق</a></div>
+<div id="root"><p class="sub">كيتحمّل…</p></div>
+</div>
+<script>
+(function(){
+  var API="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/lesson";
+  var q=new URLSearchParams(location.search), o=(q.get('o')||'').trim(), t=(q.get('t')||'').trim();
+  var root=document.getElementById('root');
+  function pct(done,total){return total>0?Math.round(done/total*100):0}
+  function mmss(s){if(!s)return'';var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+('0'+x).slice(-2)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
+  function lock(msg){root.innerHTML='<div class="lock"><h1>'+esc(msg.title)+'</h1><p>'+esc(msg.body)+'</p><a class="btn" href="../index.html">التطبيق</a></div>'}
+  if(!o||!t){lock({title:'الرابط ناقص',body:'هاد الصفحة كتفتح من رابط الطلب اللي توصل ليك من الأكاديمية.'});return}
+  function get(extra){return fetch(API+'?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+extra,{cache:'no-store'}).then(function(r){return r.json().then(function(j){j.__status=r.status;return j})})}
+  function render(d){
+    var p=d.progress||{done:0,total:0,pct:0};
+    var h='<h1>'+esc(d.course.title)+'</h1><p class="sub">'+esc(d.course.subtitle||'')+' — '+esc(d.student||'')+'</p>';
+    h+='<div class="bar"><b>التقدم: '+p.done+' من '+p.total+' ('+pct(p.done,p.total)+'%)</b><div class="track"><i style="width:'+pct(p.done,p.total)+'%"></i></div></div>';
+    h+='<ul class="list">';
+    (d.lessons||[]).forEach(function(l){
+      h+='<li><span class="n">'+l.idx+'</span><span class="t"><a href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+'&lesson='+l.idx+'">'+esc(l.title)+'</a><span class="d">'+(l.duration?mmss(l.duration):'')+'</span></span>'+(l.done?'<span class="ok">تم ✓</span>':'')+'</li>';
+    });
+    h+='</ul>';
+    root.innerHTML=h;
+  }
+  function renderLesson(d){
+    var p=d.progress||{done:0,total:0,pct:0}, m=d.media||{}, l=d.lesson||{};
+    var h='<h1>'+esc(l.title)+'</h1><p class="sub">'+esc(d.course.title)+' — '+esc(d.student||'')+'</p>';
+    h+='<div class="bar"><b>التقدم: '+p.done+' من '+p.total+' ('+pct(p.done,p.total)+'%)</b><div class="track"><i style="width:'+pct(p.done,p.total)+'%"></i></div></div>';
+    if(m.url){
+      h+='<div class="player"><video id="v" controls playsinline preload="metadata" src="'+esc(m.url)+'"'+(m.poster?' poster="'+esc(m.poster)+'"':'')+'></video></div>';
+    } else {
+      h+='<div class="lock">هاد الجلسة ما فيهاش فيديو دابا.</div>';
+    }
+    h+='<div class="ex" id="ex"><h3>وقفة التمرين</h3><p>وقف شوية وكتب جوابك بالكلمات ديالك، ومن بعد كمل الجلسة.</p><textarea id="exa" placeholder="كتب هنا…"></textarea><div class="acts"><button class="btn" id="exgo">كمل</button></div></div>';
+    h+='<div class="acts"><button class="btn" id="done"'+(l.done?' disabled':'')+'>'+(l.done?'تم ✓':'علّمها تم')+'</button><a class="btn alt" href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+'">كل الجلسات</a></div>';
+    h+='<ul class="list">';
+    (d.lessons||[]).forEach(function(x){
+      h+='<li'+(x.idx===l.idx?' style="border-color:#C9A24B"':'')+'><span class="t"><a href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+'&lesson='+x.idx+'">'+esc(x.title)+'</a><span class="d">'+(x.duration?mmss(x.duration):'')+'</span></span>'+(x.done?'<span class="ok">تم ✓</span>':'')+'</li>';
+    });
+    h+='</ul>';
+    root.innerHTML=h;
+    var v=document.getElementById('v'), ex=document.getElementById('ex'), shown=false;
+    if(v){
+      var dur=(m.duration||v.duration||0);
+      var urlAt=Date.now();
+      v.addEventListener('play',function(){
+        // a fresh fifteen-minute link when the one in hand is older than ten minutes
+        if(Date.now()-urlAt < 10*60*1000) return;
+        get('&lesson='+encodeURIComponent(l.idx)).then(function(n){
+          urlAt=Date.now();
+          if(n&&n.media&&n.media.url&&n.media.url!==v.getAttribute('src')){
+            var at=v.currentTime, playing=!v.paused;
+            v.setAttribute('src',n.media.url); v.load();
+            v.addEventListener('loadedmetadata',function once(){v.currentTime=at;if(playing)v.play().catch(function(){});v.removeEventListener('loadedmetadata',once)});
+          }
+        }).catch(function(){});
+      });
+      var checkEx=function(){
+        if(!shown&&dur&&v.currentTime>dur*0.55){shown=true;v.pause();ex.style.display='block';ex.scrollIntoView({block:'center'})}
+      };
+      v.addEventListener('timeupdate',checkEx);
+      v.addEventListener('seeked',checkEx);
+      var tick=setInterval(checkEx,400);
+      window.addEventListener('beforeunload',function(){clearInterval(tick)});
+    }
+    var exgo=document.getElementById('exgo');
+    if(exgo)exgo.addEventListener('click',function(){ex.style.display='none';if(v)v.play().catch(function(){})});
+    var b=document.getElementById('done');
+    if(b)b.addEventListener('click',function(){
+      b.disabled=true;
+      fetch(API+'?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+'&done='+encodeURIComponent(l.id),{method:'POST'}).then(function(r){return r.json()}).then(function(j){
+        if(j&&j.ok){b.textContent='تم ✓';var pp=j.progress||p;document.querySelector('.bar b').textContent='التقدم: '+pp.done+' من '+pp.total+' ('+pct(pp.done,pp.total)+'%)';document.querySelector('.track i').style.width=pct(pp.done,pp.total)+'%';}
+        else{b.disabled=false}
+      }).catch(function(){b.disabled=false});
+    });
+  }
+  var lid=q.get('lesson');
+  get(lid?'&lesson='+encodeURIComponent(lid):'').then(function(d){
+    if(d.__status===403&&d.error==='not_entitled'){lock({title:'ما عندكش صلاحية',body:'هاد الجلسات مرتبطين بطلب مفعّل. إلا عندك طلب، حل الرابط اللي توصل ليك من الأكاديمية.'});return}
+    if(d.__status===401||d.error==='invalid'){lock({title:'الرابط ما بقاش صالح',body:'الرابط اللي معاك ماشي صحيح. طلب من الأكاديمية رابط جديد.'});return}
+    if(d.__status===403&&d.error==='not_confirmed'){lock({title:'الطلب مازال ما تفعّلش',body:'الطلب ديالك مازال فالمراجعة. ملي يتفعل غادي تلقى الجلسات محلولة.'});return}
+    if(d.error){lock({title:'وقع شي مشكل',body:'عاود جرّب من بعد، ولا طلب من الأكاديمية.'});return}
+    if(lid)renderLesson(d); else render(d);
+  }).catch(function(){lock({title:'ما قدرناش نتوصلو',body:'تحقق من الإنترنت وعاود جرّب.'})});
+})();
+</script></body></html>
