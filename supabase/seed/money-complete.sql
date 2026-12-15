@@ -58,9 +58,9 @@ select 'c55a716d-8bff-40c7-9cdf-291089d0135e', 12, 'إلا جاك دخل زاي�
 where not exists (select 1 from public.course_final_questions where course_id='c55a716d-8bff-40c7-9cdf-291089d0135e' and idx=12);
 
 -- the unit recording (audio only, one per unit). The row goes in once the file is
--- in the bucket at money/unit-01.mp3; duration_seconds is filled from the real file.
+-- in the bucket at money/unit-01.mp3 (uploaded: 1,601,754 B, mp3 mono 44.1 kHz 128 kbps, 100.04 s).
 insert into public.course_media (course_id, unit_id, lesson_id, kind, storage_path, duration_seconds, is_published)
-select 'c55a716d-8bff-40c7-9cdf-291089d0135e', '263d9c70-d347-43bc-9e4a-9513a5a5eac6', null, 'audio', 'money/unit-01.mp3', null, true
+select 'c55a716d-8bff-40c7-9cdf-291089d0135e', '263d9c70-d347-43bc-9e4a-9513a5a5eac6', null, 'audio', 'money/unit-01.mp3', 100, true
 where not exists (
   select 1 from public.course_media
   where unit_id = '263d9c70-d347-43bc-9e4a-9513a5a5eac6' and lesson_id is null and kind = 'audio'
