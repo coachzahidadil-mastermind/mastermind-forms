@@ -57,6 +57,15 @@ insert into public.course_final_questions (course_id, idx, prompt, answer_text, 
 select 'c55a716d-8bff-40c7-9cdf-291089d0135e', 12, 'إلا جاك دخل زايد غير متوقع، شنو كدير بيه بالترتيب؟ وعلاش؟', 'الأول للدين الغالي، الثاني لصندوق الطوارئ حتى يكمل، الثالث للاستثمار ولا للمشروع، والرابع شي حاجة كتفرح بلا ما تضر. هاد الترتيب حيت الأول كيحيد الخطر، واللخر كيخليك تكمل بلا ندم.', false
 where not exists (select 1 from public.course_final_questions where course_id='c55a716d-8bff-40c7-9cdf-291089d0135e' and idx=12);
 
+-- the unit recording (audio only, one per unit). The row goes in once the file is
+-- in the bucket at money/unit-01.mp3; duration_seconds is filled from the real file.
+insert into public.course_media (course_id, unit_id, lesson_id, kind, storage_path, duration_seconds, is_published)
+select 'c55a716d-8bff-40c7-9cdf-291089d0135e', '263d9c70-d347-43bc-9e4a-9513a5a5eac6', null, 'audio', 'money/unit-01.mp3', null, true
+where not exists (
+  select 1 from public.course_media
+  where unit_id = '263d9c70-d347-43bc-9e4a-9513a5a5eac6' and lesson_id is null and kind = 'audio'
+);
+
 -- price: matches the store (formations-017 = 2000 MAD, price_from). Nothing else touched.
 update public.courses set price = 2000, price_after = 2000 where slug = 'money';
 
