@@ -914,7 +914,7 @@ var P=[
 ];
 var Q=["ما الفكرة التي تكررها لنفسك كل يوم، ومن علّمك إياها؟","ماذا كنت ستفعل لو لم تخف من حكم الآخرين؟","ما الشيء الذي تؤجله منذ شهور، وما الثمن الحقيقي للتأجيل؟","متى شعرت آخر مرة أنك أنت بحق؟","ما العادة الصغيرة التي لو داومت عليها 90 يوماً ستغيّر مسارك؟","ما الذي تحتاج أن تسامح نفسك عليه اليوم؟"];
 var $=function(i){return document.getElementById(i)};
-var B="https://coachzahidadil-mastermind.github.io/mastermind-forms/";
+var B="/";
 var S2=["paradigm.html","pro.html#selflove","Soutien.html","zawaj.html","pro.html#parenting","ruqiah.html","Network.html","","",""];
 var BN=["paradigm","selflove","soutien","zawaj","parenting","ruqiah","network","change","",""];
 var POPT='<option value="">اختر البرنامج</option>'+P.map(function(x){return '<option>'+x[0]+'</option>'}).join("");
@@ -928,7 +928,7 @@ document.querySelectorAll(".tab").forEach(function(e){e.classList.toggle("on",e.
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){location.hash=b.dataset.v}});
 window.addEventListener("hashchange",function(){go(location.hash.slice(1))});go(location.hash.slice(1));
 $("plist").onclick=function(e){var b=e.target.closest("[data-p]");if(!b)return;$("pp").value=P[b.dataset.p][0];location.hash="register"};
-var B="https://coachzahidadil-mastermind.github.io/mastermind-forms/";
+var B="/";
 var F=[["التعريف بالأكاديمية","التعريف العام بالأكاديمية ومنهجيتها وخدماتها وفلسفتها.","#intro"],["عن المدرب","التعريف بالمدرب زهيد عادل ومنهجيته ومجالات عمله.","#about"]];
 $("forms").innerHTML=F.map(function(x){return '<div class="card"><h3>'+x[0]+'</h3><p>'+x[1]+'</p><a class="btn" href="'+x[2]+'">اقرأ التعريف</a></div>'}).join("");
 var SB="https://eerwbqkdhujuehwrbbbg.supabase.co",KEY="sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ";
@@ -1044,7 +1044,7 @@ var ye=y0+L.length*lh2;x.fillStyle="#C9A24B";x.fillRect(W/2-90,ye-lh2*0.35,180,6
 if(src){x.font="500 38px "+ff;x.fillStyle="#E9D79C";var s2="من مقال: "+src;if(x.measureText(s2).width>W-300){while(s2.length>10&&x.measureText(s2+"…").width>W-300)s2=s2.slice(0,-1);s2+="…"}x.fillText(s2,W/2,ye+60)}
 x.fillStyle="#C9A24B";x.font="600 44px "+ff;x.fillText("المدرب زهيد عادل",W/2,H-300);x.font="600 36px "+ff;x.direction="ltr";x.fillText("MASTERMIND ACADEMY",W/2,H-230);x.font="500 30px "+ff;x.fillText("LEARN • TRANSFORM • ACHIEVE",W/2,H-175)} mmpaint(null);var im=new Image();im.onload=function(){mmpaint(im)};im.src=LOGO}
 function curQ(){return HI[qk%HI.length]}
-function qlink(it){return it.id?SU+"?a="+it.id+"#blog":"https://coachzahidadil-mastermind.github.io/mastermind-forms/app/"}
+function qlink(it){return it.id?SU+"?a="+it.id+"#blog":"/app/"}
 function drawQ(){var it=curQ();paintCard($("qc"),it.t,it.src);$("qrd").style.display=it.id?"inline-block":"none"}
 function cblob(cv,cb){cv.toBlob(cb,"image/png")}
 function dlBlob(b,n){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}

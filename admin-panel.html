@@ -284,7 +284,7 @@ function cimg(p,alt){var i=document.createElement("img");i.src=cov(p);i.alt=alt|
 function shrink(f,mx,q){mx=mx||1280;q=q||.82;return new Promise(function(ok,no){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var r=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):no()},"image/jpeg",q)};im.onerror=no;im.src=u})}
 function dt(x){var d=new Date(x);return("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear()}
 function ra(n,b,t){return api("/rest/v1/rpc/"+n,{method:"POST",body:JSON.stringify(b||{})},t).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){return x?JSON.parse(x):null})}
-var SU="https://coachzahidadil-mastermind.github.io/mastermind-forms/app/";
+var SU="/app/";
 function loadBlog(){}
 /* ---- كتابة المقالات (المدرب) ---- */
 var AID=null,AC=null,AT=null,CL=30;
@@ -433,7 +433,7 @@ function byList(){
 }
 $("byr").onclick=byList;
 
-function liblink(o){return "https://coachzahidadil-mastermind.github.io/mastermind-forms/app/library/?o="+encodeURIComponent(o.order_no)+"&t="+encodeURIComponent(o.access_token)}
+function liblink(o){return "/app/library/?o="+encodeURIComponent(o.order_no)+"&t="+encodeURIComponent(o.access_token)}
 function rmsg(o,link){var h="السلام عليكم "+o.client_name+"، معك المدرب زهيد عادل من أكاديمية ماستر مايند.\n";
 if(link)return h+"تم تأكيد دفعتك لبرنامج "+o.program+"، ومكتبتك واجدة فهاد الرابط:\n"+link+"\nالرابط خاصك أنت، حافظ عليه. إلا وقع ليك مشكل فأي ملف، صيفط ليا هنا.";
 return h+"تم تأكيد دفعتك لبرنامج "+o.program+". غادي نتواصل معاك لتحديد الموعد."}
