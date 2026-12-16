@@ -230,8 +230,10 @@ $('send').onclick = async ()=>{
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ msg.textContent='أدخل بريدا إلكترونيا صحيحا.'; return; }
   $('send').disabled=true; msg.textContent='...';
   try{
-    const r = await fetch('/api/leads/collect',{method:'POST',headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({email:em, source:'miqyas-money', score:RESULT.total, profile:RESULT.prof.name})});
+    const SBURL='https://eerwbqkdhujuehwrbbbg.supabase.co', SBKEY='sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ';
+    const r = await fetch(SBURL+'/rest/v1/rpc/collect_lead',{method:'POST',
+      headers:{apikey:SBKEY,Authorization:'Bearer '+SBKEY,'Content-Type':'application/json'},
+      body: JSON.stringify({p_email:em, p_source:'miqyas-money', p_score:RESULT.total, p_profile:RESULT.prof.name})});
     let j=null; try{ j = await r.json(); }catch(e){}
     if(j&&j.ok) msg.textContent='تم التسجيل! ستصلك نسختك قريبا.';
     else msg.textContent='خاصية الإرسال بالبريد قيد التفعيل حاليا، حمل تقريرك الآن.';
