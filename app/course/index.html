@@ -274,7 +274,7 @@ function paint(){
   BOX.innerHTML="";
   var p=d.progress,all=!!d.certificate_ready;
   var top=el("div",null,"panel");
-  top.innerHTML='<p class="pnum">الوحدات المجتازة: <b>\u2066'+p.units_passed+' / '+p.units_total+'\u2069</b> · الدروس المنجزة: <b>\u2066'+p.lessons_done+' / '+p.lessons_total+'\u2069</b></p><div class="bar"><i style="width:'+(p.units_total?Math.round(p.units_passed*100/p.units_total):0)+'%"></i></div>';
+  top.innerHTML='<p class="pnum">الوحدات المكملة: <b>\u2066'+p.units_passed+' من '+p.units_total+'\u2069</b> · الدروس المكملة: <b>\u2066'+p.lessons_done+' من '+p.lessons_total+'\u2069</b></p><div class="bar"><i style="width:'+(p.units_total?Math.round(p.units_passed*100/p.units_total):0)+'%"></i></div>';
   var nxt=null;
   d.units.forEach(function(u){ if(nxt||u.locked)return; u.lessons.forEach(function(l){ if(!nxt&&!l.done)nxt={u:u,l:l} }) });
   if(nxt&&!all){var rb=el("button","كمل منين وقفتي: "+nxt.l.title,"btn");rb.style.marginTop="10px";rb.onclick=function(){location.hash="l="+nxt.l.id};top.appendChild(rb)}
@@ -303,7 +303,11 @@ function paint(){
       c.appendChild(b);
     });
     if(!u.locked&&!u.passed&&u.lessons.length){
-      var qb=el("button","اختبار الوحدة ›","btn alt");qb.style.marginTop="10px";qb.onclick=function(){location.hash="q="+u.id};c.appendChild(qb);
+      // a unit shows its check only when it actually has questions (a session with no quiz has none)
+      var qb=el("button","اختبار الوحدة ›","btn alt");qb.style.marginTop="10px";qb.style.display="none";
+      qb.onclick=function(){location.hash="q="+u.id};c.appendChild(qb);
+      fetch(FN+"?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)+"&questions="+encodeURIComponent(u.id),{cache:"no-store"})
+        .then(function(r){return r.json()}).then(function(j){if(j&&j.questions&&j.questions.length)qb.style.display=""}).catch(function(){});
     }
     if(!u.locked){var pb=mmPackBlock(u);if(pb)c.appendChild(pb)}
     BOX.appendChild(c);
