@@ -78,7 +78,7 @@ video{width:100%;display:block;background:#000}
     if(hasVideo){
       h+='<div class="ex" id="ex"><h3>وقفة التمرين</h3><p>وقف شوية وكتب جوابك بالكلمات ديالك، ومن بعد كمل الجلسة.</p><textarea id="exa" placeholder="كتب هنا…"></textarea><div class="acts"><button class="btn" id="exgo">كمل</button></div></div>';
     }
-    h+='<div class="acts"><button class="btn" id="done"'+(l.done?' disabled':'')+'>'+(l.done?'تم ✓':'علّمها تم')+'</button><a class="btn alt" href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+'">كل الجلسات</a></div>';
+    h+='<div class="acts"><button class="btn" id="done"'+(l.done?' disabled':'')+'>'+(l.done?'تم ✓':'علّمها تم')+'</button><a class="btn alt" href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+(C?QS:'')+'">كل الجلسات</a></div>';
     h+='<ul class="list">';
     (d.lessons||[]).forEach(function(x){
       h+='<li'+(x.idx===l.idx?' style="border-color:#C9A24B"':'')+'><span class="t"><a href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+(C?QS:'')+'&lesson='+x.idx+'">'+esc(x.title)+'</a><span class="d">'+(x.duration?mmss(x.duration):'')+'</span></span>'+(x.done?'<span class="ok">تم ✓</span>':'')+'</li>';
