@@ -146,7 +146,7 @@ function mmPlayer(m,label){
     box.appendChild(empty);return box;
   }
   if(m.kind==="audio"){
-    var au=el("audio");au.controls=true;au.preload="none";au.src=m.url;
+    var au=el("audio");au.controls=true;au.preload="metadata";au.src=m.url;
     au.setAttribute("controlslist","nodownload");au.disablePictureInPicture=true;
     box.appendChild(au);return box;
   }
@@ -578,7 +578,7 @@ function boot(){
   fetch(qs(),{cache:"no-store"}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(r){
     if(r.ok&&r.j.ok){ST=r.j;mmStamp();mmLoad().then(function(){route()});window.addEventListener("hashchange",route);return}
     if(r.j&&r.j.error==="not_confirmed")return fail("الطلب مازال ما تأكدش","الدورة كتفتح من بعد ما يتأكد الدفع.");
-    if(r.j&&r.j.error==="no_course")return fail("ما كاين حتى دورة فهاد الطلب","هاد الرابط مرتبط بطلب ما فيهاش دورة. إلا كنت خلصت، تواصل مع المدرب.");
+    if(r.j&&r.j.error==="no_course")return fail("ما عندكش صلاحية","هاد الجلسات مرتبطين بطلب مفعّل. إلا عندك طلب، حل الرابط اللي توصل ليك من الأكاديمية.");
     if(r.j&&r.j.error==="invalid")return fail("الرابط ماشي صحيح","تحقق من الرابط اللي وصلك، ولا طلب رابطاً جديد من المدرب.");
     fail("تعذر فتح الدورة","وقع مشكل فالاتصال. عاود جرّب من بعد شوية.");
   }).catch(function(){fail("تعذر فتح الدورة","تحقق من الاتصال بالإنترنت وعاود جرّب.")});

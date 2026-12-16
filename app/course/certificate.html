@@ -58,6 +58,7 @@ var FN="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/course";
 var Q=new URLSearchParams(location.search),O=(Q.get("o")||"").trim(),T=(Q.get("t")||"").trim();
 var AR=["","يناير","فبراير","مارس","أبريل","ماي","يونيو","يوليوز","غشت","شتنبر","أكتوبر","نونبر","دجنبر"];
 function fd(iso){var d=new Date(iso||Date.now());return d.getDate()+" "+AR[d.getMonth()+1]+" "+d.getFullYear()}
+function unitsAr(n){n=Number(n)||0;if(n===1)return "وحدة واحدة";if(n===2)return "وحدتان";if(n>=3&&n<=10)return n+" وحدات";return n+" وحدة"}
 function esc(s){return String(s||"").replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function sheet(){return document.getElementById("sheet")}
 function no(title,line){sheet().innerHTML='<div class="center"><h2>'+esc(title)+'</h2><p>'+esc(line)+'</p></div>'}
@@ -79,7 +80,7 @@ else{
       +'<p class="lead">أتم بنجاح دورة</p>'
       +'<p class="course">'+esc(j.course.title)+'</p>'
       +'<div class="rule"></div>'
-      +'<p class="bodytxt">أتم جميع وحدات المنهج ('+j.units+' وحدات)، وأنجز تمارينه وأوراق عمله، ونجح في اختبار الإتقان النهائي بنتيجة '+esc(String(j.final_score))+' من '+esc(String(j.final_total))+'.</p>'
+      +'<p class="bodytxt">أتم '+esc(unitsAr(j.units))+' من المنهج، وأنجز تمارينه وأوراق عمله، ونجح في اختبار الإتقان النهائي بنتيجة '+esc(String(j.final_score))+' من '+esc(String(j.final_total))+'.</p>'
       +'<p class="bodytxt" style="font-size:9.5pt">وهذه الشهادة تشهد على إتمام التعلّم، لا على نتيجة مالية ولا على وعد بعمل.</p>'
       +'</div>'
       +'<img class="seal" src="../seal.png" alt="ختم الأكاديمية">'
