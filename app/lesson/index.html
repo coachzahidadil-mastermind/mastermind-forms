@@ -41,20 +41,21 @@ video{width:100%;display:block;background:#000}
 (function(){
   var API="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/lesson";
   var q=new URLSearchParams(location.search), o=(q.get('o')||'').trim(), t=(q.get('t')||'').trim();
+  var C=(q.get('c')||'').trim(), QS='&c='+encodeURIComponent(C);
   var root=document.getElementById('root');
   function pct(done,total){return total>0?Math.round(done/total*100):0}
   function mmss(s){if(!s)return'';var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+('0'+x).slice(-2)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
   function lock(msg){root.innerHTML='<div class="lock"><h1>'+esc(msg.title)+'</h1><p>'+esc(msg.body)+'</p><a class="btn" href="../index.html">التطبيق</a></div>'}
   if(!o||!t){lock({title:'الرابط ناقص',body:'هاد الصفحة كتفتح من رابط الطلب اللي توصل ليك من الأكاديمية.'});return}
-  function get(extra){return fetch(API+'?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+extra,{cache:'no-store'}).then(function(r){return r.json().then(function(j){j.__status=r.status;return j})})}
+  function get(extra){return fetch(API+'?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+(C?QS:'')+extra,{cache:'no-store'}).then(function(r){return r.json().then(function(j){j.__status=r.status;return j})})}
   function render(d){
     var p=d.progress||{done:0,total:0,pct:0};
     var h='<h1>'+esc(d.course.title)+'</h1><p class="sub">'+esc(d.course.subtitle||'')+' — '+esc(d.student||'')+'</p>';
     h+='<div class="bar"><b>التقدم: '+p.done+' من '+p.total+' ('+pct(p.done,p.total)+'%)</b><div class="track"><i style="width:'+pct(p.done,p.total)+'%"></i></div></div>';
     h+='<ul class="list">';
     (d.lessons||[]).forEach(function(l){
-      h+='<li><span class="n">'+l.idx+'</span><span class="t"><a href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+'&lesson='+l.idx+'">'+esc(l.title)+'</a><span class="d">'+(l.duration?mmss(l.duration):'')+'</span></span>'+(l.done?'<span class="ok">تم ✓</span>':'')+'</li>';
+      h+='<li><span class="n">'+l.idx+'</span><span class="t"><a href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+(C?QS:'')+'&lesson='+l.idx+'">'+esc(l.title)+'</a><span class="d">'+(l.duration?mmss(l.duration):'')+'</span></span>'+(l.done?'<span class="ok">تم ✓</span>':'')+'</li>';
     });
     h+='</ul>';
     root.innerHTML=h;
@@ -80,7 +81,7 @@ video{width:100%;display:block;background:#000}
     h+='<div class="acts"><button class="btn" id="done"'+(l.done?' disabled':'')+'>'+(l.done?'تم ✓':'علّمها تم')+'</button><a class="btn alt" href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+'">كل الجلسات</a></div>';
     h+='<ul class="list">';
     (d.lessons||[]).forEach(function(x){
-      h+='<li'+(x.idx===l.idx?' style="border-color:#C9A24B"':'')+'><span class="t"><a href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+'&lesson='+x.idx+'">'+esc(x.title)+'</a><span class="d">'+(x.duration?mmss(x.duration):'')+'</span></span>'+(x.done?'<span class="ok">تم ✓</span>':'')+'</li>';
+      h+='<li'+(x.idx===l.idx?' style="border-color:#C9A24B"':'')+'><span class="t"><a href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+(C?QS:'')+'&lesson='+x.idx+'">'+esc(x.title)+'</a><span class="d">'+(x.duration?mmss(x.duration):'')+'</span></span>'+(x.done?'<span class="ok">تم ✓</span>':'')+'</li>';
     });
     h+='</ul>';
     root.innerHTML=h;
