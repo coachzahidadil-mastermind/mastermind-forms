@@ -72,12 +72,39 @@ Deno.serve(async (req) => {
     order = o1;
   }
 
-  const { data: course } = await supa
-    .from("courses")
-    .select("id, slug, title, title_fr, subtitle, subtitle_fr, library_item_id")
-    .eq("slug", ownerEmail ? (cslug || SLUG) : SLUG)
-    .eq("is_active", true)
-    .maybeSingle();
+  // ---------- which course ----------
+  // the owner opens any active course; a client opens the ones this order owns. An order can
+  // own several courses, so list them and never ask for one row (that errors and kills the page).
+  let course: any = null;
+  let owned: any[] = [];
+  if (ownerEmail) {
+    const { data: co } = await supa
+      .from("courses")
+      .select("id, slug, title, title_fr, subtitle, subtitle_fr, library_item_id")
+      .eq("slug", cslug || SLUG)
+      .eq("is_active", true)
+      .maybeSingle();
+    course = co || null;
+    if (course) owned = [course];
+  } else {
+    const { data: grants } = await supa
+      .from("library_grants")
+      .select("item_id, library_items(kind, is_active)")
+      .eq("order_id", order.id);
+    const itemIds = (grants || [])
+      .filter((g: any) => g.library_items && g.library_items.is_active && g.library_items.kind === "course")
+      .map((g: any) => g.item_id);
+    if (itemIds.length) {
+      const { data: cs } = await supa
+        .from("courses")
+        .select("id, slug, title, title_fr, subtitle, subtitle_fr, library_item_id")
+        .in("library_item_id", itemIds)
+        .eq("is_active", true)
+        .order("slug");
+      owned = (cs || []) as any[];
+      course = (cslug && owned.find((x: any) => x.slug === cslug)) || owned[0] || null;
+    }
+  }
   if (!course) return json({ error: "no_course" }, 404);
 
   // ---------- the gate: a confirmed order that owns this course ----------

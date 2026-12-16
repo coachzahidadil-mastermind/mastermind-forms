@@ -71,6 +71,7 @@ Deno.serve(async (req) => {
 
   let order: any = null;
   let course: any = null;
+  let owned: any[] = []; // every active course this order owns (an order can own several)
   if (ownerEmail) {
     const { data: co } = await supa
       .from("courses")
@@ -112,14 +113,17 @@ Deno.serve(async (req) => {
       .map((g: any) => g.item_id);
     if (!itemIds.length) return json({ error: "no_course" }, 403);
 
-    const { data: c2 } = await supa
+    // an order can own more than one course: never ask for a single row, it errors (PGRST116)
+    // and the whole page died with no_course. List them, honour ?c=<slug>, else take the first.
+    const { data: cs } = await supa
       .from("courses")
       .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected")
       .in("library_item_id", itemIds)
       .eq("is_active", true)
-      .maybeSingle();
-    if (!c2) return json({ error: "no_course" }, 403);
-    course = c2;
+      .order("slug");
+    owned = (cs || []) as any[];
+    if (!owned.length) return json({ error: "no_course" }, 403);
+    course = (cslug && owned.find((x: any) => x.slug === cslug)) || owned[0];
   }
 
   // a preview never writes: marking done, unit checks and the final test are closed
@@ -405,7 +409,8 @@ Deno.serve(async (req) => {
     ok: true,
     preview,
     order: { no: order.order_no, name: order.client_name },
-    course: { title: course.title, subtitle: course.subtitle, program: course.program },
+    course: { title: course.title, subtitle: course.subtitle, program: course.program, slug: course.slug },
+    courses: owned.map((x: any) => ({ slug: x.slug, title: x.title })),
     units_expected: expected,
     annexes: (annexes || []).map((a: any) => ({ id: a.id, idx: a.idx, title: a.title })),
     session: {
