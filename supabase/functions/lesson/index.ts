@@ -26,6 +26,17 @@ function pct(done: number, total: number) {
   return total > 0 ? Math.round((done / total) * 100) : 0;
 }
 
+
+async function ownerOk(os: string) {
+  if (!os) return null;
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(os));
+  const h = [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const { data: s } = await supa
+    .from("owner_sessions").select("email, expires_at, revoked_at").eq("token_hash", h).maybeSingle();
+  if (!s || s.revoked_at || new Date(s.expires_at) < new Date()) return null;
+  return s.email as string;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   const u = new URL(req.url);
@@ -34,28 +45,43 @@ Deno.serve(async (req) => {
   const lessonParam = (u.searchParams.get("lesson") || "").trim();
   const doneParam = (u.searchParams.get("done") || "").trim();
   const lang = (u.searchParams.get("lang") || "ar").trim().toLowerCase() === "fr" ? "fr" : "ar";
-  if (!o || !t) return json({ error: "missing" }, 400);
+  // ---------- the owner: a session from the owner code opens every course, read-only ----------
+  const os = (u.searchParams.get("os") || "").trim();
+  const cslug = (u.searchParams.get("c") || "").trim();
+  let ownerEmail: string | null = null;
+  if (os) {
+    ownerEmail = await ownerOk(os);
+    if (!ownerEmail) return json({ error: "invalid" }, 401);
+  }
+  if (!ownerEmail && (!o || !t)) return json({ error: "missing" }, 400);
+  if (ownerEmail && req.method === "POST") return json({ error: "owner_readonly" }, 403);
 
   // ---------- who is asking ----------
-  const { data: order } = await supa
-    .from("orders")
-    .select("id, order_no, client_name, status")
-    .eq("order_no", o)
-    .eq("access_token", t)
-    .maybeSingle();
-  if (!order) return json({ error: "invalid" }, 401);
-  if (order.status !== "confirmed") return json({ error: "not_confirmed", status: order.status }, 403);
+  let order: any = null;
+  if (ownerEmail) {
+    order = { id: null, order_no: "OWNER", client_name: "المالك", status: "confirmed" };
+  } else {
+    const { data: o1 } = await supa
+      .from("orders")
+      .select("id, order_no, client_name, status")
+      .eq("order_no", o)
+      .eq("access_token", t)
+      .maybeSingle();
+    if (!o1) return json({ error: "invalid" }, 401);
+    if (o1.status !== "confirmed") return json({ error: "not_confirmed", status: o1.status }, 403);
+    order = o1;
+  }
 
   const { data: course } = await supa
     .from("courses")
     .select("id, slug, title, title_fr, subtitle, subtitle_fr, library_item_id")
-    .eq("slug", SLUG)
+    .eq("slug", ownerEmail ? (cslug || SLUG) : SLUG)
     .eq("is_active", true)
     .maybeSingle();
   if (!course) return json({ error: "no_course" }, 404);
 
   // ---------- the gate: a confirmed order that owns this course ----------
-  const { data: grant } = await supa
+  const { data: grant } = ownerEmail ? { data: { item_id: course.library_item_id } as any } : await supa
     .from("library_grants")
     .select("item_id")
     .eq("order_id", order.id)

@@ -30,6 +30,17 @@ async function pvSig(exp: string) {
   return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+
+async function ownerOk(os: string) {
+  if (!os) return null;
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(os));
+  const h = [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const { data: s } = await supa
+    .from("owner_sessions").select("email, expires_at, revoked_at").eq("token_hash", h).maybeSingle();
+  if (!s || s.revoked_at || new Date(s.expires_at) < new Date()) return null;
+  return s.email as string;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   const u = new URL(req.url);
@@ -48,11 +59,29 @@ Deno.serve(async (req) => {
     if (!ok) return json({ error: "invalid" }, 401);
     preview = true;
   }
-  if (!preview && (!o || !t)) return json({ error: "missing" }, 400);
+  // ---------- the owner: a session from the owner code opens every course, read-only ----------
+  const os = (u.searchParams.get("os") || "").trim();
+  const cslug = (u.searchParams.get("c") || "").trim();
+  let ownerEmail: string | null = null;
+  if (os) {
+    ownerEmail = await ownerOk(os);
+    if (!ownerEmail) return json({ error: "invalid" }, 401);
+  }
+  if (!preview && !ownerEmail && (!o || !t)) return json({ error: "missing" }, 400);
 
   let order: any = null;
   let course: any = null;
-  if (preview) {
+  if (ownerEmail) {
+    const { data: co } = await supa
+      .from("courses")
+      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected")
+      .eq("slug", cslug || "money")
+      .eq("is_active", true)
+      .maybeSingle();
+    if (!co) return json({ error: "no_course" }, 403);
+    course = co;
+    order = { id: null, order_no: "OWNER", client_name: "المالك", program: co.program, status: "confirmed" };
+  } else if (preview) {
     const { data: c } = await supa
       .from("courses")
       .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected")
@@ -95,6 +124,8 @@ Deno.serve(async (req) => {
 
   // a preview never writes: marking done, unit checks and the final test are closed
   if (preview && req.method === "POST") return json({ error: "preview" }, 403);
+  // an owner session reads; progress, checks and the certificate stay the client's own record
+  if (ownerEmail && req.method === "POST") return json({ error: "owner_readonly" }, 403);
 
   const { data: annexes } = await supa
     .from("course_annexes")
