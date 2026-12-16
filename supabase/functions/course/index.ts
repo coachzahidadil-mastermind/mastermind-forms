@@ -123,7 +123,16 @@ Deno.serve(async (req) => {
       .order("slug");
     owned = (cs || []) as any[];
     if (!owned.length) return json({ error: "no_course" }, 403);
-    course = (cslug && owned.find((x: any) => x.slug === cslug)) || owned[0];
+    if (cslug) {
+      course = owned.find((x: any) => x.slug === cslug) || owned[0];
+    } else {
+      // with no ?c=, open the course that actually has content, not the first slug in the alphabet
+      const { data: cnt } = await supa
+        .from("course_units").select("course_id").in("course_id", owned.map((x: any) => x.id)).eq("is_active", true);
+      const tally: Record<string, number> = {};
+      for (const r of (cnt || []) as any[]) tally[r.course_id] = (tally[r.course_id] || 0) + 1;
+      course = owned.slice().sort((a: any, b: any) => (tally[b.id] || 0) - (tally[a.id] || 0))[0];
+    }
   }
 
   // a preview never writes: marking done, unit checks and the final test are closed
