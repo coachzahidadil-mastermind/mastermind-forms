@@ -28,6 +28,11 @@ video{width:100%;display:block;background:#000}
 .list .ok{color:#0F3D2E;font-weight:800;font-size:13px}
 .list a{color:inherit;text-decoration:none}
 .lock{background:#fffbf0;border:1px solid #e8ddb8;border-radius:16px;padding:22px;text-align:center;color:#6b5a2a}
+.dl{background:#fffbf0;border:1px solid #e8ddb8;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.dl b{color:#0F3D2E;font-size:16px}
+.dl .dln{color:#6b5a2a;font-size:14px;line-height:1.7}
+.body{margin:18px 0}
+.body p{margin:0 0 14px;line-height:1.95;font-size:17px;color:#2f463b}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../index.html"><img src="../logo.png" alt="MASTERMIND ACADEMY"></a><a class="btn alt" href="../index.html">التطبيق</a></div>
 <div id="root"><p class="sub">كيتحمّل…</p></div>
@@ -58,12 +63,20 @@ video{width:100%;display:block;background:#000}
     var p=d.progress||{done:0,total:0,pct:0}, m=d.media||{}, l=d.lesson||{};
     var h='<h1>'+esc(l.title)+'</h1><p class="sub">'+esc(d.course.title)+' — '+esc(d.student||'')+'</p>';
     h+='<div class="bar"><b>التقدم: '+p.done+' من '+p.total+' ('+pct(p.done,p.total)+'%)</b><div class="track"><i style="width:'+pct(p.done,p.total)+'%"></i></div></div>';
-    if(m.url){
+    var hasVideo=!!(m.url&&m.kind!=='pdf');
+    if(m.url&&m.kind==='pdf'){
+      h+='<div class="dl"><b>كراسة التمارين — الفصل 1</b><span class="dln">التمارين السبعة، والجداول اللي كتعمر. طبعها ولا عمرها فالتيليفون.</span><a class="btn" href="'+esc(m.url)+'" target="_blank" rel="noopener" download>تحميل الكراسة (PDF)</a></div>';
+    } else if(m.url){
       h+='<div class="player"><video id="v" controls playsinline preload="metadata" src="'+esc(m.url)+'"'+(m.poster?' poster="'+esc(m.poster)+'"':'')+'></video></div>';
     } else {
-      h+='<div class="lock">هاد الجلسة ما فيهاش فيديو دابا.</div>';
+      h+='<div class="lock">الفيديو ديال هاد الجلسة مازال ما تسجلش. النص والتمارين تحت.</div>';
     }
-    h+='<div class="ex" id="ex"><h3>وقفة التمرين</h3><p>وقف شوية وكتب جوابك بالكلمات ديالك، ومن بعد كمل الجلسة.</p><textarea id="exa" placeholder="كتب هنا…"></textarea><div class="acts"><button class="btn" id="exgo">كمل</button></div></div>';
+    if(l.body){
+      h+='<div class="body">'+String(l.body).split('\n').map(function(x){return x.trim()}).filter(function(x){return x.length}).map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div>';
+    }
+    if(hasVideo){
+      h+='<div class="ex" id="ex"><h3>وقفة التمرين</h3><p>وقف شوية وكتب جوابك بالكلمات ديالك، ومن بعد كمل الجلسة.</p><textarea id="exa" placeholder="كتب هنا…"></textarea><div class="acts"><button class="btn" id="exgo">كمل</button></div></div>';
+    }
     h+='<div class="acts"><button class="btn" id="done"'+(l.done?' disabled':'')+'>'+(l.done?'تم ✓':'علّمها تم')+'</button><a class="btn alt" href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+'">كل الجلسات</a></div>';
     h+='<ul class="list">';
     (d.lessons||[]).forEach(function(x){

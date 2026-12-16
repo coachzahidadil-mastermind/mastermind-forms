@@ -90,6 +90,7 @@ select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radi
 .mm-pack-t{flex:1;color:#0F3D2E}
 .mm-pack-p{font-size:12px;color:#8a6d1f;font-weight:700;white-space:nowrap}
 .mm-pack-b{font-size:12px;font-weight:800;color:#0F3D2E;border:1px solid rgba(15,61,46,.35);border-radius:999px;padding:5px 10px;text-decoration:none}
+.mm-dl-b{display:inline-block;margin-top:6px;font-size:14px;font-weight:800;color:#fffbf0;background:#0F3D2E;border-radius:999px;padding:9px 16px;text-decoration:none}
 .mm-pack-bundle{margin-top:10px;padding:12px;border:1px solid rgba(201,162,75,.6);border-radius:16px;background:rgba(201,162,75,.06);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .mm-pack-tag{font-size:11px;font-weight:800;color:#8a6d1f;letter-spacing:.04em}
 .mm-pack-bundle .btn{margin-top:4px}
@@ -138,6 +139,11 @@ function mmPackSlug(){
 /* ---- one film per lesson, one recording per unit: video when video, audio when audio ---- */
 function mmPlayer(m,label){
   var box=el("div",null,"mm-audio");
+  if(m&&m.kind==="pdf"){
+    box.appendChild(el("span","كراسة التمارين","mm-audio-h"));
+    var dl=el("a","تحميل الكراسة (PDF)","mm-dl-b");dl.href=m.url;dl.target="_blank";dl.rel="noopener";dl.setAttribute("download","");
+    box.appendChild(dl);return box;
+  }
   box.appendChild(el("span",label||"","mm-audio-h"));
   if(!m||!m.url){
     var empty=el("div",null,"mm-audio-empty");
