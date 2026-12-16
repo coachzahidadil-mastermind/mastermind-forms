@@ -34,6 +34,12 @@ button.go:disabled{opacity:.6;cursor:default}
 .err{display:none;margin-top:12px;background:#B3271E14;border:1px solid #B3271E55;color:#8E1F18;border-radius:12px;padding:10px 12px;font-size:14px}
 .note{font-size:12.5px;color:var(--mut);margin-top:10px;text-align:center}
 .old{display:block;text-align:center;margin-top:16px;color:#8A6D22;font-weight:800;text-decoration:none;font-size:14px}
+
+  .charter{margin:14px 0 8px;border:1px solid #d8cba4;border-radius:12px;background:#fffbf0;padding:10px 12px}
+  .charter summary{cursor:pointer;font-weight:700;color:#0F3D2E}
+  .charterList{margin:10px 0 6px;padding-inline-start:18px;line-height:1.9;font-size:14px;color:#31463c}
+  .charterNote{margin:4px 0 0;font-size:12px;color:#6b7a72}
+  .charterNote code{font-size:11px}
 </style>
 </head>
 <body>
@@ -52,6 +58,12 @@ button.go:disabled{opacity:.6;cursor:default}
       <input id="p" name="phone" inputmode="tel" autocomplete="tel" placeholder="06XXXXXXXX" required>
       <label for="pr" id="lProg">البرنامج الذي تريده</label>
       <select id="pr" name="program"><option value="">…</option></select>
+      <details class="charter" id="charterBox">
+        <summary id="charterHead">ميثاق الزبون والتدريب — النسخة 1.0 (اضغط للقراءة)</summary>
+        <ol class="charterList"><li>هاد التدريب تعليم وتدريب: ماشي علاج نفسي، ماشي تشخيص طبي، ماشي استشارة قانونية ولا مالية مرخّصة، وما كيضمنش نتيجة محددة.</li><li>كتحضر الجلسات فالتوقيت المتفق عليه، وكتخبر قبل 24 ساعة على الأقل إلا ما قدرتيش؛ الجلسة اللي كتفوت بلا إشعار كتحتسب.</li><li>عندك الحق توقف التدريب فأي وقت بطلب مكتوب. الاسترجاع كامل قبل الجلسة الأولى؛ المنتجات الرقمية ما كترجعش من بعد التسليم إلا إذا كان عيب فالملف.</li><li>اللي كيتقال فالجلسة كيبقى بيناتنا، ما عدا خطر جدي على حياتك ولا حياة شي واحد آخر، ولا إلزام قانوني.</li><li>إلا كان الموضوع كيحتاج طبيب ولا معالج نفسي ولا محامي، كنحيلوك على مختص، وما كنكملوش فشي حاجة خارج نطاق التدريب.</li><li>كنسجلو غير اللي خاصنا باش نتواصلو ونتبعو الملف؛ حقك فالوصول والتصحيح مكفول.</li></ol>
+        <p class="charterNote">النسخة 1.0 · <code>6539161224ccd321…</code></p>
+      </details>
+      <label class="chk" for="ch"><input type="checkbox" id="ch"><span id="charterConsent">قريت ميثاق الزبون والتدريب (النسخة 1.0) وموافق عليه.</span></label>
       <label class="chk" for="c"><input type="checkbox" id="c"><span id="consent">أوافق على معالجة معلوماتي للتواصل معي بخصوص طلبي. <a href="../index.html#privacy">الإشعار</a></span></label>
       <button class="go" id="go" type="submit">أرسل الطلب</button>
       <div class="err" id="e"></div>
@@ -69,13 +81,13 @@ button.go:disabled{opacity:.6;cursor:default}
         name:"الاسم الكامل",phone:"رقم الهاتف (واتساب)",prog:"البرنامج الذي تريده",
         consent:"أوافق على معالجة معلوماتي للتواصل معي بخصوص طلبي.",go:"أرسل الطلب",
         note:"بلا خلاص دابا: المدرب كيتصل بيك قبل أي التزام.",old:"عندي حساب قديم: تسجيل الدخول",
-        errReq:"عمر الاسم والرقم.",errPhone:"الرقم ماشي صحيح.",errConsent:"خاصك توافق باش نقدرو نتواصلو معاك.",
+        errReq:"عمر الاسم والرقم.",errPhone:"الرقم ماشي صحيح.",errConsent:"خاصك توافق باش نقدرو نتواصلو معاك.",errCharter:"خاصك تقرا وتوافق على الميثاق قبل ما تصيفط الطلب.",
         errNet:"ما قدرناش نرسلو الطلب. عاود المحاولة.",sending:"كنصيفط…"},
     fr:{brand:"Académie Mastermind",h1:"Créez votre compte",sub:"Votre nom, votre numéro et le programme que vous voulez. Le coach reçoit la demande et l'active, puis vous retrouvez votre espace ici.",
         name:"Nom complet",phone:"Téléphone (WhatsApp)",prog:"Le programme souhaité",
         consent:"J'accepte le traitement de mes informations pour être contacté au sujet de ma demande.",go:"Envoyer la demande",
         note:"Rien à payer maintenant : le coach vous appelle avant tout engagement.",old:"J'ai déjà un compte : se connecter",
-        errReq:"Renseignez le nom et le numéro.",errPhone:"Numéro invalide.",errConsent:"Votre accord est nécessaire pour vous contacter.",
+        errReq:"Renseignez le nom et le numéro.",errPhone:"Numéro invalide.",errConsent:"Votre accord est nécessaire pour vous contacter.",errCharter:"Lisez et acceptez la charte avant d'envoyer la demande.",
         errNet:"Envoi impossible. Réessayez.",sending:"Envoi…"}
   };
   var lang=(location.search.match(/[?&]lang=fr/)||/^fr/.test(document.documentElement.lang))?"fr":"ar";
@@ -116,6 +128,7 @@ button.go:disabled{opacity:.6;cursor:default}
     if(name.length<2||phone.length<6){say(t.errReq);return}
     if(!/^[+0-9 ()-]{6,}$/.test(phone)){say(t.errPhone);return}
     if(!$("c").checked){say(t.errConsent);return}
+    if(!$("ch").checked){say(t.errCharter);return}
     var code=prog?prog.split("|")[0]:"", label=prog?prog.split("|").slice(1).join("|"):"";
     var on=orderNo();
     $("go").disabled=true; $("go").textContent=t.sending; say("");
@@ -123,6 +136,8 @@ button.go:disabled{opacity:.6;cursor:default}
       body:JSON.stringify({p_token:TOKEN,p_order_no:on,p_full_name:name,p_phone:phone,p_city:null,p_program:label||null,p_callback:"app",p_email:null})})
       .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
       .then(function(res){
+        fetch(SB+"/rest/v1/rpc/charter_accept",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},
+          body:JSON.stringify({p_order_no:on,p_version:"1.0",p_sha:"6539161224ccd321ac66975d239b68c53236f62f01e517736c5710cfbe8aa052",p_full_name:name,p_phone:phone,p_source:"app_join"})}).catch(function(){});
         try{ localStorage.setItem("mm_member",JSON.stringify({name:name,phone:phone,code:code,program:label,order_no:on,at:new Date().toISOString(),lang:lang})); }catch(e){}
         location.replace("../member/?new=1");
       })
