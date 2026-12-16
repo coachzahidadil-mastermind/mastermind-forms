@@ -60,10 +60,10 @@ button.go:disabled{opacity:.6;cursor:default}
       <select id="pr" name="program"><option value="">…</option></select>
       <details class="charter" id="charterBox">
         <summary id="charterHead">ميثاق الزبون والتدريب — النسخة 1.0 (اضغط للقراءة)</summary>
-        <ol class="charterList"><li>هاد التدريب تعليم وتدريب: ماشي علاج نفسي، ماشي تشخيص طبي، ماشي استشارة قانونية ولا مالية مرخّصة، وما كيضمنش نتيجة محددة.</li><li>كتحضر الجلسات فالتوقيت المتفق عليه، وكتخبر قبل 24 ساعة على الأقل إلا ما قدرتيش؛ الجلسة اللي كتفوت بلا إشعار كتحتسب.</li><li>عندك الحق توقف التدريب فأي وقت بطلب مكتوب. الاسترجاع كامل قبل الجلسة الأولى؛ المنتجات الرقمية ما كترجعش من بعد التسليم إلا إذا كان عيب فالملف.</li><li>اللي كيتقال فالجلسة كيبقى بيناتنا، ما عدا خطر جدي على حياتك ولا حياة شي واحد آخر، ولا إلزام قانوني.</li><li>إلا كان الموضوع كيحتاج طبيب ولا معالج نفسي ولا محامي، كنحيلوك على مختص، وما كنكملوش فشي حاجة خارج نطاق التدريب.</li><li>كنسجلو غير اللي خاصنا باش نتواصلو ونتبعو الملف؛ حقك فالوصول والتصحيح مكفول.</li></ol>
-        <p class="charterNote">النسخة 1.0 · <code>6539161224ccd321…</code></p>
+        <ol class="charterList"><li>مرافقة وتمارين على هدف واحد واضح، بلا وعود.</li><li>ماشي علاج طبي ولا تشخيص، وما كيبدلش الطبيب ولا الدوا.</li><li>ما كاينش ضمان على النتيجة: النتيجة كتعتمد عليك وعلى التمارين.</li><li>كتقدر تحبس، تسول، وترفض فأي وقت.</li><li>السرية مضمونة، وكتوقف غير فثلاث حالات: خطر على الحياة، واجب قانوني، ولا إذن مكتوب منك.</li></ol>
+        <p class="charterNote">النسخة 1.0 · <code>96acaaa81987115e…</code></p>
       </details>
-      <label class="chk" for="ch"><input type="checkbox" id="ch"><span id="charterConsent">قريت ميثاق الزبون والتدريب (النسخة 1.0) وموافق عليه.</span></label>
+      <label class="chk" for="ch"><input type="checkbox" id="ch"><span id="charterConsent">قريت ووافقت على ميثاق الزبون والتدريب. النسخة الموقعة كتبقى فملفي، ونسخة كتبقى معاك.</span></label>
       <label class="chk" for="c"><input type="checkbox" id="c"><span id="consent">أوافق على معالجة معلوماتي للتواصل معي بخصوص طلبي. <a href="../index.html#privacy">الإشعار</a></span></label>
       <button class="go" id="go" type="submit">أرسل الطلب</button>
       <div class="err" id="e"></div>
@@ -137,7 +137,7 @@ button.go:disabled{opacity:.6;cursor:default}
       .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
       .then(function(res){
         fetch(SB+"/rest/v1/rpc/charter_accept",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},
-          body:JSON.stringify({p_order_no:on,p_version:"1.0",p_sha:"6539161224ccd321ac66975d239b68c53236f62f01e517736c5710cfbe8aa052",p_full_name:name,p_phone:phone,p_source:"app_join"})}).catch(function(){});
+          body:JSON.stringify({p_order_no:on,p_version:"1.0",p_sha:"96acaaa81987115e00de536c0aa3da438f0b826e2dac6004391852f089b20b7f",p_full_name:name,p_phone:phone,p_source:"app_join"})}).catch(function(){});
         try{ localStorage.setItem("mm_member",JSON.stringify({name:name,phone:phone,code:code,program:label,order_no:on,at:new Date().toISOString(),lang:lang})); }catch(e){}
         location.replace("../member/?new=1");
       })

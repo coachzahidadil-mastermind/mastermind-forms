@@ -7,7 +7,7 @@ begin;
 create table if not exists public.charter_versions (
   version      text primary key,
   body_ar      text not null,
-  body_fr      text,
+  body_fr      text,   -- no French version exists for the short text
   sha256       text not null,
   is_active    boolean not null default false,
   created_at   timestamptz not null default now()
@@ -33,15 +33,13 @@ alter table public.charter_acceptances enable row level security;
 -- nobody reads these with the anon key: the app writes through the function below,
 -- the academy reads them with the service role.
 
-insert into public.charter_versions (version, body_ar, sha256, is_active)
-select '1.0', 'ميثاق الزبون والتدريب — النسخة 1.0
-
-1. شنو كاين وشنو ماكاينش: هاد التدريب تعليم وتدريب: ماشي علاج نفسي، ماشي تشخيص طبي، ماشي استشارة قانونية ولا مالية مرخّصة، وما كيضمنش نتيجة محددة.
-2. الالتزام: كتحضر الجلسات فالتوقيت المتفق عليه، وكتخبر قبل 24 ساعة على الأقل إلا ما قدرتيش؛ الجلسة اللي كتفوت بلا إشعار كتحتسب.
-3. الحق فالتوقيف: عندك الحق توقف التدريب فأي وقت بطلب مكتوب. الاسترجاع كامل قبل الجلسة الأولى؛ المنتجات الرقمية ما كترجعش من بعد التسليم إلا إذا كان عيب فالملف.
-4. السرية وحدودها: اللي كيتقال فالجلسة كيبقى بيناتنا، ما عدا خطر جدي على حياتك ولا حياة شي واحد آخر، ولا إلزام قانوني.
-5. الإحالة: إلا كان الموضوع كيحتاج طبيب ولا معالج نفسي ولا محامي، كنحيلوك على مختص، وما كنكملوش فشي حاجة خارج نطاق التدريب.
-6. البيانات: كنسجلو غير اللي خاصنا باش نتواصلو ونتبعو الملف؛ حقك فالوصول والتصحيح مكفول.', '6539161224ccd321ac66975d239b68c53236f62f01e517736c5710cfbe8aa052', true
+insert into public.charter_versions (version, body_ar, body_fr, sha256, is_active)
+select '1.0', '1. مرافقة وتمارين على هدف واحد واضح، بلا وعود.
+2. ماشي علاج طبي ولا تشخيص، وما كيبدلش الطبيب ولا الدوا.
+3. ما كاينش ضمان على النتيجة: النتيجة كتعتمد عليك وعلى التمارين.
+4. كتقدر تحبس، تسول، وترفض فأي وقت.
+5. السرية مضمونة، وكتوقف غير فثلاث حالات: خطر على الحياة، واجب قانوني، ولا إذن مكتوب منك.
+[ ] قريت ووافقت على ميثاق الزبون والتدريب. النسخة الموقعة كتبقى فملفي، ونسخة كتبقى معاك.', null, '96acaaa81987115e00de536c0aa3da438f0b826e2dac6004391852f089b20b7f', true
 where not exists (select 1 from public.charter_versions where version = '1.0');
 
 -- the only way in: record one acceptance, always with the version the page showed
