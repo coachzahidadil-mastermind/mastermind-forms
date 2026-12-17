@@ -45,6 +45,12 @@ label{display:block;font-weight:600;margin:12px 0 4px}
 input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 textarea{min-height:90px;resize:vertical}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.lead{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;margin-top:10px}
+.lead b{font-size:15px;color:var(--g)}
+.lead .le{font-size:13px;color:var(--ink);direction:ltr;text-align:left;word-break:break-all;margin-top:2px}
+.lead .lm{font-size:12.5px;color:var(--mut);margin-top:3px}
+.lead .ld{font-size:11.5px;color:var(--mut);margin-top:3px}
+.lead .btn{margin-top:8px;padding:8px 14px;font-size:13px;width:auto}
 .msg{margin-top:12px;color:var(--g2);font-weight:600}
 nav{position:fixed;inset:auto 0 0;background:var(--g);display:flex;border-top:3px solid var(--gold);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
 .tab{flex:1;background:none;border:0;color:#CFC9B3;font:inherit;font-size:13px;padding:10px 4px;cursor:pointer}
@@ -258,6 +264,10 @@ details.card summary{padding:2px 0}
     <div class="card" style="margin-top:14px" id="crmd"><h3>ملفات العملاء والمتابعة (CRM)</h3>
     <p>لوحة اليوم، المواعيد، المهام وملاحظات المدرب. صفحة خاصة بحساب المدرب أو المدير.</p>
     <div class="row"><a class="btn" href="crm.html" style="text-decoration:none;display:inline-block">فتح ملفات العملاء</a></div></div>
+    <div class="card" style="margin-top:14px" id="ldd"><h3>الـleads (تقييمات وتسجيلات)</h3>
+    <p>كل واحد كتب إيميلو فالتقييم المجاني ولا سجّل، كيبان هنا مع النتيجة. زر «تجاهل» كيخبيه من اللائحة.</p>
+    <div class="row" style="margin-top:8px"><button class="btn alt" id="ldr" type="button">تحديث اللائحة</button></div>
+    <div id="ldl"><p class="note">...</p></div></div>
     <details class="card" style="margin-top:14px" id="ssd"><summary>داعمو MASTERMIND AI</summary>
     <div class="row" style="margin-top:0"><select id="sfl" style="flex:1"><option value="proof_sent">وصل الإثبات</option><option value="awaiting_transfer">ينتظر التحويل</option><option value="confirmed">مؤكدون</option><option value="rejected">مرفوضون</option></select><button class="btn alt" id="ssr" type="button">تحديث</button></div>
     <div id="ssl" style="margin-top:10px"></div>
@@ -371,8 +381,32 @@ $("kmf").onchange=lm;$("kmr").onclick=lm;
 var T=null;function cm(t){$("cm").textContent=t||""}
 function ca(p,o){return api(p,o,T)}
 function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function ldl(){
+  var b=document.getElementById("ldl"); if(!b||!window.T)return;
+  b.innerHTML='<p class="note">... جاري التحميل</p>';
+  ra("coach_leads_list",{p_limit:200},T).then(function(L){
+    b.innerHTML="";
+    if(!L||!L.length){b.innerHTML='<p class="note">ما كاين حتى lead جديد.</p>';return}
+    L.forEach(function(x){
+      var c=el("div",null,"lead");
+      c.appendChild(el("b",x.full_name||"بلا اسم"));
+      if(x.email)c.appendChild(el("div",x.email,"le"));
+      var meta=[];
+      if(x.program)meta.push(x.program);
+      if(x.ref)meta.push(x.ref);
+      meta.push(x.source==="order"?"طلب":"تسجيل");
+      c.appendChild(el("div",meta.join(" · "),"lm"));
+      c.appendChild(el("div",String(x.created_at||"").slice(0,16).replace("T"," "),"ld"));
+      var ig=el("button","تجاهل","btn alt");
+      ig.onclick=function(){ig.disabled=true;ra("coach_leads_ignore",{p_id:x.id},T).then(function(){ldl()}).catch(function(){ig.disabled=false;cm("تعذر التجاهل")})};
+      c.appendChild(ig);
+      b.appendChild(c);
+    });
+  }).catch(function(){b.innerHTML='<p class="note">تعذر تحميل اللائحة.</p>'});
+}
+var _ldb=document.getElementById("ldr"); if(_ldb)_ldb.onclick=ldl;
 
-$("cg").onclick=function(){cm("...");api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:$("ce").value.trim(),password:$("cp").value})}).then(function(r){return r.json()}).then(function(j){if(!j.access_token){cm("بيانات الدخول غير صحيحة");return}T=j.access_token;$("cp").value="";cm("");$("cl").style.display="none";$("cd").style.display="block";lo();lb();lm();ll();ls();la();rlr()}).catch(function(){cm("خطأ في الاتصال")})};
+$("cg").onclick=function(){cm("...");api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:$("ce").value.trim(),password:$("cp").value})}).then(function(r){return r.json()}).then(function(j){if(!j.access_token){cm("بيانات الدخول غير صحيحة");return}T=j.access_token;$("cp").value="";cm("");$("cl").style.display="none";$("cd").style.display="block";lo();lb();lm();ll();ls();la();rlr();ldl()}).catch(function(){cm("خطأ في الاتصال")})};
 $("cx").onclick=function(){T=null;$("cd").style.display="none";$("cl").style.display="block";$("cls").innerHTML=""};
 $("cr").onclick=lo;$("cf").onchange=lo;
 function pt(id,b,msg){ca("/rest/v1/orders?id=eq."+id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;cm(msg||"تم ✓");lo()}).catch(function(){cm("فشل الحفظ")})}
@@ -605,7 +639,7 @@ m.addEventListener("click",function(e){var a=e.target.closest("a.it");if(!a)retu
 MMSession.token('a').then(function(t){window.T=t;
 document.getElementById('cl').style.display='none';
 document.getElementById('cd').style.display='block';
-lo();lb();lm();ll();ls();la();rlr();}).catch(function(){});})();
+lo();lb();lm();ll();ls();la();rlr();ldl();}).catch(function(){});})();
 </script>
 <script>
 /* Project status page: carries the coach session token across so it opens without a second sign-in. */
