@@ -79,7 +79,7 @@ function render(d){
     if(x.description)c.appendChild(el("p",x.description));
     var isCourse=x.kind==="course";
     var a=el("a",isCourse?"افتح الدورة":(x.kind==="audio"||x.kind==="video"?"تشغيل":"تحميل"),"btn");
-    a.href=isCourse?("../course/?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)):itemUrl(x.id);
+    a.href=isCourse?("../course/?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)+(x.slug?"&c="+encodeURIComponent(x.slug):"")):itemUrl(x.id);
     a.target="_blank";a.rel="noopener";
     c.appendChild(a);
     b.appendChild(c);

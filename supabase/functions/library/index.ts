@@ -77,9 +77,21 @@ Deno.serve(async (req) => {
       external: !!x.external_url,
     }));
 
+  // which course does each granted course item open? the card links straight to its level
+  const courseItemIds = items.filter((x: any) => x.kind === "course").map((x: any) => x.id);
+  const slugByItem: Record<string, string> = {};
+  if (courseItemIds.length) {
+    const { data: cs } = await supa
+      .from("courses")
+      .select("library_item_id, slug, is_active")
+      .in("library_item_id", courseItemIds)
+      .eq("is_active", true);
+    for (const c of (cs || []) as any[]) if (c.library_item_id) slugByItem[c.library_item_id] = c.slug;
+  }
+
   return json({
     ok: true,
     order: { no: order.order_no, name: order.client_name, program: order.program },
-    items,
+    items: items.map((x: any) => (x.kind === "course" ? { ...x, slug: slugByItem[x.id] || null } : x)),
   });
 });

@@ -34,6 +34,9 @@ h1{font-size:23px;line-height:1.5;margin:20px 0 2px;color:var(--g)}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 11px;margin:0 0 8px;background:#C9A24B22;color:#8A6D22;border:1px solid #C9A24B66}
 .tag.ok{background:#2C7A5C1f;color:#1B5A44;border-color:#2C7A5C66}
 .tag.lk{background:#CFC5AC33;color:#7B7263;border-color:#CFC5AC}
+.csw{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.cchip{flex:1 1 auto;text-align:center;font-size:13px;font-weight:700;text-decoration:none;padding:9px 12px;border-radius:12px;border:1px solid #C9A24B66;color:#8A6D22;background:#fff}
+.cchip.on{background:#0F3D2E;color:#F6EFDC;border-color:#0F3D2E}
 .les{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:transparent;border:0;border-top:1px dashed var(--line);padding:11px 2px;font:inherit;color:var(--ink);cursor:pointer}
 .les:first-of-type{border-top:0}
 .les .ic{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut)}
@@ -111,7 +114,7 @@ select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radi
 </main>
 <script>
 var FN="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/course";
-var Q=new URLSearchParams(location.search),O=(Q.get("o")||"").trim(),T=(Q.get("t")||"").trim(),PV=(Q.get("pv")||"").trim();
+var Q=new URLSearchParams(location.search),O=(Q.get("o")||"").trim(),T=(Q.get("t")||"").trim(),PV=(Q.get("pv")||"").trim(),C=(Q.get("c")||"").trim();
 var ST=null,BOX=document.getElementById("box"),SCREEN=0;
 /* ---- content protection: casual copying off, sharing open, every copy traceable ---- */
 function mmStamp(){
@@ -209,7 +212,7 @@ function mmPackBlock(u){
   }
   return box;
 }
-function qs(extra){return FN+"?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)+(PV?"&pv="+encodeURIComponent(PV):"")+(extra||"")}
+function qs(extra){return FN+"?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)+(PV?"&pv="+encodeURIComponent(PV):"")+(C?"&c="+encodeURIComponent(C):"")+(extra||"")}
 function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
 function esc(s){return String(s||"").replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,function(m,x){return /^[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(x)?'<a href="https://'+x+'" target="_blank" rel="noopener">'+x+'</a>':'<span>'+x+'</span>'})}
@@ -272,6 +275,15 @@ function paint(){
   var d=ST;document.getElementById("title").textContent=d.course.title;
   document.getElementById("sub").textContent=(d.course.subtitle||"")+(d.order&&d.order.name?(d.course.subtitle?" · ":"")+d.order.name:"");
   BOX.innerHTML="";
+  if(d.courses&&d.courses.length>1){
+    var sw=el("div",null,"csw");
+    d.courses.forEach(function(c){
+      var a=el("a",c.title,"cchip"+(c.slug===d.course.slug?" on":""));
+      a.href="?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)+(PV?"&pv="+encodeURIComponent(PV):"")+"&c="+encodeURIComponent(c.slug);
+      sw.appendChild(a);
+    });
+    BOX.appendChild(sw);
+  }
   var p=d.progress,all=!!d.certificate_ready;
   var top=el("div",null,"panel");
   top.innerHTML='<p class="pnum">الوحدات المكملة: <b>\u2066'+p.units_passed+' من '+p.units_total+'\u2069</b> · الدروس المكملة: <b>\u2066'+p.lessons_done+' من '+p.lessons_total+'\u2069</b></p><div class="bar"><i style="width:'+(p.units_total?Math.round(p.units_passed*100/p.units_total):0)+'%"></i></div>';
