@@ -393,10 +393,11 @@ function ldl(){
       if(x.email)c.appendChild(el("div",x.email,"le"));
       var meta=[];
       if(x.program)meta.push(x.program);
-      if(x.ref)meta.push(x.ref);
+      if(x.ref&&!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x.ref))meta.push(x.ref);
       meta.push(x.source==="order"?"طلب":"تسجيل");
       c.appendChild(el("div",meta.join(" · "),"lm"));
-      c.appendChild(el("div",String(x.created_at||"").slice(0,16).replace("T"," "),"ld"));
+      var ds=String(x.created_at||"");
+      c.appendChild(el("div",ds.length>15?(ds.slice(8,10)+"/"+ds.slice(5,7)+" "+ds.slice(11,16)):ds,"ld"));
       var ig=el("button","تجاهل","btn alt");
       ig.onclick=function(){ig.disabled=true;ra("coach_leads_ignore",{p_id:x.id},T).then(function(){ldl()}).catch(function(){ig.disabled=false;cm("تعذر التجاهل")})};
       c.appendChild(ig);
