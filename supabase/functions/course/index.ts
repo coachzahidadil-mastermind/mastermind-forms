@@ -67,7 +67,18 @@ Deno.serve(async (req) => {
     ownerEmail = await ownerOk(os);
     if (!ownerEmail) return json({ error: "invalid" }, 401);
   }
-  if (!preview && !ownerEmail && (!o || !t)) return json({ error: "missing" }, 400);
+  // ---------- a free course (price 0): open to anyone, read-only, no order needed ----------
+  let freeOpen = false;
+  if (!preview && !ownerEmail && !o && !t && cslug) {
+    const { data: fc } = await supa
+      .from("courses")
+      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected, price")
+      .eq("slug", cslug)
+      .eq("is_active", true)
+      .maybeSingle();
+    if (fc && fc.price !== null && Number(fc.price) === 0) freeOpen = true;
+  }
+  if (!preview && !ownerEmail && !freeOpen && (!o || !t)) return json({ error: "missing" }, 400);
 
   let order: any = null;
   let course: any = null;
@@ -82,6 +93,16 @@ Deno.serve(async (req) => {
     if (!co) return json({ error: "no_course" }, 403);
     course = co;
     order = { id: null, order_no: "OWNER", client_name: "المالك", program: co.program, status: "confirmed" };
+  } else if (freeOpen) {
+    const { data: c } = await supa
+      .from("courses")
+      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected")
+      .eq("slug", cslug)
+      .eq("is_active", true)
+      .maybeSingle();
+    if (!c) return json({ error: "no_course" }, 403);
+    course = c;
+    order = { id: null, order_no: "FREE", client_name: "", program: c.program, status: "confirmed" };
   } else if (preview) {
     const { data: c } = await supa
       .from("courses")
@@ -276,6 +297,7 @@ Deno.serve(async (req) => {
   }
 
   if (cert) {
+    if (!order || !order.id) return json({ error: "read_only" }, 403);
     const all = allActive;
     const eligible = certReady;
     return json({
@@ -294,6 +316,7 @@ Deno.serve(async (req) => {
 
   // ---------- unit check: written answers, model answers revealed, pass at 5 of 6 ----------
   if (req.method === "POST" && unitId) {
+    if (!order || !order.id) return json({ error: "read_only" }, 403);
     const body = await req.json().catch(() => ({}));
     const answers: string[] = Array.isArray(body.answers) ? body.answers.map((a: any) => String(a || "").trim()) : [];
     const { data: qs } = await supa
@@ -354,6 +377,7 @@ Deno.serve(async (req) => {
 
   // ---------- mark a lesson finished ----------
   if (req.method === "POST" && doneId) {
+    if (!order || !order.id) return json({ error: "read_only" }, 403);
     const { error } = await supa
       .from("course_progress")
       .upsert({ order_id: order.id, lesson_id: doneId }, { onConflict: "order_id,lesson_id" });
