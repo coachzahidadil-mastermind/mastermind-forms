@@ -203,7 +203,7 @@ Deno.serve(async (req) => {
   const lessonIds = (lessons || []).map((x: any) => x.id);
   const { data: mediaRows } = await supa
     .from("course_media")
-    .select("unit_id, lesson_id, storage_path, poster_path, duration_seconds, kind, is_published")
+    .select("unit_id, lesson_id, storage_path, poster_path, duration_seconds, kind, is_published, title")
     .or("unit_id.in.(" + unitIds.join(",") + "),lesson_id.in.(" + lessonIds.join(",") + ")")
     .eq("is_published", true);
   const mediaMap = new Map<string, any>();   // unit-level recordings
@@ -218,6 +218,7 @@ Deno.serve(async (req) => {
       poster: poster && poster.signedUrl ? poster.signedUrl : null,
       duration: m.duration_seconds,
       kind: m.kind,
+      title: m.title || null,
     };
     if (m.lesson_id) lessonMedia.set(m.lesson_id, item);
     else if (m.unit_id) mediaMap.set(m.unit_id, item);

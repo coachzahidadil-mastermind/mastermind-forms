@@ -391,7 +391,7 @@ function openLesson(id,screen){
     c.appendChild(el("span","الوحدة "+j.unit.idx,"tag"));
     c.appendChild(el("h3",j.lesson.title));
     var lm=(j.media&&j.media.url)?j.media:null;
-    if(at===0){var pl=mmPlayer(lm,"فيلم الدرس");if(pl)c.appendChild(pl)}
+    if(at===0){var pl=mmPlayer(lm,(lm&&lm.title)?lm.title:"فيلم الدرس");if(pl)c.appendChild(pl)}
     if(sc.length>1)c.appendChild(el("p",(at+1)+" / "+sc.length,"screens"));
     if(sc[at].head)c.appendChild(el("h3",sc[at].head));
     var bd=el("div");c.appendChild(bd);renderInto(bd,sc[at].body);
