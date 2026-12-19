@@ -15,11 +15,45 @@ const cors = {
 const supa = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
 });
-const json = (b: unknown, s = 200) =>
+const json = (b: unknown, s = 200, cache = "no-store", extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(b), {
     status: s,
-    headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
+    headers: { ...cors, "Content-Type": "application/json", "Cache-Control": cache, ...extra },
   });
+
+// signed film links: minted once for a whole course, kept until an hour before they expire.
+// minting them per request was the page's slowest step: one storage call per film and per poster.
+const LINK_TTL = 12 * 60 * 60; // seconds, what the link is good for
+const LINK_KEEP = LINK_TTL - 60 * 60; // reuse while at least an hour is left
+const linkCache = new Map<string, { url: string; until: number }>();
+async function signMany(paths: string[], seed: Map<string, string> = new Map()) {
+  const out = new Map<string, string>();
+  const need: string[] = [];
+  const now = Date.now();
+  for (const p of paths) {
+    if (!p || out.has(p) || need.indexOf(p) >= 0) continue;
+    const c = linkCache.get(p);
+    if (c && c.until > now) { out.set(p, c.url); continue; }
+    const kept = seed.get(p);
+    if (kept) { out.set(p, kept); continue; }
+    need.push(p);
+  }
+  if (need.length) {
+    const { data } = await supa.storage.from("course-media").createSignedUrls(need, LINK_TTL);
+    const rows: any[] = [];
+    const until = new Date(Date.now() + LINK_KEEP * 1000).toISOString();
+    for (const r of data || []) {
+      if (r && r.path && r.signedUrl) {
+        out.set(r.path, r.signedUrl);
+        linkCache.set(r.path, { url: r.signedUrl, until: Date.now() + LINK_KEEP * 1000 });
+        rows.push({ path: r.path, url: r.signedUrl, until });
+      }
+    }
+    // keep the minted links for every instance, so a cold start does not pay for them again
+    if (rows.length) await supa.from("course_media_links").upsert(rows, { onConflict: "path" }).then(() => {}, () => {});
+  }
+  return out;
+}
 
 async function pvSig(exp: string) {
   const key = await crypto.subtle.importKey(
@@ -171,51 +205,62 @@ Deno.serve(async (req) => {
   // an owner session reads; progress, checks and the certificate stay the client's own record
   if (ownerEmail && req.method === "POST") return json({ error: "owner_readonly" }, 403);
 
-  const { data: annexes } = await supa
-    .from("course_annexes")
-    .select("id, idx, title, note")
-    .eq("course_id", course.id)
-    .order("idx");
+  const tStart = performance.now();
+  const empty = { data: [] as any[] };
+  const noRow = { data: null as any };
+  // every read that only needs the course and the order rides one round trip instead of ten
+  const [annexesR, unitsR, doneR, passesR, finalRowR, finalQsR, sessionsR, mediaR, linksR] = await Promise.all([
+    supa.from("course_annexes").select("id, idx, title, note").eq("course_id", course.id).order("idx"),
+    supa.from("course_units").select("id, idx, title, summary, is_active, course_lessons(id, unit_id, idx, title), course_questions(count)").eq("course_id", course.id).eq("is_active", true).order("idx"),
+    preview ? Promise.resolve(empty) : supa.from("course_progress").select("lesson_id").eq("order_id", order.id),
+    preview ? Promise.resolve(empty) : supa.from("course_passes").select("unit_id, score, total").eq("order_id", order.id),
+    preview ? Promise.resolve(noRow) : supa.from("course_finals").select("matched, of, passed, passed_at").eq("order_id", order.id).eq("course_id", course.id).maybeSingle(),
+    supa.from("course_final_questions").select("id, idx, prompt, answer_text, must_pass").eq("course_id", course.id).order("idx"),
+    preview ? Promise.resolve(empty) : supa.from("course_sessions").select("id, requested_at, state, decided_at").eq("order_id", order.id).eq("course_id", course.id).order("requested_at", { ascending: false }),
+    // films and posters ride with the rest: the row carries its course, so no second round trip
+    supa.from("course_media").select("unit_id, lesson_id, storage_path, poster_path, duration_seconds, kind, is_published, title").eq("course_id", course.id).eq("is_published", true),
+    supa.from("course_media_links").select("path, url, until").gte("until", new Date(Date.now() + 60 * 60 * 1000).toISOString()),
+  ]);
+  const annexes = annexesR.data as any[];
+  const units = unitsR.data as any[];
+  const done = doneR.data as any[];
+  const passes = passesR.data as any[];
+  const finalRow = finalRowR.data as any;
+  const finalQs = finalQsR.data as any[];
+  const sessions = sessionsR.data as any[];
+  const tFirst = performance.now();
 
-  const { data: units } = await supa
-    .from("course_units")
-    .select("id, idx, title, summary, is_active")
-    .eq("course_id", course.id)
-    .eq("is_active", true)
-    .order("idx");
-  const { data: lessons } = await supa
-    .from("course_lessons")
-    .select("id, unit_id, idx, title")
-    .in("unit_id", (units || []).map((x: any) => x.id))
-    .order("idx");
-  const { data: done } = preview ? { data: [] as any[] } : await supa.from("course_progress").select("lesson_id").eq("order_id", order.id);
-  const { data: passes } = preview ? { data: [] as any[] } : await supa.from("course_passes").select("unit_id, score, total").eq("order_id", order.id);
-  // films and recordings: signed links valid for twelve hours, minted per request
-  const unitIds = (units || []).map((x: any) => x.id);
+  // lessons arrived embedded in their units, so the page needs no second round trip
+  const lessons: any[] = [];
+  let anyQ = 0;
+  for (const un of (units || []) as any[]) {
+    for (const l of un.course_lessons || []) lessons.push({ id: l.id, unit_id: l.unit_id, idx: l.idx, title: l.title });
+    const q = un.course_questions && un.course_questions[0] ? Number(un.course_questions[0].count || 0) : 0;
+    anyQ += q;
+  }
+  lessons.sort((a: any, b: any) => a.idx - b.idx);
   // a course with no unit check has nothing to pass, so the sequential lock would shut every
   // unit after the first for good: when there is no question anywhere, do not lock
-  const { data: anyQ } = await supa
-    .from("course_questions")
-    .select("id")
-    .in("unit_id", unitIds.length ? unitIds : ["00000000-0000-0000-0000-000000000000"])
-    .limit(1);
-  const noChecks = !(anyQ && anyQ.length);
-  const lessonIds = (lessons || []).map((x: any) => x.id);
-  const { data: mediaRows } = await supa
-    .from("course_media")
-    .select("unit_id, lesson_id, storage_path, poster_path, duration_seconds, kind, is_published, title")
-    .or("unit_id.in.(" + unitIds.join(",") + "),lesson_id.in.(" + lessonIds.join(",") + ")")
-    .eq("is_published", true);
+  const noChecks = anyQ === 0;
+  const mediaRows = mediaR.data as any[];
+  const keptLinks = new Map<string, string>();
+  for (const r of (linksR.data || []) as any[]) if (r && r.path && r.url) keptLinks.set(r.path, r.url);
+  const tSecond = performance.now();
+
+  // films and posters: one batch of signed links for the whole course, reused across requests
+  const wantPaths: string[] = [];
+  for (const m of mediaRows || []) {
+    if (m.storage_path) wantPaths.push(m.storage_path);
+    if (m.poster_path) wantPaths.push(m.poster_path);
+  }
+  const links = await signMany(wantPaths, keptLinks);
+  const tSign = performance.now();
   const mediaMap = new Map<string, any>();   // unit-level recordings
   const lessonMedia = new Map<string, any>(); // one film per lesson
   for (const m of mediaRows || []) {
-    const { data: signed } = await supa.storage.from("course-media").createSignedUrl(m.storage_path, 60 * 60 * 12);
-    const { data: poster } = m.poster_path
-      ? await supa.storage.from("course-media").createSignedUrl(m.poster_path, 60 * 60 * 12)
-      : { data: null } as any;
     const item = {
-      url: signed && signed.signedUrl ? signed.signedUrl : null,
-      poster: poster && poster.signedUrl ? poster.signedUrl : null,
+      url: (m.storage_path && links.get(m.storage_path)) || null,
+      poster: (m.poster_path && links.get(m.poster_path)) || null,
       duration: m.duration_seconds,
       kind: m.kind,
       title: m.title || null,
@@ -225,29 +270,14 @@ Deno.serve(async (req) => {
   }
   const doneSet = new Set((done || []).map((d: any) => d.lesson_id));
   const passMap = new Map((passes || []).map((p: any) => [p.unit_id, p]));
-
-  // ---------- certificate ----------
-  const { data: finalRow } = preview ? { data: null as any } : await supa
-    .from("course_finals")
-    .select("matched, of, passed, passed_at")
-    .eq("order_id", order.id)
-    .eq("course_id", course.id)
-    .maybeSingle();
-  const { data: finalQs } = await supa
-    .from("course_final_questions")
-    .select("id, idx, prompt, answer_text, must_pass")
-    .eq("course_id", course.id)
-    .order("idx");
   const finalTotal = (finalQs || []).length;
-
-  const { data: sessions } = preview ? { data: [] as any[] } : await supa
-    .from("course_sessions")
-    .select("id, requested_at, state, decided_at")
-    .eq("order_id", order.id)
-    .eq("course_id", course.id)
-    .order("requested_at", { ascending: false });
   const lastSession = (sessions || [])[0] || null;
   const sessionPassed = (sessions || []).find((x: any) => x.state === "passed") || null;
+  const timing = `db1;dur=${(tFirst - tStart).toFixed(0)}, db2;dur=${(tSecond - tFirst).toFixed(0)}, sign;dur=${(tSign - tSecond).toFixed(0)}`;
+  // only a page that carries nobody's progress may sit in a shared cache
+  const cacheFor = (preview || freeOpen) && !ownerEmail
+    ? "public, max-age=20, s-maxage=180, stale-while-revalidate=600"
+    : "no-store";
 
   const expected = Number((course as any).units_expected || 0);
   const allActive = (units || []).filter((x: any) => x.is_active);
@@ -434,7 +464,7 @@ Deno.serve(async (req) => {
       next: at >= 0 && at < inUnit.length - 1 ? inUnit[at + 1].id : null,
       done: doneSet.has(lesson.id),
       media: lessonMedia.get(lesson.id) || null,
-    });
+    }, 200, cacheFor, { "Server-Timing": timing });
   }
 
   // ---------- structure ----------
@@ -485,5 +515,5 @@ Deno.serve(async (req) => {
       units_passed: structure.filter((s: any) => s.passed).length,
       units_total: structure.length,
     },
-  });
+  }, 200, cacheFor, { "Server-Timing": timing });
 });
