@@ -119,6 +119,9 @@ select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radi
 <script>
 var FN="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/course";
 var Q=new URLSearchParams(location.search),O=(Q.get("o")||"").trim(),T=(Q.get("t")||"").trim(),PV=(Q.get("pv")||"").trim(),C=(Q.get("c")||"").trim();
+/* the owner's device already carries his order (signed in once at /app/owner/): a plain
+   course link opens for him, and a visitor with no such entry still meets the lock. */
+if(!O||!T){try{var ow=JSON.parse(localStorage.getItem("mm_owner")||"null");if(ow&&ow.order_no&&ow.access_token){O=ow.order_no;T=ow.access_token;}}catch(e){}}
 var ST=null,BOX=document.getElementById("box"),SCREEN=0;
 /* ---- content protection: casual copying off, sharing open, every copy traceable ---- */
 function mmStamp(){
