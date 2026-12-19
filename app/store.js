@@ -132,9 +132,7 @@
     if (p.hook_ar) h += '<p class="bkt">' + esc(p.hook_ar) + '</p>';
     h += priceHtml(p);
     if (p.part_of === 'network') {
-      h += '<div class="bkt2"><span>هذا ضمن تكوين التسويق الشبكي · 9 وحدات</span>' +
-        '<a href="library/">دخول التكوين</a>' +
-        '<a href="https://wa.me/212669184157?text=' + encodeURIComponent('بغيت تكوين التسويق الشبكي') + '" target="_blank" rel="noopener">طلب التكوين</a></div>';
+      h += '<div class="bkt2"><span>هذا ضمن تكوين التسويق الشبكي · 9 وحدات · غير متوفر الآن</span></div>';
     }
     if (p.packs_ar) h += '<details class="catt">' + p.packs_ar + '</details>';
     if (href) {

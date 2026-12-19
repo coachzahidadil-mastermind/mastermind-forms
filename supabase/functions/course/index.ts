@@ -78,6 +78,16 @@ Deno.serve(async (req) => {
       .maybeSingle();
     if (fc && fc.price !== null && Number(fc.price) === 0) freeOpen = true;
   }
+  // ---------- a course that is not available yet: say so, never offer it for sale ----------
+  if (!preview && !ownerEmail && !o && !t && cslug && !freeOpen) {
+    const { data: na } = await supa
+      .from("courses")
+      .select("slug, title, is_available")
+      .eq("slug", cslug)
+      .eq("is_active", true)
+      .maybeSingle();
+    if (na && na.is_available === false) return json({ error: "unavailable", course: { slug: na.slug, title: na.title } }, 403);
+  }
   if (!preview && !ownerEmail && !freeOpen && (!o || !t)) return json({ error: "missing" }, 400);
 
   let order: any = null;
