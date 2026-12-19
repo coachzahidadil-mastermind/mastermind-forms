@@ -101,6 +101,24 @@ Deno.serve(async (req) => {
     ownerEmail = await ownerOk(os);
     if (!ownerEmail) return json({ error: "invalid" }, 401);
   }
+  // ---------- the owner's own account: a signed-in identity on the list opens every course ----------
+  // The app signs readers in with Supabase Auth; his email (or phone) on owner_identities is enough,
+  // so no code and no token is needed on a device he is signed in on.
+  if (!ownerEmail) {
+    const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
+    if (jwt && jwt.split(".").length === 3) {
+      const { data: au } = await supa.auth.getUser(jwt);
+      const em = au && au.user && au.user.email ? String(au.user.email).toLowerCase() : "";
+      const ph = au && au.user ? String(au.user.phone || (au.user.user_metadata && au.user.user_metadata.phone) || "") : "";
+      const filters: string[] = [];
+      if (em) filters.push("email.eq." + em);
+      if (ph) filters.push("phone.eq." + ph);
+      if (filters.length) {
+        const { data: idn } = await supa.from("owner_identities").select("email").or(filters.join(",")).limit(1);
+        if (idn && idn.length) ownerEmail = em || "owner";
+      }
+    }
+  }
   // ---------- a free course (price 0): open to anyone, read-only, no order needed ----------
   let freeOpen = false;
   if (!preview && !ownerEmail && !o && !t && cslug) {
