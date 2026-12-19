@@ -78,10 +78,13 @@ select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radi
 .spin{color:var(--mut);padding:22px 0;text-align:center}
 .foot{margin:24px 0 0;text-align:center;color:var(--mut);font-size:12.5px}
 .foot a{color:var(--g2)}
-@media (prefers-color-scheme:dark){:root{--g:#0B2A20;--bg:#0E1713;--card:#16241D;--ink:#EFE8D2;--mut:#A7B3AB;--line:#2A3B32}h1,.card h3{color:var(--gold)}body{background:var(--bg)}.body p,.body li{color:#DCD5BF}.bar{background:#26362E}.body tr:nth-child(even) td{background:#1B2A22}}
+@media (prefers-color-scheme:dark){:root{--g:#0B2A20;--bg:#0E1713;--card:#16241D;--ink:#EFE8D2;--mut:#A7B3AB;--line:#2A3B32}h1,.card h3{color:var(--gold)}body{background:var(--bg)}.body p,.body li{color:#DCD5BF}.bar{background:#26362E}.body tr:nth-child(even) td{background:#1B2A22}.mm-film-t{color:#EFE8D2}.mm-film-k{color:#D9B65A}}
 
 .mm-audio{margin:10px 0 4px;padding:10px 12px;border:1px dashed rgba(201,162,75,.7);border-radius:14px;background:rgba(201,162,75,.05)}
 .mm-audio-h{display:block;font-size:13px;font-weight:700;color:#0F3D2E;margin-bottom:6px}
+.mm-film-h{display:block;margin:0 0 8px}
+.mm-film-k{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;color:#8a6d1f}
+.mm-film-t{display:block;font-size:17px;font-weight:800;line-height:1.35;color:#0F3D2E;margin-top:2px}
 .mm-audio audio{width:100%}
 .mm-audio video{width:100%;height:auto;display:block;border-radius:12px;background:#0F3D2E}
 .mm-audio-empty{display:flex;align-items:center;gap:8px;opacity:.75}
@@ -141,6 +144,17 @@ function mmPackSlug(){
   return (ST&&ST.course&&/الشبكي/.test(ST.course.title))?'network':null;
 }
 /* ---- one film per lesson, one recording per unit: video when video, audio when audio ---- */
+/* a film title carries its session: «فيديو الجلسة 7 — المؤشرات: ماذا تقيس وماذا تخفي».
+   Show the session as a small gold line and the subject underneath, the same shape on every card. */
+function mmFilmHead(label){
+  var s=String(label||"");
+  var i=s.indexOf("\u2014");
+  if(i<1)return el("span",s,"mm-audio-h");
+  var h=el("div",null,"mm-film-h");
+  h.appendChild(el("span",s.slice(0,i).trim(),"mm-film-k"));
+  h.appendChild(el("span",s.slice(i+1).trim(),"mm-film-t"));
+  return h;
+}
 function mmPlayer(m,label){
   /* no media row at all: show nothing. Most lessons have no film, and an empty
      «غادي يوصلك قريباً» on every one of them reads as a broken page, not a plan. */
@@ -151,7 +165,7 @@ function mmPlayer(m,label){
     var dl=el("a","تحميل الكراسة (PDF)","mm-dl-b");dl.href=m.url;dl.target="_blank";dl.rel="noopener";dl.setAttribute("download","");
     box.appendChild(dl);return box;
   }
-  box.appendChild(el("span",label||"","mm-audio-h"));
+  box.appendChild(mmFilmHead(label));
   if(m.kind==="audio"){
     var au=el("audio");au.controls=true;au.preload="metadata";au.src=m.url;
     au.setAttribute("controlslist","nodownload");au.disablePictureInPicture=true;
