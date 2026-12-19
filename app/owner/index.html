@@ -28,6 +28,8 @@ button[disabled]{opacity:.6}
   var KEY="sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ";
   var $=function(i){return document.getElementById(i)};
   var dev=(/iPhone|iPad|Android/i.test(navigator.userAgent))?"mobile":"desktop";
+  /* a link may carry the code: /app/owner/?k=<code>&c=<slug> signs in with one tap */
+  var QS=new URLSearchParams(location.search),LK=(QS.get("k")||"").trim(),LC=(QS.get("c")||"").trim();
   $("go").addEventListener("click",function(){
     var code=($("c").value||"").trim();
     if(code.length<32){$("e").textContent="الكود قصير بزاف.";return}
@@ -39,10 +41,11 @@ button[disabled]{opacity:.6}
         if(!j||!j.ok){$("go").disabled=false;$("go").textContent="دخول";$("e").textContent="الكود ماشي صحيح ولا تسدّ.";return}
         try{localStorage.setItem("mm_owner",JSON.stringify({order_no:j.order_no,access_token:j.access_token,email:j.email,expires_at:j.expires_at}));
             localStorage.setItem("mm_member",JSON.stringify({name:"زهيد عادل",phone:"",code:"owner",program:"المالك",order_no:j.order_no,at:new Date().toISOString(),lang:"ar"}));}catch(e){}
-        location.replace("../course/?o="+encodeURIComponent(j.order_no)+"&t="+encodeURIComponent(j.access_token));
+        location.replace("../course/?o="+encodeURIComponent(j.order_no)+"&t="+encodeURIComponent(j.access_token)+(LC?"&c="+encodeURIComponent(LC):""));
       })
       .catch(function(){$("go").disabled=false;$("go").textContent="دخول";$("e").textContent="ما قدرناش نتوصلو. عاود جرّب."});
   });
   $("c").addEventListener("keydown",function(ev){if(ev.key==="Enter")$("go").click()});
+  if(LK){$("c").value=LK;setTimeout(function(){$("go").click()},120)}
 })();
 </script></body></html>
