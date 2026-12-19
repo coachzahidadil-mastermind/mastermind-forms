@@ -1,0 +1,157 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>تأكيد الطلبات | MASTERMIND ACADEMY</title>
+<link rel="icon" type="image/png" href="../logo.png">
+<style>
+:root{--green:#0F3D2E;--ivory:#F6F0DF;--gold:#C6A04A;--card:#fffbf0;--soft:#5b6b60}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--green);font:16px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif;padding:14px}
+.top{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.top img{height:38px}
+h1{font-size:19px;margin:0}
+.sub{color:var(--soft);font-size:13.5px;margin:2px 0 0}
+.card{background:#fff;border:1.5px solid rgba(198,160,74,.55);border-radius:16px;padding:14px;margin:0 0 12px;box-shadow:0 6px 18px rgba(15,61,46,.06)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.no{font-weight:800;direction:ltr;letter-spacing:.04em}
+.amt{font-weight:800;color:#8a6d1f;font-size:18px;white-space:nowrap}
+.who{font-size:14px;color:#31463c}
+.items{font-size:13.5px;color:var(--soft);margin:6px 0 0}
+.proof{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgba(198,160,74,.14);border:1px solid rgba(198,160,74,.5);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--green);font-weight:700;font-size:13.5px}
+.noproof{display:inline-block;margin-top:10px;color:#a33;font-size:13px;font-weight:700}
+button{font:inherit}
+.ok{width:100%;margin-top:12px;background:var(--green);color:var(--ivory);border:0;border-radius:999px;padding:15px;font-weight:800;font-size:16px;cursor:pointer}
+.ok[disabled]{opacity:.6}
+.done{background:#1B5A44;color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;display:inline-block;margin-top:12px}
+.msg{background:#fff;border:1px solid var(--gold);border-radius:12px;padding:12px;font-size:14px;margin:0 0 12px}
+.login{max-width:420px;margin:8vh auto;background:#fff;border-radius:18px;padding:20px;border:1.5px solid var(--gold)}
+.login input{width:100%;border:1px solid #d8cba4;border-radius:12px;padding:12px;font:inherit;direction:ltr}
+.login button{width:100%;margin-top:12px;background:var(--green);color:var(--ivory);border:0;border-radius:999px;padding:13px;font-weight:800}
+.err{color:#a33;font-size:13px;min-height:18px;margin-top:8px}
+.hint{color:var(--soft);font-size:12.5px;margin-top:6px}
+</style></head><body>
+
+<div id="gate" class="login" hidden>
+  <div class="top"><img src="../logo.png" alt=""><h1>تأكيد الطلبات</h1></div>
+  <p class="sub">دخّل كود المدرب مرة وحدة فالجهاز هادا.</p>
+  <input id="code" type="password" inputmode="latin" autocomplete="off" placeholder="كود المدرب">
+  <button id="go">دخول</button>
+  <div class="err" id="gerr"></div>
+</div>
+
+<div id="app" hidden>
+  <div class="top"><img src="../logo.png" alt=""><div><h1>تأكيد الطلبات</h1><p class="sub">الوصل · المبلغ · الطلب · زر واحد كيعطي الوصول</p></div></div>
+  <div id="msg"></div>
+  <div id="list"></div>
+  <p class="hint">التأكيد كيشغّل الـtrigger اللي كيعطي الوصول فالتطبيق وكيصيفط الإشعار للزبون.</p>
+</div>
+
+<script src="session.js"></script>
+<script>
+(function(){
+  var S = window.MMSession, SB = S.cfg.a.url, KEY = S.cfg.a.key;
+  var $ = function(i){ return document.getElementById(i); };
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+  function api(path, opts, tok){
+    opts = opts || {};
+    opts.headers = Object.assign({ apikey: KEY, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, opts.headers || {});
+    return fetch(SB + path, opts).then(function(r){
+      return r.text().then(function(t){
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch(e) {}
+        if (!r.ok) throw new Error((j && (j.message || j.hint || j.error_description)) || ('HTTP ' + r.status));
+        return j;
+      });
+    });
+  }
+  function money(n, cur){ return (n == null ? '' : Number(n).toLocaleString('ar-MA')) + ' ' + (cur || 'درهم'); }
+
+  function render(orders, proofs){
+    var box = $('list');
+    if (!orders.length){ box.innerHTML = '<div class="card">ما كاين حتى طلب كيتسنى التأكيد.</div>'; return; }
+    var byOrder = {};
+    (proofs || []).forEach(function(p){ (byOrder[p.order_id] = byOrder[p.order_id] || []).push(p); });
+    box.innerHTML = orders.map(function(o){
+      var ps = byOrder[o.id] || [];
+      var items = (o.items || []).map(function(l){ return esc(l.name) + ' ×' + esc(l.qty); }).join(' · ');
+      var proof = ps.length
+        ? ps.map(function(p, i){
+            return '<a class="proof" data-path="' + esc(p.file_path) + '" data-i="' + i + '" href="#">🧾 شوف الوصل' +
+                   (p.amount ? ' · ' + esc(money(p.amount, o.currency)) : '') + '</a>';
+          }).join(' ')
+        : '<span class="noproof">ما كاين حتى وصل مرفوع</span>';
+      var when = o.created_at ? new Date(o.created_at).toLocaleString('ar-MA') : '';
+      return '<div class="card" data-id="' + esc(o.id) + '">' +
+        '<div class="row"><span class="no">' + esc(o.order_no) + '</span><span class="amt">' + esc(money(o.agreed_amount, o.currency)) + '</span></div>' +
+        '<div class="who"><b>' + esc(o.client_name) + '</b> · ' + esc(o.phone || '') + '</div>' +
+        (items ? '<div class="items">' + items + '</div>' : '') +
+        '<div class="items">' + esc(when) + '</div>' +
+        '<div>' + proof + '</div>' +
+        '<button class="ok" data-confirm="' + esc(o.id) + '">أكّد وفتح الوصول</button>' +
+        '</div>';
+    }).join('');
+  }
+
+  function load(){
+    $('msg').innerHTML = '';
+    return S.token('a').then(function(t){
+      return api('/rest/v1/orders?select=id,order_no,client_name,phone,agreed_amount,currency,status,created_at,items&status=in.(awaiting_transfer,proof_sent,under_review)&order=created_at.asc&limit=50', {}, t)
+        .then(function(orders){
+          if (!orders.length){ render([], []); return; }
+          var ids = orders.map(function(o){ return o.id; }).join(',');
+          return api('/rest/v1/payment_proofs?select=order_id,file_path,amount,sent_at&order_id=in.(' + ids + ')', {}, t)
+            .then(function(proofs){ render(orders, proofs); });
+        });
+    }).catch(function(e){
+      $('msg').innerHTML = '<div class="msg">ما قدرناش نجيبو الطلبات: ' + esc(e.message) + '</div>';
+    });
+  }
+
+  function signedUrl(path, tok){
+    return api('/storage/v1/object/sign/receipts/' + path.split('/').map(encodeURIComponent).join('/'),
+      { method: 'POST', body: JSON.stringify({ expiresIn: 3600 }) }, tok)
+      .then(function(j){ return SB + j.signedURL; });
+  }
+
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest('.proof');
+    if (a){
+      ev.preventDefault();
+      S.token('a').then(function(t){ return signedUrl(a.getAttribute('data-path'), t); })
+        .then(function(u){ window.open(u, '_blank', 'noopener'); })
+        .catch(function(e){ $('msg').innerHTML = '<div class="msg">ما قدرناش نفتحو الوصل: ' + esc(e.message) + '</div>'; });
+      return;
+    }
+    var b = ev.target.closest('[data-confirm]');
+    if (!b) return;
+    var id = b.getAttribute('data-confirm');
+    if (!window.confirm('تأكيد هاد الطلب وفتح الوصول للزبون؟')) return;
+    b.disabled = true; b.textContent = 'كنأكد…';
+    S.token('a').then(function(t){
+      return api('/rest/v1/orders?id=eq.' + encodeURIComponent(id),
+        { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ status: 'confirmed' }) }, t);
+    }).then(function(rows){
+      if (!rows || !rows.length) throw new Error('ما تبدل حتى شي طلب');
+      $('msg').innerHTML = '<div class="msg">✅ تأكد الطلب، تفتح الوصول، وتصيفط الإشعار.</div>';
+      return load();
+    }).catch(function(e){
+      b.disabled = false; b.textContent = 'أكّد وفتح الوصول';
+      $('msg').innerHTML = '<div class="msg">ما تصدقش التأكيد: ' + esc(e.message) + '</div>';
+    });
+  });
+
+  function start(){
+    if (S.has('a')){ $('gate').hidden = true; $('app').hidden = false; load(); }
+    else { $('gate').hidden = false; $('app').hidden = true; }
+  }
+  $('go').addEventListener('click', function(){
+    var c = ($('code').value || '').trim();
+    if (c.length < 6){ $('gerr').textContent = 'الكود قصير.'; return; }
+    $('go').disabled = true; $('go').textContent = 'كنتحقق…'; $('gerr').textContent = '';
+    S.login(c).then(function(){ start(); })
+      .catch(function(){ $('go').disabled = false; $('go').textContent = 'دخول'; $('gerr').textContent = 'الكود ماشي صحيح.'; });
+  });
+  $('code').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('go').click(); });
+  start();
+})();
+</script>
+</body></html>
