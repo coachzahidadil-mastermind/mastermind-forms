@@ -283,7 +283,7 @@ function paint(){
   }
   var p=d.progress,all=!!d.certificate_ready;
   var top=el("div",null,"panel");
-  top.innerHTML='<p class="pnum">الوحدات المكملة: <b>\u2066'+p.units_passed+' من '+p.units_total+'\u2069</b> · الدروس المكملة: <b>\u2066'+p.lessons_done+' من '+p.lessons_total+'\u2069</b></p><div class="bar"><i style="width:'+(p.units_total?Math.round(p.units_passed*100/p.units_total):0)+'%"></i></div>';
+  top.innerHTML='<p class="pnum">الوحدات المكملة: <b><span dir="ltr">'+p.units_passed+'</span> من <span dir="ltr">'+p.units_total+'</span></b> · الدروس المكملة: <b><span dir="ltr">'+p.lessons_done+'</span> من <span dir="ltr">'+p.lessons_total+'</span></b></p><div class="bar"><i style="width:'+(p.units_total?Math.round(p.units_passed*100/p.units_total):0)+'%"></i></div>';
   var nxt=null;
   d.units.forEach(function(u){ if(nxt||u.locked)return; u.lessons.forEach(function(l){ if(!nxt&&!l.done)nxt={u:u,l:l} }) });
   if(nxt&&!all){var rb=el("button","كمل منين وقفتي: "+nxt.l.title,"btn");rb.style.marginTop="10px";rb.onclick=function(){location.hash="l="+nxt.l.id};top.appendChild(rb)}
