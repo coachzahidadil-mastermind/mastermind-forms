@@ -333,10 +333,11 @@ function paint(){
   var fin=d.final||{};
   var unitsAll=(d.units.length&&d.units.every(function(u){return u.passed})&&d.units.length>=(Number(d.units_expected)||0))||!!d.preview;
   if(fin.exists&&unitsAll&&!fin.passed){
+    var totF=Number(fin.total||12), needF=Math.max(1,Math.ceil(totF*0.8));
     var fc=el("div",null,"card pass");
     fc.appendChild(el("span","الخطوة الأخيرة","tag ok"));
     fc.appendChild(el("h3","اختبار الإتقان النهائي"));
-    fc.appendChild(el("p","اثنا عشر سؤالاً تغطي المنهج كله. النجاح: عشرة أجوبة صحيحة على الأقل، وأجوبة الأسئلة القانونية كلها صحيحة."));
+    fc.appendChild(el("p","أسئلة تغطي المنهج كله. النجاح: "+needF+" أجوبة صحيحة على الأقل من "+totF+"، وأجوبة الأسئلة القانونية كلها صحيحة."));
     var fb=el("button","ابدأ اختبار الإتقان النهائي","btn");fb.onclick=function(){location.hash="f=1"};fc.appendChild(fb);
     BOX.appendChild(fc);
   }
@@ -487,7 +488,7 @@ function openFinal(){
     BOX.innerHTML="";
     var back=el("button","‹ رجوع للدورة","back");back.onclick=function(){location.hash=""};BOX.appendChild(back);
     if(!j.ok||!j.questions||!j.questions.length){var m=el("div",null,"msg");m.appendChild(el("b","ما كاين حتى اختبار نهائي"));m.appendChild(el("p","هاد الاختبار مازال ما تحملش."));BOX.appendChild(m);return}
-    var n=j.questions.length,need=10;
+    var n=j.questions.length,need=Math.max(1,Math.ceil(n*0.8));
     var c=el("div",null,"card");
     c.appendChild(el("span","اختبار الإتقان النهائي","tag"));
     c.appendChild(el("h3",j.course&&j.course.title?j.course.title:""));
