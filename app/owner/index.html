@@ -32,7 +32,7 @@ button[disabled]{opacity:.6}
   var QS=new URLSearchParams(location.search),LK=(QS.get("k")||"").trim(),LC=(QS.get("c")||"").trim();
   $("go").addEventListener("click",function(){
     var code=($("c").value||"").trim();
-    if(code.length<32){$("e").textContent="الكود قصير بزاف.";return}
+    if(code.length<32){$("e").textContent="هاد الكود ماشي صالح: الأكواد القديمة القصيرة ما بقاتش كتخدم. الكود الجديد كيجي فرابط — اطلب رابط دخول جديد.";return}
     $("go").disabled=true;$("go").textContent="كنتحقق…";$("e").textContent="";
     fetch(SB+"/rest/v1/rpc/owner_redeem",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},
       body:JSON.stringify({p_code:code,p_device:dev,p_ua:navigator.userAgent.slice(0,200)})})
