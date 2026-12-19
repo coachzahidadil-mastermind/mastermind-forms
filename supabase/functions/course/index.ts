@@ -161,6 +161,14 @@ Deno.serve(async (req) => {
   const { data: passes } = preview ? { data: [] as any[] } : await supa.from("course_passes").select("unit_id, score, total").eq("order_id", order.id);
   // films and recordings: signed links valid for twelve hours, minted per request
   const unitIds = (units || []).map((x: any) => x.id);
+  // a course with no unit check has nothing to pass, so the sequential lock would shut every
+  // unit after the first for good: when there is no question anywhere, do not lock
+  const { data: anyQ } = await supa
+    .from("course_questions")
+    .select("id")
+    .in("unit_id", unitIds.length ? unitIds : ["00000000-0000-0000-0000-000000000000"])
+    .limit(1);
+  const noChecks = !(anyQ && anyQ.length);
   const lessonIds = (lessons || []).map((x: any) => x.id);
   const { data: mediaRows } = await supa
     .from("course_media")
@@ -330,7 +338,7 @@ Deno.serve(async (req) => {
     const unit = (units || []).find((x: any) => x.id === askUnit);
     if (!unit) return json({ error: "not_found" }, 404);
     const prev = (units || []).find((x: any) => x.idx === unit.idx - 1);
-    const unlocked = preview || unit.idx === 1 || !prev || passMap.has(prev.id) || passMap.has(unit.id);
+    const unlocked = preview || noChecks || unit.idx === 1 || !prev || passMap.has(prev.id) || passMap.has(unit.id);
     if (!unlocked) return json({ error: "locked" }, 403);
     const { data: qs } = await supa
       .from("course_questions")
@@ -379,7 +387,7 @@ Deno.serve(async (req) => {
     // the unit must be unlocked
     const idx = unit.idx;
     const prev = (units || []).find((x: any) => x.idx === idx - 1);
-    const unlocked = preview || idx === 1 || !prev || passMap.has(prev.id) || passMap.has(unit.id);
+    const unlocked = preview || noChecks || idx === 1 || !prev || passMap.has(prev.id) || passMap.has(unit.id);
     if (!unlocked) return json({ error: "locked" }, 403);
     const inUnit = (lessons || []).filter((x: any) => x.unit_id === unit.id).sort((a: any, b: any) => a.idx - b.idx);
     const at = inUnit.findIndex((x: any) => x.id === lesson.id);
@@ -398,7 +406,7 @@ Deno.serve(async (req) => {
   const structure = (units || []).map((un: any) => {
     const ls = (lessons || []).filter((x: any) => x.unit_id === un.id).sort((a: any, b: any) => a.idx - b.idx);
     const prev = (units || []).find((x: any) => x.idx === un.idx - 1);
-    const unlocked = preview || un.idx === 1 || !prev || passMap.has(prev.id) || passMap.has(un.id);
+    const unlocked = preview || noChecks || un.idx === 1 || !prev || passMap.has(prev.id) || passMap.has(un.id);
     const p: any = passMap.get(un.id);
     return {
       id: un.id,
