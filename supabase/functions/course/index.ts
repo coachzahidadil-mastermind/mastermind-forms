@@ -119,9 +119,15 @@ Deno.serve(async (req) => {
       }
     }
   }
+  // the owner's own order counts as the owner too, so the admin page works from his link alone
+  let ownerOrder = false;
+  if (!ownerEmail && o && t) {
+    const { data: oo } = await supa.from("orders").select("order_no, status").eq("order_no", o).eq("access_token", t).maybeSingle();
+    if (oo && oo.status === "confirmed" && oo.order_no === "OWNER-ZAHID") ownerOrder = true;
+  }
   // ---------- the admin view: every training with its flags and how many learners own it ----------
   if (u.searchParams.get("admin")) {
-    if (!ownerEmail) return json({ error: "forbidden" }, 403);
+    if (!ownerEmail && !ownerOrder) return json({ error: "forbidden" }, 403);
     const { data: cs } = await supa.from("courses")
       .select("slug, title, program, price, is_active, is_available, units_expected, library_item_id")
       .order("slug");
@@ -147,7 +153,7 @@ Deno.serve(async (req) => {
   // ---------- publish, hide or park one training (owner only) ----------
   if (u.searchParams.get("course_state")) {
     if (req.method !== "POST") return json({ error: "post" }, 405);
-    if (!ownerEmail) return json({ error: "forbidden" }, 403);
+    if (!ownerEmail && !ownerOrder) return json({ error: "forbidden" }, 403);
     const slug = (u.searchParams.get("course_state") || "").trim();
     const body = await req.json().catch(() => ({}));
     const patch: Record<string, boolean> = {};
