@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F3D2E">
+<title>التداريب — الإدارة</title>
+<style>
+:root{--g:#0F3D2E;--g2:#1B5A44;--gold:#C9A24B;--bg:#F6F0E0;--card:#FFFBF0;--ink:#1B2A24;--mut:#5E6B63;--line:#E3D8BA}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.8;padding-bottom:40px;min-height:100vh}
+header{background:var(--g);color:#fff;padding:20px 18px 26px;border-bottom:4px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:14px;border:2px solid var(--gold);background:#fff;object-fit:contain;padding:3px;flex:none}
+h1{font-size:20px;margin:0;font-weight:700}
+header small{display:block;color:#E8DFC4;font-size:13px}
+main{padding:16px 14px;max-width:620px;margin:0 auto}
+.tot{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tot span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--mut)}
+.tot b{color:var(--g)}
+.grp{margin:16px 0 6px}
+.grp>h2{font-size:12px;font-weight:800;letter-spacing:.05em;color:#8A6D22;margin:0 2px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:0 0 10px}
+.card .top{display:flex;align-items:flex-start;gap:10px}
+.card .t{flex:1;min-width:0}
+.card .n{display:block;font-size:15px;font-weight:800;color:var(--g);line-height:1.5}
+.card .l{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.bg{font-size:11px;font-weight:800;border-radius:999px;padding:4px 9px;white-space:nowrap;border:1px solid transparent;flex:none}
+.bg.on{background:var(--g);color:#fff}
+.bg.off{background:#F1EBDC;color:#8A6D22;border-color:#E3D8BA}
+.bg.draft{background:#fff;color:#8A6D22;border-color:var(--gold)}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin:9px 0 0}
+.meta b{color:var(--g)}
+.acts{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.acts button{font:inherit;font-size:13px;font-weight:700;border-radius:11px;padding:9px 12px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--g);width:auto;margin:0}
+.acts button.pri{background:var(--g);color:#fff;border-color:var(--g)}
+.acts button.warn{background:#fff;color:#B3261E;border-color:#E8C9C5}
+.acts button:disabled{opacity:.5}
+.msg{padding:14px;border:1px dashed rgba(201,162,75,.7);border-radius:14px;color:var(--mut);font-size:13.5px;background:rgba(201,162,75,.06)}
+.foot{font-size:12px;color:var(--mut);text-align:center;margin-top:18px}
+a.back{color:#8A6D22;text-decoration:none;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img class="logo" src="../logo.png" alt="">
+    <div><h1>التداريب</h1><small>الإدارة · كل تكوين وحالته</small></div>
+  </div>
+</header>
+<main>
+  <div class="tot" id="tot"></div>
+  <div id="box"><div class="msg">كنحمّلو…</div></div>
+  <p class="foot"><a class="back" href="../index.html">رجوع للإدارة</a></p>
+</main>
+<script src="../session.js"></script>
+<script>
+var FN="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/course";
+var BOX=document.getElementById("box"),TOT=document.getElementById("tot");
+function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function at(){try{var s=JSON.parse(localStorage.getItem("mm_user")||"null");if(s&&s.at&&(!s.exp||Date.now()<s.exp-60000))return s.at;}catch(e){}return ""}
+function own(){try{var o=JSON.parse(localStorage.getItem("mm_owner")||"null");if(o&&o.order_no&&o.access_token)return o;}catch(e){}return null}
+var AT="";
+function token(){return AT||at()||null}
+/* the admin panel's own session (the admin code) works too: it is on the owner list */
+function authToken(){
+  return new Promise(function(res){
+    var t=at(); if(t)return res(t);
+    try{ if(window.MMSession&&MMSession.has("a")){MMSession.token("a").then(function(x){res(x||"")}).catch(function(){res("")});return} }catch(e){}
+    res("");
+  });
+}
+function qs(extra){
+  var u=FN+"?admin=1"+(extra||"");
+  var o=own();
+  if(!token()&&o)u+="&o="+encodeURIComponent(o.order_no)+"&t="+encodeURIComponent(o.access_token);
+  return u;
+}
+function hdr(){
+  var h={"Content-Type":"application/json"},t=token();
+  if(t)h.Authorization="Bearer "+t;
+  return h;
+}
+function pathOf(title){var t=String(title||""),i=t.indexOf("—");return i>0?t.slice(0,i).trim():t.trim()}
+function levelOf(title){var t=String(title||""),i=t.indexOf("—");return i>0?t.slice(i+1).trim():"المستوى الوحيد"}
+function stateOf(it){return !it.active?"hidden":(it.available?"published":"draft")}
+function label(s){return s==="published"?"منشور":s==="hidden"?"مخفي":"قيد الإعداد"}
+function money(p){return p===null?"بلا ثمن":(p===0?"مجاني":p+" درهم")}
+function render(items){
+  BOX.innerHTML="";
+  var pub=items.filter(function(x){return stateOf(x)==="published"}).length;
+  var hid=items.filter(function(x){return stateOf(x)==="hidden"}).length;
+  var drf=items.filter(function(x){return stateOf(x)==="draft"}).length;
+  var lrn=items.reduce(function(a,x){return a+x.owners},0);
+  TOT.innerHTML="";
+  TOT.appendChild(el("span","")).innerHTML="<b>"+items.length+"</b> تكوين";
+  TOT.appendChild(el("span","")).innerHTML="<b>"+pub+"</b> منشور";
+  TOT.appendChild(el("span","")).innerHTML="<b>"+drf+"</b> قيد الإعداد";
+  TOT.appendChild(el("span","")).innerHTML="<b>"+hid+"</b> مخفي";
+  var order=[],by={};
+  items.forEach(function(it){var p=pathOf(it.title);if(!by[p]){by[p]=[];order.push(p)}by[p].push(it)});
+  order.forEach(function(p){
+    var g=el("div",null,"grp");g.appendChild(el("h2",p));
+    by[p].forEach(function(it){
+      var st=stateOf(it);
+      var c=el("div",null,"card");
+      var top=el("div",null,"top");
+      var t=el("div",null,"t");
+      t.appendChild(el("span",it.title,"n"));
+      t.appendChild(el("span",levelOf(it.title),"l"));
+      top.appendChild(t);
+      top.appendChild(el("span",label(st),"bg "+(st==="published"?"on":st==="draft"?"draft":"off")));
+      c.appendChild(top);
+      var m=el("div",null,"meta");
+      m.innerHTML="<span>الثمن: <b>"+money(it.price)+"</b></span><span>المالكون: <b>"+it.owners+"</b></span><span>الوحدات: <b>"+it.units_expected+"</b></span>";
+      c.appendChild(m);
+      var a=el("div",null,"acts");
+      var open=el("button","افتح كمالك","pri");
+      open.onclick=function(){var o=own();var u="../course/?c="+encodeURIComponent(it.slug);if(o)u+="&o="+encodeURIComponent(o.order_no)+"&t="+encodeURIComponent(o.access_token);location.href=u};
+      a.appendChild(open);
+      if(st!=="published"){var b1=el("button","انشر");b1.onclick=function(){set(it.slug,{active:true,available:true},b1)};a.appendChild(b1)}
+      if(st!=="draft"){var b2=el("button","قيد الإعداد");b2.onclick=function(){set(it.slug,{active:true,available:false},b2)};a.appendChild(b2)}
+      if(st!=="hidden"){var b3=el("button","أخفِ","warn");b3.onclick=function(){set(it.slug,{active:false},b3)};a.appendChild(b3)}
+      c.appendChild(a);
+      g.appendChild(c);
+    });
+    BOX.appendChild(g);
+  });
+}
+function load(){
+  authToken().then(function(t){AT=t;return fetch(qs(),{headers:hdr(),cache:"no-store"})}).then(function(r){
+    if(r.status===403){BOX.innerHTML='<div class="msg">هاد الصفحة للمالك. سجّل الدخول بحساب المالك ولا بالكود.</div>';return null}
+    return r.json()
+  }).then(function(j){if(!j)return;if(!j.items){BOX.innerHTML='<div class="msg">ما قدرناش نجيبو اللائحة.</div>';return}render(j.items)})
+  .catch(function(){BOX.innerHTML='<div class="msg">ما قدرناش نتوصلو. تحقق من الاتصال.</div>'});
+}
+function set(slug,patch,btn){
+  btn.disabled=true;var old=btn.textContent;btn.textContent="…";
+  var u=FN+"?course_state="+encodeURIComponent(slug);
+  var o=own();
+  if(!token()&&o)u+="&o="+encodeURIComponent(o.order_no)+"&t="+encodeURIComponent(o.access_token);
+  fetch(u,{method:"POST",headers:hdr(),body:JSON.stringify(patch)}).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok){btn.disabled=false;btn.textContent=old;alert("ما تدارش التغيير");return}
+    load();
+  }).catch(function(){btn.disabled=false;btn.textContent=old;alert("ما قدرناش نتوصلو")});
+}
+load();
+</script>
+</body></html>

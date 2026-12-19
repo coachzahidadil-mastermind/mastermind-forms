@@ -119,6 +119,74 @@ Deno.serve(async (req) => {
       }
     }
   }
+  // ---------- the admin view: every training with its flags and how many learners own it ----------
+  if (u.searchParams.get("admin")) {
+    if (!ownerEmail) return json({ error: "forbidden" }, 403);
+    const { data: cs } = await supa.from("courses")
+      .select("slug, title, program, price, is_active, is_available, units_expected, library_item_id")
+      .order("slug");
+    const { data: ow } = await supa.from("orders").select("id").eq("order_no", "OWNER-ZAHID").maybeSingle();
+    const { data: gr } = await supa.from("library_grants").select("item_id, order_id");
+    const counts = new Map<string, number>();
+    for (const g of gr || []) {
+      if (ow && g.order_id === ow.id) continue; // the owner's own order is not a learner
+      counts.set(g.item_id, (counts.get(g.item_id) || 0) + 1);
+    }
+    return json({
+      ok: true,
+      items: (cs || []).map((c: any) => ({
+        slug: c.slug, title: c.title,
+        price: c.price === null ? null : Number(c.price),
+        active: !!c.is_active,
+        available: c.is_available !== false,
+        units_expected: Number(c.units_expected || 0),
+        owners: counts.get(c.library_item_id) || 0,
+      })),
+    }, 200, "no-store");
+  }
+  // ---------- publish, hide or park one training (owner only) ----------
+  if (u.searchParams.get("course_state")) {
+    if (req.method !== "POST") return json({ error: "post" }, 405);
+    if (!ownerEmail) return json({ error: "forbidden" }, 403);
+    const slug = (u.searchParams.get("course_state") || "").trim();
+    const body = await req.json().catch(() => ({}));
+    const patch: Record<string, boolean> = {};
+    if (typeof body.active === "boolean") patch.is_active = body.active;
+    if (typeof body.available === "boolean") patch.is_available = body.available;
+    if (!slug || !Object.keys(patch).length) return json({ error: "bad" }, 400);
+    const { data: up, error } = await supa.from("courses").update(patch).eq("slug", slug).select("slug, is_active, is_available");
+    if (error) return json({ error: "server" }, 500);
+    return json({ ok: true, course: up && up[0] }, 200, "no-store");
+  }
+
+  // ---------- the trainings list: every active course, with this visitor's own state ----------
+  if (u.searchParams.get("list")) {
+    const isOwner = !!ownerEmail;
+    const owns = new Set<string>();
+    let hasOrder = false;
+    if (!isOwner && o && t) {
+      const { data: od } = await supa.from("orders").select("id, status").eq("order_no", o).eq("access_token", t).maybeSingle();
+      if (od && od.status === "confirmed") {
+        hasOrder = true;
+        const { data: gs } = await supa.from("library_grants").select("item_id").eq("order_id", od.id);
+        for (const g of gs || []) if (g.item_id) owns.add(g.item_id);
+      }
+    }
+    const { data: cs } = await supa.from("courses")
+      .select("slug, title, program, price, is_available, units_expected, library_item_id")
+      .eq("is_active", true)
+      .order("slug");
+    const items = (cs || []).map((c: any) => {
+      const owned = isOwner || (hasOrder && !!c.library_item_id && owns.has(c.library_item_id));
+      const free = c.price !== null && Number(c.price) === 0;
+      const soon = c.is_available === false;
+      const state = owned ? "open" : soon ? "soon" : free ? "free" : "locked";
+      return { slug: c.slug, title: c.title, program: c.program, state, units_expected: Number(c.units_expected || 0) };
+    });
+    return json({ ok: true, owner: isOwner, signed_in: hasOrder, items }, 200,
+      (isOwner || hasOrder) ? "no-store" : "public, max-age=30, s-maxage=120");
+  }
+
   // ---------- a free course (price 0): open to anyone, read-only, no order needed ----------
   let freeOpen = false;
   if (!preview && !ownerEmail && !o && !t && cslug) {
