@@ -124,7 +124,13 @@ button{font:inherit}
     var b = ev.target.closest('[data-confirm]');
     if (!b) return;
     var id = b.getAttribute('data-confirm');
-    if (!window.confirm('تأكيد هاد الطلب وفتح الوصول للزبون؟')) return;
+    // two-step guard: a native confirm() blocks the page (and automation); a second tap is enough
+    if (b.getAttribute('data-armed') !== '1'){
+      b.setAttribute('data-armed','1'); b.textContent = 'متأكد؟ عاود اضغط';
+      setTimeout(function(){ if (b.getAttribute('data-armed')==='1'){ b.removeAttribute('data-armed'); b.textContent = 'أكّد وفتح الوصول'; } }, 5000);
+      return;
+    }
+    b.removeAttribute('data-armed');
     b.disabled = true; b.textContent = 'كنأكد…';
     S.token('a').then(function(t){
       return api('/rest/v1/orders?id=eq.' + encodeURIComponent(id),
