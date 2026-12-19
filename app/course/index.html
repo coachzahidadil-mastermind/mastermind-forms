@@ -476,19 +476,16 @@ function openQuiz(unitId){
           });
           BOX.appendChild(modelBox);
           var tail=el("div",null,"panel");
-          tail.appendChild(el("p","شحال من جواب ديالك طابق الجواب النموذجي؟","res"));
-          var sel=document.createElement("select");
-          for(var k=0;k<=j.questions.length;k++){var o=document.createElement("option");o.value=String(k);o.textContent=k+" من "+j.questions.length;sel.appendChild(o)}
-          sel.value="0";tail.appendChild(sel);
+          tail.appendChild(el("p","التصحيح يتم في الخادم: كل جواب كيتقارن مع الجواب النموذجي، وما كاين حتى تقدير شخصي.","res"));
           var fin=el("button","سلّم الوحدة","btn");fin.style.marginInlineStart="8px";
           fin.onclick=function(){
             var ans=areas.map(function(a){return a.value.trim()});
             var short=ans.filter(function(a){return a.length<25}).length;
             if(short){alert("خاص كل جواب يكون 25 حرف على الأقل. باقي "+short+" جواب.");return}
             fin.disabled=true;fin.textContent="...";
-            F(qs("&unit="+encodeURIComponent(unitId)),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:ans,matched:Number(sel.value)})})
+            F(qs("&unit="+encodeURIComponent(unitId)),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:ans})})
               .then(function(r){return r.json()}).then(function(h){
-                var res=el("p",h.passed?"نجحت ✓ الوحدة اللي بعدها تحلّت":"ما وصلتيش لـ"+need+" من "+nQ+". الأجوبة النموذجية فوق، عدّل جوابك وصيفط من جديد وقتما بغيتي.","res");
+                var res=el("p",(h.passed?"نجحت ✓ الوحدة اللي بعدها تحلّت":"ما وصلتيش لـ"+need+" من "+nQ+". الأجوبة النموذجية فوق، عدّل جوابك وصيفط من جديد وقتما بغيتي.")+(h.error==="score_mismatch"?" (الخادم حسب "+h.computed+")":(typeof h.matched==="number"?" · تصحيح الخادم: "+h.matched+" من "+h.total:"")),"res");
                 res.style.color=h.passed?"#1B5A44":"#B3271E";
                 [].forEach.call(tail.querySelectorAll('.res'),function(e){e.remove()});if(tail.firstChild)tail.insertBefore(res,tail.firstChild);else tail.appendChild(res);
                 if(h.passed){fin.textContent="تم";fin.disabled=true;var bk=el("button","رجوع للدورة ›","btn");bk.onclick=function(){location.reload()};tail.appendChild(bk)}
@@ -548,22 +545,16 @@ function openFinal(){
           BOX.appendChild(mb);
           var tail=el("div",null,"panel");
           tail.appendChild(el("p","شحال من جواب ديالك طابق مفتاح التصحيح؟","res"));
-          var sel=document.createElement("select");
-          for(var k=0;k<=n;k++){var o=document.createElement("option");o.value=String(k);o.textContent=k+" من "+n;sel.appendChild(o)}
-          sel.value="0";tail.appendChild(sel);
-          var lab=document.createElement("label");lab.style.display="block";lab.style.marginTop="10px";
-          var cb=document.createElement("input");cb.type="checkbox";cb.style.marginInlineEnd="6px";
-          lab.appendChild(cb);lab.appendChild(document.createTextNode("أجوبة الأسئلة القانونية كلها صحيحة"));
-          tail.appendChild(lab);
+          tail.appendChild(el("p","التصحيح يتم في الخادم: كل جواب كيتقارن مع الجواب النموذجي، والأسئلة القانونية خاصها تكون كلها صحيحة.","res"));
           var fin=el("button","سلّم الاختبار النهائي","btn");fin.style.marginTop="10px";
           fin.onclick=function(){
             var ans=areas.map(function(a){return a.value.trim()});
             var short=ans.filter(function(a){return a.length<25}).length;
             if(short){alert("خاص كل جواب يكون 25 حرف على الأقل. باقي "+short+" جواب.");return}
             fin.disabled=true;fin.textContent="...";
-            F(qs("&final=1"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:ans,matched:Number(sel.value),legal_ok:!!cb.checked})})
+            F(qs("&final=1"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:ans})})
               .then(function(r){return r.json()}).then(function(h){
-                var res=el("p",h.passed?"نجحت ✓ الشهادة ديالك جاهزة":"ما نجحتيش. خاصك "+need+" من "+n+" وأجوبة قانونية صحيحة كاملة. مفتاح التصحيح فوق، عدّل جوابك وصيفط من جديد.","res");
+                var res=el("p",(h.passed?"نجحت ✓ الشهادة ديالك جاهزة":"ما نجحتيش. خاصك "+need+" من "+n+" وأجوبة قانونية صحيحة كاملة. مفتاح التصحيح فوق، عدّل جوابك وصيفط من جديد.")+(h.error==="score_mismatch"?" (الخادم حسب "+h.computed+")":(typeof h.matched==="number"?" · تصحيح الخادم: "+h.matched+" من "+h.total:"")),"res");
                 res.style.color=h.passed?"#1B5A44":"#B3271E";
                 [].forEach.call(tail.querySelectorAll('.res'),function(e){e.remove()});if(tail.firstChild)tail.insertBefore(res,tail.firstChild);else tail.appendChild(res);
                 if(h.passed){fin.textContent="تم";fin.disabled=true;var bk=el("button","رجوع للدورة ›","btn");bk.onclick=function(){location.reload()};tail.appendChild(bk)}

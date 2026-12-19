@@ -55,6 +55,38 @@ async function signMany(paths: string[], seed: Map<string, string> = new Map()) 
   return out;
 }
 
+
+// ---------- server-side grading ----------
+// The browser never decides a score: every written answer is compared here with the model
+// answer stored with the question. A request that claims a different count is refused.
+const ANSWER_PASS = 0.5; // share of the model answer's content words the learner must carry
+const AR_MARKS = /[\u064B-\u0652\u0670\u0640]/g;
+const AR_STOP = new Set(("من في على عن الى الي التي الذي هذا هذه ما لا ان هو هي كان مع كل بعد قبل حتى او ثم به بها له لها ولا وما كما حين عند بين حيث ايضا قد لم لن اذا هناك لكن يا اي ايها كذلك ذلك تلك هؤلاء هم انت انتي انا نحن كانت يكون تكون سوف كما مثل غير بين").split(" "));
+function normAr(s: string) {
+  return String(s || "")
+    .replace(AR_MARKS, "")
+    .replace(/[\u0623\u0625\u0622]/g, "\u0627")
+    .replace(/\u0649/g, "\u064A")
+    .replace(/\u0629/g, "\u0647")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+function contentTokens(s: string): string[] {
+  return normAr(s).split(" ").filter((w) => w.length > 2 && !AR_STOP.has(w));
+}
+// how much of the model answer's content the learner's answer carries
+function gradeAnswer(answer: string, model: string): number {
+  const tm = contentTokens(model);
+  if (!tm.length) return 1;
+  const ta = new Set(contentTokens(answer));
+  let hit = 0;
+  for (const w of tm) if (ta.has(w)) hit++;
+  return hit / tm.length;
+}
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
 async function pvSig(exp: string) {
   const key = await crypto.subtle.importKey(
     "raw", new TextEncoder().encode(Deno.env.get("PREVIEW_SECRET") || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!),
@@ -401,12 +433,16 @@ Deno.serve(async (req) => {
       if (answers.length !== finalTotal || answers.some((a) => a.length < 25))
         return json({ error: "answers_incomplete", need: finalTotal, min_chars: 25 }, 400);
       const revealed = (finalQs || []).map((q: any) => ({ idx: q.idx, prompt: q.prompt, answer: q.answer_text, must_pass: q.must_pass }));
-      const matched = typeof body.matched === "number" ? Math.max(0, Math.min(finalTotal, Math.round(body.matched))) : null;
-      const legalOk = body.legal_ok === true;
+      // graded here, from the model answers: the browser's count and its legal tick are only claims
+      const per = (finalQs || []).map((q: any, i: number) => gradeAnswer(answers[i], q.answer_text));
+      const matched = per.filter((s: number) => s >= ANSWER_PASS).length;
+      const legalOk = (finalQs || []).every((q: any, i: number) => !q.must_pass || per[i] >= ANSWER_PASS);
+      const claimed = typeof body.matched === "number" ? Math.max(0, Math.min(finalTotal, Math.round(body.matched))) : null;
+      if ((claimed !== null && claimed !== matched) || (typeof body.legal_ok === "boolean" && body.legal_ok !== legalOk))
+        return json({ error: "score_mismatch", computed: matched, claimed, legal_ok: legalOk, total: finalTotal, per: per.map(round2) }, 409);
       await supa.from("course_attempts").insert({
         order_id: order.id, unit_id: null, answers, matched, of: finalTotal,
       }).then(() => {}, () => {});
-      if (matched === null) return json({ ok: true, revealed, total: finalTotal, matched: null, passed: false, need_review: true });
       const need = Math.ceil(finalTotal * 10 / 12);
       const passed = matched >= need && legalOk;
       if (passed) {
@@ -462,12 +498,16 @@ Deno.serve(async (req) => {
     if (answers.length !== total || answers.some((a) => a.length < 25))
       return json({ error: "answers_incomplete", need: total, min_chars: 25 }, 400);
 
-    const matched = typeof body.matched === "number" ? Math.max(0, Math.min(total, Math.round(body.matched))) : null;
+    // the score is the server's own; a claim that disagrees with it is refused
+    const per = qs.map((q: any, i: number) => gradeAnswer(answers[i], q.answer_text));
+    const matched = per.filter((s: number) => s >= ANSWER_PASS).length;
+    const claimed = typeof body.matched === "number" ? Math.max(0, Math.min(total, Math.round(body.matched))) : null;
+    if (claimed !== null && claimed !== matched)
+      return json({ error: "score_mismatch", computed: matched, claimed, total, per: per.map(round2) }, 409);
     const revealed = qs.map((q: any) => ({ idx: q.idx, prompt: q.prompt, answer: q.answer_text }));
     await supa.from("course_attempts").insert({
       order_id: order.id, unit_id: unitId, answers, matched, of: total,
     });
-    if (matched === null) return json({ ok: true, revealed, total, matched: null, passed: false, need_review: true });
 
     const passed = matched >= Math.ceil(total * 0.8);
     if (passed) {
