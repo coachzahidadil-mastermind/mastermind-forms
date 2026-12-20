@@ -932,13 +932,15 @@ var P=[
 ["كيف نفهم التغيير؟","دروس رقمية فالتطبيق + جلسة ختامية","الوعي، إعادة البناء، ثم التحول: خريطة لفهم التغيير قبل بدئه."],["الذكاء المالي","ثماني جلسات فيديو + كراسة التمارين","من وعي المال إلى خطة تسعين يوماً، فالتوقيت اللي كيناسبك."],
 
 ["التسويق الشبكي: من الصفر إلى الاحتراف","قيد الإعداد","منهج تسع وحدات داخل التطبيق: تسعة اختبارات واختبار إتقان نهائي."],
-["التسويق الرقمي: من الصفر إلى العميل","قيد الإعداد","منهج تسع وحدات داخل التطبيق: تسعة اختبارات واختبار إتقان نهائي."]
+["التسويق الرقمي: من الصفر إلى العميل","قيد الإعداد","منهج تسع وحدات داخل التطبيق: تسعة اختبارات واختبار إتقان نهائي."],
+["مسار تعلّم التداول — المستوى 1: الأساسيات","مجاني · دروس فيديو فالتطبيق + اختبار من 12 سؤال","المستوى الأول من مسار التداول: السوق كبنية، الأوامر والرافعة والتصفية، قراءة السعر."]
 ];
 var Q=["ما الفكرة التي تكررها لنفسك كل يوم، ومن علّمك إياها؟","ماذا كنت ستفعل لو لم تخف من حكم الآخرين؟","ما الشيء الذي تؤجله منذ شهور، وما الثمن الحقيقي للتأجيل؟","متى شعرت آخر مرة أنك أنت بحق؟","ما العادة الصغيرة التي لو داومت عليها 90 يوماً ستغيّر مسارك؟","ما الذي تحتاج أن تسامح نفسك عليه اليوم؟"];
 var $=function(i){return document.getElementById(i)};
 var B="/";
-var S2=["paradigm.html","pro.html#selflove","Soutien.html","zawaj.html","pro.html#parenting","ruqiah.html","Network.html","","",""];
-var BN=["paradigm","selflove","soutien","zawaj","parenting","ruqiah","network","change","",""];
+var S2=["paradigm.html","pro.html#selflove","Soutien.html","zawaj.html","pro.html#parenting","ruqiah.html","Network.html","","","","",""];
+var BN=["paradigm","selflove","soutien","zawaj","parenting","ruqiah","network","change","","","",""];
+var FREE_PROGS=["مسار تعلّم التداول — المستوى 1: الأساسيات"];
 var POPT='<option value="">اختر البرنامج</option>'+P.map(function(x){return '<option>'+x[0]+'</option>'}).join("");
 function renderP(){$("plist").innerHTML=P.map(function(x,i){return '<details class="card"><summary>'+x[0]+'</summary>'+(BN[i]?'<img class="pb" loading="lazy" src="banner-'+BN[i]+'.jpg" alt="'+x[0]+'">':'')+'<span class="meta">'+x[1]+'</span><p>'+x[2]+'</p><div class="row"><span class="soonx" style="font-weight:800;color:#8A6D1F">غير متوفر الآن</span>'+(S2[i]?'<a class="btn alt" href="'+B+S2[i]+'" target="_blank" rel="noopener">الاستمارة التفصيلية</a>':'')+'</div></details>'}).join("")}
 renderP();
@@ -975,7 +977,7 @@ if(s.status!=="free_booked"&&s.agreed_amount!=null&&s.status!=="confirmed"){rpc(
 $("bkt").textContent=l.length?l.join("\n"):"ستصلك معلومات الحساب من المدرب في واتساب.";$("bk").style.display="block"})}else $("bk").style.display="none"
 }).catch(function(){say("خطأ في الاتصال")})}
 $("pr").onclick=function(){if($("hp").value)return;if(!$("pck").checked){say("يجب الموافقة على الخصوصية وشروط الاستخدام");return}if(Date.now()-(window.LAST||0)<20000){say("انتظر قليلاً ثم أعد المحاولة");return}window.LAST=Date.now();if(!$("pp").value||!$("pn").value.trim()||!$("pt").value.trim()){say("اختر البرنامج وأدخل الاسم والهاتف.");return}say("...");
-rpc("create_order",{p_name:$("pn").value,p_phone:$("pt").value,p_city:$("pc2").value,p_program:$("pp").value,p_callback:$("ph").value,p_kind:($("packc")&&$("packc").checked?"pack":"single")}).then(function(a){var r=a[0];sv({no:r.order_no,tk:r.access_token});say("");ref();
+rpc("create_order",{p_name:$("pn").value,p_phone:$("pt").value,p_city:$("pc2").value,p_program:$("pp").value,p_callback:$("ph").value,p_free:FREE_PROGS.indexOf($("pp").value)>=0,p_kind:($("packc")&&$("packc").checked?"pack":"single")}).then(function(a){var r=a[0];sv({no:r.order_no,tk:r.access_token});say("");ref();
 wa("السلام عليكم، أريد التسجيل في: "+$("pp").value+"\nرقم الطلب: "+r.order_no+"\nالاسم: "+$("pn").value+"\nالهاتف: "+$("pt").value+"\nالمدينة: "+($("pc2").value||"-")+($("pm2").value?"\nما أريد تغييره: "+$("pm2").value:"")+($("packc")&&$("packc").checked?"\nباقة فريق (حتى "+(window.MMSEATS||"")+" أشخاص)":"")+"\nأرجو الاتصال بي لتحديد الثمن.")}).catch(function(){say("تعذر إنشاء الطلب. قد تكون تجاوزت عدد المحاولات، حاول لاحقاً أو راسلنا.")})};
 $("pg").onclick=ref;$("pc").onclick=function(){sv(null);say("");ref()};
 $("pu").onclick=function(){var o=ord(),f=$("pfile").files[0];if(!o)return;if(!f){say("اختر الملف");return}
