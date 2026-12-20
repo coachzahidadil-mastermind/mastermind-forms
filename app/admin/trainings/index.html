@@ -55,6 +55,7 @@ a.back{color:#8A6D22;text-decoration:none;font-size:13px}
   <div id="box"><div class="msg">كنحمّلو…</div></div>
   <p class="foot"><a class="back" href="../index.html">رجوع للإدارة</a></p>
 </main>
+<script src="../auth.js"></script>
 <script src="../session.js"></script>
 <script>
 var FN="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/course";
@@ -68,8 +69,9 @@ function token(){return AT||at()||null}
 function authToken(){
   return new Promise(function(res){
     var t=at(); if(t)return res(t);
-    try{ if(window.MMSession&&MMSession.has("a")){MMSession.token("a").then(function(x){res(x||"")}).catch(function(){res("")});return} }catch(e){}
-    res("");
+    function last(){ try{ if(window.MMSession&&MMSession.has("a")){MMSession.token("a").then(function(x){res(x||"")}).catch(function(){res("")});return} }catch(e){} res(""); }
+    if(window.MMAuth){MMAuth.token().then(function(x){if(x)return res(x);last()}).catch(last);return}
+    last();
   });
 }
 function qs(extra){
@@ -131,7 +133,7 @@ function render(items){
 }
 function load(){
   authToken().then(function(t){AT=t;return fetch(qs(),{headers:hdr(),cache:"no-store"})}).then(function(r){
-    if(r.status===403){BOX.innerHTML='<div class="msg">هاد الصفحة للمالك. سجّل الدخول بحساب المالك ولا بالكود.</div>';return null}
+    if(r.status===403){BOX.innerHTML='<div class="msg">هاد الصفحة للمالك. <a href="/app/" style="color:#0F3D2E;font-weight:800">سجّل الدخول بحسابك</a> — إلا كنت داخل من قبل، عاود دخول باش تتجدد الجلسة.</div>';return null}
     return r.json()
   }).then(function(j){if(!j)return;if(!j.items){BOX.innerHTML='<div class="msg">ما قدرناش نجيبو اللائحة.</div>';return}render(j.items)})
   .catch(function(){BOX.innerHTML='<div class="msg">ما قدرناش نتوصلو. تحقق من الاتصال.</div>'});
