@@ -359,7 +359,7 @@ function paint(){
     var fc=el("div",null,"card pass");
     fc.appendChild(el("span","الخطوة الأخيرة","tag ok"));
     fc.appendChild(el("h3","اختبار الإتقان النهائي"));
-    fc.appendChild(el("p","أسئلة تغطي المنهج كله. النجاح: "+needF+" أجوبة صحيحة على الأقل من "+totF+"، وأجوبة الأسئلة القانونية كلها صحيحة."));
+    fc.appendChild(el("p","أسئلة تغطي المنهج كله. النجاح: "+needF+" أجوبة صحيحة على الأقل من "+totF+"، والأسئلة الإجبارية كلها صحيحة."));
     var fb=el("button","ابدأ اختبار الإتقان النهائي","btn");fb.onclick=function(){location.hash="f=1"};fc.appendChild(fb);
     BOX.appendChild(fc);
   }
@@ -516,11 +516,12 @@ function openFinal(){
     var c=el("div",null,"card");
     c.appendChild(el("span","اختبار الإتقان النهائي","tag"));
     c.appendChild(el("h3",j.course&&j.course.title?j.course.title:""));
-    c.appendChild(el("p","جاوب بكلماتك على "+n+" سؤالاً. النجاح: "+need+" أجوبة صحيحة على الأقل، وأجوبة الأسئلة القانونية كلها صحيحة."));
+    c.appendChild(el("p","جاوب بكلماتك على "+n+" سؤالاً. النجاح: "+need+" أجوبة صحيحة على الأقل، والأسئلة الإجبارية كلها صحيحة."));
     BOX.appendChild(c);
     var form=el("div",null,"panel"),areas=[],pickers=[];
     j.questions.forEach(function(q,i){
       var w=el("div",null,"q");
+      if(q.must_pass){var bd=el("span","سؤال إجباري","tag");bd.style.cssText="display:inline-block;margin:0 0 6px;background:#F6E9C6;color:#8a6a12;font-size:11px;padding:2px 8px;border-radius:10px";w.appendChild(bd)}
       w.appendChild(el("p",q.prompt,"prompt"));
       if(q.options){
         var grp=el("div",null,"opts");
@@ -563,7 +564,7 @@ function openFinal(){
           });
           BOX.appendChild(mb);
           var tail=el("div",null,"panel");
-          tail.appendChild(el("p","التصحيح يتم في الخادم: كل جواب كيتقارن مع الجواب النموذجي، والأسئلة القانونية خاصها تكون كلها صحيحة.","res"));
+          tail.appendChild(el("p","التصحيح يتم في الخادم: كل جواب كيتقارن مع الجواب النموذجي، والأسئلة الإجبارية خاصها تكون كلها صحيحة.","res"));
           var fin=el("button","سلّم الاختبار النهائي","btn");fin.style.marginTop="10px";
           fin.onclick=function(){
             var ans=areas.map(function(a){return a.value.trim()});
@@ -572,7 +573,7 @@ function openFinal(){
             fin.disabled=true;fin.textContent="...";
             F(qs("&final=1"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:ans})})
               .then(function(r){return r.json()}).then(function(h){
-                var res=el("p",(h.passed?"نجحت ✓ الشهادة ديالك جاهزة":"ما نجحتيش. خاصك "+need+" من "+n+" وأجوبة قانونية صحيحة كاملة. مفتاح التصحيح فوق، عدّل جوابك وصيفط من جديد.")+(h.error==="score_mismatch"?" (الخادم حسب "+h.computed+")":(typeof h.matched==="number"?" · تصحيح الخادم: "+h.matched+" من "+h.total:"")),"res");
+                var why=(!h.passed&&typeof h.matched==="number"&&h.matched>=need&&h.legal_ok===false)?"جاوبت "+h.matched+" من "+n+"، ولكن السؤال الإجباري ما جاوبتوش صحيح. هاد السؤال خاصو يكون صحيح حتى لو جمعت النقطة. مفتاح التصحيح فوق، شوفو وصيفط من جديد.":"ما نجحتيش. خاصك "+need+" من "+n+" والأسئلة الإجبارية كلها صحيحة. مفتاح التصحيح فوق، عدّل جوابك وصيفط من جديد.";var res=el("p",(h.passed?"نجحت ✓ الشهادة ديالك جاهزة":why)+(h.error==="score_mismatch"?" (الخادم حسب "+h.computed+")":(typeof h.matched==="number"?" · تصحيح الخادم: "+h.matched+" من "+h.total:"")),"res");
                 res.style.color=h.passed?"#1B5A44":"#B3271E";
                 [].forEach.call(tail.querySelectorAll('.res'),function(e){e.remove()});if(tail.firstChild)tail.insertBefore(res,tail.firstChild);else tail.appendChild(res);
                 if(h.passed){fin.textContent="تم";fin.disabled=true;var bk=el("button","رجوع للدورة ›","btn");bk.onclick=function(){location.reload()};tail.appendChild(bk)}
