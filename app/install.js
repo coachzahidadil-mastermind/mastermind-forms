@@ -15,6 +15,9 @@
   var KEY = 'mm_install_dismissed';
   var bip = null;
   var bar = null;
+  var hideTimer = null;
+  function seen(){ try { return sessionStorage.getItem('mm_install_seen') === '1'; } catch (e) { return false; } }
+  function markSeen(){ try { sessionStorage.setItem('mm_install_seen', '1'); } catch (e) {} }
   var auto = /[?&]install=1\b/.test(location.search);
 
   function standalone() {
@@ -100,12 +103,15 @@
     x.addEventListener('click', function () { remember(); hide(); });
     bar.appendChild(x);
     (document.body || document.documentElement).appendChild(bar);
+    /* the auto bar steps aside after a few seconds so it never sits on top of a page button */
+    if (mode !== 'how') { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 9000); }
   }
 
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     bip = e;
-    if (dismissed() || standalone()) return;
+    if (dismissed() || standalone() || seen()) return;
+    markSeen();
     show('install');
   });
 
