@@ -339,7 +339,7 @@ Deno.serve(async (req) => {
     preview ? Promise.resolve(empty) : supa.from("course_progress").select("lesson_id").eq("order_id", order.id),
     preview ? Promise.resolve(empty) : supa.from("course_passes").select("unit_id, score, total").eq("order_id", order.id),
     preview ? Promise.resolve(noRow) : supa.from("course_finals").select("matched, of, passed, passed_at").eq("order_id", order.id).eq("course_id", course.id).maybeSingle(),
-    supa.from("course_final_questions").select("id, idx, prompt, answer_text, must_pass").eq("course_id", course.id).order("idx"),
+    supa.from("course_final_questions").select("id, idx, prompt, options, answer, answer_text, must_pass, source").eq("course_id", course.id).order("idx"),
     preview ? Promise.resolve(empty) : supa.from("course_sessions").select("id, requested_at, state, decided_at").eq("order_id", order.id).eq("course_id", course.id).order("requested_at", { ascending: false }),
     // films and posters ride with the rest: the row carries its course, so no second round trip
     supa.from("course_media").select("unit_id, lesson_id, storage_path, poster_path, duration_seconds, kind, is_published, title").eq("course_id", course.id).eq("is_published", true),
@@ -427,14 +427,38 @@ Deno.serve(async (req) => {
     if (req.method === "POST" && preview) return json({ error: "preview" }, 403);
     if (req.method === "POST") {
       const body = await req.json().catch(() => ({}));
-      const answers: string[] = Array.isArray(body.answers) ? body.answers.map((a: any) => String(a || "").trim()) : [];
+      const answers: string[] = Array.isArray(body.answers) ? body.answers.map((a: any) => String(a === 0 ? "0" : a || "").trim()) : [];
       if (!finalTotal) return json({ error: "no_final" }, 400);
       if (!allUnitsPassed) return json({ error: "locked" }, 403);
-      if (answers.length !== finalTotal || answers.some((a) => a.length < 25))
+      // a multiple-choice exam is graded by the stored answer index, never by the browser
+      const mcq = (finalQs || []).every((q: any) => Array.isArray(q.options) && q.options.length >= 2 && typeof q.answer === "number");
+      const LETTERS: Record<string, number> = { "أ": 0, "ا": 0, "ب": 1, "ج": 2, "د": 3 };
+      const picks: number[] = mcq
+        ? answers.map((a) => {
+          const t = a.trim();
+          if (/^[0-9]+$/.test(t)) return Number(t);
+          return LETTERS[t] ?? -1;
+        })
+        : [];
+      if (mcq) {
+        if (picks.length !== finalTotal || picks.some((n) => n < 0 || n > 3))
+          return json({ error: "answers_incomplete", need: finalTotal, kind: "choice" }, 400);
+      } else if (answers.length !== finalTotal || answers.some((a) => a.length < 25)) {
         return json({ error: "answers_incomplete", need: finalTotal, min_chars: 25 }, 400);
-      const revealed = (finalQs || []).map((q: any) => ({ idx: q.idx, prompt: q.prompt, answer: q.answer_text, must_pass: q.must_pass }));
-      // graded here, from the model answers: the browser's count and its legal tick are only claims
-      const per = (finalQs || []).map((q: any, i: number) => gradeAnswer(answers[i], q.answer_text));
+      }
+      const revealed = (finalQs || []).map((q: any) => ({
+        idx: q.idx,
+        prompt: q.prompt,
+        answer: mcq ? q.answer_text : q.answer_text,
+        correct: mcq ? q.answer : undefined,
+        options: mcq ? q.options : undefined,
+        must_pass: q.must_pass,
+        source: q.source || null,
+      }));
+      // graded here: choice index for a multiple-choice exam, model-answer match otherwise
+      const per = mcq
+        ? picks.map((pick, i) => (pick === (finalQs as any[])[i].answer ? 1 : 0))
+        : (finalQs || []).map((q: any, i: number) => gradeAnswer(answers[i], q.answer_text));
       const matched = per.filter((s: number) => s >= ANSWER_PASS).length;
       const legalOk = (finalQs || []).every((q: any, i: number) => !q.must_pass || per[i] >= ANSWER_PASS);
       const claimed = typeof body.matched === "number" ? Math.max(0, Math.min(finalTotal, Math.round(body.matched))) : null;
@@ -459,7 +483,14 @@ Deno.serve(async (req) => {
       ok: true,
       course: { title: course.title },
       total: finalTotal,
-      questions: (finalQs || []).map((q: any) => ({ id: q.id, idx: q.idx, prompt: q.prompt, must_pass: q.must_pass })),
+      questions: (finalQs || []).map((q: any) => ({
+        id: q.id,
+        idx: q.idx,
+        prompt: q.prompt,
+        options: Array.isArray(q.options) ? q.options : null,
+        must_pass: q.must_pass,
+        source: q.source || null,
+      })),
       passed: !!(finalRow && finalRow.passed),
       score: finalRow ? finalRow.matched : null,
     });

@@ -470,8 +470,13 @@ function openQuiz(unitId){
           g.revealed.forEach(function(rv,i){
             var w=el("div",null,"q");
             w.appendChild(el("p",j.questions[i].prompt,"prompt"));
-            var m=el("div",null,"model");m.innerHTML="<b>الجواب النموذجي:</b> "+inline(rv.answer);w.appendChild(m);
-            var mine=el("div",null,"model");mine.innerHTML="<b>جوابك:</b> "+inline(answers[i]);w.appendChild(mine);
+            var opts=(j.questions[i].options||null);
+            var mine = opts ? (opts[Number(answers[i])]||"—") : answers[i];
+            var right = opts ? opts[Number(rv.correct)] : rv.answer;
+            var ok = opts ? (Number(answers[i])===Number(rv.correct)) : null;
+            var m=el("div",null,"model");m.innerHTML="<b>الجواب الصحيح:</b> "+inline(right||"");w.appendChild(m);
+            var mineEl=el("div",null,"model");mineEl.innerHTML="<b>جوابك:</b> "+inline(mine||"")+(ok===null?"":(ok?" ✓":" ✗"));w.appendChild(mineEl);
+            if(rv.source){var src=el("div",null,"model");src.innerHTML="<b>الدرس:</b> "+inline(rv.source);w.appendChild(src)}
             modelBox.appendChild(w);
           });
           BOX.appendChild(modelBox);
@@ -513,21 +518,35 @@ function openFinal(){
     c.appendChild(el("h3",j.course&&j.course.title?j.course.title:""));
     c.appendChild(el("p","جاوب بكلماتك على "+n+" سؤالاً. النجاح: "+need+" أجوبة صحيحة على الأقل، وأجوبة الأسئلة القانونية كلها صحيحة."));
     BOX.appendChild(c);
-    var form=el("div",null,"panel"),areas=[];
+    var form=el("div",null,"panel"),areas=[],pickers=[];
     j.questions.forEach(function(q,i){
       var w=el("div",null,"q");
-      if(q.must_pass){var tg=el("span","سؤال قانوني — لازم يكون صحيح","tag lk");tg.style.marginBottom="6px";w.appendChild(tg)}
       w.appendChild(el("p",q.prompt,"prompt"));
-      var ta=document.createElement("textarea");ta.placeholder="جوابك…";ta.rows=4;areas.push(ta);w.appendChild(ta);
+      if(q.options){
+        var grp=el("div",null,"opts");
+        q.options.forEach(function(o,k){
+          var lab=document.createElement("label");lab.className="opt";
+          var r=document.createElement("input");r.type="radio";r.name="fq"+i;r.value=String(k);
+          lab.appendChild(r);lab.appendChild(document.createTextNode(" "+o));
+          grp.appendChild(lab);
+        });
+        w.appendChild(grp);
+        pickers.push(function(){var sel=document.querySelector('input[name="fq'+i+'"]:checked');return sel?sel.value:null});
+      } else {
+        var ta=document.createElement("textarea");ta.placeholder="جوابك…";ta.rows=4;areas.push(ta);w.appendChild(ta);
+      }
       form.appendChild(w);
     });
     BOX.appendChild(form);
     var row=el("div",null,"row");
-    var sb=el("button","صيفط الأجوبة","btn");
+    var sb=el("button",pickers.length?"سلّم الامتحان":"صيفط الأجوبة","btn");
     sb.onclick=function(){
-      var answers=areas.map(function(a){return a.value.trim()});
-      var short=answers.filter(function(a){return a.length<25}).length;
-      if(short){alert("خاص كل جواب يكون 25 حرف على الأقل. باقي "+short+" جواب.");return}
+      var answers = pickers.length ? pickers.map(function(f){return f()}) : areas.map(function(a){return a.value.trim()});
+      if(pickers.length && answers.some(function(a){return a===null})){alert("جاوب على كل الأسئلة قبل ما تسلّم.");return}
+      if(!pickers.length){
+        var short=answers.filter(function(a){return a.length<25}).length;
+        if(short){alert("خاص كل جواب يكون 25 حرف على الأقل. باقي "+short+" جواب.");return}
+      }
       sb.disabled=true;sb.textContent="...";
       F(qs("&final=1"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:answers})})
         .then(function(r){return r.json()}).then(function(g){
