@@ -5,7 +5,7 @@
   var SB = 'https://eerwbqkdhujuehwrbbbg.supabase.co';
   var SELF = (document.currentScript && document.currentScript.src) || '';
   var LOGO = SELF ? SELF.replace(/gate\.js(\?.*)?$/, 'logo.png') : 'logo.png';
-  var PHOTO = SELF ? SELF.replace(/gate\.js(\?.*)?$/, 'zahid-adil-480.jpg') : 'zahid-adil-480.jpg';
+  var PHOTO = SELF ? SELF.replace(/gate\.js(\?.*)?$/, 'founder-banner.jpg') : 'founder-banner.jpg';
   var KEY = 'sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ';
   var K = 'mm_user';
 
@@ -194,11 +194,11 @@
     document.body.classList.add('mm-gated');
     var g = el('div', '');
     g.id = 'mm-gate';
-    var st=document.createElement('style');st.textContent='\n.g-founder{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;background:#0F3D2E;border:1px solid rgba(198,160,74,.5);border-radius:14px;padding:10px 12px;margin:0 0 14px}\n.g-founder img{width:76px;height:auto;border-radius:10px;border:2px solid #C6A04A;display:block}\n.g-founder b{display:block;color:#F7F1E1;font-size:15px}\n.g-founder small{display:block;color:#E7D6A6;font-size:11.5px;font-weight:700;margin:2px 0 3px;line-height:1.5}\n.g-founder i{display:block;color:#fff;font-size:12.5px;font-style:normal;font-weight:700;line-height:1.5}';document.head.appendChild(st);
+    var st=document.createElement('style');st.textContent='\n.g-founder{display:block;background:#0F3D2E;border:1px solid rgba(198,160,74,.5);border-radius:14px;padding:10px 12px;margin:0 0 14px}\n.g-founder img{width:100%;height:auto;border-radius:10px;border:1.5px solid #C6A04A;display:block;margin-bottom:8px}\n.g-founder b{display:block;color:#F7F1E1;font-size:15px}\n.g-founder small{display:block;color:#E7D6A6;font-size:11.5px;font-weight:700;margin:2px 0 3px;line-height:1.5}\n.g-founder i{display:block;color:#fff;font-size:12.5px;font-style:normal;font-weight:700;line-height:1.5}';document.head.appendChild(st);
     g.innerHTML =
       '<div class="g-wrap">' +
         '<div class="g-brand"><img src="' + LOGO + '" alt=""><div><b>أكاديمية ماستر مايند</b><small>MASTERMIND ACADEMY</small></div></div>' +
-        '<div class="g-founder"><img src="' + (SELF ? SELF.replace(/gate\.js(\?.*)?$/,"zahid-adil-480.jpg") : "zahid-adil-480.jpg") + '" width="480" height="537" alt="زهيد عادل"><div><b>زهيد عادل</b><small>مؤسس MASTERMIND ACADEMY وصاحب منهجية MASTERMIND</small><i>من الفكرة إلى الوعي، ومن الوعي إلى التغيير.</i></div></div>' +
+        '<div class="g-founder"><img src="' + PHOTO + '" width="800" height="297" alt="زهيد عادل — MASTERMIND ACADEMY"><div><b>زهيد عادل</b><small>مؤسس MASTERMIND ACADEMY وصاحب منهجية MASTERMIND</small><i>من الفكرة إلى الوعي، ومن الوعي إلى التغيير.</i></div></div>' +
         '<h1>' + T.head + '</h1>' +
         '<p class="sub">' + T.sub + '</p>' +
         '<div id="mm-gate-choose">' +
