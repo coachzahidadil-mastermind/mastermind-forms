@@ -44,7 +44,11 @@
       '.mm-ps h4{font-size:22px;line-height:1.45;margin:0 0 6px;color:#fdf9ee}',
       '.mm-ps p{font-size:17px;color:#e7d9ae;margin:0 0 14px;line-height:1.6}',
       '.mm-ps button{background:#b8912f;color:#1c2a20;border:0;border-radius:999px;padding:13px 22px;font-size:17px;font-family:inherit;font-weight:700;cursor:pointer}',
-      '.mm-ps-bg{position:fixed;inset:0;background:rgba(9,26,19,.62);display:grid;place-items:center;z-index:9999;padding:16px}',
+      '.mm-ps-bg{position:fixed;inset:0;background:rgba(9,26,19,.62);display:grid;place-items:center;z-index:2147483001;padding:16px}',
+      '#mm-gate .mm-ps{background:#f7f3e6;color:#0f3d2e;border:1.5px solid #C9A24B;border-radius:14px;padding:18px 16px;margin:0 0 16px;box-shadow:0 10px 24px rgba(0,0,0,.3)}',
+      '#mm-gate .mm-ps .k{color:#8a6414}',
+      '#mm-gate .mm-ps h4{color:#0f3d2e;font-size:20px}',
+      '#mm-gate .mm-ps p{color:#3c5749}',
       '.mm-ps-m{background:#f7f3e6;color:#123a2b;border-radius:16px;max-width:420px;width:100%;padding:20px 18px;font-family:"Cairo",sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.35)}',
       '.mm-ps-m h5{font-family:"El Messiri",sans-serif;font-size:20px;margin:0 0 12px;color:#0f3d2e}',
       '.mm-ps-m label{display:block;font-size:13px;color:#3c5749;margin:10px 0 4px}',
@@ -113,10 +117,21 @@
   }
 
   function place() {
-    if (document.querySelector('.mm-ps')) return;
+    var gate = document.getElementById('mm-gate');
+    var wrap = gate && gate.querySelector('.g-wrap');
+    var b = document.querySelector('.mm-ps');
+    if (wrap) {
+      if (!b) { style(); b = block(); }
+      if (b.parentElement !== wrap) {
+        var h1 = wrap.querySelector('h1');
+        wrap.insertBefore(b, h1 || wrap.firstChild);
+      }
+      return;
+    }
+    if (b) return;
     document.querySelectorAll('.mm-pause').forEach(function (n) { n.remove(); });
     style();
-    var b = block();
+    b = block();
     var anchor = document.querySelector('.ppx-cta') || document.querySelector('.ppx-price') ||
       document.querySelector('article.catc') || document.querySelector('#mm-store-root') ||
       document.querySelector('main') || document.body;

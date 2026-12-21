@@ -305,6 +305,11 @@ button.core:hover,button.core:focus-visible{box-shadow:0 0 60px rgba(255,214,120
   sp.hidden=false}
  function hide(){sp.hidden=true}
  mark();
+ /* الدواير كتبان بوحدها ملي تتشاف الخانة، بلا ما تحتاج كليك */
+ var shown=false;
+ function reveal(){if(shown)return;shown=true;rings.forEach(function(r,i){if(i>0)setTimeout(function(){r.classList.add('on')},i*140)})}
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting){reveal();io.disconnect();break}}},{threshold:.2});io.observe(R)}else{reveal()}
+ setTimeout(reveal,1200);
  document.getElementById('spx').addEventListener('click',hide);
  rings.forEach(function(r,i){r.addEventListener('click',function(){
   if(state<4&&(i===0||i===state)){state++;rings[state].classList.add('on');show(rings[state].dataset.k);mark()}
