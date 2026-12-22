@@ -100,6 +100,7 @@ h1 em{font-style:normal;color:var(--gold)}
     <div class="card" style="margin-top:14px">
       <div style="font-size:14px;margin-bottom:4px;text-align:center">تريد نسخة في بريدك؟ <span style="opacity:.7">(اختياري)</span></div>
       <div class="mailrow"><input type="email" id="mail" placeholder="بريدك الإلكتروني" dir="ltr" style="text-align:left"><button id="send">أرسل</button></div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.7;margin-top:10px;opacity:.92"><input type="checkbox" id="ck" required style="width:auto;margin-top:3px;flex:none"><span>أوافق على استعمال بريدي لإرسال التقرير، حسب <a href="https://mastermindacademyglobal.com/ar/privacy/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">الإشعار بالمعلومات</a></span></label>
       <div class="mailmsg" id="mailmsg"></div>
     </div>
     <button class="btn ghost" id="again">أعد المقياس</button>
@@ -228,13 +229,18 @@ $('send').onclick = async ()=>{
   const em = $('mail').value.trim();
   const msg = $('mailmsg');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ msg.textContent='أدخل بريدا إلكترونيا صحيحا.'; return; }
+  if(!$('ck') || !$('ck').checked){ msg.textContent='خاصك توافق على الإشعار قبل ما نرسلو ليك التقرير.'; return; }
   $('send').disabled=true; msg.textContent='...';
   try{
     const SBURL='https://eerwbqkdhujuehwrbbbg.supabase.co', SBKEY='sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ';
     const r = await fetch(SBURL+'/rest/v1/rpc/collect_lead',{method:'POST',
       headers:{apikey:SBKEY,Authorization:'Bearer '+SBKEY,'Content-Type':'application/json'},
-      body: JSON.stringify({p_email:em, p_source:'miqyas-money', p_score:RESULT.total, p_profile:RESULT.prof.name})});
+      body: JSON.stringify({p_email:em, p_source:'miqyas-money', p_program:'مقياس الوعي المالي'})});
     let j=null; try{ j = await r.json(); }catch(e){}
+    if(j&&j.ok){
+      try{ await fetch(SBURL+'/rest/v1/rpc/log_consent',{method:'POST',headers:{apikey:SBKEY,'Content-Type':'application/json'},
+        body:JSON.stringify({p_email:em,p_version:'2026-12-22',p_url:'https://mastermindacademyglobal.com/ar/privacy/',p_source:'money'})}); }catch(e){}
+    }
     if(j&&j.ok) msg.textContent='تم التسجيل! ستصلك نسختك قريبا.';
     else msg.textContent='خاصية الإرسال بالبريد قيد التفعيل حاليا، حمل تقريرك الآن.';
   }catch(e){ msg.textContent='تعذر الاتصال. تحقق من الإنترنت.'; }

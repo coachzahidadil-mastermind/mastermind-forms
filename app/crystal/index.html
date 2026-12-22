@@ -127,6 +127,7 @@ input[type=text]{letter-spacing:2px;text-transform:uppercase;direction:ltr}
    <div class="card" style="margin-top:14px">
     <span class="lbl-gold">تريد نسخة في بريدك؟ (اختياري)</span>
     <input type="email" id="mail" placeholder="بريدك الإلكتروني" style="direction:ltr">
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.7;margin-top:10px;opacity:.92"><input type="checkbox" id="ck" required style="width:auto;margin-top:3px;flex:none"><span>أوافق على استعمال بريدي لإرسال النتيجة، حسب <a href="https://mastermindacademyglobal.com/ar/privacy/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">الإشعار بالمعلومات</a></span></label>
     <button class="btn ghost" id="send">أرسل لي نسخة</button>
     <div class="okmsg" id="mailmsg"></div>
    </div>
@@ -324,6 +325,7 @@ $('pdf').onclick=()=>{
 };
 $('send').onclick=async()=>{
  const em=$('mail').value.trim();
+  if(!$('ck')||!$('ck').checked){ msg.textContent='خاصك توافق على الإشعار قبل ما نرسلو ليك النتيجة.'; return; }
  const msg=$('mailmsg');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ msg.style.color='#e8a0a0'; msg.textContent='أدخل بريدا إلكترونيا صحيحا.'; return; }
  $('send').disabled=true; msg.style.color=''; msg.textContent='...';
@@ -331,7 +333,7 @@ $('send').onclick=async()=>{
   const SBURL='https://eerwbqkdhujuehwrbbbg.supabase.co', SBKEY='sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ';
   const r=await fetch(SBURL+'/rest/v1/rpc/collect_lead',{method:'POST',
     headers:{apikey:SBKEY,Authorization:'Bearer '+SBKEY,'Content-Type':'application/json'},
-    body: JSON.stringify({p_email:em,p_source:'soul-al-baloura',p_profile:'المسار '+PATH.n+' — '+PATH.name})});
+    body: JSON.stringify({p_email:em,p_source:'soul-al-baloura',p_program:'سول البلورة'})});
   let j=null; try{ j=await r.json(); }catch(e){}
   if(j&&j.ok) msg.textContent='تم التسجيل! ستصلك نسختك قريبا.';
   else msg.textContent='خاصية الإرسال بالبريد قيد التفعيل حاليا، حمل تقريرك الآن.';
