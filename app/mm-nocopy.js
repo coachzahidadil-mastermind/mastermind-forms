@@ -35,7 +35,9 @@
       'color:#6b5a2e;font-size:12.5px;line-height:1.5;font-weight:700;max-width:520px;text-align:center}' +
       '.mm-nocopy svg{flex:0 0 auto;width:19px;height:19px;opacity:.9}' +
       '.mm-nocopy span{letter-spacing:.01em}' +
-      '.mm-nocopy--bare{margin:26px auto 30px;padding:0;border:0}';
+      '.mm-nocopy--bare{margin:26px auto 30px;padding:0;border:0}'+
+      '.mm-nocopy--gate{color:#E7DFC7;border-top-color:rgba(198,160,74,.45);margin:22px auto 0;max-width:340px}'+
+      '.mm-nocopy--gate svg{opacity:.95}';
     document.head.appendChild(s);
   }
 
@@ -114,9 +116,25 @@
     };
   }
 
-  function start() { style(); badge(); guard(); }
+
+  /* the app shows a full-screen sign-up gate to a visitor without an account: the footer
+     mark would sit behind it, so the same discreet line goes inside the gate too */
+  function gateBadge() {
+    var gate = document.getElementById('mm-gate');
+    if (!gate || gate.querySelector('.mm-nocopy')) return;
+    var d = document.createElement('div');
+    d.className = 'mm-nocopy mm-nocopy--gate';
+    d.setAttribute('role', 'note');
+    d.innerHTML = ICON + '<span>' + LINE + '</span>';
+    gate.appendChild(d);
+  }
+
+  function start() { style(); badge(); guard(); gateBadge(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
   // the footer is rebuilt by mm-footer.js after hydration: put the mark back
-  window.addEventListener('load', function () { setTimeout(badge, 700); setTimeout(badge, 2200); });
+  window.addEventListener('load', function () {
+    setTimeout(function () { badge(); gateBadge(); }, 700);
+    setTimeout(function () { badge(); gateBadge(); }, 2200);
+  });
 })();
