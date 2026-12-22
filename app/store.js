@@ -23,6 +23,7 @@
     arabic: 'عربي',
     french: 'فرنسي',
     soon: 'قريباً',
+    soonItem: 'مازال ما تفتحش للبيع',
     soonText: 'هاد القسم جاي. ما كاين فيه ما يتباع دابا.',
     none: 'ما كاينش منتج مسجل بهاد الوصف فهاد القسم، دابا.',
     order: 'اطلب عبر واتساب',
@@ -135,7 +136,12 @@
       h += '<div class="bkt2"><span>هذا ضمن تكوين التسويق الشبكي · 9 وحدات · غير متوفر الآن</span></div>';
     }
     if (p.packs_ar) h += '<details class="catt">' + p.packs_ar + '</details>';
-    if (href) {
+    if (p.soon || p.no_sale) {
+      /* منتج مازال فالإنتاج ولا موقوف: ما كاين حتى رابط طلب، وغير سطر واضح */
+      h += '<div class="mm-soonitem" style="margin-top:10px;font-size:13.5px;font-weight:800;color:#8a6a1f;' +
+        'background:#fbf3dd;border:1px solid #e2cd96;border-radius:999px;padding:8px 12px;text-align:center">' +
+        esc(T.soonItem) + '</div>';
+    } else if (href) {
       h += '<a class="btn" href="' + esc(href) + '"' + (p.app_href ? '' : ' target="_blank" rel="noopener"') + '>' +
         (p.app_href ? T.open : T.order) + '</a>';
     }
