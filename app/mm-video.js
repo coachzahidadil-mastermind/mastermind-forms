@@ -23,6 +23,12 @@
   }
 
   function harden(v) {
+    /* a shell that still asks for the old file by name is pointed at the playlist instead */
+    var s = v.getAttribute('src') || '';
+    if (/\.mp4$/.test(s) && !v.getAttribute('data-hls')) {
+      v.setAttribute('data-hls', s.replace(/\.mp4$/, '_hls/index.m3u8'));
+      v.removeAttribute('src');
+    }
     v.setAttribute('controlsList', 'nodownload noremoteplayback');
     v.setAttribute('disablePictureInPicture', '');
     v.setAttribute('disableRemotePlayback', '');
@@ -55,17 +61,21 @@
 
   function run() {
     Array.prototype.forEach.call(document.querySelectorAll('video'), function (v) {
-      if (v.getAttribute('data-hls')) mount(v); else harden(v);
+      harden(v);
+      if (v.getAttribute('data-hls')) mount(v);
     });
   }
+  /* React shells rebuild their own video element after load: mount it when it appears */
   function watch() {
     if (!window.MutationObserver) return;
     new MutationObserver(function (list) {
       list.forEach(function (m) {
         Array.prototype.forEach.call(m.addedNodes || [], function (n) {
           if (!n || n.nodeType !== 1) return;
-          if (n.tagName === 'VIDEO') harden(n);
-          if (n.querySelectorAll) Array.prototype.forEach.call(n.querySelectorAll('video'), harden);
+          if (n.tagName === 'VIDEO') { harden(n); if (n.getAttribute('data-hls')) mount(n); }
+          if (n.querySelectorAll) Array.prototype.forEach.call(n.querySelectorAll('video'), function (v) {
+            harden(v); if (v.getAttribute('data-hls')) mount(v);
+          });
         });
       });
     }).observe(document.body, { childList: true, subtree: true });
