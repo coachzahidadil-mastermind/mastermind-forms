@@ -78,7 +78,15 @@
           });
         });
       });
-    }).observe(document.body, { childList: true, subtree: true });
+    }).observe(document.body, {
+      childList: true, subtree: true,
+      attributes: true, attributeFilter: ['src']
+    });
+    /* a shell can also set the attribute on the element it already rendered: check again */
+    var n = 0, t = setInterval(function () {
+      run();
+      if (++n > 8) clearInterval(t);
+    }, 900);
   }
   function boot() { run(); watch(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
