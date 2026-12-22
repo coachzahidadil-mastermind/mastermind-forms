@@ -15,7 +15,7 @@
   var LINE = AR ? 'النسخ والتحميل ممنوع — المشاركة مسموحة'
                 : 'Copie et téléchargement interdits — le partage est permis';
   var FREE = 'input,textarea,select,option,[contenteditable],[contenteditable="true"],' +
-             '.admin,.admin-panel,#admin,.mm-ps-m,.mm-ps-m *,.ppx-m,.editable';
+             '.admin,.admin-panel,#admin,.mm-ps-m,.mm-ps-m *,.ppx-m,.editable,.mm-allow';
 
   function free(el) {
     return !!(el && el.closest && el.closest(FREE));
