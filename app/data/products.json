@@ -185,7 +185,8 @@
    "packs_fr": "<summary>Détail des packs</summary><div class=\"catr\"><b>Pack Démarrage</b> <span>200 MAD</span> <a class=\"btn wa-order\" href=\"https://wa.me/212669184157?text=Bonjour%2C%20je%20souhaite%20commander%20%3A%20Programme%20Al-Chabaka%20(Pack%20D%C3%A9marrage)%2C%20prix%20%3A%20200%20MAD.%20Pouvez-vous%20m'indiquer%20comment%20commander%20et%20payer%20%3F\" target=\"_blank\" rel=\"noopener noreferrer\" data-wa=\"1\">Commander via WhatsApp</a></div><div class=\"catr\"><b>Pack Construction</b> <span>800 MAD</span> <a class=\"btn wa-order\" href=\"https://wa.me/212669184157?text=Bonjour%2C%20je%20souhaite%20commander%20%3A%20Programme%20Al-Chabaka%20(Pack%20Construction)%2C%20prix%20%3A%20800%20MAD.%20Pouvez-vous%20m'indiquer%20comment%20commander%20et%20payer%20%3F\" target=\"_blank\" rel=\"noopener noreferrer\" data-wa=\"1\">Commander via WhatsApp</a></div><div class=\"catr\"><b>Pack Pro ★</b> <span>1500 MAD</span> <a class=\"btn wa-order\" href=\"https://wa.me/212669184157?text=Bonjour%2C%20je%20souhaite%20commander%20%3A%20Programme%20Al-Chabaka%20(Pack%20Pro)%2C%20prix%20%3A%201500%20MAD.%20Pouvez-vous%20m'indiquer%20comment%20commander%20et%20payer%20%3F\" target=\"_blank\" rel=\"noopener noreferrer\" data-wa=\"1\">Commander via WhatsApp</a></div><div class=\"catr\"><b>Pack Équipe</b> <span>sur devis</span> <a class=\"btn wa-order\" href=\"https://wa.me/212669184157?text=Bonjour%2C%20je%20souhaite%20commander%20%3A%20Programme%20Al-Chabaka%20(Pack%20%C3%89quipe).%20Pouvez-vous%20m'indiquer%20comment%20commander%20et%20payer%20%3F\" target=\"_blank\" rel=\"noopener noreferrer\" data-wa=\"1\">Commander via WhatsApp</a></div>",
    "type": null,
    "app_only": false,
-   "app_href": null
+   "app_href": null,
+   "soon": true
   },
   {
    "id": "formations-006",
@@ -525,7 +526,7 @@
    "type": null,
    "app_only": false,
    "app_href": null,
-   "soon": true
+   "soon": false
   },
   {
    "id": "formations-018",
