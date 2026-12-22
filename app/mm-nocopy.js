@@ -89,6 +89,31 @@
     });
   }
 
+
+  /* Sharing stays open. Pages that carry mm-protect.js already define MMShare; the rest
+     of the site calls it from the share control, so it has to exist everywhere. */
+  if (!window.MMShare) {
+    window.MMShare = function (url, title) {
+      url = url || location.href;
+      var b = document.querySelector('[data-mm-share]');
+      function done(t) {
+        if (!b) return;
+        var o = b.getAttribute('data-mm-label') || b.textContent;
+        b.setAttribute('data-mm-label', o);
+        b.textContent = t;
+        setTimeout(function () { b.textContent = o; }, 1800);
+      }
+      if (navigator.share) {
+        return navigator.share({ title: title || document.title, url: url }).catch(function () {});
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(url).then(function () { done(AR ? 'تم نسخ الرابط ✓' : 'Lien copié ✓'); })
+          .catch(function () { window.open(url, '_blank'); });
+      }
+      window.open('https://wa.me/?text=' + encodeURIComponent((title ? title + ' — ' : '') + url), '_blank');
+    };
+  }
+
   function start() { style(); badge(); guard(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
