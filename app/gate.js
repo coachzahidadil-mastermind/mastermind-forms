@@ -91,7 +91,10 @@
     sent: 'صيفطنا ليك إيميل باش تأكد الحساب. حل الإيميل وكليكي على الرابط، ومن بعد رجع هنا.',
     bad: 'ما قدرناش. تحقق من المعلومات وعاود.',
     net: 'ما كاين اتصال. عاود المحاولة.',
-    trust: 'الحساب ديالك محفوظ، وما كنشاركوهش مع حتى واحد.'
+    trust: 'الحساب ديالك محفوظ، وما كنشاركوهش مع حتى واحد.',
+    consent: 'أوافق على معالجة معطياتي الشخصية حسب <a href="https://mastermindacademyglobal.com/ar/privacy/" target="_blank" rel="noopener" style="color:#F3D98B">الإشعار بالمعلومات</a>',
+    needConsent: 'خاصك توافق على الإشعار بالمعلومات قبل ما تدير الحساب.',
+    notice: 'https://mastermindacademyglobal.com/ar/privacy/'
   };
   var T_FR = {
     head: 'Créez votre compte en une minute',
@@ -107,7 +110,10 @@
     sent: "Nous vous avons envoyé un e-mail pour confirmer le compte. Ouvrez-le, cliquez sur le lien, puis revenez ici.",
     bad: "Nous n'avons pas pu. Vérifiez les informations et réessayez.",
     net: 'Pas de connexion. Réessayez.',
-    trust: 'Votre compte est protégé et nous ne le partageons avec personne.'
+    trust: 'Votre compte est protégé et nous ne le partageons avec personne.',
+    consent: "J'accepte le traitement de mes données personnelles selon <a href=\"https://mastermindacademyglobal.com/fr/privacy/\" target=\"_blank\" rel=\"noopener\" style=\"color:#F3D98B\">la notice d'information</a>",
+    needConsent: "Vous devez accepter la notice d'information avant de créer le compte.",
+    notice: 'https://mastermindacademyglobal.com/fr/privacy/'
   };
   var LANG = ((document.documentElement.lang || 'ar') + '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'ar';
   if (LANG === 'fr') T = T_FR;
@@ -211,7 +217,10 @@
           '<label for="mm-g-name">' + T.name + '</label><input id="mm-g-name" autocomplete="name" placeholder="سميتك">' +
           '<label for="mm-g-mail">' + T.mail + '</label><input id="mm-g-mail" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="email@example.com">' +
           '<label for="mm-g-pass">' + T.pass + '</label><input id="mm-g-pass" type="password" autocomplete="new-password" dir="ltr" placeholder="••••••">' +
-          '<button class="g-btn g-mail" type="submit" id="mm-g-go" style="margin-top:16px">' + T.go + '</button>' +
+          '<label id="mm-g-consentwrap" style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:14px;font-size:13px;line-height:1.7;color:#CFC7AE">'
+            + '<input id="mm-g-consent" type="checkbox" required style="width:auto;margin-top:4px;flex:none">'
+            + '<span>' + T.consent + '</span></label>'
+          + '<button class="g-btn g-mail" type="submit" id="mm-g-go" style="margin-top:16px">' + T.go + '</button>' +
           '<div class="g-msg" id="mm-g-msg"></div>' +
           '<button class="g-alt" type="button" id="mm-g-login">' + T.have + '</button>' +
           '<a class="g-alt" id="mm-g-forgot" href="/app/reset/" style="display:none">' + T.forgot + '</a>' +
@@ -269,6 +278,8 @@
       var lab = document.querySelector('label[for="mm-g-name"]');
       inp.style.display = on ? 'block' : 'none';
       if (lab) lab.style.display = on ? 'block' : 'none';
+      var cw = document.getElementById('mm-g-consentwrap');
+      if (cw) cw.style.display = on ? 'flex' : 'none';
     }
 
     function toLogin(mail) {
@@ -286,6 +297,7 @@
       var mail = document.getElementById('mm-g-mail').value.trim();
       var pass = document.getElementById('mm-g-pass').value;
       if (mode === 'signup' && name.length < 2) { fail(T.needName); return; }
+      if (mode === 'signup') { var ck = document.getElementById('mm-g-consent'); if (!ck || !ck.checked) { fail(T.needConsent); return; } }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { fail(T.needMail); return; }
       if (pass.length < 6) { fail(T.needPass); return; }
       var go = document.getElementById('mm-g-go');
@@ -308,6 +320,7 @@
             fail(E[LANG][code] || E[LANG].unknown);
             return;
           }
+          if (mode === 'signup') { try { fetch(SB + '/rest/v1/rpc/log_consent', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_email: mail, p_version: '2026-12-22', p_url: T.notice, p_source: 'gate-signup' }) }); } catch (x) {} }
           if (j.access_token) {
             write({ at: j.access_token, rt: j.refresh_token || null, exp: Date.now() + ((j.expires_in || 3600) * 1000), email: (j.user && j.user.email) || mail, name: (j.user && j.user.user_metadata && j.user.user_metadata.full_name) || name, uid: j.user && j.user.id });
             unlock();
