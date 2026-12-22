@@ -4,24 +4,24 @@
   var FR = /\/fr\//.test(location.pathname);
   var T = FR ? {
     l1: 'Les ventes et les programmes ouvrent le 1er janvier 2027',
-    l2: '−30 % pour les 50 premiers fondateurs, jusqu’au 1er janvier',
-    cta: 'Réservez votre place de fondateur',
-    title: 'Réservez votre place de fondateur',
+    l2: '−30 % sur tout produit réservé maintenant, jusqu’au 1er janvier',
+    cta: 'Réservez maintenant et gardez les −30 %',
+    title: 'Réservez maintenant et gardez les −30 %',
     name: 'Nom complet', phone: 'Téléphone', product: 'Produit', note: 'Note (facultatif)',
     consent: 'J’accepte d’être contacté(e) au sujet de ma réservation.',
     send: 'Je réserve ma place', close: 'Fermer', done: 'Place de fondateur enregistrée. Nous confirmons votre réservation sur WhatsApp.',
     err: 'Vérifiez le nom, le téléphone et la case d’accord.',
-    hint: 'Nous confirmons votre réservation sur WhatsApp.', wa: 'Bonjour, je réserve ma place de fondateur : '
+    hint: 'Nous confirmons votre réservation sur WhatsApp.', wa: 'Bonjour, je réserve et je garde les −30 % : '
   } : {
     l1: 'البيع والبرامج كيتفتحو 1 يناير 2027',
-    l2: 'خصم المؤسسين 30% — لأول 50 واحد، حتى 1 يناير',
-    cta: 'احجز مقعدك كمؤسس',
-    title: 'احجز مقعدك كمؤسس',
+    l2: 'خصم 30% على أي منتج إلا حجزت دابا، حتى 1 يناير',
+    cta: 'احجز دابا وضمن خصم 30%',
+    title: 'احجز دابا وضمن خصم 30%',
     name: 'الاسم الكامل', phone: 'رقم الهاتف', product: 'المنتج', note: 'ملاحظة (اختياري)',
     consent: 'كنوافق يتواصل معايا المدرب بخصوص الحجز.',
-    send: 'احجز مقعدي', close: 'سد', done: 'تسجل مقعد المؤسس. كنأكدو الحجز معاك فالواتساب.',
+    send: 'احجز مقعدي', close: 'سد', done: 'تسجل الحجز. كنأكدو معاك فالواتساب.',
     err: 'تحقق من الاسم والهاتف والموافقة.',
-    hint: 'كنأكدو الحجز معاك فالواتساب.', wa: 'السلام عليكم، بغيت نحجز مقعد المؤسس: '
+    hint: 'كنأكدو الحجز معاك فالواتساب.', wa: 'السلام عليكم، بغيت نحجز ونضمن خصم 30%: '
   };
   var FN = 'https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/reserve';
   var WA = '212669184157';

@@ -1,0 +1,76 @@
+/* One video player for the whole site, and no way to download the file.
+
+   Every video is served as HLS: the page carries no .mp4 link, only the playlist.
+   Safari plays the playlist natively; every other browser gets hls.js, loaded from our
+   own /vendor/hls.min.js the first time a page actually needs it.
+
+   The download route is closed on the player itself as well: no download control,
+   no picture-in-picture, no right click. Screen recording cannot be stopped by anyone,
+   and this script does not pretend otherwise. */
+(function () {
+  var HLS_SRC = '/app/vendor/hls.min.js';
+  var loading = null;
+
+  function loadHls(cb) {
+    if (window.Hls) return cb();
+    if (loading) { loading.push(cb); return; }
+    loading = [cb];
+    var s = document.createElement('script');
+    s.src = HLS_SRC;
+    s.onload = function () { var q = loading; loading = null; q.forEach(function (f) { f(); }); };
+    s.onerror = function () { loading = null; };
+    document.head.appendChild(s);
+  }
+
+  function harden(v) {
+    v.setAttribute('controlsList', 'nodownload noremoteplayback');
+    v.setAttribute('disablePictureInPicture', '');
+    v.setAttribute('disableRemotePlayback', '');
+    v.removeAttribute('download');
+    v.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    v.setAttribute('draggable', 'false');
+  }
+
+  function mount(v) {
+    var src = v.getAttribute('data-hls');
+    if (!src) return;
+    harden(v);
+    var native = v.canPlayType('application/vnd.apple.mpegurl');
+    if (native) {
+      v.src = src;
+      return;
+    }
+    loadHls(function () {
+      if (!window.Hls || !window.Hls.isSupported()) {
+        // last resort: Safari-style playback, some Android browsers accept the playlist
+        v.src = src;
+        return;
+      }
+      var h = new window.Hls({ maxBufferLength: 20, enableWorker: true });
+      h.loadSource(src);
+      h.attachMedia(v);
+      v._hls = h;
+    });
+  }
+
+  function run() {
+    Array.prototype.forEach.call(document.querySelectorAll('video'), function (v) {
+      if (v.getAttribute('data-hls')) mount(v); else harden(v);
+    });
+  }
+  function watch() {
+    if (!window.MutationObserver) return;
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        Array.prototype.forEach.call(m.addedNodes || [], function (n) {
+          if (!n || n.nodeType !== 1) return;
+          if (n.tagName === 'VIDEO') harden(n);
+          if (n.querySelectorAll) Array.prototype.forEach.call(n.querySelectorAll('video'), harden);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  function boot() { run(); watch(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
