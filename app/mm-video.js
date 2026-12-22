@@ -37,26 +37,21 @@
     v.setAttribute('draggable', 'false');
   }
 
+  function attach(v, src) {
+    if (v._hls) return;
+    if (!(window.Hls && window.Hls.isSupported())) { v.src = src; return; }
+    var h = new window.Hls({ maxBufferLength: 20, enableWorker: true });
+    h.loadSource(src);
+    h.attachMedia(v);
+    v._hls = h;
+  }
+
   function mount(v) {
     var src = v.getAttribute('data-hls');
     if (!src) return;
-    harden(v);
-    var native = v.canPlayType('application/vnd.apple.mpegurl');
-    if (native) {
-      v.src = src;
-      return;
-    }
-    loadHls(function () {
-      if (!window.Hls || !window.Hls.isSupported()) {
-        // last resort: Safari-style playback, some Android browsers accept the playlist
-        v.src = src;
-        return;
-      }
-      var h = new window.Hls({ maxBufferLength: 20, enableWorker: true });
-      h.loadSource(src);
-      h.attachMedia(v);
-      v._hls = h;
-    });
+    if (v._hls) return;
+    if (window.Hls) { attach(v, src); return; }
+    loadHls(function () { attach(v, src); });
   }
 
   function run() {
