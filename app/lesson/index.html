@@ -26,6 +26,8 @@ video{width:100%;display:block;background:#000}
 .list .t{flex:1;min-width:0;font-weight:700;color:#0F3D2E;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
 .list .d{display:block;color:#6b7a72;font-size:13px;font-weight:400;margin:0}
 .list .ok{color:#0F3D2E;font-weight:800;font-size:13px}
+.list li.u{background:transparent;border:0;border-radius:0;padding:16px 2px 6px;color:#8a6d1f;font-weight:800;font-size:14.5px;letter-spacing:.01em;display:block}
+.list li.u b{color:#0F3D2E;font-size:16px}
 .list a{color:inherit;text-decoration:none}
 .lock{background:#fffbf0;border:1px solid #e8ddb8;border-radius:16px;padding:22px;text-align:center;color:#6b5a2a}
 .dl{background:#fffbf0;border:1px solid #e8ddb8;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
@@ -54,8 +56,10 @@ video{width:100%;display:block;background:#000}
     var h='<h1>'+esc(d.course.title)+'</h1><p class="sub">'+esc(d.course.subtitle||'')+' — '+esc(d.student||'')+'</p>';
     h+='<div class="bar"><b>التقدم: '+p.done+' من '+p.total+' ('+pct(p.done,p.total)+'%)</b><div class="track"><i style="width:'+pct(p.done,p.total)+'%"></i></div></div>';
     h+='<ul class="list">';
+    var lastU=null;
     (d.lessons||[]).forEach(function(l){
-      h+='<li><span class="n">'+l.idx+'</span><span class="t"><a href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+(C?QS:'')+'&lesson='+l.idx+'">'+esc(l.title)+'</a><span class="d">'+(l.duration?mmss(l.duration):'')+'</span></span>'+(l.done?'<span class="ok">تم ✓</span>':'')+'</li>';
+      if(l.unit_idx!==lastU){lastU=l.unit_idx;h+='<li class="u">الوحدة '+l.unit_idx+' · <b>'+esc(l.unit_title||'')+'</b></li>'}
+      h+='<li><span class="n">'+l.idx+'</span><span class="t"><a href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+(C?QS:'')+'&lesson='+encodeURIComponent(l.id)+'">'+esc(l.title)+'</a><span class="d">'+(l.duration?mmss(l.duration):'')+'</span></span>'+(l.done?'<span class="ok">تم ✓</span>':'')+'</li>';
     });
     h+='</ul>';
     root.innerHTML=h;
@@ -80,8 +84,10 @@ video{width:100%;display:block;background:#000}
     }
     h+='<div class="acts"><button class="btn" id="done"'+(l.done?' disabled':'')+'>'+(l.done?'تم ✓':'علّمها تم')+'</button><a class="btn alt" href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+(C?QS:'')+'">كل الجلسات</a></div>';
     h+='<ul class="list">';
+    var lastU2=null;
     (d.lessons||[]).forEach(function(x){
-      h+='<li'+(x.idx===l.idx?' style="border-color:#C9A24B"':'')+'><span class="t"><a href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+(C?QS:'')+'&lesson='+x.idx+'">'+esc(x.title)+'</a><span class="d">'+(x.duration?mmss(x.duration):'')+'</span></span>'+(x.done?'<span class="ok">تم ✓</span>':'')+'</li>';
+      if(x.unit_idx!==lastU2){lastU2=x.unit_idx;h+='<li class="u">الوحدة '+x.unit_idx+' · <b>'+esc(x.unit_title||'')+'</b></li>'}
+      h+='<li'+(x.id===l.id?' style="border-color:#C9A24B"':'')+'><span class="t"><a href="?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+(C?QS:'')+'&lesson='+encodeURIComponent(x.id)+'">'+esc(x.title)+'</a><span class="d">'+(x.duration?mmss(x.duration):'')+'</span></span>'+(x.done?'<span class="ok">تم ✓</span>':'')+'</li>';
     });
     h+='</ul>';
     root.innerHTML=h;
@@ -92,7 +98,7 @@ video{width:100%;display:block;background:#000}
       v.addEventListener('play',function(){
         // a fresh fifteen-minute link when the one in hand is older than ten minutes
         if(Date.now()-urlAt < 10*60*1000) return;
-        get('&lesson='+encodeURIComponent(l.idx)).then(function(n){
+        get('&lesson='+encodeURIComponent(l.id)).then(function(n){
           urlAt=Date.now();
           if(n&&n.media&&n.media.url&&n.media.url!==v.getAttribute('src')){
             var at=v.currentTime, playing=!v.paused;

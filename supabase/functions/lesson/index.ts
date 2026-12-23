@@ -130,10 +130,16 @@ Deno.serve(async (req) => {
     .from("course_units").select("id, idx, title, is_active")
     .eq("course_id", course.id).eq("is_active", true).order("idx");
   const unitIds = (units || []).map((x: any) => x.id);
-  const { data: lessons } = unitIds.length
-    ? await supa.from("course_lessons").select("id, unit_id, idx, title, title_fr, body").in("unit_id", unitIds).order("idx")
+  // idx restarts inside every unit, so the only honest order is the unit's own, then the lesson's.
+  const unitBy = new Map<string, any>((units || []).map((u: any, i: number) => [u.id, { order: i, idx: u.idx, title: u.title }]));
+  const { data: lessonsRaw } = unitIds.length
+    ? await supa.from("course_lessons").select("id, unit_id, idx, title, title_fr, body").in("unit_id", unitIds)
     : { data: [] as any[] };
-  const lessonIds = (lessons || []).map((x: any) => x.id);
+  const lessons = (lessonsRaw || []).slice().sort((a: any, b: any) => {
+    const ua = unitBy.get(a.unit_id) || { order: 0 }, ub = unitBy.get(b.unit_id) || { order: 0 };
+    return (ua.order - ub.order) || (a.idx - b.idx);
+  });
+  const lessonIds = lessons.map((x: any) => x.id);
   const { data: media } = lessonIds.length
     ? await supa.from("course_media")
         .select("lesson_id, storage_path, poster_path, duration_seconds, kind, is_published")
@@ -143,11 +149,14 @@ Deno.serve(async (req) => {
   const { data: doneRows } = await supa.from("course_progress").select("lesson_id").eq("order_id", order.id);
   const doneSet = new Set((doneRows || []).map((d: any) => d.lesson_id));
 
-  const list = (lessons || []).map((l: any) => {
+  const list = lessons.map((l: any) => {
     const m = mediaBy.get(l.id);
+    const u = unitBy.get(l.unit_id) || { idx: null, title: "" };
     return {
       id: l.id,
       idx: l.idx,
+      unit_idx: u.idx,
+      unit_title: u.title,
       title: lang === "fr" && l.title_fr ? l.title_fr : l.title,
       duration: m ? m.duration_seconds : null,
       done: doneSet.has(l.id),
