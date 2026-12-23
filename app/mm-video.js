@@ -61,6 +61,15 @@
     h.attachMedia(v);
     v._hls = h;
     v.addEventListener('error', fallback, { once: true });
+    /* a playlist that answers 4xx can be retried by the player for a long time without ever
+       being called fatal: if nothing has loaded after a few seconds, take the original file */
+    var guard = setTimeout(function () {
+      if (!v._fb && v.readyState === 0 && v.currentTime === 0) fallback();
+    }, 7000);
+    function stopGuard() { clearTimeout(guard); }
+    v.addEventListener('loadeddata', stopGuard, { once: true });
+    v.addEventListener('playing', stopGuard, { once: true });
+    if (mp4) v.addEventListener('error', stopGuard, { once: true });
   }
 
   function mount(v) {
