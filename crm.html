@@ -161,7 +161,19 @@ btn.onclick=function(){btn.disabled=true;say("جارٍ التحضير، قد ي�
 say(/no_assessment/.test(x.t)?"لا يوجد تقييم بعد لهذا العميل":/run_in_progress/.test(x.t)?"طلب سابق ما زال قيد التنفيذ، انتظر دقيقة":/rate_limited|53400/.test(x.t)?"بلغت الحد اليومي لهذا العميل (6 أوراق)":/not allowed/.test(x.t)?"لا تملك صلاحية على هذا الملف":"تعذّر إعداد الورقة الآن، حاول لاحقاً",1)}).catch(function(){btn.disabled=false;say("خطأ في الاتصال",1)})}}
 function file(id){tab(0);CUR=id;var v=$("v");v.innerHTML="";say("...");rpc("rpc_crm_client_file",{p_client_id:id}).then(function(f){say("");
 var bk=el("button","→ رجوع","back");bk.onclick=list;v.appendChild(bk);
-var c=el("div",null,"card");v.appendChild(c);c.appendChild(el("h3",f.client_code));var p=el("p",null,"meta");p.appendChild(el("span",PH[f.journey.phase]||f.journey.phase,"ph"));c.appendChild(p);
+var c=el("div",null,"card");v.appendChild(c);c.appendChild(el("h3",f.client_code));
+var logc=el("div",null,"card");v.appendChild(logc);logc.appendChild(el("h3","سجل الجلسات"));
+var logbox=el("div",null,"box");logc.appendChild(logbox);
+var LT={summary:"ملخص جلسة",observation:"ملاحظة",coach_note:"ملاحظة المدرب",client_statement:"كلام العميل",other:"أخرى"};
+var sel=document.createElement("select");sel.style.width="100%";Object.keys(LT).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=LT[k];sel.appendChild(o)});
+var ta=document.createElement("textarea");ta.rows=3;ta.style.width="100%";ta.placeholder="ما وقع في الجلسة، ما اتفقتم عليه، والخطوة القادمة";
+var sb2=el("button","حفظ في سجل الجلسات","btn");
+sb2.onclick=function(){var t=ta.value.trim();if(t.length<3){say("اكتب شيئا أولا",true);return}sb2.disabled=true;rpc("rpc_session_log_save",{p_client_id:id,p_record_type:sel.value,p_content:t}).then(function(){sb2.disabled=false;ta.value="";say("حُفظ في السجل ✓");logRender()}).catch(function(){sb2.disabled=false;say("تعذر الحفظ",true)})};
+logbox.appendChild(sel);logbox.appendChild(ta);logbox.appendChild(sb2);
+var loglist=el("div");logc.appendChild(loglist);
+function logRender(){rpc("rpc_session_log_list",{p_client_id:id}).then(function(L){loglist.innerHTML="";if(!L||!L.length){loglist.appendChild(el("p","لا يوجد سجل بعد","empty"));return}L.forEach(function(r){var b=el("div",null,"box");b.appendChild(el("small",fd(r.session_at)+" · "+(LT[r.type]||r.type),"meta"));b.appendChild(el("p",r.content));loglist.appendChild(b)})}).catch(function(){})}
+logRender();
+var p=el("p",null,"meta");p.appendChild(el("span",PH[f.journey.phase]||f.journey.phase,"ph"));c.appendChild(p);
 if(f.journey.suggested_phase){var s=el("div",null,"box");s.appendChild(el("b","المساعد يقترح الانتقال إلى: "+(PH[f.journey.suggested_phase]||f.journey.suggested_phase)));if(f.journey.suggested_reason)s.appendChild(el("p",f.journey.suggested_reason,"meta"));var r=el("div",null,"row");
 var a=el("button","تأكيد الانتقال","btn");a.onclick=function(){act("rpc_journey_confirm",{p_client_id:id,p_phase:f.journey.suggested_phase},"تم تأكيد المرحلة ✓",function(){file(id)})};var d=el("button","تجاهل","btn alt");d.onclick=function(){act("rpc_journey_dismiss",{p_client_id:id},"",function(){file(id)})};r.appendChild(a);r.appendChild(d);s.appendChild(r);c.appendChild(s)}
 var pr=f.profile||{};c.appendChild(el("p","اللغة: "+(pr.preferred_language||"-")+" · وقت التواصل: "+(pr.preferred_contact_time||"-")+" · رقم العضو: "+(pr.app_member_ref||"-"),"meta"));
