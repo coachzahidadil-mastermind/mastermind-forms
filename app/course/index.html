@@ -365,7 +365,7 @@ function paint(){
       // a unit shows its check only when it actually has questions (a session with no quiz has none)
       var qb=el("button","اختبار الوحدة ›","btn alt");qb.style.marginTop="10px";qb.style.display="none";
       qb.onclick=function(){location.hash="q="+u.id};c.appendChild(qb);
-      fetch(FN+"?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)+"&questions="+encodeURIComponent(u.id),{cache:"no-store"})
+      fetch(qs("&questions="+encodeURIComponent(u.id)),{cache:"no-store"})
         .then(function(r){return r.json()}).then(function(j){if(j&&j.questions&&j.questions.length)qb.style.display=""}).catch(function(){});
     }
     if(!u.locked){var pb=mmPackBlock(u);if(pb)c.appendChild(pb)}
