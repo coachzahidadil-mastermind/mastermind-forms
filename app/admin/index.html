@@ -461,9 +461,22 @@ button.rm{background:none;border:0;color:#B3261E;font:inherit;font-size:12.5px;p
   }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function link(slug, o) { return SITE + '/assess/' + slug + '/?o=' + encodeURIComponent(o.order_no) + '&t=' + encodeURIComponent(o.token); }
-  function wa(name, title, o) {
+  /* Three ready messages per order: confirmation, the transfer, then delivery and a review ask.
+     Filled from the order itself; nothing is typed by hand. */
+  function waMsg(kind, name, title, o) {
+    var amount = o.amount ? (String(o.amount) + ' درهم') : '';
+    var no = o.order_no || '';
+    if (kind === 'confirm') {
+      return 'أهلاً ' + name + '، وصلنا طلبك: ' + title + (amount ? (' — ' + amount) : '') +
+        '.\nرقم الطلب: ' + no + '\nغادي نأكدو ليك فالوقت، وما تصيفطش الفلوس حتى توصلك الموافقة.';
+    }
+    if (kind === 'transfer') {
+      return 'أهلاً ' + name + '، باش نكملو طلب ' + no + ' (' + title + (amount ? (' — ' + amount) : '') + '):\n' +
+        'صيفط التحويل بالمعطيات اللي فصفحة الدفع، ومن بعد صيفط لينا صورة إثبات التحويل هنا.\n' +
+        'من بعد التحقق كيوصلك رابطك الخاص.';
+    }
     return 'أهلاً ' + name + '، تبارك الله عليك على الشراء.\nهاك رابط ' + title + ' خاص بك:\n' + link(o.slugs[0], o) +
-      '\nالرابط باسمك، ما تصيفطوش لغيرك.';
+      '\nالرابط باسمك، ما تصيفطوش لغيرك.\nوإلا كان عندك رأي فالتجربة، كتبو من هنا: https://app.mastermindacademyglobal.com/app/review/';
   }
   var ST = { awaiting_transfer: 'كيتسنى التحويل', proof_sent: 'تصيفط إثبات الدفع', under_review: 'قيد التحقق', confirmed: 'مؤكد', rejected: 'مرفوض' };
   function render(rows) {
@@ -475,7 +488,10 @@ button.rm{background:none;border:0;color:#B3261E;font:inherit;font-size:12.5px;p
       var col = ok ? '#1B5A44' : '#8A6D22';
       var act = ok && r.token
         ? '<div class="hint" style="margin-top:6px;direction:ltr;text-align:left;word-break:break-all"><b>' + esc(link(r.slugs[0], r)) + '</b></div>' +
-          '<a class="hint" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(wa(r.name, r.program, r)) + '">صيفط الرابط فواتساب</a>'
+          '<div class="hint" style="margin-top:6px">' +
+            '<a target="_blank" rel="noopener" style="margin-inline-end:12px" href="https://wa.me/?text=' + encodeURIComponent(waMsg('confirm', r.name, r.program, r)) + '">1. تأكيد الطلب</a>' +
+            '<a target="_blank" rel="noopener" style="margin-inline-end:12px" href="https://wa.me/?text=' + encodeURIComponent(waMsg('transfer', r.name, r.program, r)) + '">2. معلومات التحويل</a>' +
+            '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(waMsg('deliver', r.name, r.program, r)) + '">3. تسليم + طلب رأي</a></div>'
         : '<div class="hint">الرابط كيتصاوب من بعد تأكيد الدفع.</div>';
       var when = r.created_at ? new Date(r.created_at).toLocaleString('ar-MA') : '';
       return '<div class="stat" style="margin-bottom:8px"><b style="font-size:15px;letter-spacing:.06em;direction:ltr;text-align:left">' + esc(r.order_no) + '</b>' +
