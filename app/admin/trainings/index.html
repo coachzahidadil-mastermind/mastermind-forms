@@ -120,7 +120,7 @@ function render(items){
       c.appendChild(m);
       var a=el("div",null,"acts");
       var open=el("button","افتح كمالك","pri");
-      open.onclick=function(){var o=own();var u="../../course/?c="+encodeURIComponent(it.slug);if(o)u+="&o="+encodeURIComponent(o.order_no)+"&t="+encodeURIComponent(o.access_token);location.href=u};
+      open.onclick=function(){location.href="../../course/?c="+encodeURIComponent(it.slug)};
       a.appendChild(open);
       if(st!=="published"){var b1=el("button","انشر");b1.onclick=function(){set(it.slug,{active:true,available:true},b1)};a.appendChild(b1)}
       if(st!=="draft"){var b2=el("button","قيد الإعداد");b2.onclick=function(){set(it.slug,{active:true,available:false},b2)};a.appendChild(b2)}

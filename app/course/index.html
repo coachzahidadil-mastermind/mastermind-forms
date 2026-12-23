@@ -117,6 +117,7 @@ select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radi
   <p class="foot">الرابط خاصك أنت. تقدمك محفوظ فحساب طلبك، وتقدر تكمل من أي هاتف.<br><a id="wa" href="https://wa.me/212669184157" target="_blank" rel="noopener">واتساب المدرب</a></p>
 </main>
 <script src="../auth.js"></script>
+<script src="../admin/session.js"></script>
 <script>
 var FN="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/course";
 var Q=new URLSearchParams(location.search),O=(Q.get("o")||"").trim(),T=(Q.get("t")||"").trim(),PV=(Q.get("pv")||"").trim(),C=(Q.get("c")||"").trim();
@@ -126,7 +127,21 @@ if(!O||!T){try{var ow=JSON.parse(localStorage.getItem("mm_owner")||"null");if(ow
 /* a signed-in reader carries their account token: the owner's own account opens every course
    on the server side, with no code and no order link. Everyone else is unaffected. */
 function mmAt(){return (window.MMAuth&&MMAuth.current())||""}
-function F(u,o){o=o||{};var at=mmAt();if(at){o.headers=Object.assign({},o.headers||{},{Authorization:"Bearer "+at})}return fetch(u,o)}
+/* the coach opens a course with the session he already has in the panel: no order number,
+   no code in the address. A reader's own account is tried first, then that panel session. */
+function adminAt(){return new Promise(function(res){
+  try{ if(window.MMSession&&MMSession.has("a")){MMSession.token("a").then(function(x){res(x||"")}).catch(function(){res("")});return} }catch(e){}
+  res("");
+})}
+function tokenP(){
+  var at=mmAt(); if(at)return Promise.resolve(at);
+  var p=(window.MMAuth&&MMAuth.token)?MMAuth.token():Promise.resolve("");
+  return p.catch(function(){return ""}).then(function(t){ return t || adminAt(); });
+}
+function F(u,o){o=o||{};return tokenP().then(function(at){
+  if(at)o.headers=Object.assign({},o.headers||{},{Authorization:"Bearer "+at});
+  return fetch(u,o);
+})}
 var ST=null,BOX=document.getElementById("box"),SCREEN=0;
 /* ---- content protection: casual copying off, sharing open, every copy traceable ---- */
 function mmStamp(){
@@ -232,7 +247,13 @@ function mmPackBlock(u){
   }
   return box;
 }
-function qs(extra){return FN+"?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T)+(PV?"&pv="+encodeURIComponent(PV):"")+(C?"&c="+encodeURIComponent(C):"")+(extra||"")}
+function qs(extra){
+  var p=[];
+  if(O&&T){p.push("o="+encodeURIComponent(O));p.push("t="+encodeURIComponent(T))}
+  if(PV)p.push("pv="+encodeURIComponent(PV));
+  if(C)p.push("c="+encodeURIComponent(C));
+  return FN+"?"+p.join("&")+(extra||"");
+}
 function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
 function esc(s){return String(s||"").replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,function(m,x){return /^[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(x)?'<a href="https://'+x+'" target="_blank" rel="noopener">'+x+'</a>':'<span>'+x+'</span>'})}
@@ -303,6 +324,12 @@ function paint(){
       sw.appendChild(a);
     });
     BOX.appendChild(sw);
+  }
+  if(!d.units||!d.units.length){
+    var em=el("div",null,"msg");
+    em.appendChild(el("b","هاد التكوين مازال قيد الإعداد"));
+    em.appendChild(el("p","المحتوى ديال هاد التكوين مازال كيتصاوب. ملي يكون واجد غادي يبان هنا، وما كاين حتى شراء دابا."));
+    BOX.appendChild(em);return;
   }
   var p=d.progress,all=!!d.certificate_ready;
   var top=el("div",null,"panel");
@@ -632,7 +659,8 @@ function boot(){
 }
 function boot2(){
   if(!PV&&(!O||!T)&&!C){fail("خاصك تدخل بحسابك","حل حسابك باش تحل التكوينات اللي عندك. إلا وصلك رابط من المدرب، حل ذاك الرابط من بعد الدخول.",(window.MMAuth&&MMAuth.signedIn())?"/app/":"/app/","سجّل الدخول بحسابك");return}
-  F(qs(),{cache:"no-store"}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(r){
+  F(qs(),{cache:"no-store"}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j,status:r.status}})}).then(function(r){
+    if(r.status===404)return fail("الرابط دهير ولا انتهى","هاد الرابط ماشي صالح دابا. طلب رابطاً جديد من المدرب، ولا سجّل الدخول بحسابك.","/app/","سجّل الدخول بحسابك");
     if(r.ok&&r.j.ok){ST=r.j;mmStamp();mmLoad().then(function(){route()});window.addEventListener("hashchange",route);return}
     if(r.j&&r.j.error==="not_confirmed")return fail("الطلب مازال ما تأكدش","الدورة كتفتح من بعد ما يتأكد الدفع.");
     if(r.j&&r.j.error==="no_course")return fail("ما عندكش صلاحية","هاد الجلسات مرتبطين بطلب مفعّل. إلا عندك طلب، حل الرابط اللي توصل ليك من الأكاديمية.");
