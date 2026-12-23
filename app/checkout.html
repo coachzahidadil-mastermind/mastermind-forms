@@ -46,6 +46,9 @@
   const state = document.getElementById('state');
   const btn = document.getElementById('pay');
   const notice = document.getElementById('mm-locked');
+  /* نفس المشروع اللي كتستعملو التقييمات المدفوعة: المفتاح العام كيتقرا من المتصفح */
+  const SB = 'https://eerwbqkdhujuehwrbbbg.supabase.co';
+  const SB_KEY = 'sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ';
   const FR = (document.documentElement.lang || 'ar').indexOf('fr') === 0;
   const T = FR
     ? { blocked: 'Pas encore en vente, retiré de la commande : ', nothing: 'Rien à commander' }
@@ -119,7 +122,8 @@
     try {
       const out = await startCheckout({
         orderId,
-        tokenEndpoint: '/functions/v1/ycp-tokenize',
+        tokenEndpoint: SB + '/functions/v1/ycp-tokenize',
+        tokenHeaders: { apikey: SB_KEY },
         onOrder: (d) => {
           document.getElementById('total').textContent = money((d.amount_minor || 0) / 100);
           document.getElementById('item').textContent = d.item || '—';

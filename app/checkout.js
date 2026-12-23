@@ -1,13 +1,13 @@
 // Buyer side. One function, so the page and the tests share it.
 // yp.js is loaded from https://youcanpay.com/yp.js and exposes window.yp.
-export async function startCheckout({ orderId, tokenEndpoint, container = '#payment', ypFactory, onState = () => {}, onOrder = () => {}, allow = () => true }) {
+export async function startCheckout({ orderId, tokenEndpoint, tokenHeaders = {}, container = '#payment', ypFactory, onState = () => {}, onOrder = () => {}, allow = () => true }) {
   const yp = ypFactory || globalThis.yp;
   if (typeof yp !== 'function') throw new Error('yp.js not loaded');
   onState('tokenizing');
 
   const res = await fetch(tokenEndpoint, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...tokenHeaders },
     body: JSON.stringify({ order_id: orderId }),
   });
   const data = await res.json().catch(() => ({}));
