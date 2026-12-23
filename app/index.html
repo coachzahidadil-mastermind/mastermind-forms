@@ -1023,7 +1023,20 @@ $("bk2").onchange=function(){BS.cat=$("bk2").value;loadBlog()};
 $("bm").onclick=function(){loadBlog(true)};
 function openA(id){feed().then(function(L){var x=null;for(var i=0;i<L.length;i++)if(L[i].id===id)x=L[i];if(!x)throw 0;showArticle(x)}).catch(function(){sbOpen(id)})}
 function showArticle(x){AR=x;$("bl").style.display="none";$("bc").style.display="none";$("bmr").style.display="none";$("ba").style.display="block";$("bat").textContent=x.title;var bo=$("bco");bo.innerHTML="";if(x.cover_path)bo.appendChild(cimg(x.cover_path,x.title));
+/* the article's own voice, when the site has one: the same file, played here */
+function artAudio(x){
+  var u=String(x.url||"").replace(/\/+$/,"");var slug=u.split("/").pop();
+  if(!slug||!/^[a-z0-9-]+$/.test(slug))return null;
+  var wrap=el("div");wrap.style.cssText="margin:12px 0 2px";
+  var au=document.createElement("audio");au.controls=true;au.preload="metadata";
+  au.src=SITE+"/blog/audio/"+slug+".m4a";au.setAttribute("controlsList","nodownload");
+  au.style.cssText="width:100%;border-radius:12px;display:none";
+  au.addEventListener("loadedmetadata",function(){au.style.display="block"});
+  au.addEventListener("error",function(){wrap.innerHTML=""});
+  wrap.appendChild(au);return wrap;
+}
 var w=(x.body||"").trim().split(/\s+/).length;$("bam").textContent=(x.category?x.category+" · ":"")+dt(x.published_at)+" · "+Math.max(1,Math.round(w/180))+" دقيقة قراءة";
+var aua=artAudio(x);if(aua){var bm=$("bam");bm.parentNode.insertBefore(aua,bm.nextSibling)}
 var b=$("bab");b.innerHTML="";(x.body||"").split(/\n{2,}/).forEach(function(par){par=par.trim();if(!par)return;var e;
 if(par.indexOf("## ")===0)e=el("h2",par.slice(3));else if(par.indexOf("> ")===0){e=el("div",null,"quote");e.appendChild(el("p",par.slice(2)))}else{e=el("p",par);e.style.color="var(--ink)";e.style.whiteSpace="pre-line"}b.appendChild(e)});
 if(x.cta){var ca=el("a",x.cta.label,"btn");ca.href=x.cta.url;ca.target="_blank";ca.rel="noopener";ca.style.cssText="display:block;text-align:center;margin:22px auto 6px;max-width:340px;font-size:17px;padding:14px 20px";b.appendChild(ca)}
