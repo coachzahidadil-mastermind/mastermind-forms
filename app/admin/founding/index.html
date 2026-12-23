@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F3D2E">
+<title>باب التأسيس — الإدارة</title>
+<style>
+:root{--g:#0F3D2E;--gold:#C9A24B;--bg:#F6F0E0;--card:#FFFBF0;--ink:#1B2A24;--mut:#5E6B63;--line:#E3D8BA}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.8;padding-bottom:40px;min-height:100vh}
+header{background:var(--g);color:#fff;padding:16px}
+.brand{display:flex;align-items:center;gap:12px;max-width:620px;margin:0 auto}
+.logo{width:46px;height:46px;border-radius:12px;border:2px solid var(--gold);background:#fff;object-fit:contain;padding:3px}
+h1{font-size:18px;margin:0}header small{color:#E8DFC4;font-size:12.5px;display:block}
+main{padding:16px;max-width:620px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+h2{font-size:15px;margin:0 0 8px;color:var(--g)}
+label{display:block;font-size:13.5px;color:var(--mut);margin:10px 0 5px}
+input,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input{direction:ltr;text-align:left}
+textarea{min-height:70px;resize:vertical}
+button{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:12px;padding:12px;width:100%;margin-top:10px;background:var(--g);color:#fff;cursor:pointer}
+button.alt{background:#fff;color:var(--g);border:1px solid var(--line)}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.stat b{display:block;font-size:24px;color:var(--g)}
+.stat span{font-size:13px;color:var(--mut)}
+.row{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;margin:0 0 8px}
+.row .nm{font-weight:800;font-size:14.5px}
+.row .ct{font-size:13px;color:var(--mut);direction:ltr;text-align:right}
+.err{color:#B3261E;font-size:13.5px;margin:8px 0 0;min-height:20px}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+a{color:var(--g)}
+</style>
+</head>
+<body>
+<header><div class="brand"><img class="logo" src="/app/logo.png" alt=""><div><h1>باب التأسيس</h1><small>الليستة + السطر الوحيد ديال المكافأة</small></div></div></header>
+<main>
+  <section class="card" id="gate">
+    <h2>رمز الإدارة</h2>
+    <label for="code">الرمز</label>
+    <input id="code" type="password" autocomplete="off" placeholder="••••••••">
+    <button id="login">دخول</button>
+    <p class="err" id="gerr"></p>
+  </section>
+
+  <section id="panel" style="display:none">
+    <div class="card">
+      <div class="stat"><b id="cnt">—</b><span>مسجل فقائمة التأسيس</span></div>
+      <button class="alt" id="copy">نسخ الإيميلات كاملين</button>
+    </div>
+
+    <div class="card">
+      <h2>سطر المكافأة</h2>
+      <p class="hint">هاد السطر هو اللي كيبان تحت الفورم فصفحة /ar/founding/ و/fr/founding/. بدلو من هنا، بلا ما نلمسو الكود. ما كاين حتى ثمن ولا تخفيض حتى تقررو نتوما.</p>
+      <label for="ar">بالعربية</label>
+      <textarea id="ar" dir="rtl"></textarea>
+      <label for="fr">بالفرنسية</label>
+      <textarea id="fr" dir="ltr"></textarea>
+      <button id="save">سجّل السطر</button>
+      <p class="err" id="serr"></p>
+    </div>
+
+    <div id="list"></div>
+    <p class="hint"><a href="/app/admin/">رجوع للإدارة</a></p>
+  </section>
+</main>
+<script src="/app/admin/session.js"></script>
+<script>
+(function(){
+  var DB=MMSession.cfg.a.url, KEY=MMSession.cfg.a.key, token='';
+  function el(i){return document.getElementById(i)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function h(a){return {apikey:KEY,Authorization:'Bearer '+token}}
+  function open(){ el('gate').style.display='none'; el('panel').style.display='block'; MMSession.token('a').then(function(t){token=t;load();loadText()}); }
+  if(MMSession.has('a')) open();
+  el('login').onclick=function(){var c=(el('code').value||'').trim(); if(!c)return; el('gerr').textContent='';
+    MMSession.login(c).then(open).catch(function(){el('gerr').textContent='الرمز ما مشاش.';});};
+
+  function loadText(){
+    fetch(DB+'/rest/v1/rpc/founding_text',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},h('')),body:'{}'})
+      .then(function(r){return r.json()}).then(function(j){ if(j){el('ar').value=j.ar||'';el('fr').value=j.fr||'';} }).catch(function(){});
+  }
+  el('save').onclick=function(){
+    el('serr').textContent='';
+    fetch(DB+'/rest/v1/rpc/set_founding_text',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},h('')),body:JSON.stringify({p_ar:el('ar').value,p_fr:el('fr').value})})
+      .then(function(r){ if(!r.ok) throw new Error('x'); el('serr').textContent='تسجل. الصفحة كتاخدو فالحين.'; el('serr').style.color='#0F3D2E'; })
+      .catch(function(){ el('serr').style.color='#B3261E'; el('serr').textContent='ما مشاش. عاود.'; });
+  };
+
+  var all=[];
+  function load(){
+    fetch(DB+'/rest/v1/founding_list?select=*&order=created_at.desc&limit=500',{headers:h('')})
+      .then(function(r){return r.json()}).then(function(rows){
+        all=rows||[]; el('cnt').textContent=all.length;
+        var L=el('list'); L.innerHTML = all.length?'':'<p class="hint">ما كاين حتى تسجيل دابا.</p>';
+        all.forEach(function(p){
+          var d=document.createElement('div'); d.className='row';
+          d.innerHTML='<div class="nm">'+esc(p.name)+'</div><div class="ct">'+esc(p.whatsapp)+' · '+esc(p.email)+'</div>'+
+            '<div class="ct" style="font-size:12px">'+esc(p.created_at)+'</div>';
+          L.appendChild(d);
+        });
+      }).catch(function(){ el('cnt').textContent='—'; });
+  }
+  el('copy').onclick=function(){
+    var t=all.map(function(p){return p.name+'\t'+p.whatsapp+'\t'+p.email}).join('\n');
+    navigator.clipboard.writeText(t).then(function(){ el('copy').textContent='تنسخو'; setTimeout(function(){el('copy').textContent='نسخ الإيميلات كاملين'},1800); });
+  };
+})();
+</script>
+</body></html>
