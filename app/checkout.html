@@ -28,6 +28,7 @@
   <div class="card">
     <h1>تأكيد الطلب</h1>
     <p class="sub">الدفع بالبطاقة البنكية، بالدرهم، عبر YouCan Pay.</p>
+    <div id="mm-locked" hidden style="color:#8a2b1f;font-weight:800;line-height:1.9;background:#fdf1ee;border:1px solid #e9c3ba;border-radius:12px;padding:10px 13px;margin:0 0 14px;font-size:14.5px"></div>
     <div class="row"><span>المنتوج</span><span id="item">—</span></div>
     <div class="row"><span>الاسم</span><span id="buyer">—</span></div>
     <div class="row total"><span>المجموع</span><span id="total">—</span></div>
@@ -44,11 +45,76 @@
   const orderId = params.get('order');
   const state = document.getElementById('state');
   const btn = document.getElementById('pay');
+  const notice = document.getElementById('mm-locked');
+  const FR = (document.documentElement.lang || 'ar').indexOf('fr') === 0;
+  const T = FR
+    ? { blocked: 'Pas encore en vente, retiré de la commande : ', nothing: 'Rien à commander' }
+    : { blocked: 'مازال ما تفتحش للبيع، تحيد من الطلب: ', nothing: 'ما كاين ما يتطلب' };
+
   document.getElementById('total').textContent = '—';
   document.getElementById('item').textContent = '—';
   document.getElementById('buyer').textContent = '';
 
+  /* الكاطالوغ كيتقرا هنا، عند المشتري: منتوج ما تفتحش للبيع ما كيوصلش لحقل الكارت،
+     مهما كان اللي كيقولو السيرفر على الطلب. */
+  let catalogue = [];
+  const norm = (v) => String(v || '').replace(/\s+/g, ' ').trim();
+  /* اسم المنتوج فالطلب ماشي دايما بحال الاسم فالكاطالوغ بالحرف: كنقارنو الشكل
+     المنقّى (بلا تشكيل، بلا أقواس، بلا علامات) باش «(النخبة)» ما تخليش منتوج مسدود يدوز. */
+  const squash = (v) => norm(v)
+    .replace(/[\u0640\u064B-\u065F\u0670]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/\([^)]*\)|\[[^\]]*\]|«[^»]*»/g, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim().toLowerCase();
+  function findProduct(key) {
+    const k = norm(key);
+    if (!k) return null;
+    for (let i = 0; i < catalogue.length; i++) {
+      const p = catalogue[i];
+      if (p.id === k || p.slug === k || norm(p.name_ar) === k || norm(p.name_fr) === k) return p;
+    }
+    const sq = squash(k);
+    if (!sq) return null;
+    for (let i = 0; i < catalogue.length; i++) {
+      const p = catalogue[i];
+      if (squash(p.name_ar) === sq || squash(p.name_fr) === sq) return p;
+    }
+    for (let i = 0; i < catalogue.length; i++) {
+      const p = catalogue[i];
+      const a = squash(p.name_ar), b = squash(p.name_fr);
+      if (a.length >= 12 && (a.indexOf(sq) === 0 || sq.indexOf(a) === 0)) return p;
+      if (b.length >= 12 && (b.indexOf(sq) === 0 || sq.indexOf(b) === 0)) return p;
+    }
+    return null;
+  }
+  function isLocked(p) { return !!(p && (p.soon || p.no_sale)); }
+
+  function refuse(p) {
+    notice.textContent = T.blocked + (p ? norm(p.name_ar) : '');
+    notice.hidden = false;
+    btn.disabled = true;
+    btn.textContent = T.nothing;
+    state.className = 'state';
+    state.textContent = '';
+    document.getElementById('payment').innerHTML = '';
+  }
+
+  const catReady = fetch('/app/data/products.json', { cache: 'no-cache' })
+    .then((r) => r.json())
+    .then((d) => { catalogue = d.products || []; })
+    .catch(() => { catalogue = []; });
+
+  /* إلا كان الرابط كيسمي المنتوج، الرفض كيقع قبل ما نطلبو حتى توكن */
+  const named = params.get('p') || params.get('product') || params.get('item');
+  catReady.then(() => {
+    const pre = findProduct(named);
+    if (isLocked(pre)) refuse(pre);
+  });
+
   btn.addEventListener('click', async () => {
+    if (btn.disabled) return;
+    await catReady;
     btn.disabled = true;
     try {
       const out = await startCheckout({
@@ -59,13 +125,20 @@
           document.getElementById('item').textContent = d.item || '—';
           document.getElementById('buyer').textContent = d.buyer || '—';
         },
+        /* والمنتوج اللي كيرجع من السيرفر كيتقارن بنفس الكاطالوغ قبل ما يتركب حقل الدفع */
+        allow: (d) => {
+          const p = findProduct(d.item);
+          if (isLocked(p)) { refuse(p); return false; }
+          return true;
+        },
         onState: (s) => {
           if (s === 'paid') { state.className = 'state ok'; state.textContent = 'تسجل الدفع. صيفطنا ليك الإيصال و حلّينا ليك الدورة.'; }
           else if (s === 'failed') { state.className = 'state bad'; state.textContent = 'ما تسجلش الدفع. عاود جرب ولا بدل الكارت.'; }
+          else if (s === 'refused') { /* البلوك الأحمر فوق كيقول علاش */ }
           else { state.className = 'state'; state.textContent = s === 'tokenizing' ? 'كنوجدو الدفع...' : ''; }
         },
       });
-      if (!out.ok) btn.disabled = false;
+      if (!out.ok && !out.refused) btn.disabled = false;
     } catch (err) {
       btn.disabled = false;
       state.className = 'state bad';
