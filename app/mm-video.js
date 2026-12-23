@@ -23,10 +23,12 @@
   }
 
   function harden(v) {
-    /* a shell that still asks for the old file by name is pointed at the playlist instead */
+    /* a shell that still asks for the old file by name is pointed at the playlist instead;
+       the original file is kept so a clip without a playlist can still play */
     var s = v.getAttribute('src') || '';
     if (/\.mp4$/.test(s) && !v.getAttribute('data-hls')) {
       v.setAttribute('data-hls', s.replace(/\.mp4$/, '_hls/index.m3u8'));
+      v.setAttribute('data-mp4', s);
       v.removeAttribute('src');
     }
     v.setAttribute('controlsList', 'nodownload noremoteplayback');
@@ -39,11 +41,26 @@
 
   function attach(v, src) {
     if (v._hls) return;
-    if (!(window.Hls && window.Hls.isSupported())) { v.src = src; return; }
+    /* not every clip has a playlist: when the playlist is missing or refuses to load,
+       the player falls back to the original file instead of showing a dead black box */
+    var mp4 = v.getAttribute('data-mp4') || '';
+    function fallback() {
+      if (!mp4 || v._fb) return;
+      v._fb = true;
+      try { if (v._hls) { v._hls.destroy(); v._hls = null; } } catch (e) { }
+      v.src = mp4;
+    }
+    if (!(window.Hls && window.Hls.isSupported())) {
+      v.src = src;
+      v.addEventListener('error', fallback, { once: true });
+      return;
+    }
     var h = new window.Hls({ maxBufferLength: 20, enableWorker: true });
+    h.on(window.Hls.Events.ERROR, function (evt, data) { if (data && data.fatal) fallback(); });
     h.loadSource(src);
     h.attachMedia(v);
     v._hls = h;
+    v.addEventListener('error', fallback, { once: true });
   }
 
   function mount(v) {
