@@ -1,0 +1,58 @@
+{
+  "note": "من التقييم للتكوين — each assessment points at the program that actually answers it. alt = the open paid step that exists today, shown only when the destination is not open yet.",
+  "money": {
+    "ar": {"t": "تكوين الذكاء المالي", "w": "نفس الموضوع اللي كيقيسه المقياس: الصرف، الادخار، العطاء، والقرار بالمال — بتمارين وأدوات.", "p": "700 درهم"},
+    "fr": {"t": "Formation Intelligence financière", "w": "Le même sujet que mesure le test : dépenser, épargner, donner, et décider avec l’argent — avec exercices et outils.", "p": "700 MAD"},
+    "url": "/{lang}/formations/financial-intelligence/", "alt": null
+  },
+  "work": {
+    "ar": {"t": "تكوين البراند الشخصي", "w": "كيفاش تبان، وشنو كتخلّي الناس يتذكروك — اللي كيبان فالمقياس هو أساس هاد التكوين.", "p": ""},
+    "fr": {"t": "Formation Marque personnelle", "w": "Comment vous apparaissez, et ce que les gens retiennent de vous : c’est la base de cette formation.", "p": ""},
+    "url": "/{lang}/formations/personal-brand/",
+    "alt": {"ar": {"t": "جلسة مرافقة فردية", "p": "350 درهم"}, "fr": {"t": "Séance individuelle", "p": "350 MAD"}, "url": "/{lang}/store/services-002/"}
+  },
+  "time": {
+    "ar": {"t": "تكوين المهارات الحياتية", "w": "تنظيم الوقت والأولوية جزء من هاد التكوين، وهاد اللي كيقيسه المقياس.", "p": ""},
+    "fr": {"t": "Formation Compétences de vie", "w": "Organiser son temps et ses priorités fait partie de cette formation, et c’est ce que mesure le test.", "p": ""},
+    "url": "/{lang}/formations/life-skills/",
+    "alt": {"ar": {"t": "جلسة مرافقة فردية", "p": "350 درهم"}, "fr": {"t": "Séance individuelle", "p": "350 MAD"}, "url": "/{lang}/store/services-002/"}
+  },
+  "eq": {
+    "ar": {"t": "برنامج محبة الذات", "w": "الذكاء العاطفي كيبدا من علاقتك براسك: هاد البرنامج كيخدم على نفس الأرضية.", "p": ""},
+    "fr": {"t": "Programme Amour de soi", "w": "L’intelligence émotionnelle commence par la relation à soi : ce programme travaille le même sol.", "p": ""},
+    "url": "/{lang}/programs/selflove/", "alt": null
+  },
+  "love": {
+    "ar": {"t": "برنامج الزواج", "w": "كيفاش كتعطي وكيفاش كتستقبل — هاد البرنامج كيخدم على هاد الجوج بالضبط.", "p": ""},
+    "fr": {"t": "Programme Mariage", "w": "Comment vous donnez et comment vous recevez : ce programme travaille exactement ces deux gestes.", "p": ""},
+    "url": "/{lang}/programs/zawaj/", "alt": null
+  },
+  "rel": {
+    "ar": {"t": "برنامج الزواج والمشاكل الأسرية", "w": "الجاهزية للعلاقة والمشاكل الأسرية كيتعالجو فنفس البرنامج.", "p": "200 درهم"},
+    "fr": {"t": "Programme Mariage et conflits familiaux", "w": "La disponibilité relationnelle et les conflits familiaux se travaillent dans le même programme.", "p": "200 MAD"},
+    "url": "/{lang}/store/formations-002/",
+    "alt": {"ar": {"t": "جلسة مرافقة فردية", "p": "350 درهم"}, "fr": {"t": "Séance individuelle", "p": "350 MAD"}, "url": "/{lang}/store/services-002/"}
+  },
+  "burnout": {
+    "ar": {"t": "برنامج المرافقة بعد الفقد", "w": "الاحتراق والفراغ كيتشاركو نفس الأرضية: هاد البرنامج كيخدم على التعافي خطوة بخطوة.", "p": "250 درهم"},
+    "fr": {"t": "Programme Accompagnement après une perte", "w": "L’épuisement et le vide partagent le même sol : ce programme travaille la reconstruction pas à pas.", "p": "250 MAD"},
+    "url": "/{lang}/store/formations-004/",
+    "alt": {"ar": {"t": "جلسة مرافقة فردية", "p": "350 درهم"}, "fr": {"t": "Séance individuelle", "p": "350 MAD"}, "url": "/{lang}/store/services-002/"}
+  },
+  "purpose": {
+    "ar": {"t": "برنامج الاكتشاف", "w": "فين نتا ووين بغيتي تمشي: هاد البرنامج هو الخطوة العملية من بعد المقياس.", "p": ""},
+    "fr": {"t": "Programme Découverte", "w": "Où vous êtes, où vous voulez aller : ce programme est le pas pratique après le test.", "p": ""},
+    "url": "/{lang}/programs/discovery/", "alt": null
+  },
+  "personality": {
+    "ar": {"t": "برنامج Paradigm Shift 2.0", "w": "نمطك فالقرار والعلاقة هو نقطة البداية فهاد البرنامج: عشر جلسات وخطة تسعين يوم.", "p": ""},
+    "fr": {"t": "Programme Paradigm Shift 2.0", "w": "Votre manière de décider et d’entrer en relation est le point de départ de ce programme : dix séances et un plan de 90 jours.", "p": ""},
+    "url": "/{lang}/programs/paradigm/",
+    "alt": {"ar": {"t": "أسبوع مرافقة عبر واتساب", "p": "690 درهم"}, "fr": {"t": "Une semaine d’accompagnement WhatsApp", "p": "690 MAD"}, "url": "/{lang}/store/services-001/"}
+  },
+  "all": {
+    "ar": {"t": "برنامج كيف نفهم التغيير", "w": "الجوج مقاييس مع بعض كيعطيو خريطة، وهاد البرنامج كيعلّمك كيفاش تخدم بها.", "p": ""},
+    "fr": {"t": "Programme Comprendre le changement", "w": "Les deux tests ensemble donnent une carte ; ce programme apprend à travailler avec elle.", "p": ""},
+    "url": "/{lang}/programs/change/", "alt": null
+  }
+}
