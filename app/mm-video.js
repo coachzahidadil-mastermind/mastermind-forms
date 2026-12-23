@@ -69,7 +69,6 @@
     function stopGuard() { clearTimeout(guard); }
     v.addEventListener('loadeddata', stopGuard, { once: true });
     v.addEventListener('playing', stopGuard, { once: true });
-    if (mp4) v.addEventListener('error', stopGuard, { once: true });
   }
 
   function mount(v) {
