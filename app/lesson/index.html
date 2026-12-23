@@ -35,6 +35,14 @@ video{width:100%;display:block;background:#000}
 .dl .dln{color:#6b5a2a;font-size:14px;line-height:1.7}
 .body{margin:18px 0}
 .body p{margin:0 0 14px;line-height:1.95;font-size:17px;color:#2f463b}
+.body h3.bh{margin:22px 0 8px;font-size:18px;color:#0F3D2E;border-bottom:1px solid #e8ddb8;padding-bottom:6px}
+.body ul.bl,.body ol.bl{margin:0 0 14px;padding-inline-start:22px;line-height:1.95;font-size:17px;color:#2f463b}
+.body li{margin:0 0 6px}
+.body blockquote{margin:0 0 14px;padding:10px 14px;border-inline-start:3px solid #C9A24B;background:#fffbf0;border-radius:10px}
+.body code{background:#efe8d6;border-radius:5px;padding:1px 5px;font-size:15px}
+.body table.bt{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+.body table.bt th,.body table.bt td{border:1px solid #e0d7bd;padding:7px 8px;text-align:right;line-height:1.6}
+.body table.bt th{background:#f2ead6;color:#0F3D2E}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../index.html"><img src="../logo.png" alt="MASTERMIND ACADEMY"></a><a class="btn alt" href="../index.html">التطبيق</a></div>
 <div id="root"><p class="sub">كيتحمّل…</p></div>
@@ -48,6 +56,32 @@ video{width:100%;display:block;background:#000}
   function pct(done,total){return total>0?Math.round(done/total*100):0}
   function mmss(s){if(!s)return'';var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+('0'+x).slice(-2)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
+  function inl(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>')}
+  /* the lesson text is written in plain markdown: headings, bold, lists, quotes and tables */
+  function mdx(src){
+    var out=[],mode=null,rows=[];
+    function closeList(){if(mode==='ul'||mode==='ol'){out.push('</'+mode+'>');mode=null}}
+    function closeTable(){if(mode==='tb'){var b='<table class="bt">';rows.forEach(function(r,i){b+='<tr>'+r.map(function(c){var g=i?'td':'th';return '<'+g+'>'+inl(c)+'</'+g+'>'}).join('')+'</tr>'});out.push(b+'</table>');rows=[];mode=null}}
+    String(src).split('\n').forEach(function(raw){
+      var x=raw.trim(),m;
+      if(!x){closeList();closeTable();return}
+      if(/^\|.*\|$/.test(x)){
+        if(/^\|[\s:|-]+\|$/.test(x))return;
+        if(mode!=='tb'){closeList();mode='tb';rows=[]}
+        rows.push(x.replace(/^\||\|$/g,'').split('|').map(function(c){return c.trim()}));
+        return;
+      }
+      closeTable();
+      if(m=x.match(/^#{1,6}\s+(.*)$/)){closeList();out.push('<h3 class="bh">'+inl(m[1])+'</h3>');return}
+      if(m=x.match(/^[-*\u2022]\s+(.*)$/)){if(mode!=='ul'){closeList();out.push('<ul class="bl">');mode='ul'}out.push('<li>'+inl(m[1])+'</li>');return}
+      if(m=x.match(/^\d+[.)]\s+(.*)$/)){if(mode!=='ol'){closeList();out.push('<ol class="bl">');mode='ol'}out.push('<li>'+inl(m[1])+'</li>');return}
+      if(m=x.match(/^>\s?(.*)$/)){closeList();out.push('<blockquote>'+inl(m[1])+'</blockquote>');return}
+      closeList();
+      out.push('<p>'+inl(x)+'</p>');
+    });
+    closeList();closeTable();
+    return out.join('');
+  }
   function lock(msg){root.innerHTML='<div class="lock"><h1>'+esc(msg.title)+'</h1><p>'+esc(msg.body)+'</p><a class="btn" href="../index.html">التطبيق</a></div>'}
   if(!o||!t){lock({title:'الرابط ناقص',body:'هاد الصفحة كتفتح من رابط الطلب اللي توصل ليك من الأكاديمية.'});return}
   function get(extra){return fetch(API+'?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+(C?QS:'')+extra,{cache:'no-store'}).then(function(r){return r.json().then(function(j){j.__status=r.status;return j})})}
@@ -77,7 +111,7 @@ video{width:100%;display:block;background:#000}
       h+='<div class="lock">الفيديو ديال هاد الجلسة مازال ما تسجلش. النص والتمارين تحت.</div>';
     }
     if(l.body){
-      h+='<div class="body">'+String(l.body).split('\n').map(function(x){return x.trim()}).filter(function(x){return x.length}).map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div>';
+      h+='<div class="body">'+mdx(l.body)+'</div>';
     }
     if(hasVideo){
       h+='<div class="ex" id="ex"><h3>وقفة التمرين</h3><p>وقف شوية وكتب جوابك بالكلمات ديالك، ومن بعد كمل الجلسة.</p><textarea id="exa" placeholder="كتب هنا…"></textarea><div class="acts"><button class="btn" id="exgo">كمل</button></div></div>';

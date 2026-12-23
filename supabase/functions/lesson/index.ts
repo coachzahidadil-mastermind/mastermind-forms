@@ -163,8 +163,11 @@ Deno.serve(async (req) => {
       has_media: !!m,
     };
   });
-  const total = list.length;
-  const doneCount = list.filter((x) => x.done).length;
+  // the counter counts the numbered lessons only: «الفكرة المركزية», worksheets and the
+  // mastery line stay in the unit list but must not inflate «101 lessons» for a client.
+  const numbered = new Set(list.filter((x: any) => /^\s*الدرس\s*\d+\s*\.\s*\d+/.test(x.title || "")).map((x: any) => x.id));
+  const total = numbered.size;
+  const doneCount = list.filter((x) => x.done && numbered.has(x.id)).length;
 
   // ---------- mark one lesson finished ----------
   if (req.method === "POST" && doneParam) {
@@ -175,10 +178,12 @@ Deno.serve(async (req) => {
       .upsert({ order_id: order.id, lesson_id: target.id }, { onConflict: "order_id,lesson_id" });
     if (error) return json({ error: "server" }, 500);
     const doneAfter = new Set(doneSet); doneAfter.add(target.id);
+    let doneN = 0;
+    doneAfter.forEach((id) => { if (numbered.has(id)) doneN++; });
     return json({
       ok: true,
       lesson_id: target.id,
-      progress: { done: doneAfter.size, total, pct: pct(doneAfter.size, total) },
+      progress: { done: doneN, total, pct: pct(doneN, total) },
     });
   }
 
