@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F3D2E">
+<title>طلبات التسجيل — الإدارة</title>
+<style>
+:root{--g:#0F3D2E;--gold:#C9A24B;--bg:#F6F0E0;--card:#FFFBF0;--ink:#1B2A24;--mut:#5E6B63;--line:#E3D8BA}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.8;padding-bottom:40px;min-height:100vh}
+header{background:var(--g);color:#fff;padding:16px}
+.brand{display:flex;align-items:center;gap:12px;max-width:620px;margin:0 auto}
+.logo{width:46px;height:46px;border-radius:12px;border:2px solid var(--gold);background:#fff;object-fit:contain;padding:3px}
+h1{font-size:18px;margin:0}header small{color:#E8DFC4;font-size:12.5px;display:block}
+main{padding:16px;max-width:620px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+h2{font-size:15px;margin:0 0 8px;color:var(--g)}
+label{display:block;font-size:13.5px;color:var(--mut);margin:10px 0 5px}
+input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink);direction:ltr;text-align:left}
+button{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:12px;padding:12px;width:100%;margin-top:10px;background:var(--g);color:#fff;cursor:pointer}
+button.alt{background:#fff;color:var(--g);border:1px solid var(--line)}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.stat b{display:block;font-size:24px;color:var(--g)}
+.stat span{font-size:13px;color:var(--mut)}
+.row{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;margin:0 0 10px}
+.row .nm{font-weight:800;font-size:15.5px;color:var(--g)}
+.row .meta{font-size:13px;color:var(--mut);margin-top:2px}
+.row .ph{direction:ltr;text-align:right;font-weight:700;font-size:14.5px;letter-spacing:.02em}
+.row .tag{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:#EFE7D2;color:#8A6D1F;margin-inline-start:6px;vertical-align:middle}
+.row .tag.bk{background:#E4EFE8;color:#0F3D2E}
+.wa{display:inline-block;margin-top:8px;background:#25D366;color:#06331a;font-weight:800;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:13.5px}
+.wa.off{background:#EFE7D2;color:#8A6D1F;pointer-events:none}
+.err{color:#B3261E;font-size:13.5px;margin:8px 0 0;min-height:20px}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+a{color:var(--g)}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img class="logo" src="/app/logo.png" alt=""><div><h1>طلبات التسجيل</h1><small>الحجزات والتسجيلات اللي مازال ما تجاوبناش عليها</small></div></div></header>
+<main>
+  <section class="card" id="gate">
+    <h2>رمز الإدارة</h2>
+    <label for="code">الرمز</label>
+    <input id="code" type="password" autocomplete="off" placeholder="••••••••">
+    <button id="login">دخول</button>
+    <p class="err" id="gerr"></p>
+  </section>
+
+  <section id="panel" style="display:none">
+    <div class="card">
+      <div class="stat"><b id="cnt">—</b><span>طلب كيتسنا الجواب</span></div>
+      <button class="alt" id="copy">نسخ اللائحة (الاسم · التيليفون · البرنامج)</button>
+      <p class="hint">هاد اللائحة كتقرا من قاعدة الـCRM. اللي كتجاوب عليه كيتحيد من هنا ملي كتقلبو لـdeclined فالنظام.</p>
+    </div>
+    <div id="list"></div>
+    <p class="hint"><a href="/app/admin/">رجوع للإدارة</a></p>
+  </section>
+</main>
+<script src="/app/admin/session.js"></script>
+<script>
+(function(){
+  var S=MMSession, DB=S.cfg.b.url, KEY=S.cfg.b.key, token='';
+  function el(i){return document.getElementById(i)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function open(){ el('gate').style.display='none'; el('panel').style.display='block';
+    S.token('b').then(function(t){token=t;load()}).catch(function(){ el('cnt').textContent='—'; fail('ما قدرناش نفتحو قاعدة الـCRM. عاود دخول.'); }); }
+  function fail(m){ var L=el('list'); L.innerHTML=''; var d=document.createElement('div'); d.className='empty'; d.textContent=m; L.appendChild(d); }
+  if(S.has('b')) open();
+  el('login').onclick=function(){ var c=(el('code').value||'').trim(); if(!c)return; el('gerr').textContent='';
+    S.login(c).then(open).catch(function(){ el('gerr').textContent='الرمز ما مشاش.'; }); };
+
+  function wa(p){
+    var d=String(p||'').replace(/[^0-9]/g,'');
+    if(!d)return '';
+    if(d.indexOf('212')===0)return d;
+    if(d.charAt(0)==='0')return '212'+d.slice(1);
+    if(d.length===9)return '212'+d;
+    return d;
+  }
+  function dt(s){ if(!s)return ''; var d=new Date(s); if(isNaN(d))return s;
+    function p(n){return ('0'+n).slice(-2)}
+    return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' · '+p(d.getHours())+':'+p(d.getMinutes()); }
+
+  var all=[];
+  function load(){
+    fetch(DB+'/rest/v1/rpc/rpc_signup_pending',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:'{}'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(rows){ all=Array.isArray(rows)?rows:[]; render(); })
+      .catch(function(){ el('cnt').textContent='—'; fail('ما قدرناش نقراو اللائحة. عاود من بعد شوية.'); });
+  }
+  function render(){
+    el('cnt').textContent=all.length;
+    var L=el('list'); L.innerHTML='';
+    if(!all.length){ fail('ما كاين حتى طلب كيتسنا. صافي.'); return; }
+    all.slice().reverse().forEach(function(r){
+      var d=document.createElement('div'); d.className='row';
+      var nm=document.createElement('div'); nm.className='nm';
+      nm.textContent=r.name||'(بلا اسم)';
+      var tag=document.createElement('span'); tag.className='tag'+(r.source==='booking'?' bk':'');
+      tag.textContent=r.source==='booking'?'حجز':'تسجيل';
+      nm.appendChild(tag); d.appendChild(nm);
+      var ph=document.createElement('div'); ph.className='ph'; ph.textContent=r.phone||'—'; d.appendChild(ph);
+      var m1=document.createElement('div'); m1.className='meta';
+      m1.textContent=(r.program_label||r.program_code||'بلا برنامج')+(r.city?(' · '+r.city):''); d.appendChild(m1);
+      var m2=document.createElement('div'); m2.className='meta'; m2.textContent=dt(r.at); d.appendChild(m2);
+      if(r.note){ var m3=document.createElement('div'); m3.className='meta'; m3.textContent=r.note; d.appendChild(m3); }
+      if(r.order_no){ var m4=document.createElement('div'); m4.className='meta'; m4.textContent='طلب: '+r.order_no; d.appendChild(m4); }
+      var num=wa(r.phone);
+      var a=document.createElement('a');
+      a.className='wa'+(num?'':' off');
+      a.textContent=num?'صيفط ليه واتساب':'بلا تيليفون';
+      if(num)a.href='https://wa.me/'+num; else a.href='#';
+      d.appendChild(a);
+      L.appendChild(d);
+    });
+  }
+  el('copy').onclick=function(){
+    var t=all.map(function(r){return (r.name||'')+'\t'+(r.phone||'')+'\t'+(r.program_label||r.program_code||'')}).join('\n');
+    navigator.clipboard.writeText(t).then(function(){ el('copy').textContent='تنسخات'; setTimeout(function(){el('copy').textContent='نسخ اللائحة (الاسم · التيليفون · البرنامج)'},1800); }).catch(function(){});
+  };
+})();
+</script>
+</body></html>
