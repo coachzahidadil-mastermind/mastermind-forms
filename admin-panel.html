@@ -410,7 +410,20 @@ var _ldb=document.getElementById("ldr"); if(_ldb)_ldb.onclick=ldl;
 $("cg").onclick=function(){cm("...");api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:$("ce").value.trim(),password:$("cp").value})}).then(function(r){return r.json()}).then(function(j){if(!j.access_token){cm("بيانات الدخول غير صحيحة");return}T=j.access_token;$("cp").value="";cm("");$("cl").style.display="none";$("cd").style.display="block";lo();lb();lm();ll();ls();la();rlr();ldl()}).catch(function(){cm("خطأ في الاتصال")})};
 $("cx").onclick=function(){T=null;$("cd").style.display="none";$("cl").style.display="block";$("cls").innerHTML=""};
 $("cr").onclick=lo;$("cf").onchange=lo;
-function pt(id,b,msg){ca("/rest/v1/orders?id=eq."+id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;cm(msg||"تم ✓");lo()}).catch(function(){cm("فشل الحفظ")})}
+function pt(id,b,msg,after){ca("/rest/v1/orders?id=eq."+id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;cm(msg||"تم ✓");lo();if(typeof after==="function"){try{after()}catch(e){}}}).catch(function(){cm("فشل الحفظ")})}
+/* report-deliver: once per order, after the confirmation is saved. Never blocks it, never throws,
+   and a failure leaves the confirmation exactly as it is. The function itself ignores repeats. */
+var RD={};
+function reportDeliver(no){
+  if(!no||RD[no])return;RD[no]=1;
+  try{
+    fetch("https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/report-deliver",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":"sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ","Authorization":"Bearer "+T},
+      body:JSON.stringify({order_no:String(no)})
+    }).then(function(r){return r.text()}).catch(function(){});
+  }catch(e){}
+}
 function lo(){cm("...");var SF=$("cf").value?("&status=eq."+encodeURIComponent($("cf").value)):"";/* fixtures out of the queue: the owner's own access order and every QA-/MM- test row. The data stays where it is; only this list hides it. */
 var FX="&phone=not.eq."+encodeURIComponent("+212665112789")+"&order_no=not.like."+encodeURIComponent("QA-*")+"&order_no=not.like."+encodeURIComponent("MM-*");
 ca("/rest/v1/orders?select=*,payment_proofs(file_path,amount,sent_at),library_grants(item_id,library_items(id,title,kind))&order=created_at.desc"+FX+SF).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(L){cm(L.length?"":"لا توجد طلبات");var box=$("cls");box.innerHTML="";L.forEach(function(o){var c=el("div",null,"card");c.appendChild(el("h3",o.client_name+" — "+o.order_no));
@@ -420,7 +433,7 @@ var am=el("input");am.type="number";am.inputMode="decimal";am.placeholder="ال�
 var r=el("div",null,"row");var sb=el("button","حفظ المبلغ","btn alt");sb.onclick=function(){var v=parseFloat(am.value);if(isNaN(v)||v<0){cm("مبلغ غير صالح");return}pt(o.id,{agreed_amount:v},"حُفظ المبلغ ✓")};r.appendChild(sb);
 var P=o.payment_proofs||[];if(P.length){P.sort(function(a,b){return a.sent_at<b.sent_at?1:-1});var vb=el("button","عرض الوصل","btn alt");vb.onclick=function(){var w=window.open("","_blank");ca("/storage/v1/object/sign/receipts/"+P[0].file_path,{method:"POST",body:JSON.stringify({expiresIn:300})}).then(function(x){return x.json()}).then(function(j){if(!j.signedURL)throw 0;w.location=SB+"/storage/v1"+j.signedURL}).catch(function(){if(w)w.close();cm("تعذر فتح الوصل")})};r.appendChild(vb)}
 if(o.status==="proof_sent"){var rb=el("button","قيد التحقق","btn alt");rb.onclick=function(){pt(o.id,{status:"under_review"})};r.appendChild(rb)}
-if(o.status==="awaiting_transfer"||o.status==="proof_sent"||o.status==="under_review"){var cb=el("button","تأكيد الدفع","btn");cb.onclick=function(){if(confirm("هل وصل المبلغ فعلاً إلى حساب الأكاديمية؟"))pt(o.id,{status:"confirmed",reviewed_at:new Date().toISOString(),rejection_reason:null},"تم تأكيد الدفع ✓")};r.appendChild(cb);
+if(o.status==="awaiting_transfer"||o.status==="proof_sent"||o.status==="under_review"){var cb=el("button","تأكيد الدفع","btn");cb.onclick=function(){if(confirm("هل وصل المبلغ فعلاً إلى حساب الأكاديمية؟"))pt(o.id,{status:"confirmed",reviewed_at:new Date().toISOString(),rejection_reason:null},"تم تأكيد الدفع ✓",function(){reportDeliver(o.order_no)})};r.appendChild(cb);
 var jb=el("button","رفض","btn alt");jb.onclick=function(){var why=prompt("سبب الرفض (إلزامي):");if(why&&why.trim())pt(o.id,{status:"rejected",rejection_reason:why.trim(),reviewed_at:new Date().toISOString()},"تم الرفض")};r.appendChild(jb)}
 c.appendChild(r);if(o.status==="rejected"&&o.rejection_reason)c.appendChild(el("p","السبب: "+o.rejection_reason));if(o.status==="confirmed")delivery(c,o);box.appendChild(c)})}).catch(function(){cm("تعذر التحميل. أعد الدخول.")})}
 function byLink(bid,phone,name){
