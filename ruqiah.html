@@ -69,7 +69,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function baseUrl(){return location.href.split('#')[0]}
 function route(){const id=(location.hash||'').replace('#','');const f=FORMS.find(x=>x.id===id);if(f){openForm(f)}else{home()}window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-function head(){return `<div class="brand"><div class="en">MASTERMIND ACADEMY</div><h1>أكاديمية ماستر مايند</h1><p>كوتش زهيد عادل — معاً .. نحو نسخة أفضل من نفسك</p></div>`}
+function head(){return `<div class="brand"><div class="en">MASTERMIND ACADEMY</div><h1>أكاديمية ماستر مايند</h1><p>كوتش زهيد عادل — معاً .. نحو نسخة أفضل من نفسك</p><a href="special.html" style="display:inline-block;margin-top:10px;background:#c59a3b;color:#0b3b2c;font-weight:700;font-size:13.5px;padding:7px 16px;border-radius:999px;text-decoration:none">→ اختيار جلسات خاصة</a></div>`}
 function home(){current=null;
  app.innerHTML=head()+`<img class="hero" src="${IMG}" alt="">`+
  `<div class="note">اختار الاستمارة المناسبة. إجاباتك ما كتتخزنش فأي سيرفر، وغادي تتبعت لكوتش زهيد غير ملي تضغط على «إرسال».</div><div class="grid">`+
