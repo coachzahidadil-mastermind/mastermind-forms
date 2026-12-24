@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F3D2E">
+<title>الاستمارات — قراية الحالة</title>
+<style>
+:root{--g:#0F3D2E;--gold:#C9A24B;--bg:#F6F0E0;--card:#FFFBF0;--ink:#1B2A24;--mut:#5E6B63;--line:#E3D8BA}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.8;padding-bottom:40px;min-height:100vh}
+header{background:var(--g);color:#fff;padding:18px;border-bottom:4px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:14px;border:2px solid var(--gold);background:#fff;object-fit:contain;padding:3px;flex:none}
+h1{font-size:19px;margin:0}
+header small{display:block;color:#E8DFC4;font-size:12.5px}
+main{padding:14px;max-width:760px;margin:0 auto}
+.tot{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;font-size:12.5px;color:var(--mut)}
+.tot span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:0 0 10px}
+.card h2{font-size:16.5px;margin:0 0 4px;color:var(--g)}
+.meta{font-size:12.5px;color:var(--mut);margin:0 0 8px}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px;margin-inline-end:6px}
+.new{background:#F3E3BC;color:#6b5314}
+.read{background:#DDEBE2;color:#20503b}
+.sched{background:#DCE6F2;color:#1f3f66}
+button{font-family:inherit;cursor:pointer}
+.btn{background:var(--g);color:#E7C878;font-weight:800;font-size:13.5px;border:0;border-radius:999px;padding:9px 18px}
+.btn.alt{background:#fff;color:var(--g);border:1.5px solid var(--gold)}
+.ans{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.ans.open{display:block}
+.sec{margin:0 0 10px}
+.sec h3{font-size:13px;color:#8A6D22;margin:0 0 4px;font-weight:800}
+.sec dl{margin:0;display:grid;grid-template-columns:1fr;gap:2px}
+.row{display:flex;gap:8px;font-size:13.5px}
+.row b{color:var(--g);flex:none;max-width:52%}
+.row span{color:#33443c}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:inherit;font-size:13.5px;line-height:1.8;background:#fff}
+.note{font-size:12.5px;color:var(--mut)}
+.warn{background:#fff;border:1.5px solid #d8b3b3;color:#7a2b2b;border-radius:12px;padding:10px 12px;font-size:13.5px}
+</style>
+</head>
+<body>
+<header><div class="brand">
+<img class="logo" src="/app/logo.png" alt="">
+<div><h1>الاستمارات — قراية الحالة</h1><small>استمارات الجلسات الخاصة قبل الجلسة</small></div>
+</div></header>
+<main>
+<div class="tot" id="tot"></div>
+<div id="box"></div>
+</main>
+<script src="../../auth.js"></script>
+<script src="../session.js"></script>
+<script>
+var SB="https://eerwbqkdhujuehwrbbbg.supabase.co";
+var KEY="sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ";
+var BOX=document.getElementById("box"), TOT=document.getElementById("tot");
+
+function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function at(){try{var s=JSON.parse(localStorage.getItem("mm_user")||"null");if(s&&s.at&&(!s.exp||Date.now()<s.exp-60000))return s.at}catch(e){}return ""}
+function authToken(){
+  return new Promise(function(res){
+    var t=at(); if(t)return res(t);
+    if(window.MMAuth){MMAuth.token().then(function(x){if(x)return res(x);res("")}).catch(function(){res("")});return}
+    if(window.MMSession&&MMSession.has("a")){MMSession.token("a").then(function(x){res(x||"")}).catch(function(){res("")});return}
+    res("");
+  });
+}
+function hdr(t){return {"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+(t||KEY)}}
+function rpc(fn,body,t){
+  return fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:hdr(t),body:JSON.stringify(body||{})})
+    .then(function(r){return r.text().then(function(x){return {ok:r.ok,code:r.status,body:x}})})}
+
+function fmtDate(s){try{var d=new Date(s);return d.toLocaleString("fr-MA",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return s}}
+
+function render(list){
+  BOX.innerHTML="";
+  if(!list.length){BOX.appendChild(el("p","ما كاين حتى استمارة دابا.","note"));return}
+  var c={new:0,read:0,scheduled:0};
+  list.forEach(function(f){c[f.status]=(c[f.status]||0)+1});
+  TOT.innerHTML="";
+  TOT.appendChild(el("span","المجموع: "+list.length));
+  TOT.appendChild(el("span","جديدة: "+(c.new||0)));
+  TOT.appendChild(el("span","مقروءة: "+(c.read||0)));
+  list.forEach(function(f){BOX.appendChild(card(f))});
+}
+
+function card(f){
+  var d=el("div",null,"card");
+  var h=el("h2",f.name||"(بلا اسم)");
+  d.appendChild(h);
+  var st=el("span", f.status==="new"?"جديدة":(f.status==="scheduled"?"مبرمجة":"مقروءة"), "pill "+(f.status||"new"));
+  var m=el("div",null,"meta");
+  m.appendChild(st);
+  m.appendChild(document.createTextNode((f.program||"")+" · "+(f.phone||"—")+" · "+fmtDate(f.created_at)));
+  d.appendChild(m);
+
+  var b1=el("button","افتح الأجوبة","btn alt"); b1.type="button";
+  var b2=el("button","قراية الحالة","btn"); b2.type="button"; b2.style.marginInlineStart="8px";
+  var row=el("div"); row.appendChild(b1); row.appendChild(b2);
+  d.appendChild(row);
+
+  var ans=el("div",null,"ans");
+  d.appendChild(ans);
+  var built=false;
+  b1.onclick=function(){
+    if(!built){ans.appendChild(answers(f));built=true}
+    ans.classList.toggle("open");
+    b1.textContent=ans.classList.contains("open")?"سدّ الأجوبة":"افتح الأجوبة";
+  };
+  b2.onclick=function(){
+    if(!built){ans.appendChild(answers(f));built=true}
+    ans.classList.add("open");
+    var w=ans.querySelector(".reading"); if(w){w.scrollIntoView({behavior:"smooth",block:"center"});w.querySelector("textarea").focus()}
+  };
+  return d;
+}
+
+function answers(f){
+  var wrap=el("div");
+  var a=f.answers||{};
+  Object.keys(a).forEach(function(k){
+    var sec=a[k]; if(!sec) return;
+    var box=el("div",null,"sec");
+    box.appendChild(el("h3",(sec.title||k)+"  ("+k+")"));
+    var dl=el("div");
+    Object.keys(sec.a||{}).forEach(function(q){
+      var r=el("div",null,"row");
+      r.appendChild(el("b",q));
+      r.appendChild(el("span",String(sec.a[q]==null?"—":sec.a[q])));
+      dl.appendChild(r);
+    });
+    box.appendChild(dl);
+    wrap.appendChild(box);
+  });
+
+  var reading=el("div",null,"reading");
+  reading.appendChild(el("h3","قراية الحالة"));
+  var ta=document.createElement("textarea");
+  ta.value=f.reading||draft(f);
+  reading.appendChild(ta);
+  var save=el("button","سجّل القراية","btn"); save.type="button"; save.style.marginTop="8px";
+  var msg=el("span","","note"); msg.style.marginInlineStart="10px";
+  save.onclick=function(){
+    save.disabled=true; msg.textContent="كنسجل…";
+    authToken().then(function(t){
+      return rpc("save_form_reading",{p_id:f.id,p_reading:ta.value},t);
+    }).then(function(r){
+      save.disabled=false;
+      if(r.ok){msg.textContent="تسجلت."; f.reading=ta.value; f.status=f.status==="new"?"read":f.status}
+      else{msg.textContent="ما تسجلتش ("+r.code+"). "+String(r.body||"").slice(0,120)}
+    }).catch(function(e){save.disabled=false;msg.textContent="ما تسجلتش."});
+  };
+  reading.appendChild(save); reading.appendChild(msg);
+  wrap.appendChild(reading);
+  return wrap;
+}
+
+/* مسودة أولية: هيكل فقط، النص المهني كيكتبو الكوتش */
+function draft(f){
+  var a=f.answers||{};
+  function get(sec,q){try{return a[sec].a[q]||""}catch(e){return ""}}
+  var L=[];
+  L.push("قراية الحالة — "+(f.name||"")+" · "+(f.program||""));
+  L.push("");
+  L.push("النقاط الأساسية:");
+  var why=get("situation","علاش بغيتي تدخل لهاد البرنامج دابا؟")||get("situation","ما الذي تتمنى أن تجده في هذه المرافقة؟")||get("situation","ما أتمناه");
+  if(why)L.push("• "+why);
+  var goal=get("situation","شنو بغيتي تحقق فـ 90 يوم؟");
+  if(goal)L.push("• الهدف: "+goal);
+  L.push("");
+  L.push("الأنماط:");
+  L.push("• ");
+  L.push("");
+  L.push("فين نركز:");
+  L.push("• ");
+  L.push("");
+  L.push("تنبيه السلامة: "+(safetyLine(a)||"ما كاين حتى علامة حمراء فالأجوبة."));
+  return L.join("\n");
+}
+function safetyLine(a){
+  var hits=[];
+  try{
+    var s=a.safety&&a.safety.a?a.safety.a:{};
+    Object.keys(s).forEach(function(q){var v=String(s[q]||"");if(v.indexOf("نعم")===0)hits.push(q)});
+  }catch(e){}
+  return hits.length?hits.join(" / "):"";
+}
+
+function guard(){
+  authToken().then(function(t){
+    if(!t){BOX.innerHTML='<div class="warn">خاصك تدخل بحسابك باش تشوف الاستمارات. <a href="/app/account/">تسجيل الدخول</a></div>';return}
+    rpc("admin_list_session_forms",{p_limit:100},t).then(function(r){
+      if(!r.ok){BOX.innerHTML='<div class="warn">ما قدرتش نجيب اللائحة ('+r.code+'). '+String(r.body||"").slice(0,160)+'</div>';return}
+      var list=[]; try{list=JSON.parse(r.body)}catch(e){}
+      if(!Array.isArray(list))list=[];
+      render(list);
+    }).catch(function(){BOX.innerHTML='<div class="warn">مشكل فالاتصال.</div>'});
+  });
+}
+guard();
+</script>
+</body>
+</html>

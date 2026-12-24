@@ -113,7 +113,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 <h2>4. الموافقة</h2>
 <label class="chk"><input type="checkbox" id="c1"><span>أفهم أن الخدمة مرافقة داعمة وليست علاجاً نفسياً أو طبياً.</span></label>
 <label class="chk"><input type="checkbox" id="c2"><span>المشاركة اختيارية، ويمكنني رفض أي تمرين أو إيقاف الجلسة متى شئت.</span></label>
-<label class="chk"><input type="checkbox" id="c3"><span>أعلم أن المدرب ملتزم بالسرية ضمن حدود القانون والسلامة، وقد يوجهني إلى مختص عند الحاجة.</span></label>
+<label class="chk"><input type="checkbox" id="c3"><span>أعلم أن المدرب ملتزم بالسرية ضمن حدود القانون والسلامة، وقد يوجهني إلى مختص عند الحاجة. — الأجوبة اللي كتعمرها، بما فيها أسئلة السلامة، كتتسجل فملفك عند الأكاديمية، وكيشوفها غير الكوتش المسؤول. ما كتتشاركش مع حتى واحد آخر.</span></label>
 <div class="err" id="e-c">يلزم الموافقة على البنود الثلاثة.</div>
 <div class="err" id="e-b">أكمل الاسم ورقم الهاتف من فضلك.</div>
 
@@ -140,6 +140,24 @@ $('send').addEventListener('click',function(){
   var okC=$('c1').checked&&$('c2').checked&&$('c3').checked;
   show('e-b',!okB);show('e-pk',!pk);show('e-c',!okC);
   if(!okB||!pk||!okC)return;
+  try{
+    var SB='https://eerwbqkdhujuehwrbbbg.supabase.co', KEY='sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ';
+    var payload={ref:'SF-'+Date.now(),program:'soutien',lang:'ar',
+      name:$('name').value.trim(),phone:$('tel').value.trim(),
+      answers:{
+        contact:{title:'معلوماتك',a:{'الاسم':$('name').value.trim(),'العمر':($('age').value||'-'),'المدينة':($('city').value||'-'),'الهاتف':$('tel').value.trim(),'البريد':($('mail').value||'-')}},
+        situation:{title:'عن تجربتك',a:{'الفقد':($('who').value||'-')+' | '+($('when').value||'-'),'متابعة مع مختص':($('pro').value||'-'),'ما أتمناه':($('why').value.trim()||'-')}},
+        pack:{title:'الباقة',a:{'الباقة':pk.value+' ('+pk.getAttribute('data-price')+' درهم)','الطريقة':$('fmt').value,'الوقت':$('slot').value}},
+        consent:{title:'الموافقة',a:{'الموافقة على البنود':'نعم','حفظ الأجوبة فملف الزبون':'نعم'}}
+      }};
+    fetch(SB+'/rest/v1/rpc/submit_session_form',{method:'POST',
+      headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY},
+      body:JSON.stringify({payload:payload})})
+      .then(function(r){return r.json()})
+      .then(function(j){try{console.log('session_form saved',j)}catch(e){}})
+      .catch(function(e){try{console.warn('session_form save failed',e)}catch(x){}});
+  }catch(e){try{console.warn('session_form save failed',e)}catch(x){}}
+
   var L=['طلب تسجيل – المرافقة بعد الفقد (ماستر مايند)','',
    'الاسم: '+$('name').value.trim(),
    'العمر: '+($('age').value||'-'),
