@@ -16,7 +16,7 @@ create table if not exists public.session_forms (
   status             text not null default 'new',       -- new|read|scheduled|archived
   reading            text,
   reading_at         timestamptz,
-  booking_request_id uuid references public.booking_requests(id) on delete set null,
+  lead_id            uuid references public.coach_leads(id) on delete set null,   -- ربط بالليد بنفس الهاتف
   created_at         timestamptz not null default now()
 );
 
@@ -52,6 +52,11 @@ declare
   v_id    uuid;
   v_brid  uuid;
 begin
+  -- حماية قانونية (CNDP): ما كاينش صف بلا موافقة صريحة وبلا باب
+  if coalesce(payload->>'consent', '') <> 'true' or coalesce(payload->>'door', '') = '' then
+    return jsonb_build_object('ok', false, 'error', 'missing_consent');
+  end if;
+
   -- حماية: حد أعلى للحجم (20KB) وحد للطلبات من نفس الهاتف
   if length(payload::text) > 20480 then
     return jsonb_build_object('ok', false, 'error', 'too_large');
@@ -64,14 +69,14 @@ begin
   end if;
 
   if v_norm is not null then
-    select b.id into v_brid
-      from public.booking_requests b
-     where public.norm_phone(b.phone) = v_norm
-     order by b.created_at desc
+    select l.id into v_brid
+      from public.coach_leads l
+     where public.norm_phone(l.phone) = v_norm
+     order by l.created_at desc
      limit 1;
   end if;
 
-  insert into public.session_forms (ref, program, door, name, phone, phone_norm, lang, answers, booking_request_id)
+  insert into public.session_forms (ref, program, door, name, phone, phone_norm, lang, answers, lead_id)
   values (
     coalesce(payload->>'ref', ''),
     coalesce(payload->>'program', ''),
@@ -85,7 +90,7 @@ begin
   )
   returning id into v_id;
 
-  return jsonb_build_object('ok', true, 'id', v_id, 'linked_booking', v_brid is not null);
+  return jsonb_build_object('ok', true, 'id', v_id, 'linked_lead', v_brid is not null);
 exception when others then
   -- الحفظ ما كيحبسش الزبون: كنرجعو الخطأ وخلاص
   return jsonb_build_object('ok', false, 'error', sqlerrm);

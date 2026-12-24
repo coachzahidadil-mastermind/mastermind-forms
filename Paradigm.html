@@ -128,7 +128,7 @@ function formSections(f){
 function doorOf(){try{var d=new URLSearchParams(location.search).get('door');if(!d){d=sessionStorage.getItem('mm_door')||''}return String(d).slice(0,60)}catch(e){return ''}}
 function saveForm(f){
   try{
-    var payload={ref:'SF-'+Date.now(),door:doorOf(),program:PROGRAM,lang:'ar',
+    var payload={ref:'SF-'+Date.now(),consent:true,door:doorOf(),program:PROGRAM,lang:'ar',
       name:(ans.name||''),phone:(ans.phone||''),answers:formSections(f)};
     fetch('https://eerwbqkdhujuehwrbbbg.supabase.co/rest/v1/rpc/submit_session_form',{method:'POST',
       headers:{'Content-Type':'application/json','apikey':'sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ','Authorization':'Bearer sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ'},
