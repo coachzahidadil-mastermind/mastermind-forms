@@ -1,10 +1,10 @@
-/* إعلان ما قبل البيع: البيع والبرامج كيتفتحو 1 يناير 2027 — الحجز دابا كيضمن خصم 30%.
+/* إعلان ما قبل البيع: البيع والبرامج كيتفتحو قريباً — الحجز دابا كيضمن خصم 30% لأول 50 واحد.
    بلوك واحد بهوية الأكاديمية + مودال حجز. بلا خلاص، بلا سلة. */
 (function () {
   var FR = /\/fr\//.test(location.pathname);
   var T = FR ? {
-    l1: 'Les ventes et les programmes ouvrent le 1er janvier 2027',
-    l2: '−30 % sur tout produit réservé maintenant, jusqu’au 1er janvier',
+    l1: 'Les ventes et les programmes ouvrent bientôt',
+    l2: '−30 % sur tout produit réservé maintenant — pour les 50 premiers',
     cta: 'Réservez maintenant et gardez les −30 %',
     title: 'Réservez maintenant et gardez les −30 %',
     name: 'Nom complet', phone: 'Téléphone', product: 'Produit', note: 'Note (facultatif)',
@@ -13,8 +13,8 @@
     err: 'Vérifiez le nom, le téléphone et la case d’accord.',
     hint: 'Nous confirmons votre réservation sur WhatsApp.', wa: 'Bonjour, je réserve et je garde les −30 % : '
   } : {
-    l1: 'البيع والبرامج كيتفتحو 1 يناير 2027',
-    l2: 'خصم 30% على أي منتج إلا حجزت دابا، حتى 1 يناير',
+    l1: 'البيع والبرامج كيتفتحو قريباً',
+    l2: 'خصم 30% على أي منتج إلا حجزت دابا — لأول 50 واحد',
     cta: 'احجز دابا وضمن خصم 30%',
     title: 'احجز دابا وضمن خصم 30%',
     name: 'الاسم الكامل', phone: 'رقم الهاتف', product: 'المنتج', note: 'ملاحظة (اختياري)',
