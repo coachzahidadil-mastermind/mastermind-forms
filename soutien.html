@@ -142,7 +142,8 @@ $('send').addEventListener('click',function(){
   if(!okB||!pk||!okC)return;
   try{
     var SB='https://eerwbqkdhujuehwrbbbg.supabase.co', KEY='sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ';
-    var payload={ref:'SF-'+Date.now(),program:'soutien',lang:'ar',
+    var doorVal='';try{doorVal=new URLSearchParams(location.search).get('door')||sessionStorage.getItem('mm_door')||''}catch(e){}
+    var payload={ref:'SF-'+Date.now(),door:String(doorVal).slice(0,60),program:'soutien',lang:'ar',
       name:$('name').value.trim(),phone:$('tel').value.trim(),
       answers:{
         contact:{title:'معلوماتك',a:{'الاسم':$('name').value.trim(),'العمر':($('age').value||'-'),'المدينة':($('city').value||'-'),'الهاتف':$('tel').value.trim(),'البريد':($('mail').value||'-')}},

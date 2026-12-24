@@ -94,7 +94,7 @@ function card(f){
   var st=el("span", f.status==="new"?"جديدة":(f.status==="scheduled"?"مبرمجة":"مقروءة"), "pill "+(f.status||"new"));
   var m=el("div",null,"meta");
   m.appendChild(st);
-  m.appendChild(document.createTextNode((f.program||"")+" · "+(f.phone||"—")+" · "+fmtDate(f.created_at)));
+  m.appendChild(document.createTextNode((f.program||"")+" · "+(f.door?("باب: "+f.door+" · "):"")+(f.phone||"—")+" · "+fmtDate(f.created_at)));
   d.appendChild(m);
 
   var b1=el("button","افتح الأجوبة","btn alt"); b1.type="button";

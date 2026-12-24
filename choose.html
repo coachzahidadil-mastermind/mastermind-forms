@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شنو كاين فحياتك دابا؟ | أكاديمية ماستر مايند</title>
+<meta name="description" content="سؤال واحد، وجوج نقرات، وحتى تلقى البلاصة اللي كتبدا منها. أكاديمية ماستر مايند — كوتش زهيد عادل.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f6f0df;--card:#fffdf6;--ink:#17261f;--muted:#5d5a45;--green:#0b3b2c;--gold:#c59a3b;--line:#d9cda3;--soft:#efe5c6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo','DejaVu Sans',Tahoma,sans-serif;line-height:1.8;font-size:17px;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 48px}
+.brand{background:#0b3b2c;color:#f6edd2;border-bottom:4px solid var(--gold);padding:16px 16px;border-radius:14px;text-align:center;margin-bottom:16px}
+.brand h1{margin:0;font-size:21px;color:#f6edd2}
+.brand p{margin:3px 0 0;font-size:13px;color:#d8cba4}
+.langbar{display:flex;justify-content:flex-end;margin:-6px 0 10px}
+.langbar a{color:#0b3b2c;font-size:13.5px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:5px 14px;background:var(--card)}
+h2.q{font-size:26px;line-height:1.5;color:#0b3b2c;margin:4px 0 6px;text-align:center}
+p.sub{color:var(--muted);text-align:center;font-size:15px;margin:0 0 18px}
+.door{display:block;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-inline-start:6px solid var(--gold);border-radius:16px;padding:16px 16px 14px;margin:0 0 12px;font:inherit;color:inherit;cursor:pointer}
+.door:active,.door[aria-expanded="true"]{border-color:#0b3b2c;background:#fffef9}
+.door .t{display:block;font-size:19px;font-weight:700;color:#0b3b2c;margin:0 0 4px}
+.door .d{display:block;font-size:15px;color:#3a4a42;margin:0}
+.door .more{display:block;font-size:13px;font-weight:700;color:var(--gold);margin-top:8px}
+.subs{display:none;margin:12px 0 0;padding:10px 0 0;border-top:1px dashed var(--line)}
+.door[aria-expanded="true"] .subs{display:block}
+.subs a{display:block;background:#0b3b2c;color:#f6edd2;border:2px solid var(--gold);border-radius:12px;padding:13px 16px;margin:0 0 9px;text-decoration:none;font-weight:700;font-size:16px}
+.subs a:last-child{margin-bottom:2px}
+.subs a span{display:block;font-weight:400;font-size:13px;color:#d8cba4;margin-top:2px}
+.note{color:var(--muted);font-size:13.5px;line-height:1.9;margin-top:16px;text-align:center}
+.back{display:inline-block;margin-top:6px;color:#0b3b2c;font-weight:700;text-decoration:none;font-size:14.5px}
+html[dir="ltr"] .door{border-inline-start:6px solid var(--gold)}
+</style></head>
+<body><div class="wrap">
+<div class="brand"><h1 id="brandTitle">أكاديمية ماستر مايند</h1><p id="brandSub">كوتش زهيد عادل — معاً .. نحو نسخة أفضل من نفسك</p></div>
+<div class="langbar"><a id="langLink" href="choose.html?lang=fr">Français</a></div>
+
+<h2 class="q" id="qTitle">شنو كاين فحياتك دابا؟</h2>
+<p class="sub" id="qSub">جاوب على هاد السؤال. جوج نقرات، وحتى تبدا.</p>
+
+<div id="doors"></div>
+
+<p class="note" id="noteLine">الأجوبة اللي كتعمرها كتتسجل فملفك عند الأكاديمية، وكيشوفها غير الكوتش المسؤول.</p>
+<a class="back" href="special.html" id="backLink">→ شوف كل الجلسات الخاصة</a>
+</div>
+
+<script>
+var DATA = {
+  ar: {
+    dir:'rtl', lang:'ar', brandTitle:'أكاديمية ماستر مايند',
+    brandSub:'كوتش زهيد عادل — معاً .. نحو نسخة أفضل من نفسك',
+    q:'شنو كاين فحياتك دابا؟', sub:'جاوب على هاد السؤال. جوج نقرات، وحتى تبدا.',
+    more:'اختار وحدة ↓', goHint:'بدا من هنا ←',
+    note:'الأجوبة اللي كتعمرها كتتسجل فملفك عند الأكاديمية، وكيشوفها غير الكوتش المسؤول.',
+    back:'→ شوف كل الجلسات الخاصة', switchTo:'Français', switchHref:'choose.html?lang=fr',
+    doors:[
+      {t:'فالكلام والتوتر', d:'كنخاف نهضر قدام الناس، ولا التوتر كيغلبني فمواقف بسيطة.',
+       go:{href:'pro.html?door=speaking#speaking', label:'بدا من هنا'}},
+      {t:'فالعلاقات', d:'العلاقة الزوجية، ولا العائلة، ولا الناس اللي كنعيش معاهم.',
+       subs:[
+        {label:'العلاقة الزوجية', hint:'التفاهم، الخلاف، ولا برود فالهضرة', href:'Zawaj.html?door=relations:couple', door:'relations:couple'},
+        {label:'الوالدين مع الولاد', hint:'تربية، مراهقة، ولا خلاف على التربية', href:'pro.html?door=relations:parenting#parenting', door:'relations:parenting'},
+        {label:'ناس أخرين', hint:'العائلة الكبيرة، الصحاب، ولا ناس كتعيش معاك', href:'pro.html?door=relations:others#approval', door:'relations:others'}
+       ]},
+      {t:'فراسي', d:'ما كنعرفش نختار، كنقلب على رضا الناس، ولا بغيت نبني شخصيتي.',
+       subs:[
+        {label:'ما كنعرفش نختار / كنقلب على رضا الناس', hint:'القرارات، والقول «لا» بلا ذنب', href:'pro.html?door=self:approval#approval', door:'self:approval'},
+        {label:'بغيت نبني شخصيتي', hint:'نمط الحياة، العادات، والهدف', href:'pro.html?door=self:becoming#becoming', door:'self:becoming'},
+        {label:'بغيت نبدل طريقة تفكيري', hint:'البرنامج العميق: Paradigm Shift', href:'paradigm.html?door=self:mindset', door:'self:mindset'}
+       ]},
+      {t:'فشي حاجة صعيبة عشتها', d:'فقدت شي واحد عزيز، ولا حدث صعب باقي كيأثر عليا.',
+       subs:[
+        {label:'فقدت شي واحد عزيز', hint:'مرافقة بعد الفقد، بلا استعجال', href:'Soutien.html?door=hard:loss', door:'hard:loss'},
+        {label:'ضيق روحي وبغيت نفهم فين أنا', hint:'سكينة ووعي روحاني', href:'Ruqiah.html?door=hard:spiritual', door:'hard:spiritual'}
+       ]},
+      {t:'مازال ما عارفش', d:'بغيت نهضر مع شي واحد ونشوف.',
+       go:{href:'pro.html?door=unsure#intro', label:'بدا من هنا'}}
+    ]
+  },
+  fr: {
+    dir:'ltr', lang:'fr', brandTitle:'MASTERMIND ACADEMY',
+    brandSub:'Coach Zahid Adil — ensemble, vers une meilleure version de toi-même',
+    q:'Qu’est-ce qui se passe dans ta vie en ce moment ?', sub:'Réponds à cette question. Deux clics, et tu commences.',
+    more:'Choisis-en une ↓', goHint:'Commencer ici →',
+    note:'Tes réponses sont enregistrées dans ton dossier à l’académie, et seul le coach responsable les voit.',
+    back:'→ Voir toutes les séances privées', switchTo:'العربية', switchHref:'choose.html',
+    doors:[
+      {t:'Dans la parole et le stress', d:'J’ai peur de parler devant les gens, ou le stress me dépasse dans des situations simples.',
+       go:{href:'pro.html?door=speaking&lang=fr#speaking', label:'Commencer ici'}},
+      {t:'Dans mes relations', d:'Le couple, la famille, ou les gens avec qui je vis.',
+       subs:[
+        {label:'Le couple', hint:'Compréhension, conflits, ou distance dans la parole', href:'Zawaj.html?door=relations:couple&lang=fr', door:'relations:couple'},
+        {label:'Parents et enfants', hint:'Éducation, adolescence, ou désaccord sur l’éducation', href:'pro.html?door=relations:parenting&lang=fr#parenting', door:'relations:parenting'},
+        {label:'D’autres personnes', hint:'La famille élargie, les amis, ou les gens avec qui je vis', href:'pro.html?door=relations:others&lang=fr#approval', door:'relations:others'}
+       ]},
+      {t:'En moi', d:'Je n’arrive pas à choisir, je cherche à plaire, ou je veux bâtir ma personnalité.',
+       subs:[
+        {label:'Je n’arrive pas à choisir / je cherche l’approbation', hint:'Les décisions, et dire « non » sans culpabilité', href:'pro.html?door=self:approval&lang=fr#approval', door:'self:approval'},
+        {label:'Je veux bâtir ma personnalité', hint:'Mode de vie, habitudes, et objectif', href:'pro.html?door=self:becoming&lang=fr#becoming', door:'self:becoming'},
+        {label:'Je veux changer ma façon de penser', hint:'Le programme profond : Paradigm Shift', href:'paradigm.html?door=self:mindset&lang=fr', door:'self:mindset'}
+       ]},
+      {t:'Quelque chose de difficile que j’ai vécu', d:'J’ai perdu quelqu’un, ou un événement dur pèse encore sur moi.',
+       subs:[
+        {label:'J’ai perdu quelqu’un', hint:'Accompagnement après la perte, sans pression', href:'Soutien.html?door=hard:loss&lang=fr', door:'hard:loss'},
+        {label:'Je me sens serré de l’intérieur et je veux y voir clair', hint:'Apaisement et conscience spirituelle', href:'Ruqiah.html?door=hard:spiritual&lang=fr', door:'hard:spiritual'}
+       ]},
+      {t:'Je ne sais pas encore', d:'Je veux parler à quelqu’un et voir.',
+       go:{href:'pro.html?door=unsure&lang=fr#intro', label:'Commencer ici'}}
+    ]
+  }
+};
+
+var L = (new URLSearchParams(location.search).get('lang') || 'ar').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'ar';
+var D = DATA[L];
+document.documentElement.lang = D.lang;
+document.documentElement.dir = D.dir;
+document.getElementById('brandTitle').textContent = D.brandTitle;
+document.getElementById('brandSub').textContent = D.brandSub;
+document.getElementById('qTitle').textContent = D.q;
+document.getElementById('qSub').textContent = D.sub;
+document.getElementById('noteLine').textContent = D.note;
+document.getElementById('backLink').textContent = D.back;
+var ll = document.getElementById('langLink');
+ll.textContent = D.switchTo; ll.href = D.switchHref;
+
+function remember(door){
+  try{ if(door) sessionStorage.setItem('mm_door', door); }catch(e){}
+}
+
+var box = document.getElementById('doors');
+D.doors.forEach(function(d, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'door';
+  b.setAttribute('aria-expanded', 'false');
+  var h = '<span class="t">' + d.t + '</span><span class="d">' + d.d + '</span>';
+  if (!d.subs && d.go){
+    h += '<span class="more">' + D.goHint + '</span>';
+  }
+  if (d.subs){
+    h += '<span class="more">' + D.more + '</span><div class="subs">';
+    d.subs.forEach(function(s){
+      h += '<a href="' + s.href + '" data-door="' + s.door + '">' + s.label + '<span>' + s.hint + '</span></a>';
+    });
+    h += '</div>';
+  }
+  b.innerHTML = h;
+  b.addEventListener('click', function(ev){
+    if (d.subs){
+      var open = b.getAttribute('aria-expanded') === 'true';
+      Array.prototype.forEach.call(box.querySelectorAll('.door'), function(o){
+        o.setAttribute('aria-expanded','false');
+      });
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (!open) b.scrollIntoView({behavior:'smooth', block:'start'});
+    } else if (d.go){
+      remember('door:' + i);
+      remember(d.go.href.split('door=')[1].split('#')[0]);
+      location.href = d.go.href;
+    }
+  });
+  box.appendChild(b);
+});
+
+Array.prototype.forEach.call(box.querySelectorAll('.subs a'), function(a){
+  a.addEventListener('click', function(){ remember(a.getAttribute('data-door')); });
+});
+</script>
+</body></html>

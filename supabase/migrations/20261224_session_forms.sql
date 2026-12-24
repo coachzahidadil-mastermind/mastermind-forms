@@ -6,7 +6,8 @@
 create table if not exists public.session_forms (
   id                 uuid primary key default gen_random_uuid(),
   ref                text not null default '',          -- مرجع قصير من المتصفح
-  program            text not null default '',          -- paradigm|zawaj|ruqiah|soutien|network
+  program            text not null default '',          -- paradigm|zawaj|ruqiah|soutien|network|pro:<form>
+  door               text not null default '',          -- منين دخل: speaking|relations:couple|self:approval|hard:loss|...
   name               text,
   phone              text,
   phone_norm         text,
@@ -70,10 +71,11 @@ begin
      limit 1;
   end if;
 
-  insert into public.session_forms (ref, program, name, phone, phone_norm, lang, answers, booking_request_id)
+  insert into public.session_forms (ref, program, door, name, phone, phone_norm, lang, answers, booking_request_id)
   values (
     coalesce(payload->>'ref', ''),
     coalesce(payload->>'program', ''),
+    left(coalesce(payload->>'door', ''), 60),
     nullif(payload->>'name', ''),
     nullif(v_phone, ''),
     v_norm,
