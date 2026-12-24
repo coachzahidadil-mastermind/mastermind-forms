@@ -427,8 +427,6 @@ body.mm-lock{overflow:hidden}
   <p class="mmai-t">قريبا من أكاديمية ماستر مايند</p>
   <div class="mmai-w">MASTERMIND AI</div>
   <p class="mmai-p">رفيق تدريب ذكي يبدأ معك بحوار هادئ وخاص، ثم يمهّد للقائك مع المدرب.</p>
-  <div class="mmai-c" id="mmai-c" style="display:none" aria-label="العد التنازلي لانطلاق MASTERMIND AI">
-    <div><b id="mmai-d">--</b><span>يوم</span></div>
     <div><b id="mmai-h">--</b><span>ساعة</span></div>
     <div><b id="mmai-m">--</b><span>دقيقة</span></div>
     <div class="mmai-sec"><b id="mmai-s">--</b><span>ثانية</span></div>
@@ -1185,22 +1183,6 @@ l.addEventListener('contextmenu',function(e){e.preventDefault()});})();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 <script>
-/* MASTERMIND AI countdown. Target: 1 Jan 2027 00:00 Casablanca (UTC+1) = 2026-12-31 23:00 UTC */
-(function(){var T=Date.UTC(2026,11,31,23,0,0),card=document.getElementById("mmai");if(!card)return;
-var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,prev={};
-function p(n){return n<10?"0"+n:""+n}
-function set(id,v){var e=document.getElementById(id);if(prev[id]===v)return;var first=prev[id]===undefined;prev[id]=v;e.textContent=v;
- if(!first&&!reduce&&e.animate)e.animate([{transform:"translateY(-55%)",opacity:0},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.2,.9,.3,1)"})}
-function tick(){var t=T-Date.now();if(t<=0){document.getElementById("mmai-c").style.display="none";document.getElementById("mmai-live").style.display="block";return false}
-var s=Math.floor(t/1e3);set("mmai-d",p(Math.floor(s/86400)));set("mmai-h",p(Math.floor(s%86400/3600)));set("mmai-m",p(Math.floor(s%3600/60)));set("mmai-s",p(s%60));return true}
-var timer=null;function start(){if(timer)return;if(!tick())return;timer=setInterval(function(){if(!tick()){clearInterval(timer);timer=null}},1000)}
-function stop(){clearInterval(timer);timer=null}
-tick();
-if("IntersectionObserver"in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){card.classList.add("in");card.classList.remove("mmai-off");start()}else{card.classList.add("mmai-off");stop()}})},{threshold:.15}).observe(card)}
-else{card.classList.add("in");start()}
-})();
-</script>
-<script>
 /* Membership progress tracker: reads the status the app already shows (#mbst), changes nothing in the app logic */
 (function(){var st=document.getElementById("mbst"),t=document.getElementById("mmtrk");if(!st||!t)return;
 var P=t.querySelector("p"),L=t.querySelectorAll("li");
@@ -1223,7 +1205,7 @@ m.addEventListener("click",function(e){var a=e.target.closest("a.it");if(!a)retu
  if(("#"+(location.hash||"#home").slice(1))===a.getAttribute("href")){e.preventDefault()}
  close()});
 window.addEventListener("hashchange",mark);
-var T=Date.UTC(2026,11,31,23,0,0),s=document.getElementById("mmsoon"),d=Math.ceil((T-Date.now())/864e5);if(s&&d>0)s.textContent=d+" DAYS";else if(s)s.textContent="LIVE";
+/* العدّاد تحيد بقرار المالك (24 Dec 2026): ما كاين حتى تاريخ إطلاق */
 })();
 </script>
 <script>(function(){var h=document.querySelector("header"),on=0;function f(){var y=window.pageYOffset||0;if(!on&&y>90){on=1;h.classList.add("sm")}else if(on&&y<8){on=0;h.classList.remove("sm")}}window.addEventListener("scroll",f,{passive:true});f()})();</script>
