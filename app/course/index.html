@@ -361,6 +361,10 @@ function paint(){
       b.onclick=function(){location.hash="l="+l.id};
       c.appendChild(b);
     });
+    if(!u.locked){
+      var xb=el("button","تمارين الدرس ›","btn alt");xb.style.marginTop="10px";
+      xb.onclick=function(){location.hash="x="+u.id};c.appendChild(xb);
+    }
     if(!u.locked&&!u.passed&&u.lessons.length){
       // a unit shows its check only when it actually has questions (a session with no quiz has none)
       var qb=el("button","اختبار الوحدة ›","btn alt");qb.style.marginTop="10px";qb.style.display="none";
@@ -645,12 +649,75 @@ function openAnnex(id){
   }).catch(function(){fail("تعذر فتح الملحق","تحقق من الاتصال وعاود جرّب.")});
 }
 
+/* ---------------- exercises: the workbook, as fields the learner fills in the app ---------------- */
+var SBURL="https://eerwbqkdhujuehwrbbbg.supabase.co",SBKEY="sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ";
+function sbFetch(path,opt){
+  opt=opt||{};
+  return tokenP().then(function(at){
+    var h=Object.assign({apikey:SBKEY,"Content-Type":"application/json"},opt.headers||{});
+    if(at)h.Authorization="Bearer "+at;
+    return fetch(SBURL+path,Object.assign({},opt,{headers:h}));
+  });
+}
+function openExercises(unitId){
+  var un=(ST&&ST.units)?ST.units.filter(function(u){return u.id===unitId})[0]:null;
+  if(!un){location.hash="";return}
+  var signed=!!(window.MMAuth&&MMAuth.current());
+  BOX.innerHTML='<div class="spin">جار التحميل…</div>';
+  Promise.all([
+    sbFetch("/rest/v1/course_fields?course_slug=eq.coaching-1&unit_idx=eq."+un.idx+"&select=idx,prompt,rows&order=idx").then(function(r){return r.ok?r.json():[]}).catch(function(){return []}),
+    signed?sbFetch("/rest/v1/course_field_answers?course_slug=eq.coaching-1&unit_idx=eq."+un.idx+"&select=field_key,value").then(function(r){return r.ok?r.json():[]}).catch(function(){return []}):Promise.resolve([])
+  ]).then(function(a){
+    var fields=a[0]||[],saved={};(a[1]||[]).forEach(function(x){saved[x.field_key]=x.value});
+    BOX.innerHTML="";
+    var back=el("button","‹ رجوع للدورة","back");back.onclick=function(){location.hash=""};BOX.appendChild(back);
+    if(!fields.length){var m=el("div",null,"msg");m.appendChild(el("b","التمارين قادمة"));m.appendChild(el("p","هاد الوحدة مازال ما فيها تمارين."));BOX.appendChild(m);return}
+    var c=el("div",null,"card");
+    c.appendChild(el("span","الوحدة "+un.idx,"tag"));
+    c.appendChild(el("h3","تمارين الدرس: "+un.title));
+    c.appendChild(el("p","هادو تمارين الكراسة. كتبهم بكلماتك هنا، وكيتحفظو فحسابك، وكيبقاو معاك حتى ترجع ليهم من بعد شهور."));
+    if(!signed){
+      var wn=el("div",null,"panel");
+      wn.innerHTML='<p class="pnum"><b>باش يتحفظو جوابك، خاصك تدخل بحسابك.</b> بلا حساب كتقدر تقرا التمارين ولكن ما كيتحفظش والو.</p>';
+      var sl=el("a","سجّل الدخول بحسابك","btn");sl.href="/app/";sl.style.marginTop="10px";sl.style.display="inline-block";wn.appendChild(sl);
+      c.appendChild(wn);
+    }
+    var areas=[];
+    fields.forEach(function(f){
+      var w=el("div");w.style.margin="0 0 14px";
+      var lb=el("p");lb.innerHTML='<b>'+(f.idx===99?"ملاحظات":"التمرين "+f.idx)+".</b> "+esc(f.prompt);
+      w.appendChild(lb);
+      var ta=document.createElement("textarea");ta.rows=f.rows||4;ta.placeholder="جوابك…";
+      ta.value=saved[String(f.idx)]||"";ta.setAttribute("data-k",String(f.idx));
+      if(!signed)ta.readOnly=true;
+      w.appendChild(ta);areas.push(ta);c.appendChild(w);
+    });
+    BOX.appendChild(c);
+    if(signed){
+      var row=el("div",null,"row");
+      var sv=el("button","حفظ التمارين","btn");
+      sv.onclick=function(){
+        sv.disabled=true;var old=sv.textContent;sv.textContent="…";
+        var rows=areas.map(function(t){return {course_slug:"coaching-1",unit_idx:un.idx,field_key:t.getAttribute("data-k"),value:t.value}});
+        sbFetch("/rest/v1/course_field_answers?on_conflict=user_id,course_slug,field_key",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(rows)})
+          .then(function(r){ if(r.ok){sv.textContent="تحفظ ✓";sv.className="btn alt";} else {sv.disabled=false;sv.textContent=old;alert("ما تحفظش. عاود جرّب.");} })
+          .catch(function(){sv.disabled=false;sv.textContent=old;alert("ما تحفظش. تحقق من الاتصال.")});
+      };
+      row.appendChild(sv);
+      var st2=el("span","","pnum");row.appendChild(st2);
+      BOX.appendChild(row);
+    }
+    window.scrollTo(0,0);
+  }).catch(function(){fail("تعذر فتح التمارين","تحقق من الاتصال وعاود جرّب.")});
+}
+
 function route(){
   var h=(location.hash||"").replace(/^#/,"");
   if(h.indexOf("l=")===0)return openLesson(h.slice(2),0);
   if(h.indexOf("q=")===0)return openQuiz(h.slice(2));
   if(h.indexOf("f=")===0)return openFinal();
   if(h.indexOf("a=")===0)return openAnnex(h.slice(2));
+  if(h.indexOf("x=")===0)return openExercises(h.slice(2));
   if(ST)return paint();
 }
 function boot(){
