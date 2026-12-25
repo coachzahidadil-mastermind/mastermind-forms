@@ -441,7 +441,7 @@ body.mm-lock{overflow:hidden}
 
   <div class="card" id="hlc" style="display:none"><p style="margin:0;color:var(--gold);font-weight:800">مقال اليوم</p><div id="hli"></div><h3 id="hlt"></h3><p id="hlx"></p><button class="btn" id="hlb">اقرأ المقال</button></div>
   <div id="hrs" style="display:none"><h2>من الريلز</h2><div id="hrc"></div><div class="row"><a class="btn alt" href="#reels">كل الريلز</a></div></div>
-  <div class="card"><h3>فضاء الأعضاء</h3><p>للمنخرطين في البرامج: كراسة الزبون والكتب ونقاط الإحالة.</p><a class="btn" href="#members">دخول / تسجيل</a></div>
+  <div class="card"><h3>فضاء الأعضاء</h3><p>للمنخرطين في البرامج: كراسة الزبون والكتب والمحتوى الخاص بالأعضاء.</p><a class="btn" href="#members">دخول / تسجيل</a></div>
   <h2>تسعة قطاعات في منظومة واحدة</h2>
 <div class="mm-sectors" id="mm-sectors">
 <details class="ms-card" name="academy-sectors"><summary class="ms-summary"><span class="ms-image"><img src="/app/cards/store.jpg" alt="" width="900" height="563" loading="lazy" decoding="async"></span><span class="ms-title-row"><span class="ms-title">المتجر</span><span class="ms-plus" aria-hidden="true">+</span></span><span class="ms-hint">ما الذي تجده في المتجر؟</span></summary><div class="ms-body"><span class="ms-tag" lang="en">STORE</span><p>منتجات رقمية وكتب وبرامج</p><a class="ms-go" href="https://mastermindacademyglobal.com/ar/store/">افتح القسم<span class="ms-sr">: المتجر</span></a></div></details>
@@ -597,12 +597,12 @@ body.mm-lock{overflow:hidden}
   <h2>من نحن</h2>
   <p>أكاديمية ماستر مايند، بإشراف المدرب زهيد عادل (المغرب). للتواصل بخصوص بياناتك: coachzahidadil@gmail.com أو 0669184157.</p>
   <h2>المعطيات التي نجمعها</h2>
-  <p>الاسم ورقم الهاتف والبريد الإلكتروني، والبرنامج الذي تطلبه، ورقم الطلب والمبلغ المتفق عليه، وصورة أو ملف إثبات التحويل المالي، وبيانات حساب العضو (الحالة ورمز الإحالة والنقاط). كلمات السر لا نحتفظ بها نصاً، بل تُخزَّن مشفّرة لدى مزود المصادقة.</p>
+  <p>الاسم ورقم الهاتف والبريد الإلكتروني، والبرنامج الذي تطلبه، ورقم الطلب والمبلغ المتفق عليه، وصورة أو ملف إثبات التحويل المالي، وبيانات حساب العضو (الحالة والنقاط). كلمات السر لا نحتفظ بها نصاً، بل تُخزَّن مشفّرة لدى مزود المصادقة.</p>
   <p>صورة وصل التحويل قد تتضمن معلومات بنكية. يمكنك إخفاء ما لا يلزم منها (مثل رقم بطاقتك الوطنية) قبل الرفع، على أن يبقى المبلغ والتاريخ واسم المحوِّل ظاهرين.</p>
   <h2>ملاحظة حول الحقول الحرة</h2>
   <p>في خانة "ما الذي تريد تغييره في حياتك؟" وفي أي رسالة أخرى، لا تكتب معلومات حساسة مثل تفاصيل صحية أو دينية أو رقم بطاقتك الوطنية. اكتب فقط ما يلزم لنفهم طلبك.</p>
   <h2>لماذا نستعملها</h2>
-  <p>لمعالجة طلبك والتواصل معك، والتحقق من الدفع، وإدارة العضوية والمكتبة ونقاط الإحالة. لا نبيع بياناتك ولا نشاركها لأغراض إعلانية.</p>
+  <p>لمعالجة طلبك والتواصل معك، والتحقق من الدفع، وإدارة العضوية والمكتبة. لا نبيع بياناتك ولا نشاركها لأغراض إعلانية.</p>
   <h2>الجهات التي تعالج البيانات</h2>
   <p>مزوّد الاستضافة الذي يشغّل الخدمة (قاعدة البيانات والتخزين والمصادقة)، ومزوّد استضافة واجهة التطبيق، وواتساب عندما تراسلنا أو نراسلك عبره.</p>
   <p>تُخزَّن البيانات (قاعدة البيانات وإثباتات الدفع) لدى مزوّد الاستضافة على خوادم موجودة في ألمانيا (فرانكفورت، الاتحاد الأوروبي)، أي خارج المغرب. المستلم الوحيد لهذه البيانات هو المدرب زهيد عادل، ولا يطّلع عليها غيره سوى مزودي الخدمة المذكورين أعلاه بقدر ما تتطلبه الاستضافة التقنية.</p>
@@ -1495,6 +1495,11 @@ buildTopics();
 <script src="gate.js"></script>
 <script src="/app/mm-pause-sales.js" defer></script>
 <script src="/app/mm-presale.js" defer></script>
+<script>/* لا سطح مرئي للإحالة حتى يقرر المدرب: النقاط، رمز الإحالة، ومشاركة الرابط مخفيين. */
+(function(){'use strict';function hide(){var n=document.querySelectorAll('.card h3,h3,label,legend');for(var i=0;i<n.length;i++){var t=(n[i].textContent||'');if(/رمز الإحالة|نقاطي|الإحالات|نقاط الإحالة/.test(t)){var box=n[i].closest('.card, .field, .row, label')||n[i];if(box&&box.style)box.style.display='none';}}
+var ids=['mbact','mbcode','mbcp','mbwa','mbpt','mbrs','mbrl','refcode','ref_code'];for(var j=0;j<ids.length;j++){var e=document.getElementById(ids[j]);if(e){var b=e.closest('.card, .field, .row')||e;b.style.display='none';}}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hide);else hide();
+window.addEventListener('load',hide);var k=0,iv=setInterval(function(){hide();if(++k>40)clearInterval(iv);},500);})();</script>
 </body>
 <script src="/app/mm-nocopy.js" defer></script><script src="/app/mm-video.js?v=7" defer></script></body>
 </html>
