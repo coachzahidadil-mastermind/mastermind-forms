@@ -23,7 +23,7 @@
     arabic: 'عربي',
     french: 'فرنسي',
     soon: 'قريباً',
-    soonItem: 'مازال ما تفتحش للبيع',
+    soonItem: 'غير متوفر الآن',
     soonText: 'هاد القسم جاي. ما كاين فيه ما يتباع دابا.',
     none: 'ما كاينش منتج مسجل بهاد الوصف فهاد القسم، دابا.',
     order: 'اطلب عبر واتساب',
@@ -96,6 +96,9 @@
   }
 
   function priceHtml(p) {
+    /* منتج ماشي للبيع: ما كاين حتى ثمن فالكارطة، بحال فالسيت بالضبط.
+       الاستثناء الوحيد هو منتج الزعيم حط عليه الثمن بيدو (price_visible). */
+    if (p.soon && !p.price_visible) return '';
     if (p.price === 0) return '<div class="bkp">مجاني</div>';
     if (p.price === null || p.price === undefined) return '';
     var from = p.price_from ? lowestPack(p) : null;
