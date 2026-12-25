@@ -28,6 +28,7 @@
     none: 'ما كاينش منتج مسجل بهاد الوصف فهاد القسم، دابا.',
     order: 'اطلب عبر واتساب',
     open: 'افتح التقييم',
+    course: 'افتح التكوين',
     failed: 'ما قدرناش نحمّلو الكاتالوگ دابا.',
     retry: 'عاود المحاولة',
     cats: 'الأقسام',
@@ -146,7 +147,7 @@
         esc(T.soonItem) + '</div>';
     } else if (href) {
       h += '<a class="btn" href="' + esc(href) + '"' + (p.app_href ? '' : ' target="_blank" rel="noopener"') + '>' +
-        (p.app_href ? T.open : T.order) + '</a>';
+        (p.app_href ? (p.cat === 'assess' ? T.open : T.course) : T.order) + '</a>';
     }
     return h + '</div></div>';
   }
