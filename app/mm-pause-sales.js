@@ -1,7 +1,9 @@
-/* إيقاف البيع مؤقتاً فالتطبيق — واجهة فقط. كيتحيد كل زر شراء/سلة وكيبان سطر واحد. */
+/* إيقاف البيع مؤقتاً فالتطبيق — واجهة فقط. كيتحيد كل زر شراء/سلة وكيبان سطر واحد.
+   البيع كيتفتح 1 يناير: الكارطة كتقول التاريخ، ماشي «موقوف مؤقتاً».
+   نهار 1 يناير كيتبدل غير SALES_OPEN فـtools/gen-store.py (السيت) وكيتحيد هاد الملف من التطبيق. */
 (function () {
   var AR = !/^\/fr\//.test(location.pathname);
-  var NOTE = AR ? 'الشراء موقوف مؤقتاً' : 'L’achat est suspendu temporairement';
+  var NOTE = AR ? 'الشراء من 1 يناير' : 'En vente à partir du 1er janvier';
   var BUY = /(أضف إلى السلة|أضف للسلة|اشترِ|اشتري|اشتر|شري|شراء|سلة|Acheter|Ajouter au panier|Commander|Panier)/i;
   var busy = false;
 
@@ -15,8 +17,14 @@
     document.head.appendChild(s);
   }
 
+  /* إلا كان المنتج كيقول أصلاً «غير متوفر الآن» ما كنزيدوش سطر الشراء */
+  function soonish(el) {
+    return /غير متوفر|Indisponible/i.test(el.innerText || '');
+  }
+
   function mark(card) {
     if (!card || card.querySelector(':scope > .mm-pause')) return;
+    if (soonish(card)) return;
     var p = document.createElement('div');
     p.className = 'mm-pause';
     p.textContent = NOTE;
