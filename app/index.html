@@ -1497,6 +1497,7 @@ buildTopics();
 <script src="/app/mm-presale.js" defer></script>
 <script>/* لا سطح مرئي للإحالة حتى يقرر المدرب: النقاط، رمز الإحالة، ومشاركة الرابط مخفيين. */
 (function(){'use strict';function hide(){var n=document.querySelectorAll('.card h3,h3,label,legend');for(var i=0;i<n.length;i++){var t=(n[i].textContent||'');if(/رمز الإحالة|نقاطي|الإحالات|نقاط الإحالة/.test(t)){var box=n[i].closest('.card, .field, .row, label')||n[i];if(box&&box.style)box.style.display='none';}}
+var all=document.querySelectorAll('p,span,li,div,a,button');for(var q=0;q<all.length;q++){var e2=all[q];if(e2.children.length>2)continue;if(/الإحالة|الإحالات/.test(e2.textContent||'')){e2.style.display='none';}}
 var ids=['mbact','mbcode','mbcp','mbwa','mbpt','mbrs','mbrl','refcode','ref_code'];for(var j=0;j<ids.length;j++){var e=document.getElementById(ids[j]);if(e){var b=e.closest('.card, .field, .row')||e;b.style.display='none';}}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hide);else hide();
 window.addEventListener('load',hide);var k=0,iv=setInterval(function(){hide();if(++k>40)clearInterval(iv);},500);})();</script>
