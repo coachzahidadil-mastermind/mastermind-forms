@@ -260,6 +260,35 @@ function esc(s){return String(s||"").replace(/[&<>]/g,function(c){return {"&":"&
 function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,function(m,x){return /^[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(x)?'<a href="https://'+x+'" target="_blank" rel="noopener">'+x+'</a>':'<span>'+x+'</span>'})}
 function fail(title,line,href,label){BOX.innerHTML="";var m=el("div",null,"msg");m.appendChild(el("b",title));m.appendChild(el("p",line));if(href){var a=el("a",label||"سجّل الدخول بحسابك","btn");a.href=href;a.style.marginTop="12px";a.style.display="inline-block";m.appendChild(a)}BOX.appendChild(m);document.getElementById("sub").textContent=""}
 
+/* ---- the opening film: shown before unit one, and to a visitor who has not bought yet ---- */
+function introBlock(it){
+  if(!it||!it.url)return null;
+  var wrap=el("div",null,"card");wrap.style.margin="0 0 14px";
+  var h=el("div",null,"mm-film-h");
+  h.appendChild(el("span",it.title||"انترو افتتاحي","mm-film-t"));
+  wrap.appendChild(h);
+  var v=el("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.src=it.url;
+  v.style.width="100%";v.style.borderRadius="12px";v.style.background="#0F3D2E";
+  v.setAttribute("controlslist","nodownload noplaybackrate");
+  if(it.poster)v.poster=it.poster;
+  wrap.appendChild(v);
+  return wrap;
+}
+function mmIntro(){
+  if(!C)return Promise.resolve(null);
+  return fetch(FN+"?c="+encodeURIComponent(C)+"&intro=1",{cache:"no-store"})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(j){return (j&&j.ok)?j:null})
+    .catch(function(){return null});
+}
+function gate(title,line,href,label){
+  return mmIntro().then(function(it){
+    fail(title,line,href,label);
+    var b=introBlock(it);
+    if(b)BOX.insertBefore(b,BOX.firstChild);
+  });
+}
+
 /* ---- content renderer: paragraphs, lists, callouts, tables, bold ---- */
 function renderInto(host,text){
   host.className="body";host.innerHTML="";
@@ -317,6 +346,7 @@ function paint(){
   var d=ST;document.getElementById("title").textContent=d.course.title;
   document.getElementById("sub").textContent=(d.course.subtitle||"")+(d.order&&d.order.name?(d.course.subtitle?" · ":"")+d.order.name:"");
   BOX.innerHTML="";
+  var ib=introBlock(d.intro);if(ib)BOX.appendChild(ib);
   if(d.courses&&d.courses.length>1){
     var sw=el("div",null,"csw");
     d.courses.forEach(function(c){
@@ -730,13 +760,13 @@ function boot2(){
   F(qs(),{cache:"no-store"}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j,status:r.status}})}).then(function(r){
     if(r.status===404)return fail("الرابط دهير ولا انتهى","هاد الرابط ماشي صالح دابا. طلب رابطاً جديد من المدرب، ولا سجّل الدخول بحسابك.","/app/","سجّل الدخول بحسابك");
     if(r.ok&&r.j.ok){ST=r.j;mmStamp();mmLoad().then(function(){route()});window.addEventListener("hashchange",route);return}
-    if(r.j&&r.j.error==="not_confirmed")return fail("الطلب مازال ما تأكدش","الدورة كتفتح من بعد ما يتأكد الدفع.");
+    if(r.j&&r.j.error==="not_confirmed")return gate("الطلب مازال ما تأكدش","الدورة كتفتح من بعد ما يتأكد الدفع.");
     if(r.j&&r.j.error==="no_course")return fail("ما عندكش صلاحية","هاد الجلسات مرتبطين بطلب مفعّل. إلا عندك طلب، حل الرابط اللي توصل ليك من الأكاديمية.");
     if(r.j&&r.j.error==="invalid")return fail("الرابط ماشي صحيح","تحقق من الرابط اللي وصلك، ولا طلب رابطاً جديد من المدرب.");
     if(r.j&&r.j.error==="unavailable")return fail("غير متوفر الآن","هاد التكوين مازال ما كملش. ما كاين حتى شراء دابا، وملي يكون واجد غادي يبان هنا.");
     if(r.j&&r.j.error==="missing"){
       if(!(window.MMAuth&&MMAuth.current()))return fail("خاصك تدخل بحسابك","سجّل الدخول بحسابك باش نتحققو من صلاحيتك. إلا كنت شاري هاد التكوين، كيتحل أوتوماتيكياً من بعد الدخول.","/app/","سجّل الدخول بحسابك");
-      return fail("هاد التكوين مسدود","هاد التكوين ماشي داخل مع الحساب اللي دخلت بيه. إلا كنت شاري، سجّل بنفس الحساب اللي شرى — ولا تواصل مع المدرب.","https://wa.me/212669184157","واتساب المدرب");
+      return gate("هاد التكوين مسدود","هاد التكوين ماشي داخل مع الحساب اللي دخلت بيه. إلا كنت شاري، سجّل بنفس الحساب اللي شرى — ولا تواصل مع المدرب.","https://wa.me/212669184157","واتساب المدرب");
     }
     fail("تعذر فتح الدورة","وقع مشكل فالاتصال. عاود جرّب من بعد شوية.");
   }).catch(function(){fail("تعذر فتح الدورة","تحقق من الاتصال بالإنترنت وعاود جرّب.")});

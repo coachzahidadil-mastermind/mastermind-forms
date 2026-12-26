@@ -225,6 +225,39 @@ Deno.serve(async (req) => {
       (isOwner || hasOrder) ? "no-store" : "public, max-age=30, s-maxage=120");
   }
 
+  // ---------- the opening film: public, before any order (value before payment) ----------
+  if (u.searchParams.get("intro")) {
+    if (!cslug) return json({ error: "no_course" }, 400);
+    const { data: ic } = await supa
+      .from("courses")
+      .select("id, slug, is_active, is_available")
+      .eq("slug", cslug)
+      .eq("is_active", true)
+      .maybeSingle();
+    if (!ic || ic.is_available !== true) return json({ error: "unavailable" }, 403);
+    const { data: im } = await supa
+      .from("course_media")
+      .select("storage_path, poster_path, duration_seconds, title")
+      .eq("course_id", ic.id)
+      .eq("kind", "intro")
+      .eq("is_published", true)
+      .limit(1)
+      .maybeSingle();
+    if (!im || !im.storage_path) return json({ error: "no_intro" }, 404);
+    const paths = [im.storage_path, im.poster_path].filter(Boolean) as string[];
+    const lk = await signMany(paths);
+    return json(
+      {
+        ok: true,
+        title: im.title || null,
+        duration: im.duration_seconds || null,
+        url: lk.get(im.storage_path) || null,
+        poster: im.poster_path ? lk.get(im.poster_path) || null : null,
+      },
+      200,
+      "public, max-age=60, s-maxage=300",
+    );
+  }
   // ---------- a free course (price 0): open to anyone, read-only, no order needed ----------
   let freeOpen = false;
   if (!preview && !ownerEmail && !o && !t && cslug) {
@@ -383,6 +416,7 @@ Deno.serve(async (req) => {
   const tSign = performance.now();
   const mediaMap = new Map<string, any>();   // unit-level recordings
   const lessonMedia = new Map<string, any>(); // one film per lesson
+  let introMedia: any = null;                 // the opening film, before unit one
   for (const m of mediaRows || []) {
     const item = {
       url: (m.storage_path && links.get(m.storage_path)) || null,
@@ -391,6 +425,7 @@ Deno.serve(async (req) => {
       kind: m.kind,
       title: m.title || null,
     };
+    if (m.kind === "intro") { introMedia = introMedia || item; continue; }
     if (m.lesson_id) lessonMedia.set(m.lesson_id, item);
     else if (m.unit_id) mediaMap.set(m.unit_id, item);
   }
@@ -659,6 +694,7 @@ Deno.serve(async (req) => {
     course: { title: course.title, subtitle: course.subtitle, program: course.program, slug: course.slug },
     courses: owned.map((x: any) => ({ slug: x.slug, title: x.title })),
     units_expected: expected,
+    intro: introMedia,
     annexes: (annexes || []).map((a: any) => ({ id: a.id, idx: a.idx, title: a.title })),
     session: {
       passed: !!sessionPassed,
