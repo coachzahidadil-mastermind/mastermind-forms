@@ -56,6 +56,7 @@ video{width:100%;display:block;background:#000}
   var API="https://eerwbqkdhujuehwrbbbg.supabase.co/functions/v1/lesson";
   var q=new URLSearchParams(location.search), o=(q.get('o')||'').trim(), t=(q.get('t')||'').trim();
   var C=(q.get('c')||'').trim(), QS='&c='+encodeURIComponent(C);
+  var os=(q.get('os')||'').trim(), OS=os?'&os='+encodeURIComponent(os):'';
   var root=document.getElementById('root');
   function pct(done,total){return total>0?Math.round(done/total*100):0}
   function mmss(s){if(!s)return'';var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+('0'+x).slice(-2)}
@@ -87,8 +88,8 @@ video{width:100%;display:block;background:#000}
     return out.join('');
   }
   function lock(msg){root.innerHTML='<div class="lock"><h1>'+esc(msg.title)+'</h1><p>'+esc(msg.body)+'</p><a class="btn" href="../index.html">التطبيق</a></div>'}
-  if(!o||!t){lock({title:'الرابط ناقص',body:'هاد الصفحة كتفتح من رابط الطلب اللي توصل ليك من الأكاديمية.'});return}
-  function get(extra){return fetch(API+'?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+(C?QS:'')+extra,{cache:'no-store'}).then(function(r){return r.json().then(function(j){j.__status=r.status;return j})})}
+  if((!o||!t)&&!os){lock({title:'الرابط ناقص',body:'هاد الصفحة كتفتح من رابط الطلب اللي توصل ليك من الأكاديمية.'});return}
+  function get(extra){return fetch(API+'?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+(C?QS:'')+OS+extra,{cache:'no-store'}).then(function(r){return r.json().then(function(j){j.__status=r.status;return j})})}
   function render(d){
     var p=d.progress||{done:0,total:0,pct:0};
     var h='<h1>'+esc(d.course.title)+'</h1><p class="sub">'+esc(d.course.subtitle||'')+' — '+esc(d.student||'')+'</p>';
@@ -175,7 +176,7 @@ video{width:100%;display:block;background:#000}
     var b=document.getElementById('done');
     if(b)b.addEventListener('click',function(){
       b.disabled=true;
-      fetch(API+'?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+'&done='+encodeURIComponent(l.id),{method:'POST'}).then(function(r){return r.json()}).then(function(j){
+      fetch(API+'?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t)+OS+'&done='+encodeURIComponent(l.id),{method:'POST'}).then(function(r){return r.json()}).then(function(j){
         if(j&&j.ok){b.textContent='تم ✓';var pp=j.progress||p;document.querySelector('.bar b').textContent='التقدم: '+pp.done+' من '+pp.total+' ('+pct(pp.done,pp.total)+'%)';document.querySelector('.track i').style.width=pct(pp.done,pp.total)+'%';}
         else{b.disabled=false}
       }).catch(function(){b.disabled=false});
