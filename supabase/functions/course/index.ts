@@ -230,11 +230,13 @@ Deno.serve(async (req) => {
   if (!preview && !ownerEmail && !o && !t && cslug) {
     const { data: fc } = await supa
       .from("courses")
-      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected, price")
+      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected, price, is_available")
       .eq("slug", cslug)
       .eq("is_active", true)
       .maybeSingle();
-    if (fc && fc.price !== null && Number(fc.price) === 0) freeOpen = true;
+    // a free course is open only when it is also released: is_available stays the gate,
+    // a price of 0 never overrides it
+    if (fc && fc.is_available === true && fc.price !== null && Number(fc.price) === 0) freeOpen = true;
   }
   // ---------- a course that is not available yet: say so, never offer it for sale ----------
   if (!preview && !ownerEmail && !o && !t && cslug && !freeOpen) {
