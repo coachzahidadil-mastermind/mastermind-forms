@@ -91,20 +91,21 @@ a{color:var(--g)}
 
   var all=[];
   function load(){
-    fetch(DB+'/rest/v1/founding_list?select=*&order=created_at.desc&limit=500',{headers:h('')})
+    /* العدد واللائحة من الجدول الموحد public.people (كل الأبواب)، ماشي من founding_list */
+    fetch(DB+'/rest/v1/rpc/admin_people',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},h('')),body:JSON.stringify({p_limit:500})})
       .then(function(r){return r.json()}).then(function(rows){
-        all=rows||[]; el('cnt').textContent=all.length;
+        all=Array.isArray(rows)?rows:[]; el('cnt').textContent=all.length;
         var L=el('list'); L.innerHTML = all.length?'':'<p class="hint">ما كاين حتى تسجيل دابا.</p>';
         all.forEach(function(p){
           var d=document.createElement('div'); d.className='row';
-          d.innerHTML='<div class="nm">'+esc(p.name)+'</div><div class="ct">'+esc(p.whatsapp)+' · '+esc(p.email)+'</div>'+
-            '<div class="ct" style="font-size:12px">'+esc(p.created_at)+'</div>';
+          d.innerHTML='<div class="nm">'+esc(p.full_name||'—')+'</div><div class="ct">'+esc(p.phone_norm||'')+' · '+esc(p.email||'')+'</div>'+
+            '<div class="ct" style="font-size:12px">'+esc(p.source||'')+(p.source_last&&p.source_last!==p.source?' → '+esc(p.source_last):'')+' · '+esc(p.first_seen||'')+'</div>';
           L.appendChild(d);
         });
       }).catch(function(){ el('cnt').textContent='—'; });
   }
   el('copy').onclick=function(){
-    var t=all.map(function(p){return p.name+'\t'+p.whatsapp+'\t'+p.email}).join('\n');
+    var t=all.map(function(p){return (p.full_name||'')+'\t'+(p.phone_norm||'')+'\t'+(p.email||'')+'\t'+(p.source||'')}).join('\n');
     navigator.clipboard.writeText(t).then(function(){ el('copy').textContent='تنسخو'; setTimeout(function(){el('copy').textContent='نسخ الإيميلات كاملين'},1800); });
   };
 })();
