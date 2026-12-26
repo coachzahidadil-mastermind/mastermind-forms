@@ -99,14 +99,13 @@ a{color:var(--g)}
           el('list').innerHTML='<p class="err">ما قدرتش نقرا people: '+esc((rows&&(rows.message||rows.error||rows.hint))||'خطأ')+'</p>';
           return;
         }
-        all=rows;
         var real=rows.filter(function(p){return !p.is_test}), tests=rows.filter(function(p){return p.is_test});
         el('cnt').textContent=real.length;
         el('cntT').textContent=tests.length;
         el('tstat').style.display=tests.length?'block':'none';
         var L=el('list'); L.innerHTML = real.length?'':'<p class="hint">ما كاين حتى واحد دابا.</p>';
-        rows = real;
-        rows.forEach(function(p){
+        all=real;
+        real.forEach(function(p){
           var d=document.createElement('div'); d.className='row';
           d.innerHTML='<div class="nm">'+esc(p.full_name||'—')+'</div><div class="ct">'+esc(p.phone_norm||'')+' · '+esc(p.email||'')+'</div>'+
             '<div class="ct" style="font-size:12px">'+esc(p.source||'')+(p.source_last&&p.source_last!==p.source?' → '+esc(p.source_last):'')+' · '+esc(p.first_seen||'')+'</div>';
