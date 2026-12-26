@@ -133,7 +133,7 @@ Deno.serve(async (req) => {
   // idx restarts inside every unit, so the only honest order is the unit's own, then the lesson's.
   const unitBy = new Map<string, any>((units || []).map((u: any, i: number) => [u.id, { order: i, idx: u.idx, title: u.title }]));
   const { data: lessonsRaw } = unitIds.length
-    ? await supa.from("course_lessons").select("id, unit_id, idx, title, title_fr, body").in("unit_id", unitIds)
+    ? await supa.from("course_lessons").select("id, unit_id, idx, title, title_fr, body, script").in("unit_id", unitIds)
     : { data: [] as any[] };
   const lessons = (lessonsRaw || []).slice().sort((a: any, b: any) => {
     const ua = unitBy.get(a.unit_id) || { order: 0 }, ub = unitBy.get(b.unit_id) || { order: 0 };
@@ -206,7 +206,7 @@ Deno.serve(async (req) => {
       ok: true,
       student: order.client_name,
       course: { title: lang === "fr" && course.title_fr ? course.title_fr : course.title, subtitle: lang === "fr" && course.subtitle_fr ? course.subtitle_fr : course.subtitle },
-      lesson: { ...target, body: (lessons || []).find((l: any) => l.id === target.id)?.body || "" },
+      lesson: { ...target, body: (lessons || []).find((l: any) => l.id === target.id)?.body || "", script: (lessons || []).find((l: any) => l.id === target.id)?.script || "" },
       media: { url, poster, duration: m ? m.duration_seconds : null, expires_in: TTL },
       lessons: list,
       progress: { done: doneCount, total, pct: pct(doneCount, total) },

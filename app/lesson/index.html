@@ -43,6 +43,10 @@ video{width:100%;display:block;background:#000}
 .body table.bt{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
 .body table.bt th,.body table.bt td{border:1px solid #e0d7bd;padding:7px 8px;text-align:right;line-height:1.6}
 .body table.bt th{background:#f2ead6;color:#0F3D2E}
+.tabs{display:flex;gap:8px;margin:0 0 14px;border-bottom:1px solid #e0d7bd}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;font:inherit;font-weight:700;color:#6b6557;cursor:pointer}
+.tabs button.on{color:#0F3D2E;border-bottom-color:#C9A24B}
+.snote{background:#fffbf0;border-inline-start:3px solid #C9A24B;border-radius:10px;padding:10px 14px;color:#6b6557;font-size:14px;margin:0 0 14px}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../index.html"><img src="../logo.png" alt="MASTERMIND ACADEMY"></a><a class="btn alt" href="../index.html">التطبيق</a></div>
 <div id="root"><p class="sub">كيتحمّل…</p></div>
@@ -110,7 +114,11 @@ video{width:100%;display:block;background:#000}
     } else {
       h+='<div class="lock">الفيديو ديال هاد الجلسة مازال ما تسجلش. النص والتمارين تحت.</div>';
     }
-    if(l.body){
+    if(l.body&&l.script){
+      h+='<div class="tabs"><button class="on" id="tb-body">الدرس</button><button id="tb-script">نسخة الصوت</button></div>';
+      h+='<div class="body" id="pane-body">'+mdx(l.body)+'</div>';
+      h+='<div class="body" id="pane-script" style="display:none"><div class="snote">هادي النسخة المكتوبة بالدارجة بحال ما كاين فالصوت، باش تقدر تتبع الكلام وتقراه.</div>'+mdx(l.script)+'</div>';
+    } else if(l.body){
       h+='<div class="body">'+mdx(l.body)+'</div>';
     }
     if(hasVideo){
@@ -125,6 +133,19 @@ video{width:100%;display:block;background:#000}
     });
     h+='</ul>';
     root.innerHTML=h;
+    var tb=document.getElementById('tb-script');
+    if(tb){
+      tb.addEventListener('click',function(){
+        document.getElementById('pane-body').style.display='none';
+        document.getElementById('pane-script').style.display='';
+        document.getElementById('tb-body').className='';tb.className='on';
+      });
+      document.getElementById('tb-body').addEventListener('click',function(){
+        document.getElementById('pane-script').style.display='none';
+        document.getElementById('pane-body').style.display='';
+        tb.className='';document.getElementById('tb-body').className='on';
+      });
+    }
     var v=document.getElementById('v'), ex=document.getElementById('ex'), shown=false;
     if(v){
       var dur=(m.duration||v.duration||0);
