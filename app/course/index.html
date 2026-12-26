@@ -267,7 +267,7 @@ function introBlock(it){
   var h=el("div",null,"mm-film-h");
   h.appendChild(el("span",it.title||"انترو افتتاحي","mm-film-t"));
   wrap.appendChild(h);
-  var v=el("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.src=it.url;
+  var v=el("video");v.controls=true;v.preload="auto";v.playsInline=true;v.src=it.url;
   v.style.width="100%";v.style.borderRadius="12px";v.style.background="#0F3D2E";
   v.setAttribute("controlslist","nodownload noplaybackrate");
   if(it.poster)v.poster=it.poster;
