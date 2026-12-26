@@ -94,15 +94,21 @@ a{color:var(--g)}
     /* العدد واللائحة من الجدول الموحد public.people (كل الأبواب)، ماشي من founding_list */
     fetch(DB+'/rest/v1/rpc/admin_people',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},h('')),body:JSON.stringify({p_limit:500})})
       .then(function(r){return r.json()}).then(function(rows){
-        all=Array.isArray(rows)?rows:[]; el('cnt').textContent=all.length;
-        var L=el('list'); L.innerHTML = all.length?'':'<p class="hint">ما كاين حتى تسجيل دابا.</p>';
+        if(!Array.isArray(rows)){
+          el('cnt').textContent='—';
+          el('list').innerHTML='<p class="err">ما قدرتش نقرا people: '+esc((rows&&(rows.message||rows.error||rows.hint))||'خطأ')+'</p>';
+          return;
+        }
+        all=rows; el('cnt').textContent=all.length;
+        var L=el('list'); L.innerHTML = all.length?'':'<p class="hint">ما كاين حتى واحد دابا.</p>';
         all.forEach(function(p){
           var d=document.createElement('div'); d.className='row';
           d.innerHTML='<div class="nm">'+esc(p.full_name||'—')+'</div><div class="ct">'+esc(p.phone_norm||'')+' · '+esc(p.email||'')+'</div>'+
             '<div class="ct" style="font-size:12px">'+esc(p.source||'')+(p.source_last&&p.source_last!==p.source?' → '+esc(p.source_last):'')+' · '+esc(p.first_seen||'')+'</div>';
           L.appendChild(d);
         });
-      }).catch(function(){ el('cnt').textContent='—'; });
+      }).catch(function(e){ el('cnt').textContent='—';
+        el('list').innerHTML='<p class="err">ما وصلتش لـpeople: '+esc((e&&e.message)||'شبكة')+'</p>'; });
   }
   el('copy').onclick=function(){
     var t=all.map(function(p){return (p.full_name||'')+'\t'+(p.phone_norm||'')+'\t'+(p.email||'')+'\t'+(p.source||'')}).join('\n');
