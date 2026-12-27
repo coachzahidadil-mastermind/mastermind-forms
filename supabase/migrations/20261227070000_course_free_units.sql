@@ -3,10 +3,11 @@
 
 alter table courses add column if not exists free_units int not null default 0;
 
--- غير التكوين اللي عندو الوحدة 1 مكتوبة فعلاً فالقاعدة. تكوين خاوي ما كيتحلش.
+-- غير التكوين اللي مازال ما تفتحش (is_available=false) وعندو الوحدة 1 مكتوبة فعلاً.
+-- تكوين قابل للبيع (money) ما كيتحلش: الوحدة 1 ديالو هي التكوين كامل، فالباب المجاني كيسرّب المنتج.
 update courses c
    set free_units = 1
- where c.slug in ('money', 'network')
+ where c.slug in ('network')
    and exists (
      select 1 from course_units u
       where u.course_id = c.id and u.is_active = true and u.idx = 1
@@ -18,4 +19,4 @@ update courses c
 --        (select count(*) from course_lessons l
 --           join course_units u on u.id = l.unit_id
 --          where u.course_id = c.id) as lessons
---   from courses c where c.slug in ('money', 'network');
+--   from courses c where c.slug in ('network');
