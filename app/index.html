@@ -472,7 +472,7 @@ body.mm-lock{overflow:hidden}
   <h1>البرامج والخدمات</h1>
   <p>اضغط على أي برنامج لرؤية تفاصيله، ثم سجّل مباشرة.</p>
   <div id="plist"></div>
-  <div class="card"><h3>التكوينات</h3><p>التكوينات ما كتتباعش دابا: المحتوى فالإنتاج. كل تكوين كيتحل بوحدو ملي يكمل، ودابا كلشي «غير متوفر الآن».</p><span class="soonx" style="font-weight:800;color:#8A6D1F">غير متوفر الآن</span></div>
+  <div class="card"><h3>التكوينات</h3><p>مسار الكوتشينغ مفتوح الآن بثلاثة مستويات، ولكل مستوى ثمنه. وباقي التكوينات كتتحل الواحدة بوحدها ملي يكمل المحتوى ديالها، وحتى ديك الساعة كتبقى «غير متوفر الآن».</p><span class="soonx" style="font-weight:800;color:#0F3D2E">مسار الكوتشينغ مفتوح</span></div>
   <h2>تعرّف على الأكاديمية</h2>
   <div id="forms"></div>
 </section>
@@ -938,18 +938,23 @@ var P=[
 
 ["التسويق الشبكي: من الصفر إلى الاحتراف","قيد الإعداد","منهج تسع وحدات داخل التطبيق: تسعة اختبارات واختبار إتقان نهائي."],
 ["التسويق الرقمي: من الصفر إلى العميل","قيد الإعداد","منهج تسع وحدات داخل التطبيق: تسعة اختبارات واختبار إتقان نهائي."],
-["مسار تعلّم التداول — المستوى 1: الأساسيات","مجاني · دروس فيديو فالتطبيق + اختبار من 12 سؤال","المستوى الأول من مسار التداول: السوق كبنية، الأوامر والرافعة والتصفية، قراءة السعر."]
+["مسار تعلّم التداول — المستوى 1: الأساسيات","مجاني · دروس فيديو فالتطبيق + اختبار من 12 سؤال","المستوى الأول من مسار التداول: السوق كبنية، الأوامر والرافعة والتصفية، قراءة السعر."],
+["مسار الكوتشينغ — ثلاثة مستويات","1,200 · 1,800 · 2,400 درهم · المسار كامل 4,500 درهم","ثلاثة مستويات بالصوت والنص الكامل والتمارين: أساسيات الكوتشينغ، وتدريب المدربين، والماستر كوتش. في كل مستوى امتحان نهائي وجلسة تقييم مع المدرب قبل الشهادة."]
 ];
+var PR=["","","","","","","","","","","","","1,200 · 1,800 · 2,400 درهم"];
+var PL=["","","","","","","","","","","","","/app/course/?c=coaching-1"];
+var PROG_EXTRA=["مسار الكوتشينغ — المستوى 1","مسار الكوتشينغ — المستوى 2","مسار الكوتشينغ — المستوى 3"];
 var Q=["ما الفكرة التي تكررها لنفسك كل يوم، ومن علّمك إياها؟","ماذا كنت ستفعل لو لم تخف من حكم الآخرين؟","ما الشيء الذي تؤجله منذ شهور، وما الثمن الحقيقي للتأجيل؟","متى شعرت آخر مرة أنك أنت بحق؟","ما العادة الصغيرة التي لو داومت عليها 90 يوماً ستغيّر مسارك؟","ما الذي تحتاج أن تسامح نفسك عليه اليوم؟"];
 var $=function(i){return document.getElementById(i)};
 var B="/";
 var S2=["paradigm.html","pro.html#selflove","Soutien.html","zawaj.html","pro.html#parenting","ruqiah.html","Network.html","","","","",""];
 var BN=["paradigm","selflove","soutien","zawaj","parenting","ruqiah","network","change","","","",""];
 var FREE_PROGS=["مسار تعلّم التداول — المستوى 1: الأساسيات"];
-var POPT='<option value="">اختر البرنامج</option>'+P.map(function(x){return '<option>'+x[0]+'</option>'}).join("");
-function renderP(){$("plist").innerHTML=P.map(function(x,i){return '<details class="card"><summary>'+x[0]+'</summary>'+(BN[i]?'<img class="pb" loading="lazy" src="banner-'+BN[i]+'.jpg" alt="'+x[0]+'">':'')+'<span class="meta">'+x[1]+'</span><p>'+x[2]+'</p><div class="row"><span class="soonx" style="font-weight:800;color:#8A6D1F">غير متوفر الآن</span>'+(S2[i]?'<a class="btn alt" href="'+B+S2[i]+'" target="_blank" rel="noopener">الاستمارة التفصيلية</a>':'')+'</div></details>'}).join("")}
+var PROG_NAMES=P.filter(function(x,i){return !PR[i]}).map(function(x){return x[0]}).concat(PROG_EXTRA);
+var POPT='<option value="">اختر البرنامج</option>'+PROG_NAMES.map(function(n){return '<option>'+n+'</option>'}).join("");
+function renderP(){$("plist").innerHTML=P.map(function(x,i){return '<details class="card"><summary>'+x[0]+'</summary>'+(BN[i]?'<img class="pb" loading="lazy" src="banner-'+BN[i]+'.jpg" alt="'+x[0]+'">':'')+'<span class="meta">'+x[1]+'</span><p>'+x[2]+'</p><div class="row">'+(PR[i]?'<span class="soonx" style="font-weight:800;color:#0F3D2E">'+PR[i]+'</span>':'<span class="soonx" style="font-weight:800;color:#8A6D1F">غير متوفر الآن</span>')+(PL[i]?'<a class="btn" href="'+PL[i]+'" target="_blank" rel="noopener">افتح فالتطبيق</a>':'')+(S2[i]?'<a class="btn alt" href="'+B+S2[i]+'" target="_blank" rel="noopener">الاستمارة التفصيلية</a>':'')+'</div></details>'}).join("")}
 renderP();
-$("pp").innerHTML='<option value="">اختر البرنامج</option>'+P.map(function(x){return '<option>'+x[0]+'</option>'}).join("");
+$("pp").innerHTML=POPT;
 var qi=0;function nq(){$("q").textContent=Q[qi=(qi+1)%Q.length]}qi=new Date().getDate()%Q.length-1;nq();$("nq").onclick=nq;
 function go(v){if(v==="register")v="payment";var rr=(v==="reels");if(rr){v="blog";setTimeout(function(){showT("R")},0)}var ok=["home","programs","store","about","intro","register","payment","members","blog","cards","privacy","contact","support"];if(ok.indexOf(v)<0)v="home";
 document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("on",e.id==="v-"+v)});
@@ -995,7 +1000,7 @@ function applyPrices(m){if(!m)return;P.forEach(function(x,i){var o=m[x[0]];if(!o
 x[1]=o.price+" درهم — "+o.after+" بعد الإطلاق";
 var meta=document.querySelectorAll("#plist .meta")[i];if(meta)meta.textContent=x[1];
 var op=$("pp").options[i+1];if(op)op.textContent=x[0];});
-POPT='<option value="">اختر البرنامج</option>'+P.map(function(x){return '<option>'+x[0]+'</option>'}).join("");}
+POPT='<option value="">اختر البرنامج</option>'+PROG_NAMES.map(function(n){return '<option>'+n+'</option>'}).join("");}
 function applyOffer(o){if(!o)return;var lab=document.getElementById("packl");if(lab)lab.textContent="باقة فريق (حتى "+o.seats+" أشخاص) — "+o.pack+" درهم";window.MMSEATS=o.seats}
 rpc("get_offer",{}).then(applyOffer).catch(function(){});
 rpc("course_offers",{}).then(applyPrices).catch(function(){});

@@ -15,6 +15,7 @@ const cors = {
 const supa = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
 });
+const numOrNull = (v: unknown): number | null => (v === null || v === undefined || v === "" ? null : Number(v));
 const json = (b: unknown, s = 200, cache = "no-store", extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(b), {
     status: s,
@@ -211,7 +212,7 @@ Deno.serve(async (req) => {
       }
     }
     const { data: cs } = await supa.from("courses")
-      .select("slug, title, program, price, is_available, units_expected, library_item_id")
+      .select("slug, title, program, price, price_after, is_available, units_expected, library_item_id")
       .eq("is_active", true)
       .order("slug");
     const items = (cs || []).map((c: any) => {
@@ -219,7 +220,15 @@ Deno.serve(async (req) => {
       const free = c.price !== null && Number(c.price) === 0;
       const soon = c.is_available === false;
       const state = owned ? "open" : soon ? "soon" : free ? "free" : "locked";
-      return { slug: c.slug, title: c.title, program: c.program, state, units_expected: Number(c.units_expected || 0) };
+      return {
+        slug: c.slug,
+        title: c.title,
+        program: c.program,
+        state,
+        price: numOrNull(c.price),
+        price_after: numOrNull(c.price_after),
+        units_expected: Number(c.units_expected || 0),
+      };
     });
     return json({ ok: true, owner: isOwner, signed_in: hasOrder, items }, 200,
       (isOwner || hasOrder) ? "no-store" : "public, max-age=30, s-maxage=120");
@@ -281,13 +290,27 @@ Deno.serve(async (req) => {
   if (!preview && !ownerEmail && !o && !t && cslug && !freeOpen && !freeLimit) {
     const { data: na } = await supa
       .from("courses")
-      .select("slug, title, is_available")
+      .select("slug, title, price, price_after, units_expected, is_available")
       .eq("slug", cslug)
       .eq("is_active", true)
       .maybeSingle();
-    if (na && na.is_available === false) return json({ error: "unavailable", course: { slug: na.slug, title: na.title } }, 403);
+    if (na && na.is_available === false)
+      return json({ error: "unavailable", course: { slug: na.slug, title: na.title, price: numOrNull(na.price) } }, 403);
   }
-  if (!preview && !ownerEmail && !freeOpen && !freeLimit && (!o || !t)) return json({ error: "missing" }, 400);
+  // a visitor with no order still sees what the training costs: the price is public, the content is not
+  if (!preview && !ownerEmail && !freeOpen && !freeLimit && (!o || !t)) {
+    let card: any = null;
+    if (cslug) {
+      const { data: mc } = await supa
+        .from("courses")
+        .select("slug, title, subtitle, price, price_after, units_expected")
+        .eq("slug", cslug)
+        .eq("is_active", true)
+        .maybeSingle();
+      if (mc) card = { ...mc, price: numOrNull(mc.price), price_after: numOrNull(mc.price_after) };
+    }
+    return json({ error: "missing", course: card }, 400);
+  }
 
   let order: any = null;
   let course: any = null;
@@ -295,7 +318,7 @@ Deno.serve(async (req) => {
   if (ownerEmail) {
     const { data: co } = await supa
       .from("courses")
-      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected")
+      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected, price, price_after")
       .eq("slug", cslug || "money")
       .eq("is_active", true)
       .maybeSingle();
@@ -305,7 +328,7 @@ Deno.serve(async (req) => {
   } else if (freeOpen) {
     const { data: c } = await supa
       .from("courses")
-      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected")
+      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected, price, price_after")
       .eq("slug", cslug)
       .eq("is_active", true)
       .maybeSingle();
@@ -318,7 +341,7 @@ Deno.serve(async (req) => {
   } else if (preview) {
     const { data: c } = await supa
       .from("courses")
-      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected")
+      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected, price, price_after")
       .eq("slug", "network")
       .eq("is_active", true)
       .maybeSingle();
@@ -350,7 +373,7 @@ Deno.serve(async (req) => {
     // and the whole page died with no_course. List them, honour ?c=<slug>, else take the first.
     const { data: cs } = await supa
       .from("courses")
-      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected")
+      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected, price, price_after")
       .in("library_item_id", itemIds)
       .eq("is_active", true)
       .order("slug");
@@ -703,7 +726,14 @@ Deno.serve(async (req) => {
     ok: true,
     preview,
     order: { no: order.order_no, name: order.client_name },
-    course: { title: course.title, subtitle: course.subtitle, program: course.program, slug: course.slug },
+    course: {
+      title: course.title,
+      subtitle: course.subtitle,
+      program: course.program,
+      slug: course.slug,
+      price: numOrNull(course.price),
+      price_after: numOrNull(course.price_after),
+    },
     courses: owned.map((x: any) => ({ slug: x.slug, title: x.title })),
     units_expected: expected,
     intro: introMedia,
