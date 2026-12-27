@@ -407,6 +407,7 @@ function paint(){
     BOX.appendChild(c);
   });
   if(d.preview){var pb=el("div",null,"panel");pb.innerHTML='<p class="pnum"><b>معاينة للمدرب.</b> هاد الرابط للقراءة فقط: التقدم ما كيتسجلش، والشهادة ما كتخرجش.</p>';BOX.appendChild(pb)}
+  if(d.free_limit){var fb=el("div",null,"panel");fb.innerHTML='<p class="pnum"><b>الوحدة '+d.free_limit+' مجانية.</b> الباقي كيتفتح بالكود اللي كيوصلك من المدرب. القراءة هنا بلا تسجيل، والتقدم ما كيتسجلش.</p>';BOX.appendChild(fb)}
   (d.annexes||[]).forEach(function(a){
     var ac=el("div",null,"card");
     ac.appendChild(el("span","مادة مرجعية","tag"));
@@ -485,7 +486,7 @@ function openLesson(id,screen){
     if(at>0){var pv=el("button","‹ السابق","btn alt");pv.onclick=function(){openLesson(id,at-1)};row.appendChild(pv)}
     if(at<sc.length-1){var nx=el("button","التالي ›","btn");nx.onclick=function(){openLesson(id,at+1)};row.appendChild(nx)}
     else{
-      if(!j.done&&!(ST&&ST.preview)){var dn=el("button","أنهيت هذا الدرس ✓","btn");dn.onclick=function(){dn.disabled=true;dn.textContent="...";
+      if(!j.done&&!(ST&&ST.preview)&&!(ST&&ST.free_limit)){var dn=el("button","أنهيت هذا الدرس ✓","btn");dn.onclick=function(){dn.disabled=true;dn.textContent="...";
         F(qs("&done="+encodeURIComponent(j.lesson.id)),{method:"POST",body:"{}"}).then(function(){dn.textContent="تم ✓";dn.className="btn alt"}).catch(function(){dn.disabled=false;dn.textContent="تعذر الحفظ"})};row.appendChild(dn)}
       var nx2=el("button","التالي ›","btn");nx2.onclick=function(){ if(j.next){location.hash="l="+j.next} else {location.hash="q="+j.unit.id} };row.appendChild(nx2);
     }
@@ -517,8 +518,9 @@ function openQuiz(unitId){
     BOX.appendChild(form);
     var row=el("div",null,"row");
     if(ST&&ST.preview){var pn=el("p","هاد الاختبار للقراءة فقط فالمعاينة. المشتري هو اللي كيصيفط الأجوبة.","res");BOX.appendChild(pn)}
+    if(ST&&ST.free_limit){var fn2=el("p","الوحدة 1 مفتوحة للقراءة. اختبار الوحدة والباقي كيتفتح بالكود.","res");BOX.appendChild(fn2)}
     var sb=el("button","صيفط الأجوبة","btn");
-    if(ST&&ST.preview)sb.style.display="none";
+    if(ST&&(ST.preview||ST.free_limit))sb.style.display="none";
     sb.onclick=function(){
       var answers=areas.map(function(a){return a.value.trim()});
       var short=answers.filter(function(a){return a.length<25}).length;

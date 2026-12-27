@@ -260,19 +260,25 @@ Deno.serve(async (req) => {
   }
   // ---------- a free course (price 0): open to anyone, read-only, no order needed ----------
   let freeOpen = false;
+  // free_units: the first N units open to a visitor with no order and no account, read-only.
+  // The owner's rule: the customer sees the value before paying a dirham.
+  let freeLimit = 0;
+  let freeCourse: any = null;
   if (!preview && !ownerEmail && !o && !t && cslug) {
     const { data: fc } = await supa
       .from("courses")
-      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected, price, is_available")
+      .select("id, slug, title, subtitle, program, library_item_id, is_active, units_expected, price, is_available, free_units")
       .eq("slug", cslug)
       .eq("is_active", true)
       .maybeSingle();
     // a free course is open only when it is also released: is_available stays the gate,
     // a price of 0 never overrides it
     if (fc && fc.is_available === true && fc.price !== null && Number(fc.price) === 0) freeOpen = true;
+    // a course that is not released yet may still open its first units as a taste
+    if (fc && !freeOpen && Number(fc.free_units || 0) > 0) { freeLimit = Number(fc.free_units); freeCourse = fc; }
   }
   // ---------- a course that is not available yet: say so, never offer it for sale ----------
-  if (!preview && !ownerEmail && !o && !t && cslug && !freeOpen) {
+  if (!preview && !ownerEmail && !o && !t && cslug && !freeOpen && !freeLimit) {
     const { data: na } = await supa
       .from("courses")
       .select("slug, title, is_available")
@@ -281,7 +287,7 @@ Deno.serve(async (req) => {
       .maybeSingle();
     if (na && na.is_available === false) return json({ error: "unavailable", course: { slug: na.slug, title: na.title } }, 403);
   }
-  if (!preview && !ownerEmail && !freeOpen && (!o || !t)) return json({ error: "missing" }, 400);
+  if (!preview && !ownerEmail && !freeOpen && !freeLimit && (!o || !t)) return json({ error: "missing" }, 400);
 
   let order: any = null;
   let course: any = null;
@@ -306,6 +312,9 @@ Deno.serve(async (req) => {
     if (!c) return json({ error: "no_course" }, 403);
     course = c;
     order = { id: null, order_no: "FREE", client_name: "", program: c.program, status: "confirmed" };
+  } else if (freeLimit && freeCourse) {
+    course = freeCourse;
+    order = { id: null, order_no: "FREE", client_name: "", program: freeCourse.program, status: "confirmed" };
   } else if (preview) {
     const { data: c } = await supa
       .from("courses")
@@ -361,6 +370,8 @@ Deno.serve(async (req) => {
 
   // a preview never writes: marking done, unit checks and the final test are closed
   if (preview && req.method === "POST") return json({ error: "preview" }, 403);
+  // a free-units visitor reads the open units and writes nothing
+  if (freeLimit && req.method === "POST") return json({ error: "free_readonly" }, 403);
   // an owner session reads; progress, checks and the certificate stay the client's own record
   if (ownerEmail && req.method === "POST") return json({ error: "owner_readonly" }, 403);
 
@@ -545,6 +556,7 @@ Deno.serve(async (req) => {
       course: { title: course.title, subtitle: course.subtitle },
       units: all.length,
       units_expected: expected,
+    free_limit: freeLimit,
       final_score: finalRow ? finalRow.matched : null,
       final_total: finalTotal,
       finished_at: eligible ? (sessionPassed && sessionPassed.decided_at) || (finalRow && finalRow.passed_at) : null,
