@@ -9,3 +9,4 @@
 
 .mm-sectors .ms-video{display:block;width:100%;max-width:190px;margin:10px auto 12px;border-radius:12px;background:#0a2619}
 .mm-sectors .ms-more{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:10px;font-weight:700;font-size:13.5px;color:#f3d98b;text-decoration:underline}
+.mm-sectors .ms-title-2l{font-size:clamp(10px,2.7vw,17px);line-height:1.2}.mm-sectors .ms-title-2l>span{white-space:normal;overflow-wrap:anywhere}
