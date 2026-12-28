@@ -1052,8 +1052,10 @@ au.addEventListener("play",function(){btn.textContent="إيقاف"});}
 function pdCard(e){
   var c=el("div",null,"card");
   var row=el("div");row.style.cssText="display:flex;gap:12px;align-items:flex-start";
-  var im=document.createElement("img");im.src=SITE+"/cards/podcast.jpg";im.alt="";im.loading="lazy";im.decoding="async";
-  im.style.cssText="width:62px;height:62px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:#0F3D2E14";
+  var im=document.createElement("img");
+  var cv=e.cover||"/cards/podcast.jpg";im.src=/^https?:/.test(cv)?cv:SITE+cv;im.alt="";im.loading="lazy";im.decoding="async";
+  im.style.cssText="width:62px;height:62px;border-radius:12px;object-fit:cover;object-position:72% 30%;flex:0 0 auto;background:#0F3D2E14";
+  im.onerror=function(){im.style.visibility="hidden"};
   var tx=el("div");tx.style.cssText="flex:1;min-width:0";
   var h=el("h3",e.title);h.style.cssText="margin:0;font-size:15.5px;line-height:1.55";
   var meta=el("p",(e.series_label||"")+(e.date?" · "+dt(e.date+"T00:00:00"):"")+(e.duration?" · <bdi dir=\"ltr\">"+e.duration+"</bdi>":""));
