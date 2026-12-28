@@ -171,7 +171,9 @@ details.card summary::after{transition:transform .3s var(--mm-ease)}
 details[open].card summary{color:var(--g)}
 details[open]>*:not(summary){animation:mm-rise .4s var(--mm-ease)}
 /* floating glass nav */
-body{padding-bottom:96px}
+body{padding-bottom:calc(75px + 24px + env(safe-area-inset-bottom,0px))}
+#ba{padding-bottom:18px}
+#pdlist .card{padding:14px}
 nav{inset:auto 12px calc(10px + env(safe-area-inset-bottom,0px)) 12px;padding:6px;border:1px solid #C9A24B66;border-radius:22px;background:#0F3D2Ee8;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 32px rgba(0,0,0,.35);max-width:620px;margin:0 auto;gap:2px}
 .tab{position:relative;border-radius:16px;padding:8px 2px 7px;font-size:12px;transition:color .3s,background .3s,transform .25s var(--mm-ease);-webkit-tap-highlight-color:transparent}
 .tab span{transition:transform .35s var(--mm-ease)}
@@ -617,11 +619,16 @@ body.mm-lock{overflow:hidden}
 <section class="view" id="v-blog">
   <h1>المدونة</h1>
   <p>مقالات من المدرب زهيد عادل في الوعي والتطوير الذاتي.</p>
-  <div class="row" style="margin-top:0"><button class="btn" id="stA" type="button">المقالات</button><button class="btn alt" id="stR" type="button">الريلز</button></div>
+  <div class="row" style="margin-top:0"><button class="btn" id="stA" type="button">المقالات</button><button class="btn alt" id="stP" type="button">البودكاست</button><button class="btn alt" id="stR" type="button">الريلز</button></div>
   <div id="bc"><input id="bq" type="search" placeholder="ابحث في المقالات" autocomplete="off"><select id="bk2" style="margin-top:8px"><option value="">كل التصنيفات</option></select></div>
   <div id="bl" style="margin-top:12px"></div>
   <div class="row" id="bmr" style="display:none"><button class="btn alt" id="bm">عرض المزيد</button></div>
   <div id="rl" style="display:none"></div>
+  <div id="pl" style="display:none">
+    <div class="row" id="pser" style="margin-top:4px;flex-wrap:wrap"></div>
+    <div id="pdlist" style="margin-top:10px"></div>
+    <div class="row" id="pmr" style="display:none"><button class="btn alt" id="pm" type="button">عرض المزيد</button></div>
+  </div>
   <div id="ba" style="display:none">
     <div class="bhead"><button class="btn alt" id="bb">رجوع</button></div>
     <div id="bco"></div><h1 id="bat"></h1><p id="bam"></p><div id="bab"></div>
@@ -1022,7 +1029,11 @@ function nf(x){return {id:x.id,title:x.title,category:x.category||"",excerpt:x.e
 function mergeFeedQuotes(){if(typeof HI==="undefined"||!FD||!FD.length)return;var A=[];FD.forEach(function(x){if(!x.quote||!x.quote.trim())return;var t=x.quote.trim(),dup=HI.some(function(h){return (h.id&&h.id===x.id)||h.t===t});if(!dup)A.push({t:x.quote.trim(),src:x.title,id:x.id})});if(A.length){HI=A.concat(HI);qk=0;drawQ()}} function tryFeed(us,i){return fetch(us[i],{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var a=(d&&d.ar)||[];if(!a.length)throw 0;FD=a.map(nf);try{mergeFeedQuotes()}catch(e){}return FD}).catch(function(e){if(i+1<us.length)return tryFeed(us,i+1);throw e})}
 function feed(){if(!FEEDP)FEEDP=tryFeed([FEEDU],0);return FEEDP}
 function bcard(x){var c=el("div",null,"card"),im=x.thumb_path||x.cover_path;if(im)c.appendChild(cimg(im,x.title));if(x.category){var k=el("p",x.category);k.style.cssText="margin:0;color:var(--gold);font-weight:800";c.appendChild(k)}
-c.appendChild(el("h3",x.title));c.appendChild(el("p",cx(x.excerpt)+"…"));var d=el("p",dt(x.published_at));d.style.fontSize="13px";c.appendChild(d);var bt=el("button","اقرأ","btn");bt.onclick=function(){openA(x.id)};c.appendChild(bt);return c}
+c.appendChild(el("h3",x.title));c.appendChild(el("p",cx(x.excerpt)+"…"));var d=el("p",dt(x.published_at));d.style.fontSize="13px";c.appendChild(d);
+var rr=el("div",null,"row");rr.style.cssText="margin-top:8px";
+var bt=el("button","اقرأ","btn");bt.type="button";bt.onclick=function(){openA(x.id)};rr.appendChild(bt);
+var sb=el("button","اسمع","btn alt");sb.type="button";sb.onclick=function(){openA(x.id,true)};rr.appendChild(sb);
+c.appendChild(rr);return c}
 function loadHome(){feed().then(function(L){var x=L[0];if(!x)return;$("hlc").style.display="block";$("hlt").textContent=x.title;$("hlx").textContent=cx(x.excerpt)+"…";var hi=$("hli");hi.innerHTML="";var im=x.thumb_path||x.cover_path;if(im)hi.appendChild(cimg(im,x.title));$("hlb").onclick=function(){openA(x.id)}}).catch(sbHome)}
 function loadCats(){feed().then(function(L){var u={};L.forEach(function(x){if(x.category)u[x.category]=1});var sel=$("bk2"),cur=sel.value;sel.innerHTML='<option value="">كل التصنيفات</option>';Object.keys(u).sort().forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});sel.value=cur}).catch(sbCats)}
 function loadBlog(more){var b=$("bl");if(!more){BS.off=0;b.innerHTML="";if(!BS.q&&!BS.cat){loadHome();loadCats()}}
@@ -1031,7 +1042,65 @@ if(!more&&!page.length)b.appendChild(el("p","لا توجد مقالات مطاب
 var bt0;$("bq").oninput=function(){clearTimeout(bt0);bt0=setTimeout(function(){BS.q=$("bq").value.trim();loadBlog()},350)};
 $("bk2").onchange=function(){BS.cat=$("bk2").value;loadBlog()};
 $("bm").onclick=function(){loadBlog(true)};
-function openA(id){feed().then(function(L){var x=null;for(var i=0;i<L.length;i++)if(L[i].id===id)x=L[i];if(!x)throw 0;showArticle(x)}).catch(function(){sbOpen(id)})}
+var pmb=document.getElementById("pm");if(pmb)pmb.onclick=function(){drawPodcast()};
+
+/* ---- البودكاست: نفس مصدر الموقع (site/podcast/feed.json)، بلا نسخ يدوي ---- */
+var PD={done:false,eps:[],series:[],shown:0,n:8,f:"",busy:false};
+function pdPlay(au,btn){document.querySelectorAll("#pdlist audio").forEach(function(o){if(o!==au){o.pause()}});
+au.addEventListener("pause",function(){btn.textContent="اسمع"});
+au.addEventListener("play",function(){btn.textContent="إيقاف"});}
+function pdCard(e){
+  var c=el("div",null,"card");
+  var row=el("div");row.style.cssText="display:flex;gap:12px;align-items:flex-start";
+  var im=document.createElement("img");im.src=SITE+"/cards/podcast.jpg";im.alt="";im.loading="lazy";im.decoding="async";
+  im.style.cssText="width:62px;height:62px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:#0F3D2E14";
+  var tx=el("div");tx.style.cssText="flex:1;min-width:0";
+  var h=el("h3",e.title);h.style.cssText="margin:0;font-size:15.5px;line-height:1.55";
+  var meta=el("p",(e.series_label||"")+(e.date?" · "+dt(e.date+"T00:00:00"):"")+(e.duration?" · <bdi dir=\"ltr\">"+e.duration+"</bdi>":""));
+  meta.style.cssText="margin:3px 0 0;font-size:12.5px;color:var(--mut)";meta.innerHTML=(e.series_label||"")+(e.date?" · "+dt(e.date+"T00:00:00"):"")+(e.duration?" · <bdi dir=\"ltr\">"+e.duration+"</bdi>":"");
+  tx.appendChild(h);tx.appendChild(meta);row.appendChild(im);row.appendChild(tx);
+  var btn=el("button","اسمع","btn");btn.type="button";btn.style.cssText="flex:0 0 auto;padding:10px 16px;font-size:14px";
+  var holder=el("div");holder.style.cssText="margin-top:10px";
+  btn.onclick=function(){
+    var au=holder.querySelector("audio");
+    if(!au){
+      au=document.createElement("audio");au.controls=true;au.preload="metadata";au.src=e.audio;
+      au.style.cssText="width:100%;border-radius:12px;display:block";
+      holder.appendChild(au);pdPlay(au,btn);
+      var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    } else if(au.paused){au.play()} else {au.pause()}
+  };
+  row.appendChild(btn);c.appendChild(row);c.appendChild(holder);
+  return c;
+}
+function drawSeries(){
+  var w=$("pser");w.innerHTML="";
+  var all=[{key:"",label:"الكل"}].concat(PD.series);
+  all.forEach(function(s){
+    var b=el("button",s.label,s.key===PD.f?"btn":"btn alt");b.type="button";
+    b.style.cssText="font-size:13.5px;padding:8px 13px";
+    b.onclick=function(){PD.f=s.key;PD.shown=0;drawSeries();drawPodcast()};
+    w.appendChild(b);
+  });
+}
+function drawPodcast(){
+  var b=$("pdlist");b.innerHTML="";
+  var f=PD.eps.filter(function(e){return !PD.f||e.series===PD.f});
+  var page=f.slice(0,PD.shown+PD.n);PD.shown=page.length;
+  if(!page.length){b.appendChild(el("p","ما كاين حتى حلقة فهاد التصنيف."));$("pmr").style.display="none";return}
+  page.forEach(function(e){b.appendChild(pdCard(e))});
+  $("pmr").style.display=(f.length>PD.shown)?"flex":"none";
+}
+function loadPodcast(){
+  if(PD.busy)return;PD.busy=true;
+  var urls=[SITE+"/podcast/feed.json","podcast/feed.json"];
+  function tryOne(i){return fetch(urls[i],{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){if(i+1<urls.length)return tryOne(i+1);throw e})}
+  tryOne(0)
+  .then(function(d){PD.eps=(d&&d.episodes)||[];PD.series=(d&&d.series)||[];PD.done=true;PD.busy=false;drawSeries();drawPodcast()})
+  .catch(function(){PD.busy=false;PD.done=true;$("pdlist").innerHTML="";$("pdlist").appendChild(el("p","تعذر تحميل الحلقات دابا. عاود المحاولة من بعد."))});
+}
+function openA(id,play){feed().then(function(L){var x=null;for(var i=0;i<L.length;i++)if(L[i].id===id)x=L[i];if(!x)throw 0;showArticle(x);
+if(play)setTimeout(function(){var a=document.querySelector("#ba audio");if(a){a.scrollIntoView({block:"center"});var pr=a.play();if(pr&&pr.catch)pr.catch(function(){})}},700)}).catch(function(){sbOpen(id)})}
 function showArticle(x){AR=x;$("bl").style.display="none";$("bc").style.display="none";$("bmr").style.display="none";$("ba").style.display="block";$("bat").textContent=x.title;var bo=$("bco");bo.innerHTML="";if(x.cover_path)bo.appendChild(cimg(x.cover_path,x.title));
 /* the article's own voice, when the site has one: the same file, played here */
 function artAudio(x){
@@ -1068,7 +1137,12 @@ $("bqa").onclick=function(){if(AR)window.open("https://wa.me/212669184157?text="
 /* ---- الريلز ---- */
 var RL={done:false};
 function rvid(p){return SB+"/storage/v1/object/public/reels/"+p}
-function showT(t){var r=t==="R";$("rl").style.display=r?"block":"none";$("bc").style.display=r?"none":"block";$("bl").style.display=r?"none":"block";$("ba").style.display="none";$("bmr").style.display=(!r&&BS.more)?"flex":"none";$("stA").className=r?"btn alt":"btn";$("stR").className=r?"btn":"btn alt";if(r&&!RL.done)loadReels()}
+function showT(t){var r=t==="R",p=t==="P";
+$("rl").style.display=r?"block":"none";$("pl").style.display=p?"block":"none";
+$("bc").style.display=(r||p)?"none":"block";$("bl").style.display=(r||p)?"none":"block";$("ba").style.display="none";
+$("bmr").style.display=(!r&&!p&&BS.more)?"flex":"none";
+$("stA").className=(r||p)?"btn alt":"btn";$("stR").className=r?"btn":"btn alt";$("stP").className=p?"btn":"btn alt";
+if(r&&!RL.done)loadReels();if(p&&!PD.done)loadPodcast()}
 function rcard(x){var c=el("div",null,"card"),w=el("div",null,"rv"),v=document.createElement("video");v.src=rvid(x.video_path);if(x.thumb_path)v.poster=rvid(x.thumb_path);v.controls=true;v.loop=true;v.preload="none";v.setAttribute("playsinline","");
 v.addEventListener("play",function(){document.querySelectorAll("#rl video").forEach(function(o){if(o!==v)o.pause()})});w.appendChild(v);c.appendChild(w);c.appendChild(el("h3",x.title));if(x.caption)c.appendChild(el("p",x.caption));
 var r=el("div",null,"row");r.style.marginTop="8px";var s=el("button","شارك عبر واتساب","btn");s.onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(x.title+"\n"+SU+"#reels"),"_blank")};r.appendChild(s);
