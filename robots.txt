@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /app/admin/
+Disallow: /app/account/
+Disallow: /app/member/
+Disallow: /app/owner/
+Disallow: /supabase/
+
+Sitemap: https://app.mastermindacademyglobal.com/sitemap.xml
