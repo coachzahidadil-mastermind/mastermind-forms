@@ -815,7 +815,7 @@ body.mm-lock{overflow:hidden}
     <button class="x" id="dkclose">×</button>
     <h2 id="dkovt">المجموعة الكاملة</h2>
     <p id="dkovp"></p>
-    <a class="wa" id="dkwa" href="#" target="_blank" rel="noopener">اطلب عبر واتساب · 59 درهم</a>
+    <a class="wa" id="dkwa" href="https://wa.me/212669184157?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%D8%AF%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA%20%28150%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A9%29%20%E2%80%94%2059%20%D8%AF%D8%B1%D9%87%D9%85." target="_blank" rel="noopener">اطلب عبر واتساب · 59 درهم</a>
     <div class="code-lab">عندك رمز الوصول؟ أدخله هنا:</div>
     <input id="dkcode" placeholder="MA-XXXX-00000" autocomplete="off">
     <button class="unlock" id="dkunlock">افتح المجموعة الكاملة</button>
@@ -901,7 +901,7 @@ function showOv(t,p){
   ov.dataset.theme=D.theme;
   g('dkovt').textContent=t||'المجموعة الكاملة';
   g('dkovp').innerHTML=p||('هذه العينة فيها <span class="big">20 بطاقة</span>. المجموعة الكاملة فيها <span class="big">150 بطاقة</span> في ستة أقسام: '+D.secs.join('، ')+'.<br>السعر: <span class="big">59 درهم</span> — بعد الطلب يصلك رمز الوصول عبر واتساب.');
-  g('dkwa').href=D.wa;
+  if(D.wa)g('dkwa').href=D.wa; /* ما نكتبوش undefined فوق لينك واتساب */
   g('dkerr').textContent=''; g('dkcode').value='';
   ov.classList.add('show');
 }
