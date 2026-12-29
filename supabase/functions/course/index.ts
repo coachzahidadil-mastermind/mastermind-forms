@@ -736,6 +736,9 @@ Deno.serve(async (req) => {
     },
     courses: owned.map((x: any) => ({ slug: x.slug, title: x.title })),
     units_expected: expected,
+    // how many first units are open to a visitor with no order and no account:
+    // the page shows «الوحدة 1 مجانية» only when the server says so.
+    free_limit: freeLimit,
     intro: introMedia,
     annexes: (annexes || []).map((a: any) => ({ id: a.id, idx: a.idx, title: a.title })),
     session: {
