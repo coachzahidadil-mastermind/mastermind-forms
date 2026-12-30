@@ -1023,7 +1023,8 @@ var path=o.no+"/"+o.tk+"/"+Date.now()+"."+(f.type==="application/pdf"?"pdf":f.ty
 api("/storage/v1/object/receipts/"+path,{method:"POST",headers:{"Content-Type":f.type},body:f}).then(function(r){if(!r.ok)throw 0;return rpc("register_proof",{p_order_no:o.no,p_token:o.tk,p_file_path:path,p_amount:AMT})}).then(function(ok){if(!ok){say("لم يُقبل الوصل");return}
 say("تم رفع الوصل ✓");ref();wa("السلام عليكم، رفعت وصل التحويل للطلب رقم "+o.no+". يرجى التحقق.")}).catch(function(){say("فشل الرفع")})};
 function applyPrices(m){if(!m)return;P.forEach(function(x,i){var o=m[x[0]];if(!o||!o.price)return;
-x[1]=o.price+" درهم — "+o.after+" بعد الإطلاق";
+/* ما نكتبوش «سعر قديم — سعر جديد» إلا كان فعلاً كاين فرق: سعر واحد ما كيتقراش كتخفيض */
+x[1]=(Number(o.after)>Number(o.price))?(o.price+" درهم — "+o.after+" بعد الإطلاق"):("الثمن: "+o.price+" درهم — الشراء كيتفتح 1 يناير");
 var meta=document.querySelectorAll("#plist .meta")[i];if(meta)meta.textContent=x[1];
 var op=$("pp").options[i+1];if(op)op.textContent=x[0];});
 POPT='<option value="">اختر البرنامج</option>'+PROG_NAMES.map(function(n){return '<option>'+n+'</option>'}).join("");}
