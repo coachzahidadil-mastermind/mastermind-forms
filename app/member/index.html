@@ -49,6 +49,11 @@ a.tile::after{content:"←";color:var(--gold);font-weight:800}
     <span class="link" id="foundCta" style="text-align:start;margin-top:8px"></span>
   </a>
   <div class="warn" id="statusLine"></div>
+  <div class="card" id="charterCard" style="border-inline-start:4px solid #0F3D2E">
+    <span class="tag" id="charterTag"></span>
+    <h3 id="charterTitle"></h3>
+    <p id="charterNote"></p>
+  </div>
   <div class="card" id="progCard">
     <span class="tag" id="progTag"></span>
     <h3 id="progTitle"></h3>
@@ -74,7 +79,10 @@ a.tile::after{content:"←";color:var(--gold);font-weight:800}
       foundTag:"باب التأسيس",foundTitle:"سجّل فقائمة التأسيس",
       foundNote:"قبل ما يتحل الباب: سميتك فاللائحة كتخليك أول من كيوصلو الخبر وأول من كيتفتح ليه. بلا خلاص وبلا التزام.",
       foundCta:"سجّل فقائمة التأسيس",
-      foundTitleNew:function(n){return "مرحبا "+n+" — سجّل فقائمة التأسيس"}}, 
+      foundTitleNew:function(n){return "مرحبا "+n+" — سجّل فقائمة التأسيس"},
+      charterTag:"الميثاق",charterTitle:"ميثاق الزبون والتدريب",
+      charterNote:"كيتقرا وكيتوقع قبل التفعيل: شنو غادي تاخد، شنو ماشي غادي تاخد، الاسترجاع والإلغاء.",
+      charterCta:"قرا الميثاق"}, 
     fr:{hello:function(n){return "Bonjour "+n},sub:"Voici votre espace dans l'application. Tout ce qui concerne votre demande apparaît ici.",
       status:function(ph){return "Votre demande est arrivée au coach. Il vous appelle au "+ph+" pour convenir du programme et l'activer."},
       tag:"Programme demandé",progTitle:function(p){return p||"Aucun programme choisi"},progNote:"Pour changer de programme, dites-le au coach au téléphone.",
@@ -84,7 +92,10 @@ a.tile::after{content:"←";color:var(--gold);font-weight:800}
       foundTag:"Liste fondatrice",foundTitle:"Inscrivez-vous sur la liste fondatrice",
       foundNote:"Avant l'ouverture : votre nom sur la liste vous met parmi les premiers informés et les premiers servis. Sans frais, sans engagement.",
       foundCta:"Rejoindre la liste fondatrice →",
-      foundTitleNew:function(n){return "Bonjour "+n+" — inscrivez-vous sur la liste fondatrice"}}
+      foundTitleNew:function(n){return "Bonjour "+n+" — inscrivez-vous sur la liste fondatrice"},
+      charterTag:"Charte",charterTitle:"Charte du client et de l’accompagnement",
+      charterNote:"À lire et à signer avant l’activation : ce que vous recevez, ce que vous ne recevez pas, remboursement et annulation.",
+      charterCta:"Lire la charte"}
   };
   var $=function(id){return document.getElementById(id)};
   var mem=null;
@@ -125,6 +136,10 @@ a.tile::after{content:"←";color:var(--gold);font-weight:800}
     $("foundTitle").textContent=isNew?t.foundTitleNew(mem.name||""):t.foundTitle;
     $("foundNote").textContent=t.foundNote;
     $("foundCta").textContent=t.foundCta;
+    $("charterTag").textContent=t.charterTag;
+    $("charterTitle").textContent=t.charterTitle;
+    $("charterNote").textContent=t.charterNote;
+    $("charterCard").insertAdjacentHTML("beforeend",'<a class="link" style="text-align:start;margin-top:6px" href="https://mastermindacademyglobal.com/'+(lang?"fr/charte":"ar/charter")+'/" target="_blank" rel="noopener">'+t.charterCta+'</a>');
     $("switch").textContent=t.switch; $("login").textContent=t.login;
     $("langBtn").textContent=lang?"العربية":"FR";
   }
