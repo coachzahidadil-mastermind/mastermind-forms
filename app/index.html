@@ -540,6 +540,7 @@ body.mm-lock{overflow:hidden}
     <label for="ph">وقت الاتصال المناسب</label><select id="ph"><option>أي وقت</option><option>صباحاً</option><option>مساءً</option></select>
     <label for="pm2">ما الذي تريد تغييره في حياتك؟ (اختياري)</label><textarea id="pm2" style="min-height:70px"></textarea>
     <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:12px"><input id="pck" type="checkbox" required style="width:auto;margin-top:6px"><span>أوافق على معالجة معطياتي الشخصية حسب <a href="https://mastermindacademyglobal.com/ar/privacy/" target="_blank" rel="noopener" style="color:var(--gold)">الإشعار بالمعلومات</a></span></label><input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;top:0;left:0;opacity:0;height:0;width:0;border:0;padding:0;margin:0;pointer-events:none">
+    <p id="mmsale" class="meta" style="display:none;margin:10px 0 0;color:#8A6D1F;font-weight:700"></p>
     <div class="row"><button class="btn" id="pr">أرسل طلب التسجيل</button></div>
   </div>
   <div id="po" class="card" style="display:none;margin-top:16px">
@@ -951,7 +952,7 @@ var P=[
 var PR=["","","","","","","","","","","","","1,200 درهم · خصم المؤسسين 30% — 840 درهم"];
 var PL=["","","","","","","","","","/app/course/?c=network","/app/course/?c=digital","/app/course/?c=trading-1","/app/course/?c=coaching-1"];
 /* what the price slot says when the program is open but not sold yet: the door is the truth */
-var AV=["","","","","","","","","","الوحدة الأولى مجانية","الوحدة الأولى مجانية","مجاني",""];
+var AV=["","","","","","","","","900 درهم","الوحدة الأولى مجانية","الوحدة الأولى مجانية","مجاني",""];
 var PROG_EXTRA=["مسار الكوتشينغ — المستوى 1","مسار الكوتشينغ — المستوى 2","مسار الكوتشينغ — المستوى 3","مسار الكوتشينغ — المسار الكامل"];
 var Q=["ما الفكرة التي تكررها لنفسك كل يوم، ومن علّمك إياها؟","ماذا كنت ستفعل لو لم تخف من حكم الآخرين؟","ما الشيء الذي تؤجله منذ شهور، وما الثمن الحقيقي للتأجيل؟","متى شعرت آخر مرة أنك أنت بحق؟","ما العادة الصغيرة التي لو داومت عليها 90 يوماً ستغيّر مسارك؟","ما الذي تحتاج أن تسامح نفسك عليه اليوم؟"];
 var $=function(i){return document.getElementById(i)};
@@ -961,7 +962,7 @@ var BN=["paradigm","selflove","soutien","zawaj","parenting","ruqiah","network","
 var FREE_PROGS=["مسار تعلّم التداول — المستوى 1: الأساسيات"];
 var PROG_NAMES=P.filter(function(x,i){return !PR[i]}).map(function(x){return x[0]}).concat(PROG_EXTRA);
 var POPT='<option value="">اختر البرنامج</option>'+PROG_NAMES.map(function(n){return '<option>'+n+'</option>'}).join("");
-function renderP(){$("plist").innerHTML=P.map(function(x,i){return '<details class="card"><summary>'+x[0]+'</summary>'+(BN[i]?'<img class="pb" loading="lazy" src="banner-'+BN[i]+'.jpg" alt="'+x[0]+'">':'')+'<span class="meta">'+x[1]+'</span><p>'+x[2]+'</p><div class="row">'+(PR[i]?'<span class="soonx" style="font-weight:800;color:#0F3D2E">'+PR[i]+'</span>':(AV[i]?'<span class="soonx" style="font-weight:800;color:#0F3D2E">'+AV[i]+'</span>':'<span class="soonx" style="font-weight:800;color:#8A6D1F">غير متوفر الآن</span>'))+(PL[i]?'<a class="btn" href="'+PL[i]+'" target="_blank" rel="noopener">افتح فالتطبيق</a>':'')+(S2[i]?'<a class="btn alt" href="'+B+S2[i]+'" target="_blank" rel="noopener">الاستمارة التفصيلية</a>':'')+'</div></details>'}).join("")}
+function renderP(){$("plist").innerHTML=P.map(function(x,i){return '<details class="card"><summary>'+x[0]+'</summary>'+(BN[i]?'<img class="pb" loading="lazy" src="banner-'+BN[i]+'.jpg" alt="'+x[0]+'">':'')+'<span class="meta">'+x[1]+'</span><p>'+x[2]+'</p><div class="row">'+(PR[i]?'<span class="soonx" style="font-weight:800;color:#0F3D2E">'+PR[i]+'</span>':(AV[i]?'<span class="soonx" style="font-weight:800;color:#0F3D2E">'+AV[i]+'</span>':'<span class="soonx" style="font-weight:800;color:#8A6D1F">غير متوفر الآن</span>'))+(PL[i]?'<a class="btn" href="'+PL[i]+'" target="_blank" rel="noopener">افتح فالتطبيق</a>':'')+(S2[i]?'<a class="btn alt" href="'+B+S2[i]+'" target="_blank" rel="noopener">الاستمارة التفصيلية</a>':'')+(i===8?'<button class="btn" type="button" onclick="mmOrder()">اطلب الآن</button>':'')+'</div></details>'}).join("")}
 renderP();
 $("pp").innerHTML=POPT;
 var qi=0;function nq(){$("q").textContent=Q[qi=(qi+1)%Q.length]}qi=new Date().getDate()%Q.length-1;nq();$("nq").onclick=nq;
@@ -979,6 +980,22 @@ var ST={awaiting_transfer:"في انتظار التحويل",proof_sent:"تم إ
 function api(p,o,t){o=o||{};o.headers=Object.assign({apikey:KEY,"Content-Type":"application/json"},o.headers||{});if(t)o.headers.Authorization="Bearer "+t;return fetch(SB+p,o)}
 function rpc(n,b){return api("/rest/v1/rpc/"+n,{method:"POST",body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function wa(t){window.open("https://wa.me/212669184157?text="+encodeURIComponent(t),"_blank")}
+/* البيع كيتحل 1 يناير 2027 — قبل هاد النهار الطريق باين ولكن الباب مسدود */
+var SALES_FROM="2027-01-01T00:00:00+01:00";
+/* الأثمنة المعلنة فالمتجر — كتبان فرسالة واتساب باش المدرب ما يسولش */
+var MM_PRICES={"الذكاء المالي":"900 درهم"};
+function salesOpen(){try{return Date.now()>=new Date(SALES_FROM).getTime()}catch(e){return false}}
+function mmOrder(){
+  var prog="الذكاء المالي";
+  var sel=document.getElementById("pp"); if(sel)sel.value=prog;
+  var note=document.getElementById("mmsale");
+  if(note){note.style.display="block";note.textContent=salesOpen()
+    ?"الثمن: 900 درهم. أرسل الطلب، والمدرب كيتواصل معاك على واتساب."
+    :"الثمن: 900 درهم · الشراء كيتفتح 1 يناير. الطلب مفتوح من داك النهار.";}
+  var btn=document.getElementById("pr");
+  if(btn){btn.disabled=!salesOpen();btn.textContent=salesOpen()?"أرسل طلب التسجيل":"الشراء كيتفتح 1 يناير";}
+  if(location.hash!=="#register")location.hash="register";
+}
 function step2(p){var i=-1;P.forEach(function(x,k){if(x[0]===p)i=k});var a=$("st2");if(i>=0&&S2[i]){a.href=B+S2[i];a.style.display="inline-block"}else a.style.display="none"}
 function say(t){$("pm").textContent=t||""}
 $("pp").innerHTML=POPT;
@@ -997,7 +1014,7 @@ $("bkt").textContent=l.length?l.join("\n"):"ستصلك معلومات الحسا
 }).catch(function(){say("خطأ في الاتصال")})}
 $("pr").onclick=function(){if($("hp").value)return;if(!$("pck").checked){say("يجب الموافقة على الإشعار بالمعلومات");return}if(Date.now()-(window.LAST||0)<20000){say("انتظر قليلاً ثم أعد المحاولة");return}window.LAST=Date.now();if(!$("pp").value||!$("pn").value.trim()||!$("pt").value.trim()){say("اختر البرنامج وأدخل الاسم والهاتف.");return}say("...");
 rpc("create_order",{p_name:$("pn").value,p_phone:$("pt").value,p_city:$("pc2").value,p_program:$("pp").value,p_callback:$("ph").value,p_free:FREE_PROGS.indexOf($("pp").value)>=0,p_kind:($("packc")&&$("packc").checked?"pack":"single")}).then(function(a){var r=a[0];sv({no:r.order_no,tk:r.access_token});say("");ref();
-wa("السلام عليكم، أريد التسجيل في: "+$("pp").value+"\nرقم الطلب: "+r.order_no+"\nالاسم: "+$("pn").value+"\nالهاتف: "+$("pt").value+"\nالمدينة: "+($("pc2").value||"-")+($("pm2").value?"\nما أريد تغييره: "+$("pm2").value:"")+($("packc")&&$("packc").checked?"\nباقة فريق (حتى "+(window.MMSEATS||"")+" أشخاص)":"")+"\nأرجو الاتصال بي لتحديد الثمن.")}).catch(function(){say("تعذر إنشاء الطلب. قد تكون تجاوزت عدد المحاولات، حاول لاحقاً أو راسلنا.")})};
+wa("السلام عليكم، أريد التسجيل في: "+$("pp").value+(MM_PRICES[$("pp").value]?"\nالثمن المعلن: "+MM_PRICES[$("pp").value]:"")+"\nرقم الطلب: "+r.order_no+"\nالاسم: "+$("pn").value+"\nالهاتف: "+$("pt").value+"\nالمدينة: "+($("pc2").value||"-")+($("pm2").value?"\nما أريد تغييره: "+$("pm2").value:"")+($("packc")&&$("packc").checked?"\nباقة فريق (حتى "+(window.MMSEATS||"")+" أشخاص)":"")+"\nأرجو الاتصال بي لتحديد الثمن.")}).catch(function(){say("تعذر إنشاء الطلب. قد تكون تجاوزت عدد المحاولات، حاول لاحقاً أو راسلنا.")})};
 $("pg").onclick=ref;$("pc").onclick=function(){sv(null);say("");ref()};
 $("pu").onclick=function(){var o=ord(),f=$("pfile").files[0];if(!o)return;if(!f){say("اختر الملف");return}
 if(f.size>5*1024*1024){say("الحجم أكبر من 5MB");return}
@@ -1013,7 +1030,7 @@ POPT='<option value="">اختر البرنامج</option>'+PROG_NAMES.map(functi
 function applyOffer(o){if(!o)return;var lab=document.getElementById("packl");if(lab)lab.textContent="باقة فريق (حتى "+o.seats+" أشخاص) — "+o.pack+" درهم";window.MMSEATS=o.seats}
 rpc("get_offer",{}).then(applyOffer).catch(function(){});
 rpc("course_offers",{}).then(applyPrices).catch(function(){});
-$("pp").onchange=function(){var v=$("pp").value||"",isC=v.indexOf("من الصفر إلى الاحتراف")>=0,w=document.getElementById("packw");if(w)w.style.display=isC?"block":"none";if(!isC&&$("packc"))$("packc").checked=false};
+$("pp").onchange=function(){var nt=document.getElementById("mmsale");if(nt){nt.style.display="none";nt.textContent=""}var pb=document.getElementById("pr");if(pb){pb.disabled=false;pb.textContent="أرسل طلب التسجيل"}var v=$("pp").value||"",isC=v.indexOf("من الصفر إلى الاحتراف")>=0,w=document.getElementById("packw");if(w)w.style.display=isC?"block":"none";if(!isC&&$("packc"))$("packc").checked=false};
 ref();
 var SG=[["الوعي","نقترح أن تبدأ بمكالمة تعارف مع المدرب لتحديد المسار، فهذه المرحلة تقوم على فهم الذات وأنماط التفكير."],["إعادة البناء","نقترح برنامج Paradigm Shift 2.0 الذي يعنى بإعادة بناء المعتقدات والأنماط الفكرية والسلوكية، بعد تأكيد المدرب لمناسبته لك."],["التحول","نقترح أن تحدد مع المدرب خطتك العملية في مكالمة قصيرة، ليختار معك الخدمة الأنسب لحالتك."]];
 document.querySelectorAll("[data-sg]").forEach(function(b){b.onclick=function(){var g=SG[b.dataset.sg];$("sgt").textContent="مرحلتك الأقرب: "+g[0];$("sgx").textContent=g[1];$("sgr").style.display="block"}});
