@@ -225,8 +225,8 @@ Deno.serve(async (req) => {
         title: c.title,
         program: c.program,
         state,
-        price: numOrNull(c.price),
-        price_after: numOrNull(c.price_after),
+        price: soon ? null : numOrNull(c.price),
+        price_after: soon ? null : numOrNull(c.price_after),
         units_expected: Number(c.units_expected || 0),
       };
     });
@@ -284,7 +284,7 @@ Deno.serve(async (req) => {
     // a price of 0 never overrides it
     if (fc && fc.is_available === true && fc.price !== null && Number(fc.price) === 0) freeOpen = true;
     // a course that is not released yet may still open its first units as a taste
-    if (fc && !freeOpen && Number(fc.free_units || 0) > 0) { freeLimit = Number(fc.free_units); freeCourse = fc; }
+    if (fc && fc.is_available === true && !freeOpen && Number(fc.free_units || 0) > 0) { freeLimit = Number(fc.free_units); freeCourse = fc; }
   }
   // ---------- a course that is not available yet: say so, never offer it for sale ----------
   if (!preview && !ownerEmail && !o && !t && cslug && !freeOpen && !freeLimit) {
@@ -295,7 +295,7 @@ Deno.serve(async (req) => {
       .eq("is_active", true)
       .maybeSingle();
     if (na && na.is_available === false)
-      return json({ error: "unavailable", course: { slug: na.slug, title: na.title, price: numOrNull(na.price) } }, 403);
+      return json({ error: "unavailable", course: { slug: na.slug, title: na.title } }, 403);
   }
   // a visitor with no order still sees what the training costs: the price is public, the content is not
   if (!preview && !ownerEmail && !freeOpen && !freeLimit && (!o || !t)) {
