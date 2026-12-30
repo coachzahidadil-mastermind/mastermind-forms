@@ -1,8 +1,8 @@
 {
   "note": "من التقييم للتكوين — each assessment points at the program that actually answers it. alt = the open paid step that exists today, shown only when the destination is not open yet.",
   "money": {
-    "ar": {"t": "تكوين الذكاء المالي", "w": "نفس الموضوع اللي كيقيسه المقياس: الصرف، الادخار، العطاء، والقرار بالمال — بتمارين وأدوات.", "p": "700 درهم"},
-    "fr": {"t": "Formation Intelligence financière", "w": "Le même sujet que mesure le test : dépenser, épargner, donner, et décider avec l’argent — avec exercices et outils.", "p": "700 MAD"},
+    "ar": {"t": "تكوين الذكاء المالي", "w": "نفس الموضوع اللي كيقيسه المقياس: الصرف، الادخار، العطاء، والقرار بالمال — بتمارين وأدوات.", "p": "900 درهم"},
+    "fr": {"t": "Formation Intelligence financière", "w": "Le même sujet que mesure le test : dépenser, épargner, donner, et décider avec l’argent — avec exercices et outils.", "p": "900 MAD"},
     "url": "/{lang}/formations/financial-intelligence/", "alt": null
   },
   "work": {
