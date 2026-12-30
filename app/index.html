@@ -991,9 +991,9 @@ function mmOrder(){
   var note=document.getElementById("mmsale");
   if(note){note.style.display="block";note.textContent=salesOpen()
     ?"الثمن: 900 درهم. أرسل الطلب، والمدرب كيتواصل معاك على واتساب."
-    :"الثمن: 900 درهم · الشراء كيتفتح 1 يناير. الطلب مفتوح من داك النهار.";}
+    :"الثمن: 900 درهم · الشراء كيتفتح قريباً. سجّل طلبك ونعيطو ليك.";}
   var btn=document.getElementById("pr");
-  if(btn){btn.disabled=!salesOpen();btn.textContent=salesOpen()?"أرسل طلب التسجيل":"الشراء كيتفتح 1 يناير";}
+  if(btn){btn.disabled=!salesOpen();btn.textContent=salesOpen()?"أرسل طلب التسجيل":"الشراء كيتفتح قريباً";}
   if(location.hash!=="#register")location.hash="register";
 }
 function step2(p){var i=-1;P.forEach(function(x,k){if(x[0]===p)i=k});var a=$("st2");if(i>=0&&S2[i]){a.href=B+S2[i];a.style.display="inline-block"}else a.style.display="none"}
@@ -1024,7 +1024,7 @@ api("/storage/v1/object/receipts/"+path,{method:"POST",headers:{"Content-Type":f
 say("تم رفع الوصل ✓");ref();wa("السلام عليكم، رفعت وصل التحويل للطلب رقم "+o.no+". يرجى التحقق.")}).catch(function(){say("فشل الرفع")})};
 function applyPrices(m){if(!m)return;P.forEach(function(x,i){var o=m[x[0]];if(!o||!o.price)return;
 /* ما نكتبوش «سعر قديم — سعر جديد» إلا كان فعلاً كاين فرق: سعر واحد ما كيتقراش كتخفيض */
-x[1]=(Number(o.after)>Number(o.price))?(o.price+" درهم — "+o.after+" بعد الإطلاق"):("الثمن: "+o.price+" درهم — الشراء كيتفتح 1 يناير");
+x[1]=(Number(o.after)>Number(o.price))?(o.price+" درهم — "+o.after+" بعد الإطلاق"):("الثمن: "+o.price+" درهم — الشراء كيتفتح قريباً");
 var meta=document.querySelectorAll("#plist .meta")[i];if(meta)meta.textContent=x[1];
 var op=$("pp").options[i+1];if(op)op.textContent=x[0];});
 POPT='<option value="">اختر البرنامج</option>'+PROG_NAMES.map(function(n){return '<option>'+n+'</option>'}).join("");}
