@@ -42,6 +42,12 @@ a.tile::after{content:"←";color:var(--gold);font-weight:800}
 <main>
   <h1 id="hello">مساحتي</h1>
   <p class="sub" id="sub"></p>
+  <a class="card" id="foundCard" href="https://mastermindacademyglobal.com/ar/founding/" style="display:block;text-decoration:none;background:#FFF7E4;border-color:#C9A24B">
+    <span class="tag" id="foundTag"></span>
+    <h3 id="foundTitle"></h3>
+    <p id="foundNote"></p>
+    <span class="link" id="foundCta" style="text-align:start;margin-top:8px"></span>
+  </a>
   <div class="warn" id="statusLine"></div>
   <div class="card" id="progCard">
     <span class="tag" id="progTag"></span>
@@ -64,13 +70,21 @@ a.tile::after{content:"←";color:var(--gold);font-weight:800}
       tag:"البرنامج المطلوب",progTitle:function(p){return p||"ما اخترتيش برنامج"},progNote:"إلا بغيت تبدل البرنامج، قولو للمدرب فالتيليفون.",
       dayOne:"من اليوم الأول",dayOneNote:"هادو مفتوحين ليك دابا، بلا خلاص:",
       t1:["التقييمات","قيّم نفسك واعرف منين تبدا"],t2:["المكتبة","مقالات ودروس مجانية"],t3:["المنظومة","القطاعات الثلاثة عشر ديال الأكاديمية"],t4:["واتساب المدرب","سول على أي شي قبل التفعيل"],
-      switch:"ماشي أنا؟ بدّل الحساب",login:"عندي حساب قديم: تسجيل الدخول",brand:"أكاديمية ماستر مايند"},
+      switch:"ماشي أنا؟ بدّل الحساب",login:"عندي حساب قديم: تسجيل الدخول",brand:"أكاديمية ماستر مايند",
+      foundTag:"باب التأسيس",foundTitle:"سجّل فقائمة التأسيس",
+      foundNote:"قبل ما يتحل الباب: سميتك فاللائحة كتخليك أول من كيوصلو الخبر وأول من كيتفتح ليه. بلا خلاص وبلا التزام.",
+      foundCta:"سجّل فقائمة التأسيس",
+      foundTitleNew:function(n){return "مرحبا "+n+" — سجّل فقائمة التأسيس"}}, 
     fr:{hello:function(n){return "Bonjour "+n},sub:"Voici votre espace dans l'application. Tout ce qui concerne votre demande apparaît ici.",
       status:function(ph){return "Votre demande est arrivée au coach. Il vous appelle au "+ph+" pour convenir du programme et l'activer."},
       tag:"Programme demandé",progTitle:function(p){return p||"Aucun programme choisi"},progNote:"Pour changer de programme, dites-le au coach au téléphone.",
       dayOne:"Dès le premier jour",dayOneNote:"Ces espaces sont ouverts tout de suite, sans frais :",
       t1:["Évaluations","Faites le point avant de commencer"],t2:["Bibliothèque","Articles et leçons gratuits"],t3:["Écosystème","Les treize secteurs de l'académie"],t4:["WhatsApp du coach","Une question avant l'activation ?"],
-      switch:"Ce n'est pas moi ? Changer de compte",login:"J'ai déjà un compte : se connecter",brand:"Académie Mastermind"}
+      switch:"Ce n'est pas moi ? Changer de compte",login:"J'ai déjà un compte : se connecter",brand:"Académie Mastermind",
+      foundTag:"Liste fondatrice",foundTitle:"Inscrivez-vous sur la liste fondatrice",
+      foundNote:"Avant l'ouverture : votre nom sur la liste vous met parmi les premiers informés et les premiers servis. Sans frais, sans engagement.",
+      foundCta:"Rejoindre la liste fondatrice →",
+      foundTitleNew:function(n){return "Bonjour "+n+" — inscrivez-vous sur la liste fondatrice"}}
   };
   var $=function(id){return document.getElementById(id)};
   var mem=null;
@@ -105,6 +119,12 @@ a.tile::after{content:"←";color:var(--gold);font-weight:800}
       var wrap=document.createElement("span"); wrap.appendChild(l); wrap.appendChild(document.createElement("br")); wrap.appendChild(e);
       a.appendChild(wrap); box.appendChild(a);
     });
+    var isNew=/[?&]new=1/.test(location.search);
+    $("foundCard").href="https://mastermindacademyglobal.com/"+(lang?"fr":"ar")+"/founding/";
+    $("foundTag").textContent=t.foundTag;
+    $("foundTitle").textContent=isNew?t.foundTitleNew(mem.name||""):t.foundTitle;
+    $("foundNote").textContent=t.foundNote;
+    $("foundCta").textContent=t.foundCta;
     $("switch").textContent=t.switch; $("login").textContent=t.login;
     $("langBtn").textContent=lang?"العربية":"FR";
   }
