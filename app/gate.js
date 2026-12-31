@@ -4,7 +4,7 @@
 (function () {
   var SB = 'https://eerwbqkdhujuehwrbbbg.supabase.co';
   var SELF = (document.currentScript && document.currentScript.src) || '';
-  var LOGO = SELF ? SELF.replace(/gate\.js(\?.*)?$/, 'logo.png') : 'logo.png';
+  var LOGO = SELF ? SELF.replace(/gate\.js(\?.*)?$/, 'logo-2.png') : 'logo-2.png';
   var PHOTO = SELF ? SELF.replace(/gate\.js(\?.*)?$/, 'founder-banner.jpg') : 'founder-banner.jpg';
   var KEY = 'sb_publishable_j4eacf86PVpf9CHcmPLXMg_LTQjW3fQ';
   var K = 'mm_user';
