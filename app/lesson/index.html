@@ -111,7 +111,8 @@ video{width:100%;display:block;background:#000}
     if(m.url&&m.kind==='pdf'){
       h+='<div class="dl"><b>كراسة التمارين — الفصل 1</b><span class="dln">التمارين السبعة، والجداول اللي كتعمر. طبعها ولا عمرها فالتيليفون.</span><a class="btn" href="'+esc(m.url)+'" target="_blank" rel="noopener" download>تحميل الكراسة (PDF)</a></div>';
     } else if(m.url){
-      h+='<div class="player"><video id="v" controls playsinline preload="metadata" src="'+esc(m.url)+'"'+(m.poster?' poster="'+esc(m.poster)+'"':'')+'></video></div>';
+      var nparts=(m.parts&&m.parts.length>1)?m.parts.length:0;
+      h+='<div class="player">'+(nparts?'<div class="vparts" id="vpart">الجزء 1 من '+nparts+'</div>':'')+'<video id="v" controls playsinline preload="metadata" src="'+esc(m.url)+'"'+(m.poster?' poster="'+esc(m.poster)+'"':'')+'></video></div>';
     } else {
       h+='<div class="lock">الفيديو ديال هاد الجلسة مازال ما تسجلش. النص والتمارين تحت.</div>';
     }
@@ -148,6 +149,16 @@ video{width:100%;display:block;background:#000}
       });
     }
     var v=document.getElementById('v'), ex=document.getElementById('ex'), shown=false;
+    /* الفيلم ديال الوحدة كيجي ف3 أجزاء: كنشغلوهم بالترتيب، جزء من بعد جزء. */
+    var vparts=(m.parts&&m.parts.length>1)?m.parts.slice():null, vpi=0;
+    if(v&&vparts){
+      var vlbl=document.getElementById('vpart');
+      var vset=function(i){vpi=i;if(vlbl)vlbl.textContent='الجزء '+(i+1)+' من '+vparts.length;v.setAttribute('src',vparts[i]);v.load();};
+      if(vlbl)vlbl.textContent='الجزء 1 من '+vparts.length;
+      v.addEventListener('ended',function(){
+        if(vpi<vparts.length-1){vset(vpi+1);v.play().catch(function(){})}
+      });
+    }
     if(v){
       var dur=(m.duration||v.duration||0);
       var urlAt=Date.now();
@@ -156,9 +167,10 @@ video{width:100%;display:block;background:#000}
         if(Date.now()-urlAt < 10*60*1000) return;
         get('&lesson='+encodeURIComponent(l.id)).then(function(n){
           urlAt=Date.now();
-          if(n&&n.media&&n.media.url&&n.media.url!==v.getAttribute('src')){
+          var nurl=(n&&n.media)?((n.media.parts&&n.media.parts[vpi])||n.media.url):null;
+          if(nurl&&nurl!==v.getAttribute('src')){
             var at=v.currentTime, playing=!v.paused;
-            v.setAttribute('src',n.media.url); v.load();
+            v.setAttribute('src',nurl); v.load();
             v.addEventListener('loadedmetadata',function once(){v.currentTime=at;if(playing)v.play().catch(function(){});v.removeEventListener('loadedmetadata',once)});
           }
         }).catch(function(){});
