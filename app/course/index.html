@@ -266,7 +266,7 @@ function priceBlock(c){if(!c||c.price==null||Number(c.price)===0)return null;
   d.appendChild(p);
   if(/^coaching-/.test(c.slug||""))d.appendChild(el("p","الشهادة: امتحان نهائي + جلسة تقييم مع المدرب."));
   return d}
-function fail(title,line,href,label){BOX.innerHTML="";var m=el("div",null,"msg");m.appendChild(el("b",title));m.appendChild(el("p",line));if(href){var a=el("a",label||"سجّل الدخول بحسابك","btn");a.href=href;a.style.marginTop="12px";a.style.display="inline-block";m.appendChild(a)}var pb=priceBlock(MMCARD);if(pb)m.appendChild(pb);BOX.appendChild(m);document.getElementById("sub").textContent=""}
+function fail(title,line,href,label,noPrice){BOX.innerHTML="";var m=el("div",null,"msg");m.appendChild(el("b",title));m.appendChild(el("p",line));if(href){var a=el("a",label||"سجّل الدخول بحسابك","btn");a.href=href;a.style.marginTop="12px";a.style.display="inline-block";m.appendChild(a)}if(!noPrice){var pb=priceBlock(MMCARD);if(pb)m.appendChild(pb)}BOX.appendChild(m);document.getElementById("sub").textContent=""}
 
 /* ---- the opening film: shown before unit one, and to a visitor who has not bought yet ---- */
 function introBlock(it){
@@ -774,7 +774,7 @@ function boot2(){
     if(r.j&&r.j.error==="not_confirmed")return gate("الطلب مازال ما تأكدش","الدورة كتفتح من بعد ما يتأكد الدفع.");
     if(r.j&&r.j.error==="no_course")return fail("ما عندكش صلاحية","هاد الجلسات مرتبطين بطلب مفعّل. إلا عندك طلب، حل الرابط اللي توصل ليك من الأكاديمية.");
     if(r.j&&r.j.error==="invalid")return fail("الرابط ماشي صحيح","تحقق من الرابط الذي وصلك، أو اطلب رابطاً جديداً من المدرب.");
-    if(r.j&&r.j.error==="unavailable")return fail("غير متوفر الآن","هذا التكوين ما زال غير مكتمل. لا شراء الآن، وحين يكون جاهزاً سيظهر هنا.");
+    if(r.j&&r.j.error==="unavailable")return fail("غير متوفر الآن","هذا التكوين ما زال غير مكتمل. لا شراء الآن، وحين يكون جاهزاً سيظهر هنا.",null,null,true);
     if(r.j&&r.j.error==="missing"){
       if(!(window.MMAuth&&MMAuth.current()))return gate("يجب أن تدخل بحسابك","سجّل الدخول بحسابك لنتبيّن صلاحيتك. وإن كنت قد اشتريت هذا التكوين فسيُفتح تلقائياً بعد الدخول.","/app/","سجّل الدخول بحسابك");
       return gate("هاد التكوين مسدود","هذا التكوين غير مرتبط بالحساب الذي دخلت به. إن كنت قد اشتريت، فسجّل بالحساب الذي اشترى — ولا تواصل مع المدرب.","https://wa.me/212669184157","واتساب المدرب");
