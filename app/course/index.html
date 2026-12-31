@@ -221,9 +221,9 @@ function mmPackBlock(u){
     var pr=mmProd(id); if(!pr)return;
     var row=el("div",null,"mm-pack-row");
     var t=el("span",pr.name_ar,"mm-pack-t");
-    var meta=el("span",(pr.price?pr.price+" درهم":""),"mm-pack-p");
+    var meta=el("span",(BUY_OPEN&&pr.price?pr.price+" درهم":""),"mm-pack-p");
     row.appendChild(t);row.appendChild(meta);
-    if(pr.wa){var a=el("a","اطلبها","mm-pack-b");a.href=pr.wa;a.target="_blank";a.rel="noopener noreferrer";row.appendChild(a)}
+    if(pr.wa&&BUY_OPEN){var a=el("a","اطلبها","mm-pack-b");a.href=pr.wa;a.target="_blank";a.rel="noopener noreferrer";row.appendChild(a)}
     box.appendChild(row);
   });
   annexIdx.forEach(function(n){
@@ -241,8 +241,8 @@ function mmPackBlock(u){
     var card=el("div",null,"mm-pack-bundle");
     card.appendChild(el("span","الحزمة الكاملة","mm-pack-tag"));
     card.appendChild(el("b",b.name_ar));
-    card.appendChild(el("span",(b.price?b.price+" درهم":""),"mm-pack-p"));
-    if(b.wa){var ba=el("a","اطلب الحزمة","btn");ba.href=b.wa;ba.target="_blank";ba.rel="noopener noreferrer";card.appendChild(ba)}
+    card.appendChild(el("span",(BUY_OPEN&&b.price?b.price+" درهم":""),"mm-pack-p"));
+    if(b.wa&&BUY_OPEN){var ba=el("a","اطلب الحزمة","btn");ba.href=b.wa;ba.target="_blank";ba.rel="noopener noreferrer";card.appendChild(ba)}
     box.appendChild(card);
   }
   return box;
@@ -259,8 +259,10 @@ function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if
 function esc(s){return String(s||"").replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,function(m,x){return /^[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(x)?'<a href="https://'+x+'" target="_blank" rel="noopener">'+x+'</a>':'<span>'+x+'</span>'})}
 var MMCARD=null;
+/* الشراء موقوف حتى تتحل الأكاديمية (قرار زهيد 20 دجنبر 2026): ما كاين حتى ثمن ولا زر شراء حتى يقول هو. الصفوف فـcourse_offers كتبقى، غير العرض كيتسد. */
+var BUY_OPEN=false;
 function fmtNum(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
-function priceBlock(c){if(!c||c.price==null||Number(c.price)===0)return null;
+function priceBlock(c){if(!BUY_OPEN)return null;if(!c||c.price==null||Number(c.price)===0)return null;
   var d=el("div");d.style.marginTop="14px";d.style.paddingTop="12px";d.style.borderTop="1px solid rgba(198,160,74,.5)";
   var p=el("p");p.innerHTML='<b style="color:#0F3D2E">الثمن: <span dir="ltr">'+fmtNum(c.price)+'</span> درهم</b>'+(c.price_after?' <s style="color:#8b7a4a">'+fmtNum(c.price_after)+' درهم</s>':"");
   d.appendChild(p);
