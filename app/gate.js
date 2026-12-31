@@ -79,21 +79,21 @@
 
   var T = {
     head: 'أنشئ حسابك في دقيقة',
-    sub: 'باش تدخل للتطبيق، خاصك حساب. دقيقة وحدة وكافي، ومن بعد كتلقى كلشي محلول.',
-    google: 'Google', facebook: 'Facebook', email: 'الإيميل',
-    soon: 'قريب',
-    soonNote: 'هاد الخيار قريب إن شاء الله. دابا دخل بالإيميل.',
+    sub: 'للدخول إلى التطبيق تحتاج إلى حساب. دقيقة واحدة تكفي، ثم تجد كل شيء مفتوحاً.',
+    google: 'Google', facebook: 'Facebook', email: 'البريد الإلكتروني',
+    soon: 'قريباً',
+    soonNote: 'هذا الخيار قريب إن شاء الله. ادخل الآن بالبريد الإلكتروني.',
     name: 'الاسم الكامل', mail: 'البريد الإلكتروني', pass: 'كلمة السر',
-    go: 'دير الحساب', have: 'عندك حساب من قبل؟ دخل', back: 'رجع',
-    login: 'دخل', loginGo: 'دخول',
-    headLogin: 'دخل لحسابك', subLogin: 'كتب الإيميل وكلمة السر، وكتلقى كلشي محلول.', forgot: 'نسيت كلمة السر؟',
-    needName: 'كتب سميتك.', needMail: 'كتب بريد إلكتروني صحيح.', needPass: 'كلمة السر خاصها 6 حروف على الأقل.',
-    sent: 'صيفطنا ليك إيميل باش تأكد الحساب. حل الإيميل وكليكي على الرابط، ومن بعد رجع هنا.',
-    bad: 'ما قدرناش. تحقق من المعلومات وعاود.',
-    net: 'ما كاين اتصال. عاود المحاولة.',
-    trust: 'الحساب ديالك محفوظ، وما كنشاركوهش مع حتى واحد.',
+    go: 'أنشئ الحساب', have: 'لديك حساب من قبل؟ ادخل', back: 'رجوع',
+    login: 'دخول', loginGo: 'دخول',
+    headLogin: 'ادخل إلى حسابك', subLogin: 'اكتب البريد الإلكتروني وكلمة السر، تجد كل شيء مفتوحاً.', forgot: 'نسيت كلمة السر؟',
+    needName: 'اكتب اسمك.', needMail: 'اكتب بريداً إلكترونياً صحيحاً.', needPass: 'كلمة السر تحتاج إلى 6 أحرف على الأقل.',
+    sent: 'أرسلنا إليك بريداً إلكترونياً لتأكيد الحساب. افتح البريد واضغط على الرابط، ثم ارجع هنا.',
+    bad: 'لم نتمكن من ذلك. تحقق من المعلومات وأعد المحاولة.',
+    net: 'لا يوجد اتصال. أعد المحاولة.',
+    trust: 'حسابك محفوظ، ولا نشاركه مع أي أحد.',
     consent: 'أوافق على معالجة معطياتي الشخصية حسب <a href="https://mastermindacademyglobal.com/ar/privacy/" target="_blank" rel="noopener" style="color:#F3D98B">الإشعار بالمعلومات</a>',
-    needConsent: 'خاصك توافق على الإشعار بالمعلومات قبل ما تدير الحساب.',
+    needConsent: 'يجب أن توافق على الإشعار بالمعلومات قبل إنشاء الحساب.',
     notice: 'https://mastermindacademyglobal.com/ar/privacy/'
   };
   var T_FR = {
@@ -120,14 +120,14 @@
 
   var E = {
     ar: {
-      exists: 'هاد الحساب كاين من قبل. دخل بيه.',
-      badcreds: 'الإيميل ولا كلمة السر ما متطابقينش. عاود المحاولة، ولا بدل كلمة السر.',
-      unconfirmed: 'خاصك تأكد الإيميل قبل ما تدخل. حل الإيميل اللي صيفطنا ليك.',
-      weak: 'كلمة السر ضعيفة: ستة حروف على الأقل.',
-      bademail: 'البريد الإلكتروني ماشي صحيح.',
-      rate: 'محاولات كثيرة. تسنى شي دقايق وعاود.',
-      disabled: 'التسجيل موقف دابا. عاود من بعد.',
-      unknown: 'ما قدرناش ندخلوك. عاود المحاولة.'
+      exists: 'هذا الحساب موجود من قبل. ادخل به.',
+      badcreds: 'البريد الإلكتروني أو كلمة السر غير متطابقين. أعد المحاولة، أو غيّر كلمة السر.',
+      unconfirmed: 'يجب تأكيد البريد الإلكتروني قبل الدخول. افتح البريد الذي أرسلناه إليك.',
+      weak: 'كلمة السر ضعيفة: ستة أحرف على الأقل.',
+      bademail: 'البريد الإلكتروني غير صحيح.',
+      rate: 'محاولات كثيرة. انتظر بضع دقائق وأعد المحاولة.',
+      disabled: 'التسجيل متوقف حالياً. أعد المحاولة لاحقاً.',
+      unknown: 'لم نتمكن من إدخالك. أعد المحاولة.'
     },
     fr: {
       exists: 'Ce compte existe déjà. Connectez-vous avec.',
@@ -214,7 +214,7 @@
           '<p class="g-note" id="mm-gate-note"></p>' +
         '</div>' +
         '<form id="mm-gate-form" style="display:none" novalidate>' +
-          '<label for="mm-g-name">' + T.name + '</label><input id="mm-g-name" autocomplete="name" placeholder="سميتك">' +
+          '<label for="mm-g-name">' + T.name + '</label><input id="mm-g-name" autocomplete="name" placeholder="اسمك">' +
           '<label for="mm-g-mail">' + T.mail + '</label><input id="mm-g-mail" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="email@example.com">' +
           '<label for="mm-g-pass">' + T.pass + '</label><input id="mm-g-pass" type="password" autocomplete="new-password" dir="ltr" placeholder="••••••">' +
           '<label id="mm-g-consentwrap" style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:14px;font-size:13px;line-height:1.7;color:#CFC7AE">'

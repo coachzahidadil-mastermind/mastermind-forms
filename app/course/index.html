@@ -114,7 +114,7 @@ select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radi
   <h1 id="title">الدورة</h1>
   <p class="sub" id="sub">كنقراو فالمحتوى…</p>
   <div id="box"><div class="spin">جار التحميل…</div></div>
-  <p class="foot">الرابط خاصك أنت. تقدمك محفوظ فحساب طلبك، وتقدر تكمل من أي هاتف.<br><a id="wa" href="https://wa.me/212669184157" target="_blank" rel="noopener">واتساب المدرب</a></p>
+  <p class="foot">الرابط خاص بك أنت. تقدمك محفوظ في حساب طلبك، ويمكنك المتابعة من أي هاتف.<br><a id="wa" href="https://wa.me/212669184157" target="_blank" rel="noopener">واتساب المدرب</a></p>
 </main>
 <script src="../auth.js"></script>
 <script src="../admin/session.js"></script>
@@ -215,7 +215,7 @@ function mmPackBlock(u){
   var box=el("div",null,"mm-pack");
   box.appendChild(el("span","حزمة المسوق · أدوات هذه الوحدة","mm-pack-h"));
   if(!ids.length&&!annexIdx.length){
-    box.appendChild(el("p","أدوات هاد الوحدة كاملة فالحزمة تحت.","mm-pack-none"));
+    box.appendChild(el("p","أدوات هذه الوحدة كاملة في الحزمة أدناه.","mm-pack-none"));
   }
   ids.forEach(function(id){
     var pr=mmProd(id); if(!pr)return;
@@ -366,8 +366,8 @@ function paint(){
   }
   if(!d.units||!d.units.length){
     var em=el("div",null,"msg");
-    em.appendChild(el("b","هاد التكوين مازال قيد الإعداد"));
-    em.appendChild(el("p","المحتوى ديال هاد التكوين مازال كيتصاوب. ملي يكون واجد غادي يبان هنا، وما كاين حتى شراء دابا."));
+    em.appendChild(el("b","هذا التكوين ما زال قيد الإعداد"));
+    em.appendChild(el("p","محتوى هذا التكوين ما زال قيد الإعداد. حين يكون جاهزاً سيظهر هنا، ولا شراء الآن."));
     BOX.appendChild(em);return;
   }
   var p=d.progress,all=!!d.certificate_ready;
@@ -375,13 +375,13 @@ function paint(){
   top.innerHTML='<p class="pnum">الوحدات المكملة: <b><span dir="ltr">'+p.units_passed+'</span> من <span dir="ltr">'+p.units_total+'</span></b> · الدروس المكملة: <b><span dir="ltr">'+p.lessons_done+'</span> من <span dir="ltr">'+p.lessons_total+'</span></b></p><div class="bar"><i style="width:'+(p.units_total?Math.round(p.units_passed*100/p.units_total):0)+'%"></i></div>';
   var nxt=null;
   d.units.forEach(function(u){ if(nxt||u.locked)return; u.lessons.forEach(function(l){ if(!nxt&&!l.done)nxt={u:u,l:l} }) });
-  if(nxt&&!all){var rb=el("button","كمل منين وقفتي: "+nxt.l.title,"btn");rb.style.marginTop="10px";rb.onclick=function(){location.hash="l="+nxt.l.id};top.appendChild(rb)}
+  if(nxt&&!all){var rb=el("button","تابع من حيث توقفت: "+nxt.l.title,"btn");rb.style.marginTop="10px";rb.onclick=function(){location.hash="l="+nxt.l.id};top.appendChild(rb)}
   BOX.appendChild(top);
   var sh=el("button","شارك التكوين","btn alt");sh.style.marginTop="10px";sh.setAttribute("data-mm-share","1");
   sh.onclick=function(){MMShare(location.origin+location.pathname,ST.course.title)};
   top.appendChild(sh);
   if(all){var c=el("div",null,"card pass");c.appendChild(el("span","مكتملة","tag ok"));c.appendChild(el("h3","شهادتك جاهزة"));
-    c.appendChild(el("p","كملت الوحدات، نجحت في الاختبار النهائي، و نجحت في الجلسة مع المدرب. تقدر تحمل شهادة الإتمام باسمك."));
+    c.appendChild(el("p","أكملت الوحدات، ونجحت في الاختبار النهائي، وفي الجلسة مع المدرب. يمكنك تحميل شهادة الإتمام باسمك."));
     var a=el("a","شهادة الإتمام (PDF)","btn");a.href="certificate.html?o="+encodeURIComponent(O)+"&t="+encodeURIComponent(T);a.target="_blank";a.rel="noopener";c.appendChild(a);BOX.appendChild(c)}
   d.units.forEach(function(u){
     var c=el("div",null,"card"+(u.locked?" lock":(u.passed?" pass":"")));
@@ -414,13 +414,13 @@ function paint(){
     if(!u.locked){var pb=mmPackBlock(u);if(pb)c.appendChild(pb)}
     BOX.appendChild(c);
   });
-  if(d.preview){var pb=el("div",null,"panel");pb.innerHTML='<p class="pnum"><b>معاينة للمدرب.</b> هاد الرابط للقراءة فقط: التقدم ما كيتسجلش، والشهادة ما كتخرجش.</p>';BOX.appendChild(pb)}
-  if(d.free_limit){var fb=el("div",null,"panel");fb.innerHTML='<p class="pnum"><b>الوحدة '+d.free_limit+' مجانية.</b> الباقي كيتفتح بالكود اللي كيوصلك من المدرب. القراءة هنا بلا تسجيل، والتقدم ما كيتسجلش.</p>';BOX.appendChild(fb)}
+  if(d.preview){var pb=el("div",null,"panel");pb.innerHTML='<p class="pnum"><b>معاينة للمدرب.</b> هذا الرابط للقراءة فقط: لا يُسجَّل التقدم، ولا تُصدر الشهادة.</p>';BOX.appendChild(pb)}
+  if(d.free_limit){var fb=el("div",null,"panel");fb.innerHTML='<p class="pnum"><b>الوحدة '+d.free_limit+' مجانية.</b> والباقي يُفتح بالرمز الذي يصلك من المدرب. القراءة هنا بلا تسجيل، ولا يُسجَّل التقدم.</p>';BOX.appendChild(fb)}
   (d.annexes||[]).forEach(function(a){
     var ac=el("div",null,"card");
     ac.appendChild(el("span","مادة مرجعية","tag"));
     ac.appendChild(el("h3",a.title));
-    ac.appendChild(el("p","تُقرأ قبل أول عرض، وتبقى مرجعاً في التطبيق. ما كاينش عليها اختبار."));
+    ac.appendChild(el("p","تُقرأ قبل أول عرض، وتبقى مرجعاً في التطبيق. ولا اختبار عليها."));
     var ab=el("button","اقرأ الملحق","btn alt");ab.onclick=function(){location.hash="a="+a.id};ac.appendChild(ab);
     BOX.appendChild(ac);
   });
@@ -441,20 +441,20 @@ function paint(){
     wc.appendChild(el("span","تم","tag ok"));
     wc.appendChild(el("h3","نجحت في اختبار الإتقان النهائي"));
     wc.appendChild(el("p","النتيجة: "+fin.score+" من "+fin.total+"."));
-    if(!unitsAll)wc.appendChild(el("p","كمل الوحدات باش تتفتح ليك جلسة الاختبار مع المدرب."));
+    if(!unitsAll)wc.appendChild(el("p","أكمل الوحدات لتُفتح لك جلسة الاختبار مع المدرب."));
     else if(ses.state==="requested"){
-      wc.appendChild(el("p","الجلسة الخاصة مع المدرب مطلوبة. غادي نتواصلو معاك على الواتساب باش نتفقو على الوقت، و فيها كتاخد الشهادة."));
+      wc.appendChild(el("p","الجلسة الخاصة مع المدرب مطلوبة. سنتواصل معك على واتساب لتحديد الوقت، وفيها تحصل على الشهادة."));
       wc.appendChild(el("span","مطلوبة — فانتظار الموعد","tag"));
     } else {
-      if(ses.state==="retry")wc.appendChild(el("p","المدرب طلب جلسة أخرى. طلب جلسة جديدة وقتما بغيتي."));
-      else wc.appendChild(el("p","الخطوة الأخيرة: جلسة خاصة مع المدرب، هو كيلعب دور زبون جديد و نتا كتقنعو. ملي تنجح فيها، كتاخد الشهادة. الجلسة داخلة فالثمن."));
+      if(ses.state==="retry")wc.appendChild(el("p","طلب المدرب جلسة أخرى. اطلب جلسة جديدة وقتما تشاء."));
+      else wc.appendChild(el("p","الخطوة الأخيرة: جلسة خاصة مع المدرب، يلعب فيها دور زبون جديد وتقنعه أنت. حين تنجح فيها تحصل على الشهادة. الجلسة داخلة فالثمن."));
       var sb=el("button","طلب جلسة مع المدرب","btn");
       sb.onclick=function(){
         sb.disabled=true;sb.textContent="...";
         F(qs("&session=1"),{method:"POST",body:"{}"}).then(function(r){return r.json()}).then(function(j){
           if(j.ok){location.reload();return}
-          sb.disabled=false;sb.textContent="طلب جلسة مع المدرب";alert("تعذر الطلب. عاود جرّب.");
-        }).catch(function(){sb.disabled=false;sb.textContent="طلب جلسة مع المدرب";alert("تعذر الطلب. عاود جرّب.")});
+          sb.disabled=false;sb.textContent="طلب جلسة مع المدرب";alert("تعذر الطلب. أعد المحاولة.");
+        }).catch(function(){sb.disabled=false;sb.textContent="طلب جلسة مع المدرب";alert("تعذر الطلب. أعد المحاولة.")});
       };
       wc.appendChild(sb);
     }
@@ -470,14 +470,14 @@ function paint(){
     cc.appendChild(el("p","المحتوى قادم."));
     BOX.appendChild(cc);
   }
-  if(!d.units.length){var m=el("div",null,"msg");m.appendChild(el("b","المحتوى قادم"));m.appendChild(el("p","هاد الدورة مازال ما تحمل فيها المحتوى. غادي يبان هنا أوتوماتيكياً."));BOX.appendChild(m)}
+  if(!d.units.length){var m=el("div",null,"msg");m.appendChild(el("b","المحتوى قادم"));m.appendChild(el("p","لم يُحمَّل محتوى هذه الدورة بعد. سيظهر هنا تلقائياً."));BOX.appendChild(m)}
 }
 
 /* ---------------- one lesson, paged by section ---------------- */
 function openLesson(id,screen){
   BOX.innerHTML='<div class="spin">جار التحميل…</div>';
   F(qs("&lesson="+encodeURIComponent(id)),{cache:"no-store"}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(r){
-    if(!r.ok||!r.j.ok){ if(r.j.error==="locked"){alert("هاد الوحدة مقفلة. كمل واجتز اختبار الوحدة اللي قبلها.");location.hash="";return} fail("تعذر فتح الدرس","عاود جرّب.");return }
+    if(!r.ok||!r.j.ok){ if(r.j.error==="locked"){alert("هذه الوحدة مقفلة. أكمل واجتز اختبار الوحدة السابقة.");location.hash="";return} fail("تعذر فتح الدرس","أعد المحاولة.");return }
     var j=r.j,sc=screens(j.lesson.body),at=Math.max(0,Math.min(sc.length-1,screen||0));
     BOX.innerHTML="";
     var back=el("button","‹ رجوع للدورة","back");back.onclick=function(){location.hash=""};BOX.appendChild(back);
@@ -500,7 +500,7 @@ function openLesson(id,screen){
     }
     BOX.appendChild(row);
     window.scrollTo(0,0);
-  }).catch(function(){fail("تعذر فتح الدرس","تحقق من الاتصال وعاود جرّب.")});
+  }).catch(function(){fail("تعذر فتح الدرس","تحقق من الاتصال وأعد المحاولة.")});
 }
 
 /* ---------------- unit check: write, compare, declare ---------------- */
@@ -510,12 +510,12 @@ function openQuiz(unitId){
   F(qs("&questions="+encodeURIComponent(unitId)),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
     BOX.innerHTML="";
     var back=el("button","‹ رجوع للدورة","back");back.onclick=function(){location.hash=""};BOX.appendChild(back);
-    if(!j.ok||!j.questions||!j.questions.length){var m=el("div",null,"msg");m.appendChild(el("b","ما كاين حتى اختبار"));m.appendChild(el("p","هاد الوحدة مازال ما فيها أسئلة."));BOX.appendChild(m);return}
+    if(!j.ok||!j.questions||!j.questions.length){var m=el("div",null,"msg");m.appendChild(el("b","لا يوجد أي اختبار"));m.appendChild(el("p","لا توجد أسئلة في هذه الوحدة بعد."));BOX.appendChild(m);return}
     var c=el("div",null,"card");
     c.appendChild(el("span","اختبار الوحدة "+(un?un.idx:""),"tag"));
     c.appendChild(el("h3",un?un.title:""));
     var nQ=j.questions.length,need=Math.ceil(nQ*0.8);
-    c.appendChild(el("p","جاوب بكلماتك على "+nQ+" أسئلة. من بعد ما تصيفط، كتشوف الأجوبة النموذجية وتقارن. الوحدة كتتفتح إلا طابقتي "+need+" من "+nQ+" على الأقل."));
+    c.appendChild(el("p","جاوب بكلماتك على "+nQ+" أسئلة. بعد الإرسال ترى الأجوبة النموذجية وتقارن. تُفتح الوحدة إذا طابقت "+need+" من "+nQ+" على الأقل."));
     BOX.appendChild(c);
     var form=el("div",null,"panel"),areas=[];
     j.questions.forEach(function(q,i){
@@ -525,8 +525,8 @@ function openQuiz(unitId){
     });
     BOX.appendChild(form);
     var row=el("div",null,"row");
-    if(ST&&ST.preview){var pn=el("p","هاد الاختبار للقراءة فقط فالمعاينة. المشتري هو اللي كيصيفط الأجوبة.","res");BOX.appendChild(pn)}
-    if(ST&&ST.free_limit){var fn2=el("p","الوحدة 1 مفتوحة للقراءة. اختبار الوحدة والباقي كيتفتح بالكود.","res");BOX.appendChild(fn2)}
+    if(ST&&ST.preview){var pn=el("p","هذا الاختبار للقراءة فقط في المعاينة. المشتري هو من يرسل الأجوبة.","res");BOX.appendChild(pn)}
+    if(ST&&ST.free_limit){var fn2=el("p","الوحدة 1 مفتوحة للقراءة. اختبار الوحدة والباقي يُفتح بالرمز.","res");BOX.appendChild(fn2)}
     var sb=el("button","صيفط الأجوبة","btn");
     if(ST&&(ST.preview||ST.free_limit))sb.style.display="none";
     sb.onclick=function(){
@@ -554,7 +554,7 @@ function openQuiz(unitId){
           });
           BOX.appendChild(modelBox);
           var tail=el("div",null,"panel");
-          tail.appendChild(el("p","التصحيح يتم في الخادم: كل جواب كيتقارن مع الجواب النموذجي، وما كاين حتى تقدير شخصي.","res"));
+          tail.appendChild(el("p","التصحيح يتم في الخادم: كل جواب يُقارن بالجواب النموذجي، ولا تقدير شخصي.","res"));
           var fin=el("button","سلّم الوحدة","btn");fin.style.marginInlineStart="8px";
           fin.onclick=function(){
             var ans=areas.map(function(a){return a.value.trim()});
@@ -563,7 +563,7 @@ function openQuiz(unitId){
             fin.disabled=true;fin.textContent="...";
             F(qs("&unit="+encodeURIComponent(unitId)),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:ans})})
               .then(function(r){return r.json()}).then(function(h){
-                var res=el("p",(h.passed?"نجحت ✓ الوحدة اللي بعدها تحلّت":"ما وصلتيش لـ"+need+" من "+nQ+". الأجوبة النموذجية فوق، عدّل جوابك وصيفط من جديد وقتما بغيتي.")+(h.error==="score_mismatch"?" (الخادم حسب "+h.computed+")":(typeof h.matched==="number"?" · تصحيح الخادم: "+h.matched+" من "+h.total:"")),"res");
+                var res=el("p",(h.passed?"نجحت ✓ الوحدة اللي بعدها تحلّت":"ما وصلتيش لـ"+need+" من "+nQ+". الأجوبة النموذجية أعلاه، عدّل جوابك وأرسله من جديد وقتما تشاء.")+(h.error==="score_mismatch"?" (الخادم حسب "+h.computed+")":(typeof h.matched==="number"?" · تصحيح الخادم: "+h.matched+" من "+h.total:"")),"res");
                 res.style.color=h.passed?"#1B5A44":"#B3271E";
                 [].forEach.call(tail.querySelectorAll('.res'),function(e){e.remove()});if(tail.firstChild)tail.insertBefore(res,tail.firstChild);else tail.appendChild(res);
                 if(h.passed){fin.textContent="تم";fin.disabled=true;var bk=el("button","رجوع للدورة ›","btn");bk.onclick=function(){location.reload()};tail.appendChild(bk)}
@@ -575,7 +575,7 @@ function openQuiz(unitId){
         }).catch(function(){sb.disabled=false;sb.textContent="صيفط الأجوبة"});
     };
     row.appendChild(sb);BOX.appendChild(row);
-  }).catch(function(){fail("تعذر فتح الاختبار","عاود جرّب.")});
+  }).catch(function(){fail("تعذر فتح الاختبار","أعد المحاولة.")});
 }
 
 /* ---------------- final mastery test ---------------- */
@@ -584,7 +584,7 @@ function openFinal(){
   F(qs("&final=1"),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
     BOX.innerHTML="";
     var back=el("button","‹ رجوع للدورة","back");back.onclick=function(){location.hash=""};BOX.appendChild(back);
-    if(!j.ok||!j.questions||!j.questions.length){var m=el("div",null,"msg");m.appendChild(el("b","ما كاين حتى اختبار نهائي"));m.appendChild(el("p","هاد الاختبار مازال ما تحملش."));BOX.appendChild(m);return}
+    if(!j.ok||!j.questions||!j.questions.length){var m=el("div",null,"msg");m.appendChild(el("b","لا يوجد اختبار نهائي"));m.appendChild(el("p","لم يُحمَّل هذا الاختبار بعد."));BOX.appendChild(m);return}
     var n=j.questions.length,need=Math.max(1,Math.ceil(n*0.8));
     var c=el("div",null,"card");
     c.appendChild(el("span","اختبار الإتقان النهائي","tag"));
@@ -637,7 +637,7 @@ function openFinal(){
           });
           BOX.appendChild(mb);
           var tail=el("div",null,"panel");
-          tail.appendChild(el("p","التصحيح يتم في الخادم: كل جواب كيتقارن مع الجواب النموذجي، والأسئلة الإجبارية خاصها تكون كلها صحيحة.","res"));
+          tail.appendChild(el("p","التصحيح يتم في الخادم: كل جواب يُقارن بالجواب النموذجي، والأسئلة الإجبارية يجب أن تكون كلها صحيحة.","res"));
           var fin=el("button","سلّم الاختبار النهائي","btn");fin.style.marginTop="10px";
           fin.onclick=function(){
             var ans=areas.map(function(a){return a.value.trim()});
@@ -646,7 +646,7 @@ function openFinal(){
             fin.disabled=true;fin.textContent="...";
             F(qs("&final=1"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:ans})})
               .then(function(r){return r.json()}).then(function(h){
-                var why=(!h.passed&&typeof h.matched==="number"&&h.matched>=need&&h.legal_ok===false)?"جاوبت "+h.matched+" من "+n+"، ولكن السؤال الإجباري ما جاوبتوش صحيح. هاد السؤال خاصو يكون صحيح حتى لو جمعت النقطة. مفتاح التصحيح فوق، شوفو وصيفط من جديد.":"ما نجحتيش. خاصك "+need+" من "+n+" والأسئلة الإجبارية كلها صحيحة. مفتاح التصحيح فوق، عدّل جوابك وصيفط من جديد.";var res=el("p",(h.passed?"نجحت ✓ الشهادة ديالك جاهزة":why)+(h.error==="score_mismatch"?" (الخادم حسب "+h.computed+")":(typeof h.matched==="number"?" · تصحيح الخادم: "+h.matched+" من "+h.total:"")),"res");
+                var why=(!h.passed&&typeof h.matched==="number"&&h.matched>=need&&h.legal_ok===false)?"جاوبت "+h.matched+" من "+n+"، ولكن السؤال الإجباري لم تجب عنه صحيحاً. هذا السؤال يجب أن يكون صحيحاً حتى لو جمعت النقطة. مفتاح التصحيح أعلاه، انظره وأرسل من جديد.":"لم تنجح. تحتاج إلى "+need+" من "+n+" والأسئلة الإجبارية كلها صحيحة. مفتاح التصحيح فوق، عدّل جوابك وصيفط من جديد.";var res=el("p",(h.passed?"نجحت ✓ شهادتك جاهزة":why)+(h.error==="score_mismatch"?" (الخادم حسب "+h.computed+")":(typeof h.matched==="number"?" · تصحيح الخادم: "+h.matched+" من "+h.total:"")),"res");
                 res.style.color=h.passed?"#1B5A44":"#B3271E";
                 [].forEach.call(tail.querySelectorAll('.res'),function(e){e.remove()});if(tail.firstChild)tail.insertBefore(res,tail.firstChild);else tail.appendChild(res);
                 if(h.passed){fin.textContent="تم";fin.disabled=true;var bk=el("button","رجوع للدورة ›","btn");bk.onclick=function(){location.reload()};tail.appendChild(bk)}
@@ -658,14 +658,14 @@ function openFinal(){
         }).catch(function(){sb.disabled=false;sb.textContent="صيفط الأجوبة"});
     };
     row.appendChild(sb);BOX.appendChild(row);
-  }).catch(function(){fail("تعذر فتح الاختبار","عاود جرّب.")});
+  }).catch(function(){fail("تعذر فتح الاختبار","أعد المحاولة.")});
 }
 
 /* ---------------- annex: reference reading, paged like a lesson ---------------- */
 function openAnnex(id){
   BOX.innerHTML='<div class="spin">جار التحميل…</div>';
   F(qs("&annex="+encodeURIComponent(id)),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
-    if(!j.ok||!j.annex){fail("تعذر فتح الملحق","عاود جرّب.");return}
+    if(!j.ok||!j.annex){fail("تعذر فتح الملحق","أعد المحاولة.");return}
     var a=j.annex;
     var body=String(a.body||"").replace(/^##\s+/gm,"### ");
     var sc=screens(body),at=0;
@@ -687,7 +687,7 @@ function openAnnex(id){
       window.scrollTo(0,0);
     }
     draw();
-  }).catch(function(){fail("تعذر فتح الملحق","تحقق من الاتصال وعاود جرّب.")});
+  }).catch(function(){fail("تعذر فتح الملحق","تحقق من الاتصال وأعد المحاولة.")});
 }
 
 /* ---------------- exercises: the workbook, as fields the learner fills in the app ---------------- */
@@ -712,14 +712,14 @@ function openExercises(unitId){
     var fields=a[0]||[],saved={};(a[1]||[]).forEach(function(x){saved[x.field_key]=x.value});
     BOX.innerHTML="";
     var back=el("button","‹ رجوع للدورة","back");back.onclick=function(){location.hash=""};BOX.appendChild(back);
-    if(!fields.length){var m=el("div",null,"msg");m.appendChild(el("b","التمارين قادمة"));m.appendChild(el("p","هاد الوحدة مازال ما فيها تمارين."));BOX.appendChild(m);return}
+    if(!fields.length){var m=el("div",null,"msg");m.appendChild(el("b","التمارين قادمة"));m.appendChild(el("p","لا توجد تمارين في هذه الوحدة بعد."));BOX.appendChild(m);return}
     var c=el("div",null,"card");
     c.appendChild(el("span","الوحدة "+un.idx,"tag"));
     c.appendChild(el("h3","تمارين الدرس: "+un.title));
-    c.appendChild(el("p","هادو تمارين الكراسة. كتبهم بكلماتك هنا، وكيتحفظو فحسابك، وكيبقاو معاك حتى ترجع ليهم من بعد شهور."));
+    c.appendChild(el("p","هذه تمارين الكراسة. اكتبها بكلماتك هنا، تُحفظ في حسابك، وتبقى معك حتى تعود إليها بعد أشهر."));
     if(!signed){
       var wn=el("div",null,"panel");
-      wn.innerHTML='<p class="pnum"><b>باش يتحفظو جوابك، خاصك تدخل بحسابك.</b> بلا حساب كتقدر تقرا التمارين ولكن ما كيتحفظش والو.</p>';
+      wn.innerHTML='<p class="pnum"><b>ليُحفظ جوابك، يجب أن تدخل بحسابك.</b> بدون حساب يمكنك قراءة التمارين، ولكن لا يُحفظ شيء.</p>';
       var sl=el("a","سجّل الدخول بحسابك","btn");sl.href="/app/";sl.style.marginTop="10px";sl.style.display="inline-block";wn.appendChild(sl);
       c.appendChild(wn);
     }
@@ -741,7 +741,7 @@ function openExercises(unitId){
         sv.disabled=true;var old=sv.textContent;sv.textContent="…";
         var rows=areas.map(function(t){return {course_slug:"coaching-1",unit_idx:un.idx,field_key:t.getAttribute("data-k"),value:t.value}});
         sbFetch("/rest/v1/course_field_answers?on_conflict=user_id,course_slug,field_key",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(rows)})
-          .then(function(r){ if(r.ok){sv.textContent="تحفظ ✓";sv.className="btn alt";} else {sv.disabled=false;sv.textContent=old;alert("ما تحفظش. عاود جرّب.");} })
+          .then(function(r){ if(r.ok){sv.textContent="تحفظ ✓";sv.className="btn alt";} else {sv.disabled=false;sv.textContent=old;alert("لم يُحفظ. أعد المحاولة.");} })
           .catch(function(){sv.disabled=false;sv.textContent=old;alert("ما تحفظش. تحقق من الاتصال.")});
       };
       row.appendChild(sv);
@@ -749,7 +749,7 @@ function openExercises(unitId){
       BOX.appendChild(row);
     }
     window.scrollTo(0,0);
-  }).catch(function(){fail("تعذر فتح التمارين","تحقق من الاتصال وعاود جرّب.")});
+  }).catch(function(){fail("تعذر فتح التمارين","تحقق من الاتصال وأعد المحاولة.")});
 }
 
 function route(){
@@ -766,21 +766,21 @@ function boot(){
   boot2();
 }
 function boot2(){
-  if(!PV&&(!O||!T)&&!C){fail("خاصك تدخل بحسابك","حل حسابك باش تحل التكوينات اللي عندك. إلا وصلك رابط من المدرب، حل ذاك الرابط من بعد الدخول.",(window.MMAuth&&MMAuth.signedIn())?"/app/":"/app/","سجّل الدخول بحسابك");return}
+  if(!PV&&(!O||!T)&&!C){fail("يجب أن تدخل بحسابك","حل حسابك باش تحل التكوينات اللي عندك. إلا وصلك رابط من المدرب، حل ذاك الرابط من بعد الدخول.",(window.MMAuth&&MMAuth.signedIn())?"/app/":"/app/","سجّل الدخول بحسابك");return}
   F(qs(),{cache:"no-store"}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j,status:r.status}})}).then(function(r){
-    if(r.status===404)return fail("الرابط دهير ولا انتهى","هاد الرابط ماشي صالح دابا. طلب رابطاً جديد من المدرب، ولا سجّل الدخول بحسابك.","/app/","سجّل الدخول بحسابك");
+    if(r.status===404)return fail("الرابط دهير ولا انتهى","هذا الرابط غير صالح حالياً. اطلب رابطاً جديداً من المدرب، أو سجّل الدخول بحسابك.","/app/","سجّل الدخول بحسابك");
     if(r.ok&&r.j.ok){ST=r.j;mmStamp();mmLoad().then(function(){route()});window.addEventListener("hashchange",route);return}
     if(r.j&&r.j.course)MMCARD=r.j.course;
     if(r.j&&r.j.error==="not_confirmed")return gate("الطلب مازال ما تأكدش","الدورة كتفتح من بعد ما يتأكد الدفع.");
     if(r.j&&r.j.error==="no_course")return fail("ما عندكش صلاحية","هاد الجلسات مرتبطين بطلب مفعّل. إلا عندك طلب، حل الرابط اللي توصل ليك من الأكاديمية.");
-    if(r.j&&r.j.error==="invalid")return fail("الرابط ماشي صحيح","تحقق من الرابط اللي وصلك، ولا طلب رابطاً جديد من المدرب.");
-    if(r.j&&r.j.error==="unavailable")return fail("غير متوفر الآن","هاد التكوين مازال ما كملش. ما كاين حتى شراء دابا، وملي يكون واجد غادي يبان هنا.");
+    if(r.j&&r.j.error==="invalid")return fail("الرابط ماشي صحيح","تحقق من الرابط الذي وصلك، أو اطلب رابطاً جديداً من المدرب.");
+    if(r.j&&r.j.error==="unavailable")return fail("غير متوفر الآن","هذا التكوين ما زال غير مكتمل. لا شراء الآن، وحين يكون جاهزاً سيظهر هنا.");
     if(r.j&&r.j.error==="missing"){
-      if(!(window.MMAuth&&MMAuth.current()))return gate("خاصك تدخل بحسابك","سجّل الدخول بحسابك باش نتحققو من صلاحيتك. إلا كنت شاري هاد التكوين، كيتحل أوتوماتيكياً من بعد الدخول.","/app/","سجّل الدخول بحسابك");
-      return gate("هاد التكوين مسدود","هاد التكوين ماشي داخل مع الحساب اللي دخلت بيه. إلا كنت شاري، سجّل بنفس الحساب اللي شرى — ولا تواصل مع المدرب.","https://wa.me/212669184157","واتساب المدرب");
+      if(!(window.MMAuth&&MMAuth.current()))return gate("يجب أن تدخل بحسابك","سجّل الدخول بحسابك لنتبيّن صلاحيتك. وإن كنت قد اشتريت هذا التكوين فسيُفتح تلقائياً بعد الدخول.","/app/","سجّل الدخول بحسابك");
+      return gate("هاد التكوين مسدود","هذا التكوين غير مرتبط بالحساب الذي دخلت به. إن كنت قد اشتريت، فسجّل بالحساب الذي اشترى — ولا تواصل مع المدرب.","https://wa.me/212669184157","واتساب المدرب");
     }
-    fail("تعذر فتح الدورة","وقع مشكل فالاتصال. عاود جرّب من بعد شوية.");
-  }).catch(function(){fail("تعذر فتح الدورة","تحقق من الاتصال بالإنترنت وعاود جرّب.")});
+    fail("تعذر فتح الدورة","وقع مشكل في الاتصال. أعد المحاولة بعد قليل.");
+  }).catch(function(){fail("تعذر فتح الدورة","تحقق من الاتصال بالإنترنت وأعد المحاولة.")});
 }
 boot();
 </script>
