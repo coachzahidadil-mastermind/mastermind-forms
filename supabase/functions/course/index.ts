@@ -669,7 +669,7 @@ Deno.serve(async (req) => {
     const unit = (units || []).find((x: any) => x.id === askUnit);
     if (!unit) return json({ error: "not_found" }, 404);
     const prev = (units || []).find((x: any) => x.idx === unit.idx - 1);
-    const unlocked = preview || noChecks || unit.idx === 1 || !prev || passMap.has(prev.id) || passMap.has(unit.id);
+    const unlocked = preview || noChecks || !!ownerEmail || unit.idx === 1 || !prev || passMap.has(prev.id) || passMap.has(unit.id);
     if (!unlocked) return json({ error: "locked" }, 403);
     const { data: qs } = await supa
       .from("course_questions")
@@ -744,7 +744,7 @@ Deno.serve(async (req) => {
     // the unit must be unlocked
     const idx = unit.idx;
     const prev = (units || []).find((x: any) => x.idx === idx - 1);
-    const unlocked = preview || noChecks || idx === 1 || !prev || passMap.has(prev.id) || passMap.has(unit.id);
+    const unlocked = preview || noChecks || !!ownerEmail || idx === 1 || !prev || passMap.has(prev.id) || passMap.has(unit.id);
     if (!unlocked) return json({ error: "locked" }, 403);
     const inUnit = (lessons || []).filter((x: any) => x.unit_id === unit.id).sort((a: any, b: any) => a.idx - b.idx);
     const at = inUnit.findIndex((x: any) => x.id === lesson.id);
@@ -763,7 +763,7 @@ Deno.serve(async (req) => {
   const structure = (units || []).map((un: any) => {
     const ls = (lessons || []).filter((x: any) => x.unit_id === un.id).sort((a: any, b: any) => a.idx - b.idx);
     const prev = (units || []).find((x: any) => x.idx === un.idx - 1);
-    const unlocked = preview || noChecks || un.idx === 1 || !prev || passMap.has(prev.id) || passMap.has(un.id);
+    const unlocked = preview || noChecks || !!ownerEmail || un.idx === 1 || !prev || passMap.has(prev.id) || passMap.has(un.id);
     const p: any = passMap.get(un.id);
     return {
       id: un.id,
@@ -774,8 +774,8 @@ Deno.serve(async (req) => {
       passed: !!p,
       score: p ? p.score : null,
       total: p ? p.total : null,
-      media: mediaMap.get(un.id) || null,
-      lessons: ls.map((l: any) => ({ id: l.id, idx: l.idx, title: l.title, done: doneSet.has(l.id), media: lessonMedia.get(l.id) || null })),
+      media: unlocked ? (mediaMap.get(un.id) || null) : null,
+      lessons: ls.map((l: any) => ({ id: l.id, idx: l.idx, title: l.title, done: doneSet.has(l.id), media: unlocked ? (lessonMedia.get(l.id) || null) : null })),
     };
   });
   const allLessons = structure.flatMap((s: any) => s.lessons);
@@ -807,7 +807,7 @@ Deno.serve(async (req) => {
     final: {
       exists: finalTotal > 0,
       total: finalTotal,
-      unlocked: allUnitsPassed || preview,
+      unlocked: allUnitsPassed || preview || !!ownerEmail,
       passed: !!(finalRow && finalRow.passed),
       score: finalRow ? finalRow.matched : null,
     },
