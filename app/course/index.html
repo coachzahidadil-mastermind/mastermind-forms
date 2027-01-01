@@ -457,6 +457,7 @@ function paint(){
     if(isOwner||d.preview){box.appendChild(el("p","معاينة للمالك: هذا البلوك يظهر لك كمالك. الطالب يرى الاختبار والجلسة بعد اجتياز الوحدات."))}
     BOX.appendChild(box);
   })();
+  window.MM_OWNER=!!(d.order&&d.order.no==="OWNER");
   var fin=d.final||{};
   var unitsAll=(d.units.length&&d.units.every(function(u){return u.passed})&&d.units.length>=(Number(d.units_expected)||0))||!!d.preview;
   if(fin.exists&&unitsAll&&!fin.passed){
@@ -622,7 +623,8 @@ function openFinal(){
     var c=el("div",null,"card");
     c.appendChild(el("span","اختبار الإتقان النهائي","tag"));
     c.appendChild(el("h3",j.course&&j.course.title?j.course.title:""));
-    c.appendChild(el("p","جاوب بكلماتك على "+n+" سؤالاً. النجاح: "+need+" أجوبة صحيحة على الأقل، والأسئلة الإجبارية كلها صحيحة."));
+    var isChoice=!!(j.questions[0]&&j.questions[0].options);
+    c.appendChild(el("p",(isChoice?"اختر الجواب الصحيح في كل سؤال من "+n+" أسئلة. ":"جاوب بكلماتك على "+n+" سؤالاً. ")+"النجاح: "+need+" أجوبة صحيحة على الأقل، والأسئلة الإجبارية كلها صحيحة."));
     BOX.appendChild(c);
     var form=el("div",null,"panel"),areas=[],pickers=[];
     j.questions.forEach(function(q,i){
