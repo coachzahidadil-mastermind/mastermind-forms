@@ -194,7 +194,7 @@
     core.type = 'button';
     core.setAttribute('aria-label', 'افتح مقترحات الأكاديمية');
     var img = document.createElement('img');
-    img.src = 'seal.png?v=2';
+    img.src = 'seal.png?v=3';
     img.alt = '';
     img.width = 700;
     img.height = 700;
