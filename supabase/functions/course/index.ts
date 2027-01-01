@@ -6,6 +6,7 @@
 // GET  ?o&t&cert=1                       -> certificate data, only when every unit is passed
 // Access: the order must hold the library_grants row for the course's library item.
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { b2Presign } from "./b2.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -463,6 +464,36 @@ Deno.serve(async (req) => {
     if (m.lesson_id) lessonMedia.set(m.lesson_id, item);
     else if (m.unit_id) mediaMap.set(m.unit_id, item);
   }
+  // ---------- Backblaze B2: the coaching-1 films, one private object per lesson part ----------
+  // A lesson plays from B2 when the bucket is configured; the Supabase film stays as it is for
+  // every other course, so nothing that works today changes.
+  const B2 = {
+    keyId: Deno.env.get("B2_KEY_ID") || "",
+    appKey: Deno.env.get("B2_APP_KEY") || "",
+    bucket: Deno.env.get("B2_BUCKET") || "mastermind-media",
+    endpoint: Deno.env.get("B2_ENDPOINT") || "s3.eu-central-003.backblazeb2.com",
+    region: Deno.env.get("B2_REGION") || "eu-central-003",
+  };
+  if (B2.keyId && B2.appKey && (course as any).slug === "coaching-1") {
+    // The films belong to the UNIT (7 units x 3 parts), not to the lesson: every unit has one
+    // film in three parts, and its second lesson is exercises with no video. Key: u{unit}-p{part}.
+    for (const un of units as any[]) {
+      if (!un || un.idx < 1 || un.idx > 7) continue;
+      const parts: string[] = [];
+      for (let p = 1; p <= 3; p++) {
+        const link = await b2Presign(B2, `coaching-1/u${un.idx}-p${p}.mp4`, 3600);
+        if (link) parts.push(link);
+      }
+      if (!parts.length) continue;
+      const inUnit = (lessons as any[]).filter((l) => l.unit_id === un.id).sort((a, b) => a.idx - b.idx);
+      const target = inUnit[0];
+      if (!target) continue;
+      const cur: any = lessonMedia.get(target.id) || { poster: null, duration: null, title: null };
+      lessonMedia.set(target.id, { ...cur, kind: "video", url: parts[0], parts, source: "b2" });
+      const unitCur: any = mediaMap.get(un.id) || { poster: null, duration: null, title: null };
+      mediaMap.set(un.id, { ...unitCur, kind: "video", url: parts[0], parts, source: "b2" });
+    }
+  }
   const doneSet = new Set((done || []).map((d: any) => d.lesson_id));
   const passMap = new Map((passes || []).map((p: any) => [p.unit_id, p]));
   const finalTotal = (finalQs || []).length;
@@ -549,7 +580,8 @@ Deno.serve(async (req) => {
       return json({ ok: true, revealed, total: finalTotal, matched, legal_ok: legalOk, need, passed });
     }
     if (!finalTotal) return json({ error: "no_final" }, 400);
-    if (!allUnitsPassed && !preview) return json({ error: "locked" }, 403);
+    // the owner reads the exam as a preview; a learner opens it only after every unit is passed
+    if (!allUnitsPassed && !preview && !ownerEmail) return json({ error: "locked" }, 403);
     return json({
       ok: true,
       course: { title: course.title },
@@ -674,6 +706,31 @@ Deno.serve(async (req) => {
     return json({ ok: true, annex: a });
   }
 
+  // ---------- the coaching-1 films: one film per UNIT, three parts, keyed u{unit}-p{part} ----------
+  // The lesson route runs before the unit map is built, so it asks for its own film here.
+  const filmFor = async (lesson: any, unit: any) => {
+    const cslug = String((course as any).slug || "");
+    if (cslug !== "coaching-1") return null;
+    const idx = Number(unit && unit.idx);
+    if (!(idx >= 1 && idx <= 7)) return null;
+    if (Number(lesson && lesson.idx) !== 1) return null; // the second lesson of a unit is exercises
+    const conf = {
+      keyId: Deno.env.get("B2_KEY_ID") || "",
+      appKey: Deno.env.get("B2_APP_KEY") || "",
+      bucket: Deno.env.get("B2_BUCKET") || "mastermind-media",
+      endpoint: Deno.env.get("B2_ENDPOINT") || "s3.eu-central-003.backblazeb2.com",
+      region: Deno.env.get("B2_REGION") || "eu-central-003",
+    };
+    if (!conf.keyId || !conf.appKey) return null;
+    const parts: string[] = [];
+    for (let p = 1; p <= 3; p++) {
+      const link = await b2Presign(conf, `coaching-1/u${idx}-p${p}.mp4`, 3600);
+      if (link) parts.push(link);
+    }
+    if (!parts.length) return null;
+    return { kind: "video", url: parts[0], parts, source: "b2", poster: null, duration: null, title: null };
+  };
+
   // ---------- one lesson ----------
   if (lessonId) {
     const { data: lesson } = await supa
@@ -698,7 +755,7 @@ Deno.serve(async (req) => {
       prev: at > 0 ? inUnit[at - 1].id : null,
       next: at >= 0 && at < inUnit.length - 1 ? inUnit[at + 1].id : null,
       done: doneSet.has(lesson.id),
-      media: lessonMedia.get(lesson.id) || null,
+      media: (await filmFor(lesson, unit)) || lessonMedia.get(lesson.id) || null,
     }, 200, cacheFor, { "Server-Timing": timing });
   }
 

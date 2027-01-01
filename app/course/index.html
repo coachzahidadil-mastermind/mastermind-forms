@@ -434,7 +434,7 @@ function paint(){
   // الطريق إلى الشهادة: كيبان دايماً، بالحالة الحقيقية — باش ما يكون حتى وعد مخفي
   (function(){
     var us=d.units||[], passed=us.filter(function(u){return u.passed}).length, total=us.length;
-    var isOwner=!!(d.order&&d.order.no==="OWNER");
+    var isOwner=!!(d.order&&d.order.no==="OWNER");window.MM_OWNER=isOwner;
     var fin2=d.final||{}, ses2=d.session||{};
     var box=el("div",null,"card");
     box.appendChild(el("span","الشهادة","tag"));
@@ -443,18 +443,18 @@ function paint(){
     var finLine;
     if(fin2.passed) finLine="الاختبار النهائي: مجتاز ✓";
     else if(fin2.exists&&(passed>=total||isOwner||d.preview)) finLine="الاختبار النهائي: مفتوح ("+(fin2.total||12)+" سؤالاً).";
-    else finLine="الاختبار النهائي: يتفتح من بعد ما تجتاز الوحدات كلها.";
+    else finLine="الاختبار النهائي: يُفتح بعد اجتياز الوحدات كلها.";
     box.appendChild(el("p",finLine));
     if(fin2.exists&&!fin2.passed&&(passed>=total||isOwner||d.preview)){
       var fb2=el("button","اختبار الإتقان النهائي ›","btn");fb2.onclick=function(){location.hash="f=1"};box.appendChild(fb2);
     }
     var sLine;
     if(ses2.passed) sLine="جلسة التقييم مع المدرب: تمت ✓";
-    else if(ses2.state==="requested") sLine="جلسة التقييم مع المدرب: مطلوبة، فانتظار الموعد.";
-    else if(ses2.state==="retry") sLine="جلسة التقييم: المدرب طلب جلسة أخرى.";
-    else sLine="جلسة التقييم مع المدرب: الخطوة الأخيرة قبل الشهادة، داخلة في الثمن.";
+    else if(ses2.state==="requested") sLine="جلسة التقييم مع المدرب: مطلوبة، في انتظار الموعد.";
+    else if(ses2.state==="retry") sLine="جلسة التقييم: طلب المدرب جلسة أخرى.";
+    else sLine="جلسة التقييم مع المدرب: الخطوة الأخيرة قبل الشهادة، وهي مشمولة في الثمن.";
     box.appendChild(el("p",sLine));
-    if(isOwner||d.preview){box.appendChild(el("p","معاينة: هاد البلوك كيبان ليك كمالك. الطالب كيشوف الاختبار والجلسة من بعد ما يجتاز الوحدات."))}
+    if(isOwner||d.preview){box.appendChild(el("p","معاينة للمالك: هذا البلوك يظهر لك كمالك. الطالب يرى الاختبار والجلسة بعد اجتياز الوحدات."))}
     BOX.appendChild(box);
   })();
   var fin=d.final||{};
@@ -617,7 +617,7 @@ function openFinal(){
   F(qs("&final=1"),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
     BOX.innerHTML="";
     var back=el("button","‹ رجوع للدورة","back");back.onclick=function(){location.hash=""};BOX.appendChild(back);
-    if(!j.ok||!j.questions||!j.questions.length){var m=el("div",null,"msg");m.appendChild(el("b","لا يوجد اختبار نهائي"));m.appendChild(el("p","لم يُحمَّل هذا الاختبار بعد."));BOX.appendChild(m);return}
+    if(!j.ok||!j.questions||!j.questions.length){var m=el("div",null,"msg");if(j.error==="locked"){m.appendChild(el("b","الاختبار النهائي مغلق"));m.appendChild(el("p","يُفتح بعد اجتياز الوحدات كلها."))}else{m.appendChild(el("b","لا يوجد اختبار نهائي"));m.appendChild(el("p","لم يُحمَّل هذا الاختبار بعد."))}BOX.appendChild(m);return}
     var n=j.questions.length,need=Math.max(1,Math.ceil(n*0.8));
     var c=el("div",null,"card");
     c.appendChild(el("span","اختبار الإتقان النهائي","tag"));
@@ -645,6 +645,7 @@ function openFinal(){
       form.appendChild(w);
     });
     BOX.appendChild(form);
+    if(window.MM_OWNER){BOX.appendChild(el("p","معاينة للمالك: الأسئلة معروضة للعرض فقط، ولا تُسجَّل محاولة ولا نتيجة.","res"));return}
     var row=el("div",null,"row");
     var sb=el("button",pickers.length?"سلّم الامتحان":"صيفط الأجوبة","btn");
     sb.onclick=function(){
