@@ -204,7 +204,7 @@ function mmPlayer(m,label){
 function mmMediaBlock(u){
   var slug=mmPackSlug();
   var m=(u&&u.media&&u.media.url)?u.media:(slug&&MEDIA&&MEDIA.courses&&MEDIA.courses[slug]&&MEDIA.courses[slug][String(u.idx)]);
-  return mmPlayer(m,"التسجيل الصوتي لهذه الوحدة");
+  return mmPlayer(m,"فيديو الوحدة");
 }
 function mmPackBlock(u){
   var slug=mmPackSlug();
@@ -374,7 +374,12 @@ function paint(){
   }
   var p=d.progress,all=!!d.certificate_ready;
   var top=el("div",null,"panel");
-  top.innerHTML='<p class="pnum">الوحدات المكملة: <b><span dir="ltr">'+p.units_passed+'</span> من <span dir="ltr">'+p.units_total+'</span></b> · الدروس المكملة: <b><span dir="ltr">'+p.lessons_done+'</span> من <span dir="ltr">'+p.lessons_total+'</span></b></p><div class="bar"><i style="width:'+(p.units_total?Math.round(p.units_passed*100/p.units_total):0)+'%"></i></div>';
+  var freeDoor=(d.order&&d.order.no==="FREE");
+  if(freeDoor){
+    top.innerHTML='<p class="pnum">الوحدة الأولى مفتوحة. بقية الوحدات تُفتح بعد الاشتراك.</p>';
+  }else{
+    top.innerHTML='<p class="pnum">الوحدات المكملة: <b><span dir="ltr">'+p.units_passed+'</span> من <span dir="ltr">'+p.units_total+'</span></b> · الدروس المكملة: <b><span dir="ltr">'+p.lessons_done+'</span> من <span dir="ltr">'+p.lessons_total+'</span></b></p><div class="bar"><i style="width:'+(p.units_total?Math.round(p.units_passed*100/p.units_total):0)+'%"></i></div>';
+  }
   var nxt=null;
   d.units.forEach(function(u){ if(nxt||u.locked)return; u.lessons.forEach(function(l){ if(!nxt&&!l.done)nxt={u:u,l:l} }) });
   if(nxt&&!all){var rb=el("button","تابع من حيث توقفت: "+nxt.l.title,"btn");rb.style.marginTop="10px";rb.onclick=function(){location.hash="l="+nxt.l.id};top.appendChild(rb)}
