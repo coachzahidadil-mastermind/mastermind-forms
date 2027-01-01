@@ -431,6 +431,32 @@ function paint(){
     var ab=el("button","اقرأ الملحق","btn alt");ab.onclick=function(){location.hash="a="+a.id};ac.appendChild(ab);
     BOX.appendChild(ac);
   });
+  // الطريق إلى الشهادة: كيبان دايماً، بالحالة الحقيقية — باش ما يكون حتى وعد مخفي
+  (function(){
+    var us=d.units||[], passed=us.filter(function(u){return u.passed}).length, total=us.length;
+    var isOwner=!!(d.order&&d.order.no==="OWNER");
+    var fin2=d.final||{}, ses2=d.session||{};
+    var box=el("div",null,"card");
+    box.appendChild(el("span","الشهادة","tag"));
+    box.appendChild(el("h3","الطريق إلى الشهادة"));
+    box.appendChild(el("p","الوحدات المجتازة: "+passed+" من "+total+". كل وحدة فيها تمارين مكتوبة واختبار."));
+    var finLine;
+    if(fin2.passed) finLine="الاختبار النهائي: مجتاز ✓";
+    else if(fin2.exists&&(passed>=total||isOwner||d.preview)) finLine="الاختبار النهائي: مفتوح ("+(fin2.total||12)+" سؤالاً).";
+    else finLine="الاختبار النهائي: يتفتح من بعد ما تجتاز الوحدات كلها.";
+    box.appendChild(el("p",finLine));
+    if(fin2.exists&&!fin2.passed&&(passed>=total||isOwner||d.preview)){
+      var fb2=el("button","اختبار الإتقان النهائي ›","btn");fb2.onclick=function(){location.hash="f=1"};box.appendChild(fb2);
+    }
+    var sLine;
+    if(ses2.passed) sLine="جلسة التقييم مع المدرب: تمت ✓";
+    else if(ses2.state==="requested") sLine="جلسة التقييم مع المدرب: مطلوبة، فانتظار الموعد.";
+    else if(ses2.state==="retry") sLine="جلسة التقييم: المدرب طلب جلسة أخرى.";
+    else sLine="جلسة التقييم مع المدرب: الخطوة الأخيرة قبل الشهادة، داخلة في الثمن.";
+    box.appendChild(el("p",sLine));
+    if(isOwner||d.preview){box.appendChild(el("p","معاينة: هاد البلوك كيبان ليك كمالك. الطالب كيشوف الاختبار والجلسة من بعد ما يجتاز الوحدات."))}
+    BOX.appendChild(box);
+  })();
   var fin=d.final||{};
   var unitsAll=(d.units.length&&d.units.every(function(u){return u.passed})&&d.units.length>=(Number(d.units_expected)||0))||!!d.preview;
   if(fin.exists&&unitsAll&&!fin.passed){
