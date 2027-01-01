@@ -86,7 +86,8 @@ select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radi
 .mm-film-k{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;color:#8a6d1f}
 .mm-film-t{display:block;font-size:17px;font-weight:800;line-height:1.35;color:#0F3D2E;margin-top:2px}
 .mm-audio audio{width:100%}
-.mm-audio video{width:100%;height:auto;display:block;border-radius:12px;background:#0F3D2E}
+.mm-audio video{width:100%;height:auto;max-height:72vh;object-fit:contain;display:block;border-radius:12px;background:#0F3D2E}
+.mm-parts{font-size:12px;color:#4a5b52;margin:6px 0 0}
 .mm-audio-empty{display:flex;align-items:center;gap:8px;opacity:.75}
 .mm-audio-ic{width:26px;height:26px;border-radius:50%;border:1px solid rgba(15,61,46,.4);display:flex;align-items:center;justify-content:center;font-size:11px;color:#0F3D2E}
 .mm-audio-tx{font-size:13px;color:#4a5b52}
@@ -194,17 +195,40 @@ function mmPlayer(m,label){
     au.setAttribute("controlslist","nodownload");au.disablePictureInPicture=true;
     box.appendChild(au);return box;
   }
-  var v=el("video");v.controls=true;v.preload="none";v.playsInline=true;v.src=m.url;
+  /* the unit film arrives in parts: play them one after the other, never stop at the
+     end of part one (the 1 Jan complaint: unit 1 stopped at 6:19 of 19:00). */
+  var parts=(m.parts&&m.parts.length)?m.parts.filter(function(x){return !!x}):[m.url];
+  if(!parts.length)parts=[m.url];
+  var v=el("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.src=parts[0];
   v.setAttribute("controlslist","nodownload noplaybackrate nofullscreen");
   v.setAttribute("disablepictureinpicture","");
   v.disablePictureInPicture=true;
   if(m.poster)v.poster=m.poster;
-  box.appendChild(v);return box;
+  box.appendChild(v);
+  if(parts.length>1){
+    var cap=el("p","الجزء 1 من "+parts.length,"mm-parts");
+    box.appendChild(cap);
+    var k=0;
+    v.addEventListener("ended",function(){
+      if(k<parts.length-1){
+        k++;v.src=parts[k];
+        cap.textContent="الجزء "+(k+1)+" من "+parts.length;
+        try{v.play().catch(function(){})}catch(e){}
+      }else{
+        cap.textContent="نهاية الفيديو · "+parts.length+" أجزاء";
+      }
+    });
+    /* a part that fails to load must not look like the end of the film */
+    v.addEventListener("error",function(){
+      cap.textContent="تعذر تحميل الجزء "+(k+1)+" من "+parts.length+" — أعد المحاولة أو اكتب للمدرب.";
+    });
+  }
+  return box;
 }
 function mmMediaBlock(u){
   var slug=mmPackSlug();
   var m=(u&&u.media&&u.media.url)?u.media:(slug&&MEDIA&&MEDIA.courses&&MEDIA.courses[slug]&&MEDIA.courses[slug][String(u.idx)]);
-  return mmPlayer(m,"فيديو الوحدة");
+  return mmPlayer(m,(m&&m.kind==="audio")?"صوت الوحدة":"فيديو الوحدة");
 }
 function mmPackBlock(u){
   var slug=mmPackSlug();
