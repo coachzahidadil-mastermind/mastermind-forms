@@ -376,7 +376,7 @@ function paint(){
   var top=el("div",null,"panel");
   var freeDoor=(d.order&&d.order.no==="FREE");
   if(freeDoor){
-    top.innerHTML='<p class="pnum">الوحدة الأولى مفتوحة. بقية الوحدات تُفتح بعد الاشتراك.</p>';
+    top.innerHTML='<p class="pnum" style="color:#0F3D2E;font-weight:800;font-size:15px;line-height:1.9;background:rgba(255,255,255,.55);border:1px solid rgba(15,61,46,.25);border-radius:12px;padding:10px 12px;margin:0">الوحدة الأولى مفتوحة. بقية الوحدات تُفتح بعد الاشتراك.</p>';
   }else{
     top.innerHTML='<p class="pnum">الوحدات المكملة: <b><span dir="ltr">'+p.units_passed+'</span> من <span dir="ltr">'+p.units_total+'</span></b> · الدروس المكملة: <b><span dir="ltr">'+p.lessons_done+'</span> من <span dir="ltr">'+p.lessons_total+'</span></b></p><div class="bar"><i style="width:'+(p.units_total?Math.round(p.units_passed*100/p.units_total):0)+'%"></i></div>';
   }
