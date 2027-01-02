@@ -175,6 +175,9 @@ body{padding-bottom:calc(75px + 24px + env(safe-area-inset-bottom,0px))}
 #ba{padding-bottom:18px}
 #pdlist .card{padding:14px}
 nav{inset:auto 12px calc(10px + env(safe-area-inset-bottom,0px)) 12px;padding:6px;border:1px solid #C9A24B66;border-radius:22px;background:#0F3D2Ee8;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 32px rgba(0,0,0,.35);max-width:620px;margin:0 auto;gap:2px}
+/* الشريط السفلي كيتخبى ملي تكون فوقو طبقة كتغطيه: حيط التسجيل أو الشاشة الافتتاحية. زائر ما خاصوش يشوف شي حاجة كتبان قابلة للنقر وهي ماشي. */
+html.mm-masked nav[aria-label="التنقل"]{display:none!important}
+html:has(#mm-gate) nav[aria-label="التنقل"],html:has(#mmi:not(.out)) nav[aria-label="التنقل"]{display:none!important}
 .tab{position:relative;border-radius:16px;padding:8px 2px 7px;font-size:12px;transition:color .3s,background .3s,transform .25s var(--mm-ease);-webkit-tap-highlight-color:transparent}
 .tab span{transition:transform .35s var(--mm-ease)}
 .tab:active{transform:scale(.92)}
@@ -972,6 +975,18 @@ function go(v){if(v==="register")v="payment";var rr=(v==="reels");if(rr){v="blog
 document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("on",e.id==="v-"+v)});
 document.querySelectorAll(".tab").forEach(function(e){e.classList.toggle("on",e.dataset.v===(v==="payment"?"register":v))});window.scrollTo(0,0)}
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){location.hash=b.dataset.v}});
+/* نفس الحاجة بالجافاسكريبت، باش تخدم حتى فالمتصفحات اللي ما عندها :has */
+(function(){
+  function mask(){
+    var g=document.getElementById('mm-gate');
+    var i=document.getElementById('mmi');
+    var on=!!g || !!(i && !i.classList.contains('out'));
+    document.documentElement.classList.toggle('mm-masked',on);
+  }
+  mask();
+  [400,1200,2500,4000].forEach(function(t){setTimeout(mask,t)});
+  try{ new MutationObserver(mask).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']}); }catch(e){}
+})();
 window.addEventListener("hashchange",function(){go(location.hash.slice(1))});go(location.hash.slice(1));
 $("plist").onclick=function(e){var b=e.target.closest("[data-p]");if(!b)return;$("pp").value=P[b.dataset.p][0];location.hash="register"};
 var B="/";
