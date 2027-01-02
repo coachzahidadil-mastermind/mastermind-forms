@@ -62,15 +62,23 @@
         var cfg = all[slug];
         if (!cfg) return;
         if (location.search.indexOf('nextstep=1') > -1) { place(cfg); return; }
-        var host = d.getElementById('rep');
-        if (!host) return;
         var done = false;
-        var obs = new MutationObserver(function () {
+        function tryPlace() {
           if (done) return;
-          if (host.textContent.trim().length > 40) { done = true; obs.disconnect(); place(cfg); }
-        });
-        obs.observe(host, { childList: true, subtree: true, characterData: true });
-        if (host.textContent.trim().length > 40) { done = true; obs.disconnect(); place(cfg); }
+          var host = d.getElementById('rep');
+          if (!host || host.textContent.trim().length <= 40) return;
+          done = true;
+          place(cfg);
+        }
+        // the result is written into #rep (sometimes replacing the node), so watch the document
+        var obs = new MutationObserver(tryPlace);
+        obs.observe(d.body, { childList: true, subtree: true, characterData: true });
+        var ticks = 0;
+        var iv = setInterval(function () {
+          tryPlace();
+          if (done || ++ticks > 120) { clearInterval(iv); if (done) obs.disconnect(); }
+        }, 500);
+        tryPlace();
       })
       .catch(function () { });
   }
