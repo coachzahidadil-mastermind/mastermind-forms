@@ -5,8 +5,9 @@
 (function () {
   var d = document;
   var m = location.pathname.match(/\/assess\/([a-z0-9-]+)\//);
-  if (!m) return;
-  var slug = m[1];
+  // the free scale lives at /app/assess/ itself, with no slug after it
+  var slug = m ? m[1] : (/\/assess\/?$/.test(location.pathname) ? 'free' : '');
+  if (!slug) return;
   var lang = (d.documentElement.lang || 'ar').indexOf('fr') === 0 ? 'fr' : 'ar';
   var T = {
     ar: { t: 'الخطوة اللي من بعد', go: 'ابدا', or: 'ولا، ابدا باللي مفتوح دابا:' },
